@@ -1,0 +1,27 @@
+# Decisions
+
+## 2026-12-15 — Working branch: `main`
+
+`main` and `develop` pointed at the same commit when work started; `main` is the default branch and all pushes so far target it. If the project later establishes `develop` as the working branch, this decision is revisited.
+
+## 2026-12-15 — Original installer stays a Release asset
+
+The 4.5.12 installer (155 MB) is not committed to the tree. The release asset is the canonical reference; its SHA-256 is recorded in README.md and reconnaissance/INVENTORY.md. Local analysis uses a separate untouched copy with hashes to detect accidental modification.
+
+## 2026-12-15 — Analysis tooling: local static pipeline first, REA optional
+
+REA (github.com/morluto/rea) was evaluated: it is an orchestration layer (MIT, npm `rea-agents`) connecting agents to providers like Ghidra, IDA, Hopper, Kuna, plus Frida-based runtime verification, targeting native binaries, Electron/JS, .NET, Android, websites, firmware.
+
+Assessment for this project:
+
+- Useful later for the native DLLs (`launcher.node`, `badlion_electron.dll`, `badlion_js.dll`) if/when a Windows-capable analysis environment exists — its value would be Ghidra/Frida orchestration, not source recovery by itself.
+- Not needed for current phases: NSIS extraction (7-Zip), PE metadata (pefile), asar extraction (local script), and JS/string analysis are all handled by the local pipeline, which is committed to `scripts/` where reusable.
+- REA's setup installs agent configs and pulls external tools; per the assignment guidance, Wing does not depend on it and it was not installed. Revisit when native reverse engineering starts in earnest.
+
+## 2026-12-15 — Update endpoint: investigate, do not blind-replace
+
+The live `client-updates.badlion.net/moonsworth/latest.yml` feed was fetched once for documentation and currently serves 4.5.13. Verified behavior: auto-download and auto-install-on-quit are disabled in the original launcher; updates are user-triggered through the updater UI. Strategy for the reconstruction baseline: use a controlled metadata endpoint (or disable the updater) so 4.5.12 stays reproducible; never point test installations at the live feed. Replacement of the URL without this understanding would have been unsafe.
+
+## 2026-12-15 — No CI until something real builds
+
+The repository has no buildable unit yet; creating a passing workflow now would be a fake check. The first CI workflow lands together with the reconstructed build system and runs actual build commands.
