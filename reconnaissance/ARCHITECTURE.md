@@ -49,6 +49,13 @@ See reconnaissance/NETWORK.md for the endpoint, feed format, and verified behavi
 - `badlion_electron.dll` (InjectionLib): loaded inside the Minecraft JVM; the Java client calls it through `net.badlion.client.Wrapper` JNI methods covering cosmetics, mod profiles, Hypixel integration, skins, store, streams, resource/datapacks, Mumble voice, Microsoft profile login, analytics, and crash reporting (inferred from export names).
 - `badlion_js.dll` (JSec): JVM TI agent intercepting class loading (`ClassFileLoadHook`); purpose assessed as client integrity protection (inferred).
 
+## Renderer surface (initial findings)
+
+- UI stack: React with hashed production bundles — `main.a563641a.js` (8 MB, app UI) and `main.ce9e20dd.js` (chat), plus react-player chunks for embedded media.
+- Recovered jar-update flow strings in the app bundle: `checkForJarUpdates`, `checkForBackgroundJarUpdates`, `prepareForUpdate`, `completed jarUpdate call`, `error-modal-handler-jar-update`, `restart-machine-modal-update`, `minecraft-update-available`, and user-facing text stating a new Minecraft or OptiFine update is available.
+- Interpretation: the renderer drives the Java client (jar/bundle) update UX; these hooks map onto `versionservice.MinecraftPatcherService` methods (`CheckForJarAssetsUpdate`, `CheckForBundleUpdateV4`, `CheckForBulkBundleUpdateV4`) reached through the native `messageBroker` RPC. Strong hypothesis, not yet runtime-verified.
+- `/login` is a primary renderer route (22 occurrences of the route string).
+
 ## Reconstruction mapping (planned module layout)
 
 | Original component | Reconstruction module |
