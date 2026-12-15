@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Wing</title>
+    <style>
+      body { font-family: sans-serif; background: #101418; color: #d8dee6; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+      .box { text-align: center; }
+      h1 { font-size: 20px; margin-bottom: 8px; }
+      p { color: #8a94a3; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Wing launcher</h1>
+      <p id="status">booting…</p>
+    </div>
+    <script>
+      // Recovered boot flow (app/updater.js): ask whether the launcher core
+      // loaded; on failure open the main window to display the error state.
+      (async () => {
+        const status = document.getElementById('status');
+        try {
+          window.launcherApp.ipcBridge.invoke('updater-mounted');
+          const loaded = await window.launcherApp.appLoaded();
+          if (!loaded) {
+            status.textContent = 'launcher core not available, opening main window…';
+            await window.launcherApp.ipcBridge.invoke('open-main-window');
+          } else {
+            status.textContent = 'launcher core loaded; renderer UI not reconstructed yet';
+          }
+        } catch (err) {
+          status.textContent = 'boot error: ' + err.message;
+        }
+      })();
+    </script>
+  </body>
+</html>

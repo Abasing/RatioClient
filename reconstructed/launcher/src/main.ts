@@ -1,0 +1,232 @@
+// Main process for the reconstructed launcher.
+//
+// Reconstructed from the 4.5.12 bundle (app/background.js):
+// - forks a child process hosting the native core (native-client.ts)
+// - boots an updater window first (boot gate), which mounts before the main window
+// - wires electron-updater per updater.ts and runs one startup check
+// - serves the recovered IPC whitelist from ipc-channels.ts
+//
+// Not reconstructed yet (returns explicit errors, no fake behavior):
+// - the real renderer UI (React bundle), chat window, streams
+// - Microsoft OAuth flow, server list handling, native launch paths
+
+import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import log from 'electron-log';
+import Store from 'electron-store';
+import { join } from 'path';
+import { INVOKE_CHANNELS, RECEIVE_CHANNELS } from './ipc-channels';
+import { NativeClient } from './native-client';
+import { UpdaterController } from './updater';
+import { AUTO_DOWNLOAD, AUTO_INSTALL_ON_APP_QUIT, ORIGINAL_UPDATE_FEED_URL, UPDATE_FEED_URL } from './updater-config';
+
+type StoreSchema = Record<string, unknown>;
+
+const jsonDatabase = new Store<StoreSchema>({ name: 'settings' });
+const native = new NativeClient();
+let updaterWindow: BrowserWindow | null = null;
+let mainWindow: BrowserWindow | null = null;
+let updater: UpdaterController | null = null;
+
+function sendToActiveWindow(channel: string, data?: unknown): void {
+  // Updater/boot window gets priority while it exists (recovered behavior:
+  // updater messages are queued and flushed to the boot window first).
+  const target = updaterWindow ?? mainWindow;
+  if (target && RECEIVE_CHANNELS.includes(channel as (typeof RECEIVE_CHANNELS)[number])) {
+    target.webContents.send(channel, data);
+  }
+}
+
+function createUpdaterWindow(): void {
+  updaterWindow = new BrowserWindow({
+    width: 800,
+    height: 600,
+    title: 'Wing',
+    webPreferences: {
+      preload: pathJoin('preload.js'),
+      contextIsolation: true,
+    },
+  });
+  updaterWindow.on('closed', () => {
+    updaterWindow = null;
+  });
+  void updaterWindow.loadFile(resourcePath('updater.html'));
+}
+
+function createMainWindow(): void {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.show();
+    return;
+  }
+  mainWindow = new BrowserWindow({
+    width: 1000,
+    height: 700,
+    title: 'Wing',
+    webPreferences: {
+      preload: pathJoin('preload.js'),
+      contextIsolation: true,
+    },
+  });
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+  void mainWindow.loadFile(resourcePath('main.html'));
+}
+
+function resourcePath(name: string): string {
+  return join(__dirname, '..', 'resources', name);
+}
+function pathJoin(name: string): string {
+  return join(__dirname, name);
+}
+
+function registerIpc(): void {
+  ipcMain.handle('echo', (_e, ...args: unknown[]) => args[0]);
+
+  ipcMain.handle('app-loaded', () => {
+    // Recovered flow (app/updater.js): the boot window asks whether the
+    // launcher core loaded; failure routes to the main window error state.
+    return native.load?.status === 'loaded';
+  });
+
+  ipcMain.handle('updater-mounted', () => {
+    updater?.onMounted();
+    return true;
+  });
+
+  ipcMain.handle('check-for-updates', async () => {
+    await updater?.checkForUpdates();
+    return true;
+  });
+
+  ipcMain.handle('open-main-window', () => {
+    createMainWindow();
+    return true;
+  });
+
+  ipcMain.handle('kill-application', () => {
+    app.quit();
+    return true;
+  });
+
+  ipcMain.handle('badlion-shutdown', () => {
+    app.quit();
+    return true;
+  });
+
+  ipcMain.handle('titlebar-minimize', () => {
+    (updaterWindow ?? mainWindow)?.minimize();
+    return true;
+  });
+
+  ipcMain.handle('titlebar-close', () => {
+    (updaterWindow ?? mainWindow)?.close();
+    return true;
+  });
+
+  ipcMain.handle('titlebar-resize', (_e, width: number, height: number) => {
+    (updaterWindow ?? mainWindow)?.setSize(width, height);
+    return true;
+  });
+
+  ipcMain.handle('json-storage-get-database', () => jsonDatabase.store);
+
+  ipcMain.handle('json-storage-set-value', (_e, key: string, value: unknown) => {
+    jsonDatabase.set(key, value);
+    return true;
+  });
+
+  // Explicitly not reconstructed: reject instead of faking behavior.
+  const notReconstructed = new Set<string>([
+    'microsoft-oauth-flow-start',
+    'microsoft-oauth-cancel',
+    'microsoft-new-oauth-flow-start',
+    'microsoft-new-oauth-flow-account-info',
+    'start-on-system-boot',
+    'get-server-list-file',
+    'get-single-player-list-file',
+    'get-single-player-worlds-json',
+    'set-single-player-worlds-json',
+    'send-streams-request',
+    'show-chat-window',
+    'hide-chat-window',
+    'minimize-chat-window',
+    'get-main-window-open',
+    'get-main-window-focused',
+    'get-chat-window-open',
+    'get-chat-window-focused',
+    'dispatch-auth-change-to-windows',
+    'settings-update',
+    'chat-settings-update',
+    'router-navigate',
+    'backend-auth-state-complete',
+    'main-window-show',
+    'main-window-hide',
+  ]);
+  for (const channel of notReconstructed) {
+    ipcMain.handle(channel, () => {
+      throw new Error(`channel not reconstructed yet: ${channel}`);
+    });
+  }
+
+  // Guard: reject any whitelisted channel that has no real handler above.
+  const handled = new Set<string>([
+    'echo',
+    'app-loaded',
+    'updater-mounted',
+    'check-for-updates',
+    'open-main-window',
+    'kill-application',
+    'badlion-shutdown',
+    'titlebar-minimize',
+    'titlebar-close',
+    'titlebar-resize',
+    'json-storage-get-database',
+    'json-storage-set-value',
+  ]);
+  for (const channel of INVOKE_CHANNELS) {
+    if (!handled.has(channel) && !notReconstructed.has(channel)) {
+      ipcMain.handle(channel, () => {
+        throw new Error(`channel not reconstructed yet: ${channel}`);
+      });
+    }
+  }
+}
+
+app.whenReady().then(() => {
+  log.transports.file.level = 'silly';
+  log.info('starting launcher', {
+    app: app.getVersion(),
+    electron: process.versions.electron,
+    node: process.versions.node,
+    // Fidelity note: original runtime was Electron 30.0.6 / Chrome 124.0.6367.
+    updateFeed: UPDATE_FEED_URL,
+    originalFeed: ORIGINAL_UPDATE_FEED_URL,
+  });
+
+  native.start();
+  native.on('load', (result) => {
+    log.info('native core load result', result);
+  });
+
+  updater = new UpdaterController(
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    require('electron-updater').autoUpdater,
+    log,
+    sendToActiveWindow,
+  );
+  updater.init();
+
+  registerIpc();
+  createUpdaterWindow();
+
+  // Recovered behavior: one startup check; download starts automatically when
+  // an update is available (AUTO_DOWNLOAD=false only disables silent download
+  // inside electron-updater; the explicit downloadUpdate call replicates the
+  // original "we trigger it instead" flow).
+  void updater.checkForUpdates();
+});
+
+app.on('window-all-closed', () => {
+  native.stop();
+  app.quit();
+});

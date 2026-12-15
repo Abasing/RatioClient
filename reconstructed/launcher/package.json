@@ -1,0 +1,28 @@
+{
+  "name": "wing-launcher",
+  "productName": "Wing",
+  "version": "4.5.12",
+  "description": "Reconstruction of the Badlion Client 4.5.12 launcher (original package: @badlion/native-desktop)",
+  "author": "Wing",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron-log": "4.4.8",
+    "electron-store": "8.0.1",
+    "electron-updater": "6.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.7",
+    "electron": "30.0.6",
+    "typescript": "5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
