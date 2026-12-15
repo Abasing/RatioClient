@@ -6,3 +6,7 @@ p { color: #8a94a3; font-size: 13px; line-height: 1.5; }
 .bar > div { height: 100%; width: 0%; background: #4a9eff; transition: width 0.2s; }
 button { margin-top: 14px; background: #1d2530; color: #d8dee6; border: 1px solid #33404f; border-radius: 4px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
 button:hover { background: #27313d; }
+.jarphases { margin-top: 14px; text-align: left; }
+.phase { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.phase-label { font-size: 11px; color: #8a94a3; min-width: 150px; }
+.phase-bar { flex: 1; width: auto; margin: 0; }

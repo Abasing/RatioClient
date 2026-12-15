@@ -68,6 +68,7 @@
     setStatus('No update available at this time');
     bar.hidden = true;
     checkbtn.hidden = false;
+    runJarBtn.hidden = false;
   });
   onUpdaterEvent('download-progress', (data) => {
     const percent = Math.round((data && data.percent) || 0);
@@ -82,11 +83,126 @@
     setStatus('Update check failed (non-fatal)');
     bar.hidden = true;
     checkbtn.hidden = false;
+    runJarBtn.hidden = false;
   });
 
   checkbtn.addEventListener('click', () => {
     checkbtn.hidden = true;
     window.launcherApp.ipcBridge.invoke('check-for-updates');
+  });
+
+  // Jar-update phase machine (recovered from webpack module 34205; see
+  // reconnaissance/RENDERER.md). The 54 raw patcher states in this order map
+  // onto 9 UI phases; the patcher reports raw state names through the
+  // checkForJarUpdates data callback as {type, extra_data} JSON.
+  const JAR_RAW_STATES = [
+    'baseCheck', 'cancellingBackgroundPatching',
+    'hashMojangJarHashProgress', 'jarHashProgress', 'checkTargetJarHashProgress',
+    'contactingPatchingServer', 'readingPatchData', 'checkingJSON',
+    'creatingDirectory', 'creatingPatchingDirectory', 'writingJsonFile',
+    'scanningBadlionAssets', 'readingBadlionAssetsJson', 'downloadBadlionAssetsJson',
+    'downloadBadlionAssetsJsonDownloadReceiveRate', 'downloadBadlionAssetsJsonDownloadPercentComplete',
+    'readingCache', 'loadingCache', 'cleanupOldFiles', 'checkingCache',
+    'downloadBadlionAssets', 'downloadBadlionAssetsDownloadReceiveRate',
+    'downloadBadlionAssetsDownloadPercentComplete', 'downloadBadlionAssetsZipDownloadReceiveRate',
+    'downloadBadlionAssetsZipDownloadPercentComplete', 'downloadBadlionAssetPatch',
+    'downloadBadlionAssetPatchDownloadReceiveRate', 'downloadBadlionAssetPatchDownloadPercentComplete',
+    'patchBadlionAssetFile', 'unzipBadlionAssetsPercentComplete', 'deletingBadlionAssetsZipFile',
+    'downloadIndividualBadlionAssets', 'buildingCache', 'buildCache', 'writingCache',
+    'parsingDependencies', 'dependencyDownloadReceiveRate', 'dependencyDownloadPercentComplete',
+    'checkNativeDependency',
+    'assetsDownloadReceiveRate', 'assetsDownloadPercentComplete', 'parsingAssets',
+    'checkAssets', 'downloadAssets',
+    'patchDownloadDownloadReceiveRate', 'patchDownloadDownloadPercentComplete',
+    'patchDataProgress', 'loadOriginalJarProgress', 'patchFilesProgress', 'copyJarProgress',
+    'addFilesProgress', 'verifyJar', 'writeJarPercentComplete',
+    'updateDone',
+  ];
+  const JAR_PHASES = [
+    { key: 'baseCheck', count: 2 },
+    { key: 'checkingVersion', count: 3 },
+    { key: 'prepareForUpdate', count: 6 },
+    { key: 'badlionAssets', count: 24 },
+    { key: 'downloadMcDependencies', count: 4 },
+    { key: 'downloadGameAssets', count: 5 },
+    { key: 'downloadPatch', count: 2 },
+    { key: 'patchFiles', count: 7 },
+    { key: 'completed', count: 1 },
+  ];
+
+  const jarbox = el('div', 'jarphases');
+  jarbox.hidden = true;
+  box.appendChild(jarbox);
+  const phaseRows = JAR_PHASES.map((phase) => {
+    const row = el('div', 'phase');
+    row.appendChild(el('span', 'phase-label', phase.key));
+    const pbar = el('div', 'phase-bar');
+    const pfill = el('div');
+    pbar.appendChild(pfill);
+    row.appendChild(pbar);
+    jarbox.appendChild(row);
+    return { phase, fill: pfill };
+  });
+
+  // Map a raw patcher state to per-phase progress: earlier phases full,
+  // current phase partial, later phases empty. Unknown states are ignored.
+  const onJarRawState = (rawName) => {
+    const idx = JAR_RAW_STATES.indexOf(rawName);
+    if (idx < 0) return;
+    jarbox.hidden = false;
+    let acc = 0;
+    for (const { phase, fill } of phaseRows) {
+      if (idx >= acc + phase.count) fill.style.width = '100%';
+      else if (idx >= acc) fill.style.width = Math.round(((idx - acc + 1) / phase.count) * 100) + '%';
+      else fill.style.width = '0%';
+      acc += phase.count;
+    }
+  };
+
+  // Run a jar update check through the recovered bridge. Argument semantics
+  // for checkForJarUpdates beyond the trailing callbacks are not recovered
+  // yet (RENDERER.md); neutral placeholders are sent. Until the native core
+  // is reconstructed the call completes without callbacks; the promise then
+  // reports the honest unavailable state.
+  const runJarBtn = el('button', undefined, 'Run jar update check');
+  runJarBtn.hidden = true;
+  box.appendChild(runJarBtn);
+  runJarBtn.addEventListener('click', () => {
+    runJarBtn.hidden = true;
+    setStatus('Checking for jar updates…');
+    let jarDoneFired = false;
+    window.launcherApp
+      .invokeLaunchAppMethod(
+        'checkForJarUpdates',
+        '', null, null, null, null, null,
+        (data) => {
+          try {
+            const parsed = typeof data === 'string' ? JSON.parse(data) : data;
+            if (parsed && parsed.type === 'updateFound') setStatus('Jar update found');
+            else if (parsed && typeof parsed.type === 'string') onJarRawState(parsed.type);
+          } catch {
+            // non-JSON progress payload; nothing to map
+          }
+        },
+        (result, code) => {
+          jarDoneFired = true;
+          jarbox.hidden = true;
+          phaseRows.forEach(({ fill }) => { fill.style.width = '0%'; });
+          if (code === 0) setStatus('Update done.');
+          else {
+            setStatus('Jar update check finished with code ' + code);
+            runJarBtn.hidden = false;
+          }
+          void result;
+        },
+      )
+      .then(() => {
+        if (!jarDoneFired) {
+          jarbox.hidden = true;
+          setStatus('Jar update check unavailable: native core not reconstructed yet');
+          runJarBtn.hidden = false;
+        }
+      });
   });
 
   // Boot gate recovered from app/updater.js: ask whether the launcher core
