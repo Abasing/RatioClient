@@ -73,7 +73,9 @@ const invokeLaunchAppMethod = (method: string, ...args: unknown[]): Promise<unkn
 
 contextBridge.exposeInMainWorld('launcherApp', {
   ipcBridge: { invoke, on },
-  appLoaded: () => invoke('app-loaded'),
+  // app-loaded is an internal channel the original preload calls directly;
+  // it is not part of the renderer-facing API_BRIDGE whitelist.
+  appLoaded: () => ipcRenderer.invoke('app-loaded'),
   invokeLaunchAppMethod,
   shutdown: () => invoke('badlion-shutdown'),
   openExternalLink: (href: string) => shell.openExternal(href),
