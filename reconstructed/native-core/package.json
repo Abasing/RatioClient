@@ -1,0 +1,21 @@
+{
+  "name": "wing-native-core",
+  "version": "4.5.12",
+  "description": "Reconstruction of the Badlion Client 4.5.12 native launcher core child host (original: native-modules/launcher.node behind app/child-process.js)",
+  "author": "Wing",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/src/index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test/integration.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.7",
+    "typescript": "5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
