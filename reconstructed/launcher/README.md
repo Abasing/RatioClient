@@ -38,5 +38,5 @@ src/native-client.ts   RPC client for the forked native host child
 src/child-process.ts   child entry hosting the native core
 src/updater.ts         electron-updater controller (recovered flow)
 src/updater-config.ts  controlled update feed configuration
-resources/*.html       minimal boot/status pages (not the original UI)
+resources/             window shells (index.html, app.html) + shared renderer slice (own code; mirrors the original shell structure where one bundle serves both windows, role by URL)
 ```

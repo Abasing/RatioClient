@@ -65,7 +65,7 @@ export class UpdaterController {
     this.autoUpdater.on('download-progress', (data) => this.forward('download-progress', data));
     this.autoUpdater.on('update-downloaded', (info: UpdateInfo) => {
       this.forward('update-downloaded', info);
-      const active = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL().includes('updater.html'));
+      const active = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL().includes('index.html'));
       if (active && active.isFocused()) {
         this.log.info('calling quitAndInstall');
         setImmediate(() => {

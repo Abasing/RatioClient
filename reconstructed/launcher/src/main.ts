@@ -49,7 +49,7 @@ function createUpdaterWindow(): void {
   updaterWindow.on('closed', () => {
     updaterWindow = null;
   });
-  void updaterWindow.loadFile(resourcePath('updater.html'));
+  void updaterWindow.loadFile(resourcePath('index.html'));
 }
 
 function createMainWindow(): void {
@@ -69,7 +69,7 @@ function createMainWindow(): void {
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
-  void mainWindow.loadFile(resourcePath('main.html'));
+  void mainWindow.loadFile(resourcePath('app.html'));
 }
 
 function resourcePath(name: string): string {
