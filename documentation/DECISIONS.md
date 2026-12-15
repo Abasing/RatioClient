@@ -24,4 +24,20 @@ The live `client-updates.badlion.net/moonsworth/latest.yml` feed was fetched onc
 
 ## 2026-12-15 — No CI until something real builds
 
-The repository has no buildable unit yet; creating a passing workflow now would be a fake check. The first CI workflow lands together with the reconstructed build system and runs actual build commands.
+The repository had no buildable unit at first; a passing workflow created then would have been a fake check. The first workflow (`Verify`) lands together with the launcher skeleton and runs a real check: dependency install from the committed lockfile plus strict TypeScript type-checking, failing on any error.
+
+## 2026-12-15 — Launcher runtime pinned to Electron 30.0.6
+
+`Badlion Client.exe` reports `Electron/30.0.6` with `Chrome/124.0.6367`. The reconstructed launcher pins `electron@30.0.6` to keep behavior (preload sandboxing, updater internals, Chromium APIs) aligned with the reference build instead of chasing a newer runtime.
+
+## 2026-12-15 — Skeleton rules: reject, never fake
+
+The reconstructed launcher skeleton implements only behavior that was recovered from the original bundle. Every IPC channel that exists in the original whitelist but has no reconstructed implementation rejects with an explicit "channel not reconstructed yet" error rather than returning plausible-looking data. This follows the no-artificial-completion principle and keeps verification honest.
+
+## 2026-12-15 — Update feed defaults to an inert endpoint
+
+`reconstructed/launcher/src/updater-config.ts` points electron-updater at `https://example.com/` (the suggested replacement). The check fails into the recovered non-fatal error path, so a 4.5.12 baseline cannot drift. The original URL is kept as a documented constant and in reconnaissance/NETWORK.md. When a real controlled update endpoint is stood up, this constant changes once, deliberately.
+
+## 2026-12-15 — package-lock.json is committed
+
+The lockfile makes `npm ci` (and the CI workflow) reproducible from a clean checkout, which is a hard requirement for the build system.
