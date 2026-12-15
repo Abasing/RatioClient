@@ -10,3 +10,7 @@ button:hover { background: #27313d; }
 .phase { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .phase-label { font-size: 11px; color: #8a94a3; min-width: 150px; }
 .phase-bar { flex: 1; width: auto; margin: 0; }
+h2 { font-size: 14px; margin: 18px 0 4px; }
+.surface { text-align: left; font-family: monospace; font-size: 11px; line-height: 1.6; margin: 4px 0; padding-left: 18px; }
+.surface.dim li { color: #8a94a3; }
+.surface-label { margin: 10px 0 0; font-size: 12px; }

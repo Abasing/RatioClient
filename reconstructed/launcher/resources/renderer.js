@@ -20,16 +20,53 @@
 
   if (!isBootWindow) {
     // Main window slice. The original window renders the full launcher UI;
-    // until that bundle is reconstructed this is the honest status page.
-    const box = el('div', 'box');
-    box.appendChild(el('h1', undefined, 'Wing launcher'));
-    box.appendChild(el('p', undefined,
-      'The launcher core did not load. In the original application this window ' +
-      'would render the full launcher UI and report the underlying error.'));
-    box.appendChild(el('p', undefined,
-      'The renderer UI is not reconstructed yet (see documentation/PROGRESS.md). ' +
-      'This window exists to reproduce the recovered boot error path.'));
-    root.appendChild(box);
+    // until that bundle is reconstructed this is the honest status page: it
+    // reports the core state, runtime versions, and the recovered IPC
+    // surface state (kept in sync with src/main.ts).
+    (async () => {
+      const box = el('div', 'box');
+      box.appendChild(el('h1', undefined, 'Wing launcher'));
+      const coreEl = el('p', undefined, 'checking launcher core…');
+      box.appendChild(coreEl);
+      try {
+        const loaded = await window.launcherApp.appLoaded();
+        coreEl.textContent = loaded
+          ? 'launcher core: loaded'
+          : 'launcher core: not available (boot gate routed here)';
+      } catch (err) {
+        coreEl.textContent = 'launcher core status unavailable: ' + err.message;
+      }
+      const v = window.launcherApp.versions;
+      box.appendChild(el('p', 'surface',
+        'app ' + (v.app() || 'n/a') + ' · electron ' + v.electron() +
+        ' · chrome ' + v.chrome() + ' · node ' + v.node()));
+      box.appendChild(el('h2', undefined, 'Recovered IPC surface'));
+      box.appendChild(el('p', undefined,
+        'State mirrors src/main.ts (source of truth). Not-reconstructed channels reject on call.'));
+      const impl = el('ul', 'surface');
+      const notImpl = el('ul', 'surface dim');
+      // Keep in sync with registerIpc() in src/main.ts.
+      ['echo', 'app-loaded', 'updater-mounted', 'check-for-updates', 'open-main-window',
+        'kill-application', 'badlion-shutdown', 'titlebar-minimize', 'titlebar-close',
+        'titlebar-resize', 'json-storage-get-database', 'json-storage-set-value',
+        'invoke-launch-app-method',
+      ].forEach((c) => impl.appendChild(el('li', undefined, c)));
+      // Keep in sync with the notReconstructed set in src/main.ts.
+      ['microsoft-oauth-flow-start', 'microsoft-oauth-cancel', 'microsoft-new-oauth-flow-start',
+        'microsoft-new-oauth-flow-account-info', 'start-on-system-boot', 'get-server-list-file',
+        'get-single-player-list-file', 'get-single-player-worlds-json',
+        'set-single-player-worlds-json', 'send-streams-request', 'show-chat-window',
+        'hide-chat-window', 'minimize-chat-window', 'get-main-window-open',
+        'get-main-window-focused', 'get-chat-window-open', 'get-chat-window-focused',
+        'dispatch-auth-change-to-windows', 'settings-update', 'chat-settings-update',
+        'router-navigate', 'backend-auth-state-complete', 'main-window-show', 'main-window-hide',
+      ].forEach((c) => notImpl.appendChild(el('li', undefined, c)));
+      box.appendChild(el('p', 'surface-label', 'implemented:'));
+      box.appendChild(impl);
+      box.appendChild(el('p', 'surface-label', 'not reconstructed:'));
+      box.appendChild(notImpl);
+      root.appendChild(box);
+    })();
     return;
   }
 
