@@ -39,9 +39,26 @@ Whitelist channels with **no** renderer-side literal: `get-single-player-list-fi
 
 `main.ce9e20dd.js` contains transport-style event names (`connect`, `close`, `heartbeat`, `packet`, `drain`, `grpc`, `auth`, `reconnect`) — consistent with a realtime chat backend connection (gRPC-web or WebSocket, host unresolved). The `grpc` string supports the gRPC-family transport hypothesis; runtime capture needed for the endpoint.
 
+## Jar-update state machine (static recovery, verified)
+
+- **Renderer→native path**: the UI calls the native core directly via `launcherApp.invokeLaunchAppMethod(name, ...args, callback)` — exposed by the original `preload.js` (6 references) and guarded by a `window.electronMode` check in the UI. The jar-update flow does **not** go through the main-process IPC whitelist: `invokeLaunchAppMethod("checkForJarUpdates", uuid, ..., onDataCallback, onDoneCallback)`.
+- **Callback protocol**: the data callback receives JSON `{type, extra_data}` (e.g. `type: "updateFound"`, `extra_data.fileName` = target jar name); a second callback fires on completion with an integer result code. The `updateFound` event drives the patch-preparation UI and respects the `client_hide_jar_patching` json-storage flag.
+- **37 raw patcher states map onto 9 UI phases** (webpack module 34205):
+  - *Base Check*: `baseCheck`, `cancellingBackgroundPatching`
+  - *Version Check*: `hashMojangJarHashProgress`, `jarHashProgress`, `checkTargetJarHashProgress`
+  - *Prepare Update*: `contactingPatchingServer`, `readingPatchData`, `checkingJSON`, `creatingDirectory`, `creatingPatchingDirectory`, `writingJsonFile`
+  - *Badlion Assets*: 24 states (`scanningBadlionAssets` … `buildCache`; download/patch/unzip/zip and cache variants)
+  - *Download McDependencies*: `parsingDependencies`, `dependencyDownloadReceiveRate`, `dependencyDownloadPercentComplete`, `checkNativeDependency`
+  - *Download GameAssets*: `assetsDownloadReceiveRate`, `assetsDownloadPercentComplete`, `parsingAssets`, `checkAssets`, `downloadAssets`
+  - *Download Patch*: `patchDownloadDownloadReceiveRate`, `patchDownloadDownloadPercentComplete`
+  - *Patch Files*: `patchDataProgress`, `loadOriginalJarProgress`, `patchFilesProgress`, `copyJarProgress`, `addFilesProgress`, `verifyJar`, `writeJarPercentComplete`
+  - *Completed*: `updateDone`
+- **Completion codes**: `0` = success (UI shows "Update done." and resets the jar-patcher state); nonzero codes route to distinct error modals — statically observed: `-23`, `-25`, `-9`, `-13`, `-26`, `-27`, `-31`.
+- The patcher contacts a "patching server" (`contactingPatchingServer` state), consistent with the versionservice gRPC methods; the concrete host stays a runtime-verification item.
+
 ## Reconstruction implications
 
 1. Shared bundle across boot/main windows → structure the reconstructed renderer the same way.
-2. The boot gate (`appLoaded` → `open-main-window` on failure) is already implemented in the skeleton's `updater.html`.
-3. Renderer invoke usage is fully covered by the recovered whitelist — the skeleton's preload bridge can serve the real UI without whitelist changes.
-4. Unresolved items carry over to the runtime-verification blocker: update-progress consumption mechanism, chat transport endpoint, jar-update phase mapping to gRPC methods.
+2. The boot gate (`appLoaded` → `open-main-window` on failure) is already implemented in the skeleton's boot shell.
+3. The recovered IPC whitelist serves the main-window UI, but the jar-update path additionally uses the direct `invokeLaunchAppMethod` bridge — the skeleton's preload must gain this method before the jar-update UI slice is built.
+4. Statically resolved this round: jar-update phase mapping (see section above). Still unresolved: update-progress consumption mechanism, chat transport endpoint, patching-server host.

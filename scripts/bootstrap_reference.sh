@@ -32,11 +32,13 @@ fi
 if [ -z "$TOKEN" ]; then
   TOKEN=$(git -C "$ROOT" remote get-url origin 2>/dev/null | sed -E 's|https://x-access-token:([^@]+)@.*|\1|' || true)
 fi
+CURL_AUTH=()
+if [ -n "$TOKEN" ]; then CURL_AUTH=(-H "Authorization: Bearer $TOKEN"); fi
 
 # 1. Installer: download if missing or hash mismatch.
 if [ ! -f "$INSTALLER" ] || ! echo "$SHA256  $INSTALLER" | sha256sum -c --status; then
   echo "Downloading $ASSET_NAME ..."
-  URL=$(curl -sf "https://api.github.com/repos/ZaminMC/WingClient/releases" | python3 -c '
+  URL=$(curl -sf "${CURL_AUTH[@]}" "https://api.github.com/repos/ZaminMC/WingClient/releases" | python3 -c '
 import json, sys
 rs = json.load(sys.stdin)
 for r in rs:
@@ -49,7 +51,7 @@ for r in rs:
     echo "Asset not found in releases" >&2
     exit 1
   fi
-  curl -sfL -o "$INSTALLER" "$URL"
+  curl -sfL "${CURL_AUTH[@]}" -o "$INSTALLER" "$URL"
   if ! echo "$SHA256  $INSTALLER" | sha256sum -c --status; then
     echo "Hash mismatch; retrying via authenticated API endpoint ..." >&2
     API_URL=$(curl -sf -H "Authorization: Bearer $TOKEN" "https://api.github.com/repos/ZaminMC/WingClient/releases" | python3 -c '
@@ -72,7 +74,20 @@ fi
 # 2. Static 7-Zip binary.
 if [ ! -x "$SEVENZZ" ]; then
   echo "Fetching static 7zz ..."
-  curl -sfL -o /tmp/7z.tar.xz https://www.7-zip.org/a/7z2409-linux-x64.tar.xz
+  # Resolve the current linux-x64 tarball name from the download page; fall
+  # back to the official GitHub mirror if parsing fails.
+  REL=$(curl -sf https://www.7-zip.org/download.html | grep -oE 'a/7z[0-9]{4}-linux-x64\.tar\.xz' | head -n1 || true)
+  if [ -n "$REL" ]; then
+    curl -sfL -o /tmp/7z.tar.xz "https://www.7-zip.org/$REL" || rm -f /tmp/7z.tar.xz
+  fi
+  if [ ! -s /tmp/7z.tar.xz ]; then
+    for VER in 24.09 24.08; do
+      if curl -sfL -o /tmp/7z.tar.xz "https://github.com/ip7z/7zip/releases/download/$VER/${VER/./}z-linux-x64.tar.xz" 2>/dev/null; then
+        break
+      fi
+      rm -f /tmp/7z.tar.xz
+    done
+  fi
   rm -rf /tmp/7z && mkdir -p /tmp/7z
   tar -xf /tmp/7z.tar.xz -C /tmp/7z
   cp /tmp/7z/7zz "$SEVENZZ"
