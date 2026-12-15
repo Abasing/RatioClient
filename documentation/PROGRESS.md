@@ -11,16 +11,22 @@
 
 ## Current
 
-- Static recovery of the launcher main process (background.js) and IPC surface
-- Planning gRPC/protobuf descriptor extraction from the native DLLs
+- Static recovery of the launcher main process (background.js) and renderer bundles
+- Mapping the native-module RPC API (`child-process.js` protocol: `{functionName, args, callbackId, functionsToSend}`)
 
 ## Next
 
-1. Extract protobuf service/message definitions from `launcher.node` / `badlion_electron.dll`
-2. Recover launcher renderer structure (React bundle analysis, asset manifest)
-3. Reconstruct the launcher module skeleton with a controlled update endpoint
-4. Determine Minecraft launch pipeline inputs (version manifest, JVM args) from `launcher.node` strings/behavior
+1. Analyze the renderer React bundle structure and the chat bundle
+2. Enumerate the full `launcher.node` exported function surface (names arrive via the child-process `functionsToSend` handshake)
+3. Design the controlled update metadata endpoint (replacement for the live feed) and document its response format
+4. Reconstruct the launcher module skeleton (Electron main + preload bridge) around the recovered IPC surface
 5. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
+
+## Recovered artifacts
+
+- 17 Badlion gRPC service definitions in `recovered/proto/` (commit 420b4b9)
+- Launcher IPC channel whitelist in `reconstructed/launcher/src/ipc-channels.ts` (commit 874de45)
+- Full analysis pipeline in `scripts/` (commit db878da)
 
 ## Blockers
 
