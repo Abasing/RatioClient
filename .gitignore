@@ -15,3 +15,8 @@ tools/
 # OS cruft
 Thumbs.db
 .DS_Store
+
+# Workspace-only paths (never commit)
+skills/
+upload/
+scripts/gh-cred.sh
