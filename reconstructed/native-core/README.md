@@ -37,23 +37,29 @@ Each stub fails with `not reconstructed: <name>`; names missing from the registr
 
 ## Loading
 
-The fork entry is `dist/src/child.js`. It reports `{ type: 'node_child_process_load', status: 'loaded' }` unconditionally: a JS host always loads. `WING_NATIVE_MODULE_PATH` is still honored — when it points at a loadable `launcher.node`, its exported functions override the JS implementations per name; when it is set but unloadable, the JS core continues (reported on stderr) instead of taking the original load-error exit path.
+Two interchangeable topologies, both exercised by tests:
+
+1. **Own dispatching fork entry** — `dist/src/child.js`. It reports `{ type: 'node_child_process_load', status: 'loaded' }` unconditionally: a JS host always loads. `WING_NATIVE_MODULE_PATH` is still honored — when it points at a loadable `launcher.node`, its exported functions override the JS implementations per name; when it is set but unloadable, the JS core continues (reported on stderr) instead of taking the original load-error exit path.
+2. **launcher.node substitute module** — `dist/src/launchapp.js` exports the registry as the plain function map the recovered skeleton's own child host (`reconstructed/launcher/src/child-process.ts`) expects from `WING_NATIVE_MODULE_PATH`. Pointing that env var at it drives the reconstructed core through the unmodified recovered skeleton code path (skeleton `NativeClient` forks skeleton `child-process.js`, which requires the module), exactly like the original `background.js -> app/child-process.js -> native-modules/launcher.node` topology.
 
 ## Verify
 
 ```sh
 npm install
-npm test           # build + integration tests (in-process message pairs + forked entry)
+npm test           # build + integration tests + recovered-skeleton end-to-end test
 npm run typecheck
 ```
+
+The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
 
 ## Layout
 
 ```
 src/protocol.ts    wire message types + skeleton/original mapping
-src/registry.ts    function registry, honest stubs, launcher.node overlay
+src/registry.ts    function registry (44 recovered names), honest stubs, launcher.node overlay
 src/jar-update.ts  checkForJarUpdates 54-state machine
 src/host.ts        RPC dispatch (NativeHost) + child entry wiring
-src/child.ts       fork entry
-test/              integration tests (node:test)
+src/child.ts       fork entry (topology 1)
+src/launchapp.ts   launcher.node substitute module export (topology 2)
+test/              integration tests (node:test) + recovered-skeleton end-to-end
 ```
