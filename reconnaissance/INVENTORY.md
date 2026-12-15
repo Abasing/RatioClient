@@ -154,6 +154,26 @@ Original launcher source repository (referenced in a leftover comment): `Badlion
 4. Java-side bridges — `freetype-jni` and the `Wrapper` JNI surface, then the client itself.
 5. gRPC protocol reconstruction from embedded `.pb` descriptors.
 
+## 11. Release artifact: installed application snapshot
+
+The repository carries a second reference artifact published by the team as release **"Installed files."** (tag `installed`):
+
+| Property | Value |
+| --- | --- |
+| Asset | `Badlion.Client.zip` |
+| Size | 202,327,977 bytes (matches release metadata exactly) |
+| SHA-256 | `81b73f51837eb97f5a52b0a9f9016f2a469b0a98eb97bd2f8f6f85ddd749597d` |
+| Content | Single top-level directory `Badlion Client/` (432 MB extracted) — a post-installation application directory snapshot |
+
+Findings from comparing the snapshot against the installer payload (`reference/app/`):
+
+1. **`resources/app.asar` is byte-identical** (`f1ce3f539aec576c0642e6eeae273b22861dfd06f07d466187ceca269c0d602f` in both) — the installed application runs exactly the code shipped in the installer.
+2. **`native-modules/` is byte-identical** (`launcher.node`, `badlion_electron.dll`, `badlion_js.dll`, `freetype-jni.dll`) — no post-install native patching.
+3. **The only file difference is `resources/app-update.yml`**: its feed URL was replaced with `https://example.com/` on the installed machine (original endpoint `https://client-updates.badlion.net/moonsworth` ships inside the installer payload). This confirms the endpoint-neutralization approach works at the electron-updater config level, and that the snapshot was taken from an installation where the launcher self-update feed was already neutralized. All other yml fields (provider, channel, `useMultipleRangeRequest: false`, `updaterCacheDirName`, publisher names) are unchanged.
+4. **Runtime-only additions** visible in the snapshot that the installer payload view emphasizes: `Uninstall Badlion Client.exe`, `VMProtectSDK32/64.dll` loaded at runtime, `discord-rpc.dll`, `ffmpeg.exe`, `libeay32.dll`/`ssleay32.dll` (OpenSSL 1.0.x), `cursors/`, `license/`, and `libs/` (caffeine-2.8.8, disruptor-3.4.2, joml-jdk8-1.9.25, `optifineinstallwrapper.jar`) — the `libs/` jars are copied next to the executable for the Java side, consistent with §6.
+
+Conclusion: the installer payload is the complete authoritative source for the application files; the installed snapshot adds only runtime-environment context and validates the update-feed neutralization. The snapshot is kept unmodified at `reference/installed/` (workspace-only, not committed).
+
 ## Provenance and tools note
 
 All findings above come from static analysis (7-Zip 25.01 extraction, pefile, asar extraction script, strings). The REA toolkit (github.com/morluto/rea) was evaluated as optional orchestration tooling; it is not required for these steps and the project does not depend on it (see documentation/DECISIONS.md).
