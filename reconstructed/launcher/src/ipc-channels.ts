@@ -38,6 +38,11 @@ export const INVOKE_CHANNELS = [
   'chat-settings-update',
   'router-navigate',
   'backend-auth-state-complete',
+  // Skeleton transport for the recovered renderer→native bridge
+  // (invokeLaunchAppMethod, e.g. checkForJarUpdates). The original exposes
+  // this through the preload Proxy with in-process callbacks; structured
+  // clone cannot carry functions, so the skeleton marshals them by index.
+  'invoke-launch-app-method',
 ] as const;
 
 export const RECEIVE_CHANNELS = [
@@ -57,6 +62,10 @@ export const RECEIVE_CHANNELS = [
   'check-auth',
   'microsoft-oauth-flow-end',
   'microsoft-new-oauth-flow-end',
+  // Skeleton transport channel for invokeLaunchAppMethod progress/callback
+  // delivery (see preload.ts; payload: { callId, index?, args? } for progress
+  // and { callId, done: true, result? | error? } for completion).
+  'launch-app-callback',
 ] as const;
 
 // Preload configuration block as shipped in app/preload.js:

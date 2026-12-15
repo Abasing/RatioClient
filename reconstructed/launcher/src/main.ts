@@ -135,6 +135,42 @@ function registerIpc(): void {
     return true;
   });
 
+  // Renderer→native bridge (recovered invokeLaunchAppMethod): the preload
+  // marshals trailing function arguments to null + index list; rebuild them
+  // as stubs that forward child-side callback invocations to every window,
+  // keyed by call id and argument index (see preload.ts).
+  ipcMain.handle(
+    'invoke-launch-app-method',
+    (_e, method: unknown, callId: unknown, marshalled: unknown[], functions: number[]) => {
+      const functionSet = new Set(functions);
+      const rebuilt = marshalled.map((value, index) =>
+        functionSet.has(index)
+          ? (...cbArgs: unknown[]) => {
+              for (const w of BrowserWindow.getAllWindows()) {
+                w.webContents.send('launch-app-callback', { callId, index, args: cbArgs });
+              }
+            }
+          : value,
+      );
+      const broadcast = (payload: Record<string, unknown>): void => {
+        for (const w of BrowserWindow.getAllWindows()) {
+          w.webContents.send('launch-app-callback', payload);
+        }
+      };
+      return native
+        .call(String(method), ...rebuilt)
+        .then((result) => {
+          broadcast({ callId, done: true, result });
+          return true;
+        })
+        .catch((err: unknown) => {
+          const error = err instanceof Error ? err.message : String(err);
+          broadcast({ callId, done: true, error });
+          return false;
+        });
+    },
+  );
+
   // Explicitly not reconstructed: reject instead of faking behavior.
   const notReconstructed = new Set<string>([
     'microsoft-oauth-flow-start',

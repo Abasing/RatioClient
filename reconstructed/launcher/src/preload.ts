@@ -20,9 +20,61 @@ const on = (channel: string, callback: (...args: unknown[]) => void): void => {
   ipcRenderer.on(channel, (_event, ...args: unknown[]) => callback(...args));
 };
 
+// Recovered renderer→native bridge: the original preload exposes
+// invokeLaunchAppMethod for direct launchApp.<name> calls such as
+// checkForJarUpdates (see reconnaissance/RENDERER.md). IPC structured clone
+// cannot carry function arguments, so trailing function args are marshalled
+// to null + index list (same convention as native-client.ts) and callback
+// invocations are delivered back over 'launch-app-callback', keyed by call
+// id and argument index. Completion of the native method itself resolves the
+// returned promise; asynchronous progress arrives only through the callbacks.
+type LaunchCallbackMessage = {
+  callId: string;
+  index?: number;
+  args?: unknown[];
+  done?: boolean;
+  result?: unknown;
+  error?: string;
+};
+
+const pendingLaunchCallbacks = new Map<string, Map<number, (...cbArgs: unknown[]) => void>>();
+const pendingLaunchDone = new Map<string, (value: unknown) => void>();
+let launchCallSeq = 0;
+
+ipcRenderer.on('launch-app-callback', (_event, msg: LaunchCallbackMessage) => {
+  if (msg.done) {
+    pendingLaunchCallbacks.delete(msg.callId);
+    const done = pendingLaunchDone.get(msg.callId);
+    pendingLaunchDone.delete(msg.callId);
+    done?.(msg.error ? undefined : msg.result);
+    if (msg.error) console.error('[launch-app]', msg.error);
+    return;
+  }
+  const cb = pendingLaunchCallbacks.get(msg.callId)?.get(msg.index as number);
+  cb?.(...(msg.args ?? []));
+});
+
+const invokeLaunchAppMethod = (method: string, ...args: unknown[]): Promise<unknown> => {
+  const callId = `launch-${++launchCallSeq}`;
+  const callbacks = new Map<number, (...cbArgs: unknown[]) => void>();
+  const marshalled = args.map((value, index) => {
+    if (typeof value === 'function') {
+      callbacks.set(index, value as (...cbArgs: unknown[]) => void);
+      return null;
+    }
+    return value;
+  });
+  pendingLaunchCallbacks.set(callId, callbacks);
+  return new Promise((resolve) => {
+    pendingLaunchDone.set(callId, resolve);
+    void invoke('invoke-launch-app-method', method, callId, marshalled, [...callbacks.keys()]);
+  });
+};
+
 contextBridge.exposeInMainWorld('launcherApp', {
   ipcBridge: { invoke, on },
   appLoaded: () => invoke('app-loaded'),
+  invokeLaunchAppMethod,
   shutdown: () => invoke('badlion-shutdown'),
   openExternalLink: (href: string) => shell.openExternal(href),
   logger: {
