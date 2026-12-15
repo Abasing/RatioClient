@@ -5,21 +5,74 @@
     <title>Wing</title>
     <style>
       body { font-family: sans-serif; background: #101418; color: #d8dee6; display: grid; place-items: center; min-height: 100vh; margin: 0; }
-      .box { text-align: center; }
+      .box { text-align: center; min-width: 260px; }
       h1 { font-size: 20px; margin-bottom: 8px; }
       p { color: #8a94a3; font-size: 13px; }
+      .bar { width: 220px; height: 6px; background: #1d2530; border-radius: 3px; margin: 10px auto 0; overflow: hidden; }
+      .bar > div { height: 100%; width: 0%; background: #4a9eff; transition: width 0.2s; }
+      button { margin-top: 14px; background: #1d2530; color: #d8dee6; border: 1px solid #33404f; border-radius: 4px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+      button:hover { background: #27313d; }
     </style>
   </head>
   <body>
     <div class="box">
       <h1>Wing launcher</h1>
       <p id="status">booting…</p>
+      <div class="bar" id="bar" hidden><div id="barfill"></div></div>
+      <button id="checkbtn" hidden>Check for updates</button>
     </div>
     <script>
+      const status = document.getElementById('status');
+      const bar = document.getElementById('bar');
+      const barfill = document.getElementById('barfill');
+      const checkbtn = document.getElementById('checkbtn');
+
+      // Recovered event set from the 4.5.12 main process (background.js).
+      // Renderer-side literals exist only for update-available /
+      // update-not-available in the original bundle; the other states are
+      // subscribed defensively (see reconnaissance/RENDERER.md).
+      const onUpdaterEvent = (channel, render) => {
+        window.launcherApp.ipcBridge.on(channel, (data) => {
+          render(data);
+        });
+      };
+
+      onUpdaterEvent('checking-for-update', () => {
+        status.textContent = 'Checking for updates…';
+      });
+      onUpdaterEvent('update-available', () => {
+        status.textContent = 'Update available — downloading…';
+        bar.hidden = false;
+      });
+      onUpdaterEvent('update-not-available', () => {
+        status.textContent = 'No update available at this time';
+        bar.hidden = true;
+        checkbtn.hidden = false;
+      });
+      onUpdaterEvent('download-progress', (data) => {
+        const percent = Math.round((data && data.percent) || 0);
+        status.textContent = 'Downloading update… ' + percent + '%';
+        barfill.style.width = percent + '%';
+      });
+      onUpdaterEvent('update-downloaded', () => {
+        status.textContent = 'Update downloaded — installing on next launch';
+        bar.hidden = true;
+      });
+      onUpdaterEvent('error', () => {
+        // Recovered behavior: updater errors are non-fatal and surfaced as state.
+        status.textContent = 'Update check failed (non-fatal)';
+        bar.hidden = true;
+        checkbtn.hidden = false;
+      });
+
+      checkbtn.addEventListener('click', () => {
+        checkbtn.hidden = true;
+        window.launcherApp.ipcBridge.invoke('check-for-updates');
+      });
+
       // Recovered boot flow (app/updater.js): ask whether the launcher core
       // loaded; on failure open the main window to display the error state.
       (async () => {
-        const status = document.getElementById('status');
         try {
           window.launcherApp.ipcBridge.invoke('updater-mounted');
           const loaded = await window.launcherApp.appLoaded();
@@ -27,7 +80,7 @@
             status.textContent = 'launcher core not available, opening main window…';
             await window.launcherApp.ipcBridge.invoke('open-main-window');
           } else {
-            status.textContent = 'launcher core loaded; renderer UI not reconstructed yet';
+            status.textContent = 'Checking for updates…';
           }
         } catch (err) {
           status.textContent = 'boot error: ' + err.message;
