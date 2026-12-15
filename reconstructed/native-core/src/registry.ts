@@ -14,12 +14,57 @@
 //   microsoftOAuth()         x1  - Microsoft OAuth (login.live.com) flow driver
 //   messageBroker()          x1
 //
-// checkForJarUpdates is not called from background.js: the renderer reaches it
-// through the preload invokeLaunchAppMethod bridge ('launch-app-invoke-method'
-// IPC -> launchApp Proxy). Its reconstruction lives in jar-update.ts. Other
-// renderer-invoked names (e.g. setAdditionalArgs, checkForBackgroundJarUpdates)
-// are not statically enumerated in background.js and take the dispatch layer's
-// 'native function not available' path until they are reconstructed.
+// Renderer-reached names: every `invokeLaunchAppMethod("<name>"` literal in
+// the shipped renderer bundles (static/js/main.a563641a.js and
+// static/js/main.ce9e20dd.js). These flow through preload.js
+// ('launch-app-invoke-method' IPC -> background.js ipcMain.handle at line
+// 1273), which replaces the literal '__invokeLaunchAppMethod__callback__'
+// argument placeholders with callback shims and calls
+// launchApp[method].apply(null, argsParsed) - the same Proxy-backed launchApp
+// object the background.js direct calls use, so they all arrive on the same
+// child RPC wire. Occurrence counts are literal matches in the bundles:
+//
+//   getMinecraftDir()        x5
+//   isClientOpen()           x5
+//   setAdditionalArgs()      x4
+//   getAlts()                x2
+//   getOperatingSystemInfo() x2
+//   openPathSelector()       x2
+//   removeAlt()              x2
+//   saveActiveAlt()          x2
+//   setJavaDir()             x2
+//   setMinecraftDir()        x2
+//   cancelBackgroundPatching()        x1
+//   checkForBackgroundJarUpdates()    x1
+//   checkForJavaVersion()             x1 (main.ce9e20dd.js)
+//   closeClient()                     x1
+//   customJarVersion()                x1
+//   getAuthStatus()                   x1
+//   getAvailableVersions()            x1
+//   getDefaultJavaDir()               x1
+//   getDefaultMemory()                x1
+//   getDefaultMinecraftDir()          x1
+//   getDesktopDimensions()            x1
+//   getJavaDir()                      x1
+//   getMaxMemory()                    x1
+//   hasOptifineInstalled()            x1
+//   installOptifine()                 x1
+//   isAnticheatInstalled()            x1
+//   isBLCLaunchedOnBoot()             x1
+//   launchClient()                    x1
+//   logout()                          x1
+//   registerAccount()                 x1
+//   restartMachine()                  x1
+//   submitLogs()                      x1
+//   uninstallAnticheat()              x1
+//   validateSession()                 x1
+//
+// checkForJarUpdates is in the renderer set but not called from background.js:
+// it is reconstructed from the recovered state machine (jar-update.ts). The
+// remaining renderer names' behaviors are not statically recovered - they are
+// registered as honest stubs so every recovered call site dispatches through
+// the real wire path and fails with 'not reconstructed: <name>' instead of the
+// dispatch layer's 'native function not available: <name>'.
 //
 // Every unreconstructed name registers an honest stub that throws
 // 'not reconstructed: <name>'; the dispatch layer turns the throw into a
@@ -43,9 +88,55 @@ export const BACKGROUND_FUNCTION_NAMES = [
   'suicide',
 ] as const;
 
-export type BackgroundFunctionName = (typeof BACKGROUND_FUNCTION_NAMES)[number];
+export const RENDERER_FUNCTION_NAMES = [
+  'cancelBackgroundPatching',
+  'checkForBackgroundJarUpdates',
+  'checkForJavaVersion',
+  'closeClient',
+  'customJarVersion',
+  'getAlts',
+  'getAuthStatus',
+  'getAvailableVersions',
+  'getDefaultJavaDir',
+  'getDefaultMemory',
+  'getDefaultMinecraftDir',
+  'getDesktopDimensions',
+  'getJavaDir',
+  'getMaxMemory',
+  'getMinecraftDir',
+  'getOperatingSystemInfo',
+  'hasOptifineInstalled',
+  'installOptifine',
+  'isAnticheatInstalled',
+  'isBLCLaunchedOnBoot',
+  'isClientOpen',
+  'launchClient',
+  'logout',
+  'openPathSelector',
+  'registerAccount',
+  'removeAlt',
+  'restartMachine',
+  'saveActiveAlt',
+  'setAdditionalArgs',
+  'setJavaDir',
+  'setMinecraftDir',
+  'submitLogs',
+  'uninstallAnticheat',
+  'validateSession',
+] as const;
 
-function notReconstructed(name: BackgroundFunctionName): LaunchAppFunction {
+export type BackgroundFunctionName = (typeof BACKGROUND_FUNCTION_NAMES)[number];
+export type RendererFunctionName = (typeof RENDERER_FUNCTION_NAMES)[number];
+
+// Complete statically recovered launchApp surface: every name the shipped
+// 4.5.12 bundle can invoke on the native core through the child RPC wire.
+export const ALL_FUNCTION_NAMES = [
+  ...BACKGROUND_FUNCTION_NAMES,
+  ...RENDERER_FUNCTION_NAMES,
+  'checkForJarUpdates',
+] as const;
+
+function notReconstructed(name: BackgroundFunctionName | RendererFunctionName): LaunchAppFunction {
   return () => {
     throw new Error(`not reconstructed: ${name}`);
   };
@@ -54,6 +145,9 @@ function notReconstructed(name: BackgroundFunctionName): LaunchAppFunction {
 export function createRegistry(): Map<string, LaunchAppFunction> {
   const registry = new Map<string, LaunchAppFunction>();
   for (const name of BACKGROUND_FUNCTION_NAMES) {
+    registry.set(name, notReconstructed(name));
+  }
+  for (const name of RENDERER_FUNCTION_NAMES) {
     registry.set(name, notReconstructed(name));
   }
   registry.set('checkForJarUpdates', reconstructCheckForJarUpdates());

@@ -14,6 +14,7 @@ import { once } from 'node:events';
 import * as path from 'node:path';
 import { test } from 'node:test';
 import {
+  ALL_FUNCTION_NAMES,
   BACKGROUND_FUNCTION_NAMES,
   CHECK_FOR_JAR_UPDATES_DATA_CALLBACK_INDEX,
   CHECK_FOR_JAR_UPDATES_DONE_CALLBACK_INDEX,
@@ -22,6 +23,7 @@ import {
   NativeHost,
   NativeReply,
   NativeRpcRequest,
+  RENDERER_FUNCTION_NAMES,
   augmentRegistryWithNativeModule,
   createRegistry,
   loadNativeModule,
@@ -108,15 +110,42 @@ test('every background.js launchApp method is registered and rejects honestly', 
   assert.equal(client.messages.length, BACKGROUND_FUNCTION_NAMES.length);
 });
 
+test('the full recovered surface (background + renderer + jar update) is registered without gaps or duplicates', () => {
+  const registry = createRegistry();
+  assert.equal(new Set(ALL_FUNCTION_NAMES).size, ALL_FUNCTION_NAMES.length);
+  assert.equal(registry.size, ALL_FUNCTION_NAMES.length);
+  // 9 background.js direct calls + 34 renderer invokeLaunchAppMethod names +
+  // the reconstructed checkForJarUpdates.
+  assert.equal(ALL_FUNCTION_NAMES.length, 44);
+  for (const name of ALL_FUNCTION_NAMES) {
+    assert.equal(typeof registry.get(name), 'function', `missing registry entry: ${name}`);
+  }
+});
+
+test('every renderer invokeLaunchAppMethod name dispatches as an honest stub', async () => {
+  const client = new CapturingClient(createRegistry());
+  let expectedCallbackId = 0;
+  for (const name of RENDERER_FUNCTION_NAMES) {
+    expectedCallbackId += 1;
+    await assert.rejects(client.call(name), { message: `not reconstructed: ${name}` });
+    assert.deepEqual(client.messages[client.messages.length - 1], {
+      type: 'native_error',
+      callbackId: expectedCallbackId,
+      error: `not reconstructed: ${name}`,
+    });
+  }
+  assert.equal(client.messages.length, RENDERER_FUNCTION_NAMES.length);
+});
+
 test('unknown functions take the skeleton not-available path', async () => {
   const client = new CapturingClient(createRegistry());
-  await assert.rejects(client.call('setAdditionalArgs'), {
-    message: 'native function not available: setAdditionalArgs',
+  await assert.rejects(client.call('definitelyNotARecoveredFunction'), {
+    message: 'native function not available: definitelyNotARecoveredFunction',
   });
   assert.deepEqual(client.messages[0], {
     type: 'native_error',
     callbackId: 1,
-    error: 'native function not available: setAdditionalArgs',
+    error: 'native function not available: definitelyNotARecoveredFunction',
   });
 });
 
