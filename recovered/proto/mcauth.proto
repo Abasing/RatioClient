@@ -1,0 +1,19 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package mcauth;
+
+message AuthRequest {
+  optional bytes message = 1;
+}
+
+message AuthResponse {
+  optional bytes message = 1;
+}
+
+service MinecraftAuth {
+  rpc Start(mcauth.AuthRequest) returns (mcauth.AuthResponse);
+  rpc Auth(mcauth.AuthRequest) returns (mcauth.AuthResponse);
+}

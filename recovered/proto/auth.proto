@@ -1,0 +1,15 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package auth;
+
+message AuthByteMessage {
+  optional bytes message = 1;
+}
+
+service Auth {
+  rpc VerifyEncryptedJWT(auth.AuthByteMessage) returns (auth.AuthByteMessage);
+  rpc GetEncryptedPermissions(auth.AuthByteMessage) returns (auth.AuthByteMessage);
+}

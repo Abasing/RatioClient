@@ -1,0 +1,21 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package modprofileservice;
+
+message ModProfileRequest {
+  optional bytes message = 1;
+}
+
+message ModProfileResponse {
+  optional bytes message = 1;
+}
+
+service ModProfilesService {
+  rpc CreateOrUpdateModProfile(modprofileservice.ModProfileRequest) returns (modprofileservice.ModProfileResponse);
+  rpc GetModProfiles(modprofileservice.ModProfileRequest) returns (modprofileservice.ModProfileResponse);
+  rpc BrowseModProfiles(modprofileservice.ModProfileRequest) returns (modprofileservice.ModProfileResponse);
+  rpc TrackModProfileDownload(modprofileservice.ModProfileRequest) returns (modprofileservice.ModProfileResponse);
+}

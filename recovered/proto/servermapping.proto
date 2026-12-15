@@ -1,0 +1,20 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package servermapping;
+
+message GetServerInfoRequest {
+  optional string ip = 1;
+}
+
+message GetServerInfoResponse {
+  optional string server_id = 1;
+  optional string server_name = 2;
+  optional string server_icon_url = 3;
+}
+
+service ServerMappingService {
+  rpc GetServerInfo(servermapping.GetServerInfoRequest) returns (servermapping.GetServerInfoResponse);
+}

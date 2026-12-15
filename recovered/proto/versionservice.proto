@@ -1,0 +1,60 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package versionservice;
+
+message CheckForUpdateRequest {
+  optional bytes message = 1;
+}
+
+message CheckForUpdateResponse {
+  optional bytes message = 1;
+}
+
+message FileHashInfoRequest {
+  optional bytes message = 1;
+}
+
+message FileHashInfoResponse {
+  optional bytes message = 1;
+}
+
+message GetMinecraftClientVersionsRequest {
+  optional int32 version = 1;
+  optional bytes message = 2;
+}
+
+message UpdateRequest {
+  optional int32 version = 1;
+  optional bytes message = 2;
+}
+
+message UpdateResponse {
+  optional int32 version = 1;
+  optional bytes message = 2;
+}
+
+message AnalyticsRequest {
+  optional int32 version = 1;
+  optional bytes message = 2;
+}
+
+message AnalyticsResponse {
+  optional int32 version = 1;
+  optional bytes message = 2;
+}
+
+service MinecraftPatcherService {
+  rpc CheckForUpdate(versionservice.CheckForUpdateRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc CheckForJarAssetsUpdate(versionservice.CheckForUpdateRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc CheckForBundleUpdate(versionservice.CheckForUpdateRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc CheckForBundleUpdateV4(versionservice.CheckForUpdateRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc CheckForBulkBundleUpdateV4(versionservice.CheckForUpdateRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc CheckForLauncherUpdate(versionservice.CheckForUpdateRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc FileHashUpdate(versionservice.FileHashInfoRequest) returns (versionservice.FileHashInfoResponse);
+  rpc GetMinecraftClientVersions(versionservice.GetMinecraftClientVersionsRequest) returns (versionservice.CheckForUpdateResponse);
+  rpc GetUpdates(versionservice.UpdateRequest) returns (versionservice.UpdateResponse);
+  rpc Analytics(versionservice.AnalyticsRequest) returns (versionservice.AnalyticsResponse);
+}

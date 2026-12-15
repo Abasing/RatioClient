@@ -1,0 +1,27 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package store;
+
+message ProductsGetReq {
+  optional string uuid = 1;
+  repeated int32 store_id = 2;
+}
+
+message ProductsGetClientRes {
+  optional string json = 1;
+}
+
+message StoreByteMessage {
+  optional bytes message = 1;
+}
+
+service Products {
+  rpc GetClient(store.ProductsGetReq) returns (store.ProductsGetClientRes);
+}
+
+service Ranks {
+  rpc GetClient(store.StoreByteMessage) returns (store.StoreByteMessage);
+}

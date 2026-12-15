@@ -1,0 +1,15 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package hypixel;
+
+message HypixelMessage {
+  optional bytes bytes = 1;
+}
+
+service HypixelService {
+  rpc GetLevelHeadPlain(hypixel.HypixelMessage) returns (hypixel.HypixelMessage);
+  rpc GetHypixelData(hypixel.HypixelMessage) returns (hypixel.HypixelMessage);
+}

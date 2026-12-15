@@ -1,0 +1,19 @@
+// Recovered from badlion_js.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package clientcommunicatorstream;
+
+message CommunicationRequest {
+  optional bytes command = 1;
+}
+
+message CommunicationResponse {
+  optional bytes command = 1;
+}
+
+service CommunicatorService {
+  rpc Communicate(clientcommunicatorstream.CommunicationRequest) returns (clientcommunicatorstream.CommunicationResponse);
+  rpc SingleCall(clientcommunicatorstream.CommunicationRequest) returns (clientcommunicatorstream.CommunicationResponse);
+}

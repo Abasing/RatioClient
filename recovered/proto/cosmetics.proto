@@ -1,0 +1,30 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package cosmetics;
+
+message CosmeticsByteMessage {
+  optional bytes message = 1;
+}
+
+message HasCosmeticBulkRequest {
+  optional string requests = 1;
+}
+
+message HasCosmeticBulkResponse {
+  optional string responses = 1;
+}
+
+service CosmeticsService {
+  rpc DisableCosmeticPlain(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc EnableCosmeticPlain(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc AvailableCosmeticsPlain(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc UpdateCosmeticDataPlain(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc HasCosmeticBulk(cosmetics.HasCosmeticBulkRequest) returns (cosmetics.HasCosmeticBulkResponse);
+  rpc PlayCosmetic(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc GetPendingImageUploads(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc EnableCosmeticBulkPlain(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+  rpc DisableCosmeticBulkPlain(cosmetics.CosmeticsByteMessage) returns (cosmetics.CosmeticsByteMessage);
+}

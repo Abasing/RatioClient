@@ -1,0 +1,15 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package datapackservice;
+
+message DataPackByteMessage {
+  optional bytes message = 1;
+}
+
+service DataPackService {
+  rpc SearchDataPacks(datapackservice.DataPackByteMessage) returns (datapackservice.DataPackByteMessage);
+  rpc IncrementPackStat(datapackservice.DataPackByteMessage) returns (datapackservice.DataPackByteMessage);
+}

@@ -1,0 +1,17 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package crashreporter;
+
+message CrashMessage {
+  optional bytes message = 1;
+}
+
+message Empty {
+}
+
+service CrashService {
+  rpc ClientCrashData(crashreporter.CrashMessage) returns (crashreporter.Empty);
+}

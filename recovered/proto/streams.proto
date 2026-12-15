@@ -1,0 +1,14 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package streams;
+
+message StreamsByteMessage {
+  optional bytes message = 1;
+}
+
+service StreamService {
+  rpc ClientStream(streams.StreamsByteMessage) returns (streams.StreamsByteMessage);
+}

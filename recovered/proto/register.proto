@@ -1,0 +1,18 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package registering;
+
+message RegisterRequest {
+  optional bytes message = 1;
+}
+
+message RegisterResponse {
+  optional bytes message = 1;
+}
+
+service Register {
+  rpc Register(registering.RegisterRequest) returns (registering.RegisterResponse);
+}

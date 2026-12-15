@@ -1,0 +1,13 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package gberrytest;
+
+message GberryTestMessage {
+}
+
+service GberryTestService {
+  rpc GberryTest(gberrytest.GberryTestMessage) returns (gberrytest.GberryTestMessage);
+}

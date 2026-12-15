@@ -1,0 +1,17 @@
+// Recovered from badlion_electron.dll (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package menuservice;
+
+message FetchMenuOptionsRequest {
+}
+
+message FetchMenuOptionsResponse {
+  optional string json = 1;
+}
+
+service MenuService {
+  rpc FetchMenuOptions(menuservice.FetchMenuOptionsRequest) returns (menuservice.FetchMenuOptionsResponse);
+}

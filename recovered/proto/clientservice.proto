@@ -1,0 +1,24 @@
+// Recovered from launcher.node (serialized FileDescriptorProto embedded in the binary).
+// Formatting reconstructed; field names, numbers and types are as recovered.
+
+syntax = "proto3";
+
+package clientservice;
+
+message ClientPlayerStatus {
+  optional bytes message = 1;
+}
+
+message Empty {
+}
+
+message ClientServiceByteMessage {
+  optional bytes message = 1;
+}
+
+service ClientService {
+  rpc ClientPlayerStat(clientservice.ClientPlayerStatus) returns (clientservice.Empty);
+  rpc GetPermsForUser(clientservice.ClientServiceByteMessage) returns (clientservice.ClientServiceByteMessage);
+  rpc GetBacServerList(clientservice.ClientServiceByteMessage) returns (clientservice.ClientServiceByteMessage);
+  rpc VerifyEncrypted(clientservice.ClientServiceByteMessage) returns (clientservice.ClientServiceByteMessage);
+}
