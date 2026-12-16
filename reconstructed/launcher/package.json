@@ -10,7 +10,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "test": "npm run build && node --test test/version-manifest.test.js test/jvm-args.test.js test/launch-pipeline.test.js",
+    "test": "npm run build && node --test test/version-manifest.test.js test/jvm-args.test.js test/launch-pipeline.test.js test/launch-marshalling.test.js test/packaging.test.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
     "start": "electron ."
   },
   "dependencies": {
@@ -25,5 +27,25 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "build": {
+    "appId": "@badlion/native-desktop",
+    "productName": "Wing",
+    "asar": true,
+    "protocols": [
+      {
+        "name": "badlion",
+        "schemes": ["badlion"]
+      }
+    ],
+    "publisherName": [
+      "ESL Gaming Online, Inc.",
+      "ESL Gaming GmbH",
+      "Moonsworth, LLC"
+    ],
+    "files": ["dist/**/*", "resources/**/*"],
+    "win": {
+      "target": ["nsis"]
+    }
   }
 }
