@@ -28,6 +28,13 @@
 //   recommended-memory ladder (maxMemory >= 4000 -> 2048, >= 8000 -> 3072,
 //   >= 12000 -> 4096) and setJavaDir result codes 0/-1/-2/-3/-4.
 // - module 15166 (offset ~11238): byte-rate formatter.
+//
+// Divergence verified in the bundle: the first launch-time push (~1936841)
+// forwards client_resolution_width/height raw from jsonStorage without the
+// ?? fallback the other three sites apply, so the wire can carry null /
+// undefined in the two resolution slots. buildSetAdditionalArgsArgs
+// reproduces the sites with fallbacks; the wire-shape validator
+// (src/launch-marshalling.ts) accepts both forms.
 
 export interface AdditionalArgsSettings {
   // jsonStorage keys, in call order (module 80434):

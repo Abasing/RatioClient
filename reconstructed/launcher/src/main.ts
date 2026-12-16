@@ -20,6 +20,7 @@ import log from 'electron-log';
 import Store from 'electron-store';
 import { join } from 'path';
 import { INVOKE_CHANNELS, RECEIVE_CHANNELS } from './ipc-channels';
+import { validateLaunchMethodCall } from './launch-marshalling';
 import { NativeClient } from './native-client';
 import { UpdaterController } from './updater';
 import { AUTO_DOWNLOAD, AUTO_INSTALL_ON_APP_QUIT, ORIGINAL_UPDATE_FEED_URL, UPDATE_FEED_URL } from './updater-config';
@@ -214,6 +215,15 @@ function registerIpc(): void {
           w.webContents.send('launch-app-callback', payload);
         }
       };
+      // Recovered-shape validation (PROGRESS.md item 2): reject calls whose
+      // rebuilt arguments do not match the wire shapes recovered from the
+      // bundles before they cross the child RPC boundary. Unknown methods
+      // pass through (launch-marshalling.ts pass-through contract).
+      const marshalling = validateLaunchMethodCall(String(method), rebuilt);
+      if (!marshalling.ok) {
+        broadcast({ callId, done: true, error: marshalling.error });
+        return Promise.resolve(false);
+      }
       return native
         .call(String(method), ...rebuilt)
         .then((result) => {
