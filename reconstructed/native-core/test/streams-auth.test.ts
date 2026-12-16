@@ -119,19 +119,26 @@ test('setStreamsCallback replaces the registered callback', async () => {
   assert.equal(second.length, 1);
 });
 
-test('setStreamsCallback and messageBroker validate their callback argument', async () => {
+test('setStreamsCallback validates its callback argument', async () => {
   const client = new CapturingClient(createRegistry());
   await assert.rejects(client.call('setStreamsCallback'), {
     message: 'setStreamsCallback: expected one callback argument',
   });
-  await assert.rejects(client.call('messageBroker'), {
-    message: 'messageBroker: expected one callback argument',
-  });
 });
 
-test('messageBroker registers the broker callback and resolves 0 (no fabricated events)', async () => {
+test('messageBroker takes two callbacks (onData, onEnd) per background.js:148-167', async () => {
   const client = new CapturingClient(createRegistry());
-  const code = await client.call('messageBroker', () => {});
+  for (const call of [() => client.call('messageBroker'), () => client.call('messageBroker', () => {})]) {
+    await assert.rejects(call, {
+      message:
+        'messageBroker: expected two callback arguments (onData, onEnd) - background.js:148-167',
+    });
+  }
+});
+
+test('messageBroker registers both callbacks and resolves 0 (no fabricated events)', async () => {
+  const client = new CapturingClient(createRegistry());
+  const code = await client.call('messageBroker', () => {}, () => {});
   assert.equal(code, STREAMS_SUCCESS_CODE);
 });
 

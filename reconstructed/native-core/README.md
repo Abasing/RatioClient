@@ -47,9 +47,26 @@ Placeholder values (monotonic percent, empty names, 0 bytesPerSec, `BLClient.jar
 
 ## Streams bridge
 
-`sendStreamsMessage`, `setStreamsCallback`, and `messageBroker` are reconstructed from `background.js:177-290` and `:148`. The wire contract: `sendStreamsMessage` receives ONE JSON-string argument `{service, streamsMessageId, data}` and RESOLVES with an integer code — `0` (SUCCESS_CODE) or one of `SEND_MESSAGE_ERROR_CODES` (`-1` INVALID_ARGUMENTS, `-2` NOT_LOGGED_IN, `-3` RATE_LIMITED, `-4` INVALID_REQUEST_JSON, `-5` PROTECTED_FIELDS_USED, `-6` INTERNAL_ERROR); it never rejects for expected failure modes (background.js:264-289 switches on the resolved code). Responses do not travel on the send promise: the native core invokes the callback registered through `setStreamsCallback` with every incoming message (a JSON string carrying the same `streamsMessageId`), and the main process routes by id (background.js:236-253) or forwards to both windows as `receive-streams-message` (background.js:203-208). The callback setter resolves `0` ("registered") — any other value blocks requests main-side (background.js:227-229). `messageBroker` registers the native->main event broker (JSON with an `event` field, background.js:148).
+`sendStreamsMessage`, `setStreamsCallback`, and `messageBroker` are reconstructed from `background.js:177-290` and `:148`. The wire contract: `sendStreamsMessage` receives ONE JSON-string argument `{service, streamsMessageId, data}` and RESOLVES with an integer code — `0` (SUCCESS_CODE) or one of `SEND_MESSAGE_ERROR_CODES` (`-1` INVALID_ARGUMENTS, `-2` NOT_LOGGED_IN, `-3` RATE_LIMITED, `-4` INVALID_REQUEST_JSON, `-5` PROTECTED_FIELDS_USED, `-6` INTERNAL_ERROR); it never rejects for expected failure modes (background.js:264-289 switches on the resolved code). Responses do not travel on the send promise: the native core invokes the callback registered through `setStreamsCallback` with every incoming message (a JSON string carrying the same `streamsMessageId`), and the main process routes by id (background.js:236-253) or forwards to both windows as `receive-streams-message` (background.js:203-208). The callback setter resolves `0` ("registered") — any other value blocks requests main-side (background.js:227-229). `messageBroker` registers the native->main event broker with TWO callbacks (`onData`, `onEnd` per background.js:148-167 — the bundle passes `(data) => {...}, () => {}`; the end callback's trigger semantics are not statically recoverable and this host never invokes it). Its event catalog and emission surface live in `src/broker.ts` — see "Broker event surface" below.
 
-Routing is real end to end: the payload is wrapped into the recovered `streams.StreamsByteMessage` (`bytes message = 1`), sent through the typed `streams.StreamService/ClientStream` client (`reconstructed/grpc`, `wing-grpc` dependency) over the injected `Channel`, and the response frame is decoded and delivered to the registered callback. Transport failures resolve `-6` (INTERNAL_ERROR); a missing `Channel` rejects with an explicit configuration error (a config state the original never had). NOT-RECONSTRUCTED, deliberately: the application-layer encryption of the ByteMessage payload (frames carry the raw payload bytes; tests echo them over the real codecs), the login-state gate behind `-2`, rate limiting behind `-3`, protected-field rules behind `-5`, and any native event source that would feed `messageBroker`.
+Routing is real end to end: the payload is wrapped into the recovered `streams.StreamsByteMessage` (`bytes message = 1`), sent through the typed `streams.StreamService/ClientStream` client (`reconstructed/grpc`, `wing-grpc` dependency) over the injected `Channel`, and the response frame is decoded and delivered to the registered callback. Transport failures resolve `-6` (INTERNAL_ERROR); a missing `Channel` rejects with an explicit configuration error (a config state the original never had). NOT-RECONSTRUCTED, deliberately: the application-layer encryption of the ByteMessage payload (frames carry the raw payload bytes; tests echo them over the real codecs), the login-state gate behind `-2`, rate limiting behind `-3`, protected-field rules behind `-5`, and the native trigger conditions that would emit broker events (see "Broker event surface").
+
+## Broker event surface
+
+Registration contract (background.js:145-168): the main process JSON.parses each broker message; an `event` field makes it forward THE WHOLE STRING verbatim to the renderer (`webContents.send(obj.event, data)`, background.js:155) and to its own fan-out (`nativeEventHandler.emit(obj.event, data)`); unparseable messages and missing `event` are logged and dropped, and handler exceptions are caught (background.js:150-166). The recovered catalog (`BROKER_EVENT_CATALOG` in `src/broker.ts`) — six events, each with consumer behavior and provenance:
+
+| Event | Direction | Payload | Evidence |
+| --- | --- | --- | --- |
+| `copy-image` | main | `{path: string}` | background.js:1884-1908 (`nativeEventHandler.on`) |
+| `open-microsoft-prompt` | main | none consumed | background.js:1910-1913 |
+| `close-microsoft-prompt` | main | none consumed | background.js:1914-1921 |
+| `check-auth` | renderer | none consumed (handler re-polls `getAuthStatus`) | main.a563641a.js (recovered module 13716) + preload receive whitelist; no background.js send site |
+| `sanity-error` | renderer | `{err: number, server?: string}` (err -4 reads `server`) | main.a563641a.js `receive("sanity-error")` + preload whitelist; no background.js send site |
+| `launcher-error` | renderer | `{err: number}` (nonzero opens launch-error-modal) | main.a563641a.js `receive("launcher-error")` + preload whitelist; no background.js send site |
+
+Renderer-direction events are classified broker-only because background.js contains no send site for them: the broker forward (background.js:155) is the only path that can deliver an arbitrary channel name to the renderer. Checked and NOT broker events, deliberately not emitted: jar-update/patcher progress (travels through the `invokeLaunchAppMethod` callbacks — no jar channel exists in the preload receive whitelist), `update-available`/`-not-available`/`-downloaded`/`download-progress`/`error` (electron-updater via `queueUpdaterMessage`, background.js:1170-1242), `settings-update`/`chat-settings-update`/`chat-window-set-view` (renderer->main->renderer echoes, background.js:2288-2321), and `microsoft-oauth-flow-end`/-`new-oauth-flow-end`/-`with-info` (sent directly by the main process, background.js:1969/1988/1998).
+
+This host wires NO automatic emission sites: the trigger conditions for all six events live inside the native dll (screenshot copy flow, native OAuth window prompts, auth-state changes, launch sanity checks) and are not statically recoverable, so flows stay silent. `emitBrokerEvent(event, payload)` implements the recovered serialization contract (`{event, ...payload}`) with catalog-name enforcement, for tests and any future runtime-verified flow. Pre-registration policy: events emitted before `messageBroker` registration are buffered and flushed in emission order at registration — a labeled RECONSTRUCTION DECISION, not recovered behavior (the bundle registers the broker at startup and shows no pre-registration emission pattern).
 
 ## Microsoft OAuth driver
 
@@ -68,11 +85,11 @@ Two interchangeable topologies, both exercised by tests:
 
 ```sh
 npm install
-npm test           # setup:grpc (sibling wing-grpc dependency, built with declarations) + build + integration + streams/OAuth + end-to-end tests
+npm test           # setup:grpc (sibling wing-grpc dependency, built with declarations) + build + integration + streams/OAuth + broker + end-to-end tests
 npm run typecheck
 ```
 
-The suite is 31 tests across three files. `test/streams-auth.test.ts` covers the streams bridge round trip through the REAL recovered codecs over an in-memory Channel, the documented error codes, and the OAuth driver control flow with injected fakes — no network. The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
+The suite is 39 tests across four files. `test/broker.test.ts` covers the broker catalog, per-event serialization shapes, the buffer-until-registration policy, and delivery ordering through the registry wire. `test/streams-auth.test.ts` covers the streams bridge round trip through the REAL recovered codecs over an in-memory Channel, the documented error codes, and the OAuth driver control flow with injected fakes — no network. The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
 
 ## Layout
 
@@ -81,10 +98,11 @@ src/protocol.ts             wire message types + skeleton/original mapping
 src/registry.ts             function registry (45 recovered names), honest stubs, launcher.node overlay
 src/jar-update.ts           checkForJarUpdates 54-state machine + shared event payloads
 src/jar-update-background.ts checkForBackgroundJarUpdates multi-version variant
+src/broker.ts               broker event catalog, serialization, emission + registration policy
 src/streams-bridge.ts       streams service bridge (sendStreamsMessage / setStreamsCallback / messageBroker)
 src/oauth.ts                Microsoft OAuth flow driver (microsoftOAuth / newMicrosoftOAuth / cancelMicrosoftOAuth)
 src/host.ts                 RPC dispatch (NativeHost, async native_result) + child entry wiring
 src/child.ts                fork entry (topology 1)
 src/launchapp.ts            launcher.node substitute module export (topology 2)
-test/                       integration tests + streams/OAuth suite (node:test) + recovered-skeleton end-to-end
+test/                       integration tests + streams/OAuth/broker suites (node:test) + recovered-skeleton end-to-end
 ```

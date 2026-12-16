@@ -17,11 +17,13 @@
 //   both windows as 'receive-streams-message' (lines 203-208). The callback
 //   setter itself resolves a code that must be 0 for requests to be allowed
 //   (lines 210-218, 227-229).
-// - messageBroker(onData) (line 148) registers the native -> main event
-//   broker: the callback receives a JSON string with an `event` field that
-//   the main process forwards to the renderer. Registration resolves 0; no
-//   native event source is statically recoverable, so this host registers the
-//   callback and delivers nothing of its own.
+// - messageBroker(onData, onEnd) (line 148) registers the native -> main event
+//   broker: TWO callbacks per background.js:148-167 (`(data) => {...}, () => {}`).
+//   The first receives a JSON string whose `event` field the main process
+//   forwards verbatim to the renderer and to its own fan-out; the second is an
+//   end callback with no recovered trigger semantics. Registration resolves 0.
+//   The event catalog, serialization shape, and emission surface live in
+//   broker.ts; see it for provenance and the pre-registration policy.
 //
 // The gRPC transport is streams.StreamService/ClientStream with the
 // ByteMessage pattern (recovered/proto/streams.proto): an opaque
@@ -39,6 +41,7 @@ import {
   loadProtoRegistry,
   ProtoRegistry,
 } from 'wing-grpc';
+import { BrokerEmitter } from './broker';
 
 export const STREAMS_SUCCESS_CODE = 0;
 
@@ -70,6 +73,8 @@ export interface StreamsSurfaceDeps {
   channel?: Channel;
   /** Proto registry; defaults to loadProtoRegistry() over recovered/proto. */
   protoRegistry?: ProtoRegistry;
+  /** Broker emitter owning the messageBroker contract (broker.ts). */
+  broker?: BrokerEmitter;
 }
 
 export interface StreamsSurface {
@@ -88,7 +93,6 @@ export function createStreamsSurface(deps: StreamsSurfaceDeps = {}): StreamsSurf
   const channel = deps.channel;
   let senderReady: Promise<StreamsSender> | undefined;
   let streamsCallback: StreamsCallback | undefined;
-  let brokerCallback: StreamsCallback | undefined;
 
   // One connected ClientStream path per host lifetime; the original core
   // holds its C++ transport open the same way.
@@ -178,16 +182,15 @@ export function createStreamsSurface(deps: StreamsSurfaceDeps = {}): StreamsSurf
   };
 
   const messageBroker = (...args: unknown[]): Promise<number> => {
-    if (args.length !== 1 || typeof args[0] !== 'function') {
-      return Promise.reject(new Error('messageBroker: expected one callback argument'));
+    // Two-callback shape per background.js:148-167 (onData, onEnd). The
+    // contract - registration, pre-registration buffering, emission - is
+    // implemented in broker.ts; this delegation keeps the registry surface
+    // in one place.
+    if (!deps.broker) {
+      return Promise.reject(new Error('messageBroker: no broker emitter configured'));
     }
-    brokerCallback = args[0] as StreamsCallback;
-    return Promise.resolve(STREAMS_SUCCESS_CODE);
+    return deps.broker.messageBroker(...args);
   };
-
-  // brokerCallback is stored per the recovered contract; see the header note
-  // on why nothing in this host feeds it.
-  void brokerCallback;
 
   return { sendStreamsMessage, setStreamsCallback, messageBroker };
 }
