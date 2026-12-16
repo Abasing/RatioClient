@@ -16,18 +16,23 @@
 - Shell wired to the reconstructed renderer: app.html runs the renderer bundle, the chat window runs hidden behind the recovered show/hide/minimize/get-chat-window-open channels, and the preload exposes the streams surface routed to the native core's sendStreamsMessage (65e9137, 972f38d, 58aec65)
 - Native-core streams and auth surface: sendStreamsMessage routes through the recovered streams.StreamService codecs over the injected Channel, setStreamsCallback delivers decoded responses (45-name launchApp surface), Microsoft OAuth driver reconstructs the authorize URL and code capture with the token exchange left an explicit injected-exchanger stub (`streams-auth` branch)
 - Minecraft launch pipeline inputs reconstructed from renderer bundle evidence: version manifest parsing/selection with the recovered build-type visibility rules, the exact 12-argument JVM additional-args assembly, launchClient wire order and status-code decision mapping (`launch-pipeline` branch)
-- Consolidation: `grpc-layer` + `streams-auth` + `launch-pipeline` merged onto the integration tree; all four suites pass together (148 tests, 0 failures)
+- Launcher hardening: wire-shape validation for the 12 recovered launch methods at the renderer→native boundary (`src/launch-marshalling.ts`, wired into `invoke-launch-app-method`), electron-builder packaging configuration from the recovered NSIS installer facts, and the raw-resolution divergence in the first launch-time `setAdditionalArgs` push (`launch-hardening` branch)
+- Broker event surface: typed six-event catalog (`copy-image`, `open/close-microsoft-prompt`, `check-auth`, `sanity-error`, `launcher-error`) with the recovered two-callback `messageBroker` contract and the buffer-until-registration policy labeled a reconstruction decision (`broker-events` branch)
+- Window surface: the main/chat window state getters, `main-window-show`/`main-window-hide`, and the `dispatch-auth-change-to-windows` fan-out on `receive-auth-change` (module 64294's per-window jsonStorage contract) move from explicit rejection to tested handlers (`window-surface` branch)
+- grpc-layer depth: loader failure-path coverage, bytes runtime-contract pins, and the recovered field-type inventory documented (bytes 29 / string 9 / int32 6; no maps, oneofs, enums, streaming, or well-known imports)
+- Consolidation: every lane merged onto the integration tree; `scripts/verify_integration.py` gates 9 lane branches and all suites together (167 tests, 0 failures)
 
 ## Current
 
-- Integration branch carries every reconstructed module: renderer, launcher shell, launch pipeline, native core (streams/auth), and the full gRPC layer
+- Integration branch carries every reconstructed module: renderer, launcher shell (window surface + marshalling + packaging), launch pipeline, native core (streams/auth/broker), and the full gRPC layer
 
 ## Next
 
-1. Reconstruct the native-core messageBroker event surface: the broker callback is registered but delivers nothing; event names and payload shapes must be mined from the main-process forwarding region and the recovered renderer handlers, then emitted from the jar-update machine and launch flow with typed payloads
-2. Launcher native-surface marshalling depth (argument validation for the recovered 12-argument setAdditionalArgs and 8-argument launchClient shapes before crossing the child RPC boundary) and packaging prep (electron-builder configuration from the recovered NSIS installer layout)
-3. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
-4. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
+1. Renderer flow reconstruction on the renderer side: broker-fed handlers (`check-auth` re-poll, `sanity-error`/`launcher-error` surfaces, `copy-image` ack) per the broker-events catalog (`renderer-flows` lane in progress)
+2. CI pipeline: GitHub Actions matrix (ubuntu + windows) for all package suites, including the native-core `wing-grpc` file:-dependency wrinkle (`ci-pipeline` lane in progress)
+3. Main-process-only IPC semantics (`get-server-list-file`, `get-single-player-*`, `start-on-system-boot`, `settings-update`, `router-navigate`, `backend-auth-state-complete`) need `background.js` mining — statically blocked until the reference asar is re-extracted in a workspace; the channels keep rejecting with explicit errors meanwhile
+4. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
+5. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
 
 ## Recovered artifacts
 
@@ -43,7 +48,7 @@
 
 ## Build status
 
-- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 28 tests pass; verified locally and enforced by the `Verify` workflow on every push.
+- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 67 tests pass (window surface, marshalling, packaging); verified locally.
 - `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 34 tests pass. On Node 24 run plain `node --test` — the `--test <dir>` invocation does not discover the suite there.
-- `reconstructed/grpc`: 55 tests pass (19 services, 47 RPCs, packed-encoding conformance).
-- `reconstructed/native-core`: 31 tests pass (streams bridge, OAuth driver, protocol host, jar-update machine).
+- `reconstructed/grpc`: 61 tests pass (19 services, 47 RPCs, packed-encoding conformance, loader failure path, bytes contract).
+- `reconstructed/native-core`: 39 tests pass (streams bridge, OAuth driver, broker event surface, protocol host, jar-update machine).
