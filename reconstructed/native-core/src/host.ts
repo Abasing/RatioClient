@@ -40,7 +40,27 @@ export class NativeHost {
         return value;
       });
       const result = func(...callArgs);
-      this.send({ type: 'native_result', callbackId, result });
+      if (isThenable(result)) {
+        // background.js resolves launchApp promises from the child's return
+        // value (lines 210, 264: launchApp.<name>(...).then(code => ...)); the
+        // original child therefore reported the return value only after the
+        // async native work completed. A rejection becomes native_error, which
+        // the skeleton client turns into a rejected promise.
+        Promise.resolve(result).then(
+          (value) => {
+            this.send({ type: 'native_result', callbackId, result: value });
+          },
+          (error: unknown) => {
+            this.send({
+              type: 'native_error',
+              callbackId,
+              error: error instanceof Error ? error.message : String(error),
+            });
+          },
+        );
+      } else {
+        this.send({ type: 'native_result', callbackId, result });
+      }
     } catch (error) {
       this.send({
         type: 'native_error',
@@ -55,6 +75,14 @@ export class NativeHost {
 // app/child-process.js ("Make it alive forever"): late callback deliveries
 // (e.g. the jar-update walk) must not be cut short by an idle exit.
 const KEEP_ALIVE_INTERVAL_MS = 2 ** 30;
+
+function isThenable(value: unknown): value is PromiseLike<unknown> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as { then?: unknown }).then === 'function'
+  );
+}
 
 interface LoadableNativeModule {
   module?: Record<string, unknown>;

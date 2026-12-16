@@ -21,9 +21,9 @@ declares package `modprofileservice` and `register.proto` declares package
 `registering`. `store.proto` defines two services (`store.Products`,
 `store.Ranks`), so 18 files cover 19 services.
 
-## Priority service wrappers
+## Service wrappers
 
-`src/services/` contains typed wrappers for the seven priority services.
+`src/services/` contains typed wrappers for all 19 recovered services.
 Each module exports the message types, codec objects (`encode` / `decode`)
 built on protobufjs runtime types, the fully qualified service name, and a
 typed client bound to a `Channel` through `RpcCaller`.
@@ -37,6 +37,18 @@ typed client bound to a `Channel` through `RpcCaller`.
 | `clientcommunicatorstream.CommunicatorService` | `services/clientcommunicatorstream.ts` | Communicate, SingleCall |
 | `auth.Auth` | `services/auth.ts` | VerifyEncryptedJWT, GetEncryptedPermissions |
 | `menuservice.MenuService` | `services/menuservice.ts` | FetchMenuOptions |
+| `cosmetics.CosmeticsService` | `services/cosmetics.ts` | DisableCosmeticPlain, EnableCosmeticPlain, AvailableCosmeticsPlain, UpdateCosmeticDataPlain, HasCosmeticBulk, PlayCosmetic, GetPendingImageUploads, EnableCosmeticBulkPlain, DisableCosmeticBulkPlain |
+| `crashreporter.CrashService` | `services/crashreporter.ts` | ClientCrashData |
+| `datapackservice.DataPackService` | `services/datapackservice.ts` | SearchDataPacks, IncrementPackStat |
+| `gberrytest.GberryTestService` | `services/gberrytest.ts` | GberryTest |
+| `hypixel.HypixelService` | `services/hypixel.ts` | GetLevelHeadPlain, GetHypixelData |
+| `modprofileservice.ModProfilesService` | `services/modprofiles.ts` | CreateOrUpdateModProfile, GetModProfiles, BrowseModProfiles, TrackModProfileDownload |
+| `playertracker.PlayerTracker` | `services/playertracker.ts` | Track |
+| `registering.Register` | `services/register.ts` | Register |
+| `resourcepacks.ResourcePacksService` | `services/resourcepacks.ts` | ResourcePacks |
+| `store.Products` | `services/store.ts` | GetClient |
+| `store.Ranks` | `services/store.ts` | GetClient |
+| `streams.StreamService` | `services/streams.ts` | ClientStream |
 
 Wrapper conventions:
 
@@ -61,24 +73,25 @@ Wrapper conventions:
 | clientcommunicatorstream.CommunicatorService | Yes | Yes | Not run |
 | auth.Auth | Yes | Yes | Not run |
 | menuservice.MenuService | Yes | Yes | Not run |
-| cosmetics.CosmeticsService | Yes | Not run | Not run |
-| crashreporter.CrashService | Yes | Not run | Not run |
-| datapackservice.DataPackService | Yes | Not run | Not run |
-| gberrytest.GberryTestService | Yes | Not run | Not run |
-| hypixel.HypixelService | Yes | Not run | Not run |
-| modprofileservice.ModProfilesService | Yes | Not run | Not run |
-| playertracker.PlayerTracker | Yes | Not run | Not run |
-| registering.Register | Yes | Not run | Not run |
-| resourcepacks.ResourcePacksService | Yes | Not run | Not run |
-| store.Products | Yes | Not run | Not run |
-| store.Ranks | Yes | Not run | Not run |
-| streams.StreamService | Yes | Not run | Not run |
+| cosmetics.CosmeticsService | Yes | Yes | Not run |
+| crashreporter.CrashService | Yes | Yes | Not run |
+| datapackservice.DataPackService | Yes | Yes | Not run |
+| gberrytest.GberryTestService | Yes | Yes | Not run |
+| hypixel.HypixelService | Yes | Yes | Not run |
+| modprofileservice.ModProfilesService | Yes | Yes | Not run |
+| playertracker.PlayerTracker | Yes | Yes | Not run |
+| registering.Register | Yes | Yes | Not run |
+| resourcepacks.ResourcePacksService | Yes | Yes | Not run |
+| store.Products | Yes | Yes | Not run |
+| store.Ranks | Yes | Yes | Not run |
+| streams.StreamService | Yes | Yes | Not run |
 
 "Parsed": the file's descriptors load and all its types resolve through the
 registry (asserted for every file in `test/loader.test.ts`). "Round-trip
-tested": encode/decode deep-equality on representative messages (priority
-services only, `test/roundtrip.test.ts`). "Wire-verified": decoded captured
-wire bytes; not run for any service (see below).
+tested": encode/decode deep-equality on representative messages
+(`test/roundtrip.test.ts`, `test/roundtrip-remaining.test.ts`).
+"Wire-verified": decoded captured wire bytes; not run for any service (see
+below).
 
 ## Wire-byte fixtures
 
@@ -130,7 +143,9 @@ await channel.close();
 
 - `npm run typecheck` — `tsc --noEmit` (clean).
 - `npm test` — compiles and runs the suite with the Node test runner
-  (25 tests, all passing). Requires Node >= 18.
+  (41 tests, all passing; includes registry-wide coverage that dynamically
+  round-trips all 40 recovered message types and resolves all 47 RPC
+  request/response types). Requires Node >= 18.
 
 ## Limitations
 
@@ -139,7 +154,3 @@ await channel.close();
   modules, so the layer works with opaque payloads only.
 - The real transport (TLS, hosts, endpoints) is not part of this lane; the
   native modules own the network stack in the original application.
-- The non-priority services (cosmetics, crashreporter, datapackservice,
-  gberrytest, hypixel, modprofileservice, playertracker, registering,
-  resourcepacks, store, streams) parse and resolve but have no typed wrappers
-  yet.

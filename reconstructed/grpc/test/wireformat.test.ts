@@ -65,3 +65,13 @@ test('encoding is stable across a decode/encode cycle', () => {
   const second = codec.encode(codec.decode(first));
   assert.deepEqual(Array.from(second), Array.from(first));
 });
+
+test('repeated int32 field 2 encodes as repeated 0x10-tagged varints', () => {
+  // store.ProductsGetReq { optional string uuid = 1; repeated int32 store_id = 2 }
+  const codec = makeCodec<{ uuid?: string | null; store_id?: number[] | null }>(
+    registry,
+    'store.ProductsGetReq',
+  );
+  const encoded = codec.encode({ uuid: 'u', store_id: [1, 2] });
+  assert.deepEqual(Array.from(encoded), [0x0a, 0x01, 0x75, 0x10, 0x01, 0x10, 0x02]);
+});

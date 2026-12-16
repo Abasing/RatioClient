@@ -24,7 +24,7 @@ test('recovered packages are preserved per file', () => {
   assert.equal(packages.get('versionservice.proto'), 'versionservice');
 });
 
-test('priority services expose the recovered RPC surface', () => {
+test('all 19 recovered services expose the recovered RPC surface', () => {
   const expectedMethodCounts: Record<string, number> = {
     'versionservice.MinecraftPatcherService': 10,
     'mcauth.MinecraftAuth': 2,
@@ -33,30 +33,22 @@ test('priority services expose the recovered RPC surface', () => {
     'clientcommunicatorstream.CommunicatorService': 2,
     'auth.Auth': 2,
     'menuservice.MenuService': 1,
+    'cosmetics.CosmeticsService': 9,
+    'crashreporter.CrashService': 1,
+    'datapackservice.DataPackService': 2,
+    'gberrytest.GberryTestService': 1,
+    'hypixel.HypixelService': 2,
+    'modprofileservice.ModProfilesService': 4,
+    'playertracker.PlayerTracker': 1,
+    'registering.Register': 1,
+    'resourcepacks.ResourcePacksService': 1,
+    'store.Products': 1,
+    'store.Ranks': 1,
+    'streams.StreamService': 1,
   };
+  assert.equal(Object.keys(expectedMethodCounts).length, 19);
   for (const [fullName, count] of Object.entries(expectedMethodCounts)) {
     const service = registry.lookupService(fullName);
     assert.equal(Object.keys(service.methods).length, count, fullName);
-  }
-});
-
-test('every recovered file resolves as a service definition set', () => {
-  // The remaining files (not priority for this lane) must still resolve.
-  for (const fullName of [
-    'cosmetics.CosmeticsService',
-    'crashreporter.CrashService',
-    'datapackservice.DataPackService',
-    'gberrytest.GberryTestService',
-    'hypixel.HypixelService',
-    'modprofileservice.ModProfilesService',
-    'playertracker.PlayerTracker',
-    'registering.Register',
-    'resourcepacks.ResourcePacksService',
-    'store.Products',
-    'store.Ranks',
-    'streams.StreamService',
-  ]) {
-    const service = registry.lookupService(fullName);
-    assert.ok(Object.keys(service.methods).length >= 1, fullName);
   }
 });
