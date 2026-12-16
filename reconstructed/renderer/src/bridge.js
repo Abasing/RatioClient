@@ -67,6 +67,7 @@ export const INVOKE_CHANNELS = [
   'microsoft-new-oauth-flow-account-info',
   'microsoft-new-oauth-flow-start',
   'microsoft-oauth-cancel',
+  'microsoft-oauth-flow-start',
   'router-navigate',
   'send-streams-request',
   'set-single-player-worlds-json',

@@ -65,8 +65,10 @@ export const showErrorModal = (root, { bridge, kind, title, message, actions }) 
 };
 
 /**
- * Wire the whitelisted error surfaces into the modal:
- * "error" receive (49051 call site) and "launcher-error" receive (94692).
+ * Wire the whitelisted "error" receive surface into the modal (49051 call
+ * site). The "launcher-error" surface belongs to its own recovered module
+ * (94692, launch-error-modal) and is wired by src/launch-errors.js; the
+ * "sanity-error" surface belongs to module 49682 (src/sanity-errors.js).
  */
 export const connectErrorHandler = (root, bridge = createBridge()) => {
   const unsubs = [];
@@ -74,9 +76,6 @@ export const connectErrorHandler = (root, bridge = createBridge()) => {
     unsubs.push(
       bridge.receive('error', () => {
         showErrorModal(root, { bridge, kind: 'error', title: ERROR_MODAL_STRINGS.updater, message: '', actions: ['dismiss'] });
-      }),
-      bridge.receive('launcher-error', (payload) => {
-        showErrorModal(root, { bridge, kind: 'error', message: String(payload), actions: ['dismiss'] });
       }),
     );
   }
