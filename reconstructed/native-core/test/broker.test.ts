@@ -16,7 +16,7 @@ import {
 } from '../src';
 import { CapturingClient } from './capturing-client';
 
-test('the catalog contains exactly the six recovered events, each with provenance', () => {
+test('the catalog contains exactly the nine recovered events, each with provenance', () => {
   assert.deepEqual(
     BROKER_EVENT_CATALOG.map((entry) => entry.event),
     [
@@ -26,6 +26,9 @@ test('the catalog contains exactly the six recovered events, each with provenanc
       'check-auth',
       'sanity-error',
       'launcher-error',
+      'minecraft_start',
+      'minecraft_stop',
+      'restart_machine',
     ] satisfies BrokerEventName[],
   );
   for (const entry of BROKER_EVENT_CATALOG) {
@@ -62,6 +65,18 @@ test('serialization matches the recovered shape: event field + payload fields', 
   });
   // check-auth: the recovered handler ignores the payload entirely.
   assert.deepEqual(JSON.parse(serializeBrokerEvent('check-auth')), { event: 'check-auth' });
+  // minecraft_start / minecraft_stop / restart_machine: the renderer handlers
+  // are no-arg receive callbacks (main.a563641a.js), so no payload fields are
+  // consumed on any of the three.
+  assert.deepEqual(JSON.parse(serializeBrokerEvent('minecraft_start')), {
+    event: 'minecraft_start',
+  });
+  assert.deepEqual(JSON.parse(serializeBrokerEvent('minecraft_stop')), {
+    event: 'minecraft_stop',
+  });
+  assert.deepEqual(JSON.parse(serializeBrokerEvent('restart_machine')), {
+    event: 'restart_machine',
+  });
 });
 
 test('events emitted before registration are buffered and flushed in emission order', async () => {
