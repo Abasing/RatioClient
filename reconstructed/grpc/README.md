@@ -143,7 +143,9 @@ await channel.close();
 
 - `npm run typecheck` — `tsc --noEmit` (clean).
 - `npm test` — compiles and runs the suite with the Node test runner
-  (39 tests, all passing). Requires Node >= 18.
+  (41 tests, all passing; includes registry-wide coverage that dynamically
+  round-trips all 40 recovered message types and resolves all 47 RPC
+  request/response types). Requires Node >= 18.
 
 ## Limitations
 
