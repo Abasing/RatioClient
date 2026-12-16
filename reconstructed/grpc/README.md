@@ -21,6 +21,15 @@ declares package `modprofileservice` and `register.proto` declares package
 `registering`. `store.proto` defines two services (`store.Products`,
 `store.Ranks`), so 18 files cover 19 services.
 
+The loader also applies the proto3 implicit packed encoding to repeated
+numeric fields. The recovered files carry no packed option and proto3 packs
+repeated numerics by default, but protobufjs derives that default from each
+file's syntax, which the per-file JSON merge drops. The loader therefore
+resolves each type and sets `repeated_field_encoding` on the merged root:
+PACKED unless a field declares `[packed = false]` explicitly, so encoders
+emit the canonical packed wire form and decoders still accept the legacy
+expanded form.
+
 ## Service wrappers
 
 `src/services/` contains typed wrappers for all 19 recovered services.
@@ -106,6 +115,13 @@ output is checked against the protobuf wire format implied by the recovered
 field numbers and wire types (tag bytes, varint encodings, length prefixes,
 presence semantics). These expectations derive from the recovered
 definitions, not from captured traffic.
+
+`test/wire-conformance.test.ts` goes one step further and pins canonical
+proto3 golden bytes computed by hand (packed repeated encoding, 10-byte
+negative varints, UTF-8 byte-length prefixes, unset-optional presence) and
+proves the decoder accepts both the packed canonical form and the legacy
+expanded form for repeated fields. These are spec conformance goldens, not
+captured traffic.
 
 ## Transport
 
