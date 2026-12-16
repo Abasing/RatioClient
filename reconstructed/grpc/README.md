@@ -21,6 +21,15 @@ declares package `modprofileservice` and `register.proto` declares package
 `registering`. `store.proto` defines two services (`store.Products`,
 `store.Ranks`), so 18 files cover 19 services.
 
+The loader also applies the proto3 implicit packed encoding to repeated
+numeric fields. The recovered files carry no packed option and proto3 packs
+repeated numerics by default, but protobufjs derives that default from each
+file's syntax, which the per-file JSON merge drops. The loader therefore
+resolves each type and sets `repeated_field_encoding` on the merged root:
+PACKED unless a field declares `[packed = false]` explicitly, so encoders
+emit the canonical packed wire form and decoders still accept the legacy
+expanded form.
+
 ## Service wrappers
 
 `src/services/` contains typed wrappers for all 19 recovered services.
@@ -60,7 +69,9 @@ Wrapper conventions:
   are omitted in decode output (protobufjs represents their presence via
   synthetic oneofs); `null` is accepted as unset on encode.
 - `encode` validates against the recovered schema first and throws on
-  mismatch.
+  mismatch. `decode` failures surface the recovered type name
+  (`cannot decode <type>: <reason>`) instead of a bare protobufjs range
+  error from deep call stacks.
 
 ## Per-service status
 
@@ -107,6 +118,13 @@ field numbers and wire types (tag bytes, varint encodings, length prefixes,
 presence semantics). These expectations derive from the recovered
 definitions, not from captured traffic.
 
+`test/wire-conformance.test.ts` goes one step further and pins canonical
+proto3 golden bytes computed by hand (packed repeated encoding, 10-byte
+negative varints, UTF-8 byte-length prefixes, unset-optional presence) and
+proves the decoder accepts both the packed canonical form and the legacy
+expanded form for repeated fields. These are spec conformance goldens, not
+captured traffic.
+
 ## Transport
 
 `src/transport/channel.ts` defines `Channel` (`connect` / `send` / `close`)
@@ -115,6 +133,17 @@ encoded request and response payloads. `src/transport/memory.ts` provides
 `InMemoryChannel`, an in-process implementation with per-path handlers for
 tests. No real network calls, hosts, or endpoints are implemented here;
 endpoint reconnaissance belongs to a separate lane.
+
+`src/clients.ts` provides `createAllClients(channel, registry)`, which binds
+all 19 recovered service clients (store contributes `products` and `ranks`)
+to one shared `RpcCaller` for consuming lanes:
+
+```ts
+import { loadProtoRegistry, createAllClients } from './src';
+
+const clients = createAllClients(channel, loadProtoRegistry());
+const response = await clients.streams.clientStream({ message: payload });
+```
 
 ## Usage
 
@@ -143,9 +172,10 @@ await channel.close();
 
 - `npm run typecheck` — `tsc --noEmit` (clean).
 - `npm test` — compiles and runs the suite with the Node test runner
-  (41 tests, all passing; includes registry-wide coverage that dynamically
-  round-trips all 40 recovered message types and resolves all 47 RPC
-  request/response types). Requires Node >= 18.
+  (55 tests, all passing; includes registry-wide coverage that dynamically
+  round-trips all 40 recovered message types, resolves all 47 RPC
+  request/response types, and pins canonical proto3 wire goldens). Requires
+  Node >= 18.
 
 ## Limitations
 
