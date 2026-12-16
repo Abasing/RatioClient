@@ -1,16 +1,27 @@
-// checkForJarUpdates reconstruction.
+// checkForJarUpdates + checkForBackgroundJarUpdates reconstruction.
 //
-// Recovered sources:
-// - reference/asar/app/static/js/main.a563641a.js webpack module 34205: the
-//   raw patcher state -> UI phase map. Object key order is the recovered
-//   machine order; `a = Object.keys(o)` sliced into 9 phases
-//   (2+3+6+24+4+5+2+7+1 = 54, matches reconnaissance/RENDERER.md).
-// - The renderer call site: invokeLaunchAppMethod('checkForJarUpdates',
-//   uuid, v1, v2, v3, v4, v5, onData, onDone) — six value arguments followed
-//   by two callbacks. onData receives a JSON string parsed by the renderer as
-//   { type, extra_data }; onDone receives an integer completion code.
-// - The renderer's data-callback switch, which fixes which extra_data fields
-//   each state carries (percent / bytesPerSec / name / fileName).
+// Recovered sources (reference/asar/app/static/js/main.a563641a.js):
+// - webpack module 34205: the raw patcher state -> UI phase map. Object key
+//   order is the recovered machine order; `a = Object.keys(o)` sliced into
+//   9 phases (2+3+6+24+4+5+2+7+1 = 54, matches reconnaissance/RENDERER.md).
+// - The primary call site: invokeLaunchAppMethod('checkForJarUpdates',
+//   uuid, v1..v5, onData, onDone) - six value arguments, then the data
+//   callback, then the done callback. The data-callback switch reads every
+//   progress field from the TOP LEVEL of the parsed JSON:
+//   {percent:()=>t.percent}, {bytesPerSecond:()=>(0,p.z)(t.bytesPerSec)},
+//   {name:()=>t.name}. extra_data contributes only extra_data.fileName
+//   (let a='BLClient.jar'; r&&(a=r.fileName)), consumed by the fileName
+//   template slots. Evidence-checked payload shape:
+//     { type, extra_data?: { fileName? }, percent?, bytesPerSec?, name? }
+//   Per-state field sets were catalogued from the primary switch's case
+//   groups (see STATE_PAYLOAD_SHAPES below).
+// - The background call site (see jar-update-background.ts): versions array
+//   plus a top-level mcVersion on every event and a done callback that
+//   receives an OBJECT keyed by mcVersion.
+// - 'checkBLJarHashProgress' appears as a primary-switch case label grouped
+//   with the hash states ('Hashing jar {percent}...') but is NOT a 34205
+//   machine key: an observed emission alias, documented here, not part of
+//   the ordered walk.
 //
 // NOT-RECONSTRUCTED (deliberately absent; do not add without evidence):
 // - patching-server contact, download pipelines, jar/asset file layout and
@@ -93,12 +104,13 @@ export const JAR_UPDATE_STATES: readonly JarUpdateState[] = [
 // jar-patcher panel and drives the patch-preparation UI
 // (reconnaissance/RENDERER.md, jar-update callback protocol).
 export const JAR_UPDATE_FOUND_EVENT = 'updateFound';
-// Observed by the renderer (`case 'assetsUpdateFound'`); its trigger
-// conditions are not statically recoverable, so it is not emitted.
+// Handled by both call-site switches (`case 'assetsUpdateFound'` dispatches
+// the assets-mode flag); its trigger conditions are not statically
+// recoverable, so it is not emitted.
 export const JAR_UPDATE_ASSETS_FOUND_EVENT = 'assetsUpdateFound';
 
 // Completion code protocol: 0 is success. Nonzero codes route to distinct
-// renderer error modals. Statically observed in the renderer done-callback
+// renderer error modals. Statically observed in the primary done-callback
 // switch (main.a563641a.js, module 50188 strings):
 //   -9, -13, -26 -> connection/firewall error
 //   -23           -> Minecraft version not available anymore
@@ -114,67 +126,128 @@ export const JAR_UPDATE_ASSETS_FOUND_EVENT = 'assetsUpdateFound';
 // This reconstruction always completes successfully.
 export const JAR_UPDATE_SUCCESS_CODE = 0;
 
-// extra_data field shapes, recovered from the renderer data-callback switch.
-// Values are placeholders: the real numbers and file names are produced by the
-// native patcher and are not statically recoverable. `fileName` uses the
-// renderer's own fallback constant for a missing extra_data.fileName.
-export type JarUpdateExtraDataShape =
-  | 'none'
-  | 'percent'
-  | 'percentBytesPerSec'
-  | 'namePercentBytesPerSec'
-  | 'name'
-  | 'fileNamePercent'
-  | 'fileName';
-
-export interface JarUpdateExtraData {
-  fileName?: string;
-  percent?: number;
-  name?: string;
-  bytesPerSec?: number;
+// Per-state payload field sets, catalogued from the primary data-callback
+// switch's case groups. Every progress field is TOP-LEVEL on the parsed JSON
+// event; `fileName: true` means the state's UI template slot is fed from
+// extra_data.fileName (renderer falls back to its own 'BLClient.jar'
+// constant when absent). States missing from this map emit type only.
+export interface JarUpdatePayloadShape {
+  readonly percent?: boolean;
+  readonly bytesPerSec?: boolean;
+  readonly name?: boolean;
+  readonly fileName?: boolean;
 }
 
+const STATE_PAYLOAD_SHAPES: Record<string, JarUpdatePayloadShape> = {
+  // 'Hashing jar {percent}...' group (checkBLJarHashProgress shares this
+  // case but is not a 34205 machine key - see header)
+  hashMojangJarHashProgress: { percent: true },
+  jarHashProgress: { percent: true },
+  checkTargetJarHashProgress: { percent: true },
+  // percent-only states
+  checkingCache: { percent: true },
+  downloadIndividualBadlionAssets: { percent: true },
+  checkAssets: { percent: true },
+  downloadAssets: { percent: true },
+  buildCache: { percent: true },
+  unzipBadlionAssetsPercentComplete: { percent: true },
+  // percent + fileName (extra_data) states
+  patchDataProgress: { percent: true, fileName: true },
+  loadOriginalJarProgress: { percent: true, fileName: true },
+  copyJarProgress: { percent: true, fileName: true },
+  patchFilesProgress: { percent: true, fileName: true },
+  addFilesProgress: { percent: true, fileName: true },
+  writeJarPercentComplete: { percent: true, fileName: true },
+  // name-only states
+  checkNativeDependency: { name: true },
+  patchBadlionAssetFile: { name: true },
+  // percent + bytesPerSec states
+  downloadBadlionAssetsJson: { percent: true, bytesPerSec: true },
+  downloadBadlionAssetsJsonDownloadReceiveRate: { percent: true, bytesPerSec: true },
+  downloadBadlionAssetsJsonDownloadPercentComplete: { percent: true, bytesPerSec: true },
+  downloadBadlionAssetsZipDownloadReceiveRate: { percent: true, bytesPerSec: true },
+  downloadBadlionAssetsZipDownloadPercentComplete: { percent: true, bytesPerSec: true },
+  patchDownloadDownloadReceiveRate: { percent: true, bytesPerSec: true },
+  patchDownloadDownloadPercentComplete: { percent: true, bytesPerSec: true },
+  // name + percent + bytesPerSec states
+  dependencyDownloadReceiveRate: { name: true, percent: true, bytesPerSec: true },
+  dependencyDownloadPercentComplete: { name: true, percent: true, bytesPerSec: true },
+  assetsDownloadReceiveRate: { name: true, percent: true, bytesPerSec: true },
+  assetsDownloadPercentComplete: { name: true, percent: true, bytesPerSec: true },
+  downloadBadlionAssets: { name: true, percent: true, bytesPerSec: true },
+  downloadBadlionAssetsDownloadReceiveRate: { name: true, percent: true, bytesPerSec: true },
+  downloadBadlionAssetsDownloadPercentComplete: { name: true, percent: true, bytesPerSec: true },
+  downloadBadlionAssetPatch: { name: true, percent: true, bytesPerSec: true },
+  downloadBadlionAssetPatchDownloadReceiveRate: { name: true, percent: true, bytesPerSec: true },
+  downloadBadlionAssetPatchDownloadPercentComplete: { name: true, percent: true, bytesPerSec: true },
+  // fileName (extra_data) only
+  verifyJar: { fileName: true },
+  // The updateFound case reads no fields; the fileName payload is a
+  // placeholder consistent with the renderer's own fallback constant.
+  updateFound: { fileName: true },
+};
+
+// extra_data.fileName placeholder: the renderer's own fallback constant for a
+// missing extra_data.fileName.
 const PLACEHOLDER_FILE_NAME = 'BLClient.jar';
 const PLACEHOLDER_ASSET_NAME = '';
 const PLACEHOLDER_BYTES_PER_SEC = 0;
 
-const EXTRA_DATA_SHAPES: Record<string, JarUpdateExtraDataShape> = {
-  hashMojangJarHashProgress: 'percent',
-  jarHashProgress: 'percent',
-  checkTargetJarHashProgress: 'percent',
-  checkingCache: 'percent',
-  downloadIndividualBadlionAssets: 'percent',
-  checkAssets: 'percent',
-  downloadAssets: 'percent',
-  buildCache: 'percent',
-  unzipBadlionAssetsPercentComplete: 'percent',
-  downloadBadlionAssetsJson: 'percentBytesPerSec',
-  downloadBadlionAssetsJsonDownloadReceiveRate: 'percentBytesPerSec',
-  downloadBadlionAssetsJsonDownloadPercentComplete: 'percentBytesPerSec',
-  downloadBadlionAssetsZipDownloadReceiveRate: 'percentBytesPerSec',
-  downloadBadlionAssetsZipDownloadPercentComplete: 'percentBytesPerSec',
-  patchDownloadDownloadReceiveRate: 'percentBytesPerSec',
-  patchDownloadDownloadPercentComplete: 'percentBytesPerSec',
-  dependencyDownloadReceiveRate: 'namePercentBytesPerSec',
-  dependencyDownloadPercentComplete: 'namePercentBytesPerSec',
-  assetsDownloadReceiveRate: 'namePercentBytesPerSec',
-  assetsDownloadPercentComplete: 'namePercentBytesPerSec',
-  downloadBadlionAssets: 'namePercentBytesPerSec',
-  downloadBadlionAssetsDownloadReceiveRate: 'namePercentBytesPerSec',
-  downloadBadlionAssetsDownloadPercentComplete: 'namePercentBytesPerSec',
-  downloadBadlionAssetPatch: 'namePercentBytesPerSec',
-  downloadBadlionAssetPatchDownloadReceiveRate: 'namePercentBytesPerSec',
-  downloadBadlionAssetPatchDownloadPercentComplete: 'namePercentBytesPerSec',
-  checkNativeDependency: 'name',
-  patchBadlionAssetFile: 'name',
-  patchDataProgress: 'fileNamePercent',
-  loadOriginalJarProgress: 'fileNamePercent',
-  patchFilesProgress: 'fileNamePercent',
-  copyJarProgress: 'fileNamePercent',
-  addFilesProgress: 'fileNamePercent',
-  writeJarPercentComplete: 'fileNamePercent',
-  verifyJar: 'fileName',
-};
+// Placeholder percent: a monotonic whole-run progression. The real per-state
+// percentages come from the native patcher (not statically recoverable).
+function placeholderPercent(stateIndex: number): number {
+  return Math.round(((stateIndex + 1) / JAR_UPDATE_STATES.length) * 100);
+}
+
+// Builds one wire event: { type, extra_data?, percent?, bytesPerSec?, name? }
+// with mcVersion added for the background variant (every background event
+// carries it top-level; the primary events do not).
+function buildEventPayload(type: string, stateIndex: number, mcVersion?: string): string {
+  const payload: Record<string, unknown> = { type };
+  const shape = STATE_PAYLOAD_SHAPES[type];
+  if (shape?.fileName) {
+    payload.extra_data = { fileName: PLACEHOLDER_FILE_NAME };
+  }
+  if (shape?.percent) {
+    payload.percent = placeholderPercent(stateIndex);
+  }
+  if (shape?.bytesPerSec) {
+    payload.bytesPerSec = PLACEHOLDER_BYTES_PER_SEC;
+  }
+  if (shape?.name) {
+    payload.name = PLACEHOLDER_ASSET_NAME;
+  }
+  if (mcVersion !== undefined) {
+    payload.mcVersion = mcVersion;
+  }
+  return JSON.stringify(payload);
+}
+
+// Runs the recovered state machine for one version: emits updateFound
+// (synchronously, as the native call would invoke its callback during
+// execution), then walks the 54 raw states in recovered order on the event
+// loop, then reports the completion code through the done callback.
+// Event-loop scheduling is a host artifact; the real pacing comes from the
+// native patcher and is not reconstructed. mcVersion attaches the
+// background variant's top-level field to every event.
+export function runJarUpdateWalk(
+  onData: JarUpdateDataCallback,
+  onDone: JarUpdateDoneCallback,
+  mcVersion?: string,
+): void {
+  onData(buildEventPayload(JAR_UPDATE_FOUND_EVENT, -1, mcVersion));
+
+  const walkState = (stateIndex: number): void => {
+    if (stateIndex >= JAR_UPDATE_STATES.length) {
+      onDone(JAR_UPDATE_SUCCESS_CODE);
+      return;
+    }
+    const state = JAR_UPDATE_STATES[stateIndex];
+    onData(buildEventPayload(state.name, stateIndex, mcVersion));
+    setImmediate(() => walkState(stateIndex + 1));
+  };
+  setImmediate(() => walkState(0));
+}
 
 // Call layout: six value arguments, then the data callback, then the done
 // callback. The value-argument semantics are not reconstructed; they are
@@ -222,53 +295,6 @@ function validateCheckForJarUpdatesArgs(args: unknown[]): ValidatedJarUpdateArgs
     onData: args[CHECK_FOR_JAR_UPDATES_DATA_CALLBACK_INDEX] as JarUpdateDataCallback,
     onDone: args[CHECK_FOR_JAR_UPDATES_DONE_CALLBACK_INDEX] as JarUpdateDoneCallback,
   };
-}
-
-// Placeholder percent: a monotonic whole-run progression. The real per-state
-// percentages come from the native patcher (not statically recoverable).
-function placeholderPercent(stateIndex: number): number {
-  return Math.round(((stateIndex + 1) / JAR_UPDATE_STATES.length) * 100);
-}
-
-function buildExtraData(state: JarUpdateState, stateIndex: number): JarUpdateExtraData {
-  const shape = EXTRA_DATA_SHAPES[state.name] ?? 'none';
-  const percent = placeholderPercent(stateIndex);
-  switch (shape) {
-    case 'percent':
-      return { percent };
-    case 'percentBytesPerSec':
-      return { percent, bytesPerSec: PLACEHOLDER_BYTES_PER_SEC };
-    case 'namePercentBytesPerSec':
-      return { name: PLACEHOLDER_ASSET_NAME, percent, bytesPerSec: PLACEHOLDER_BYTES_PER_SEC };
-    case 'name':
-      return { name: PLACEHOLDER_ASSET_NAME };
-    case 'fileNamePercent':
-      return { fileName: PLACEHOLDER_FILE_NAME, percent };
-    case 'fileName':
-      return { fileName: PLACEHOLDER_FILE_NAME };
-    default:
-      return {};
-  }
-}
-
-// Runs the recovered state machine: emits updateFound (synchronously, as the
-// native call would invoke its callback during execution), then walks the 54
-// raw states in recovered order on the event loop, then reports the completion
-// code through the done callback. Event-loop scheduling is a host artifact;
-// the real pacing comes from the native patcher and is not reconstructed.
-function runJarUpdateWalk(onData: JarUpdateDataCallback, onDone: JarUpdateDoneCallback): void {
-  onData(JSON.stringify({ type: JAR_UPDATE_FOUND_EVENT, extra_data: { fileName: PLACEHOLDER_FILE_NAME } }));
-
-  const walkState = (stateIndex: number): void => {
-    if (stateIndex >= JAR_UPDATE_STATES.length) {
-      onDone(JAR_UPDATE_SUCCESS_CODE);
-      return;
-    }
-    const state = JAR_UPDATE_STATES[stateIndex];
-    onData(JSON.stringify({ type: state.name, extra_data: buildExtraData(state, stateIndex) }));
-    setImmediate(() => walkState(stateIndex + 1));
-  };
-  setImmediate(() => walkState(0));
 }
 
 export function reconstructCheckForJarUpdates(): LaunchAppFunction {

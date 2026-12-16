@@ -60,8 +60,11 @@
 //   validateSession()                 x1
 //
 // checkForJarUpdates is in the renderer set but not called from background.js:
-// it is reconstructed from the recovered state machine (jar-update.ts). The
-// remaining renderer names' behaviors are not statically recovered - they are
+// it is reconstructed from the recovered state machine (jar-update.ts), as is
+// the background variant checkForBackgroundJarUpdates (jar-update-background.ts,
+// recovered call layout: uuid + versions array + sentinel 4 + data callback +
+// per-version codes object done callback). The remaining renderer names'
+// behaviors are not statically recovered - they are
 // registered as honest stubs so every recovered call site dispatches through
 // the real wire path and fails with 'not reconstructed: <name>' instead of the
 // dispatch layer's 'native function not available: <name>'.
@@ -73,6 +76,7 @@
 // 'native function not available: <name>' path (skeleton behavior).
 
 import { reconstructCheckForJarUpdates } from './jar-update';
+import { reconstructCheckForBackgroundJarUpdates } from './jar-update-background';
 
 export type LaunchAppFunction = (...args: unknown[]) => unknown;
 
@@ -128,6 +132,13 @@ export const RENDERER_FUNCTION_NAMES = [
 export type BackgroundFunctionName = (typeof BACKGROUND_FUNCTION_NAMES)[number];
 export type RendererFunctionName = (typeof RENDERER_FUNCTION_NAMES)[number];
 
+// Renderer-set names whose behavior IS reconstructed (registered with real
+// implementations, not stubs).
+export const RECONSTRUCTED_RENDERER_FUNCTION_NAMES = [
+  'checkForJarUpdates',
+  'checkForBackgroundJarUpdates',
+] as const;
+
 // Complete statically recovered launchApp surface: every name the shipped
 // 4.5.12 bundle can invoke on the native core through the child RPC wire.
 export const ALL_FUNCTION_NAMES = [
@@ -148,9 +159,12 @@ export function createRegistry(): Map<string, LaunchAppFunction> {
     registry.set(name, notReconstructed(name));
   }
   for (const name of RENDERER_FUNCTION_NAMES) {
-    registry.set(name, notReconstructed(name));
+    if (!(RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(name)) {
+      registry.set(name, notReconstructed(name));
+    }
   }
   registry.set('checkForJarUpdates', reconstructCheckForJarUpdates());
+  registry.set('checkForBackgroundJarUpdates', reconstructCheckForBackgroundJarUpdates());
   return registry;
 }
 
