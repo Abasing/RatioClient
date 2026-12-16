@@ -89,6 +89,7 @@
 
 import { reconstructCheckForJarUpdates } from './jar-update';
 import { reconstructCheckForBackgroundJarUpdates } from './jar-update-background';
+import { createBrokerEmitter } from './broker';
 import { createOAuthSurface, OAuthSurfaceDeps } from './oauth';
 import { createStreamsSurface, StreamsSurfaceDeps } from './streams-bridge';
 
@@ -155,9 +156,11 @@ export const RECONSTRUCTED_RENDERER_FUNCTION_NAMES = [
 ] as const;
 
 // Background-set names whose behavior IS reconstructed: the streams bridge
-// (sendStreamsMessage / setStreamsCallback / messageBroker) and the Microsoft
-// OAuth driver (microsoftOAuth / newMicrosoftOAuth / cancelMicrosoftOAuth).
-// See streams-bridge.ts and oauth.ts for the bundle evidence behind each.
+// (sendStreamsMessage / setStreamsCallback / messageBroker), the broker event
+// surface behind messageBroker (broker.ts), and the Microsoft OAuth driver
+// (microsoftOAuth / newMicrosoftOAuth / cancelMicrosoftOAuth).
+// See streams-bridge.ts, broker.ts, and oauth.ts for the bundle evidence
+// behind each.
 export const RECONSTRUCTED_BACKGROUND_FUNCTION_NAMES = [
   'cancelMicrosoftOAuth',
   'messageBroker',
@@ -190,7 +193,12 @@ function notReconstructed(name: BackgroundFunctionName | RendererFunctionName): 
 
 export function createRegistry(deps: RegistryDeps = {}): Map<string, LaunchAppFunction> {
   const registry = new Map<string, LaunchAppFunction>();
-  const streams = createStreamsSurface(deps.streams ?? {});
+  // The broker emitter owns the messageBroker contract (broker.ts). A
+  // caller-supplied emitter lets tests and future runtime-verified flows hold
+  // the emitBrokerEvent handle; the registry wires it into the streams
+  // surface so messageBroker dispatches through it.
+  const broker = deps.streams?.broker ?? createBrokerEmitter();
+  const streams = createStreamsSurface({ ...deps.streams, broker });
   const oauth = createOAuthSurface(deps.oauth ?? {});
   const reconstructedBackground: Record<string, LaunchAppFunction> = {
     cancelMicrosoftOAuth: oauth.cancelMicrosoftOAuth,
