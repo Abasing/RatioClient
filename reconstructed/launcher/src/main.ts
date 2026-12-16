@@ -23,6 +23,13 @@ import { INVOKE_CHANNELS, RECEIVE_CHANNELS } from './ipc-channels';
 import { validateLaunchMethodCall } from './launch-marshalling';
 import { NativeClient } from './native-client';
 import { UpdaterController } from './updater';
+import {
+  dispatchAuthChangeToWindows,
+  getWindowFocused,
+  getWindowOpen,
+  hideMainWindow,
+  showMainWindow,
+} from './window-surface';
 import { AUTO_DOWNLOAD, AUTO_INSTALL_ON_APP_QUIT, ORIGINAL_UPDATE_FEED_URL, UPDATE_FEED_URL } from './updater-config';
 
 type StoreSchema = Record<string, unknown>;
@@ -186,6 +193,26 @@ function registerIpc(): void {
     Boolean(chatWindow && !chatWindow.isDestroyed() && chatWindow.isVisible()),
   );
 
+  // Main window surface (renderer module 82318 call sites, see
+  // window-surface.ts for the evidence): plain Electron window state and
+  // controls, mirroring the chat window handlers above.
+  ipcMain.handle('get-main-window-open', () => getWindowOpen(mainWindow));
+
+  ipcMain.handle('get-main-window-focused', () => getWindowFocused(mainWindow));
+
+  ipcMain.handle('get-chat-window-focused', () => getWindowFocused(chatWindow));
+
+  ipcMain.handle('main-window-show', () => showMainWindow(mainWindow));
+
+  ipcMain.handle('main-window-hide', () => hideMainWindow(mainWindow));
+
+  // Auth-change fan-out (renderer module 83586 invoke; recovered module
+  // 64294 subscribes receive-auth-change in every window's jsonStorage):
+  // forward the payload verbatim to all windows.
+  ipcMain.handle('dispatch-auth-change-to-windows', (_e, authChange: unknown) =>
+    dispatchAuthChangeToWindows(BrowserWindow.getAllWindows(), authChange),
+  );
+
   ipcMain.handle('json-storage-get-database', () => jsonDatabase.store);
 
   ipcMain.handle('json-storage-set-value', (_e, key: string, value: unknown) => {
@@ -270,16 +297,10 @@ function registerIpc(): void {
     'get-single-player-list-file',
     'get-single-player-worlds-json',
     'set-single-player-worlds-json',
-    'get-main-window-open',
-    'get-main-window-focused',
-    'get-chat-window-focused',
-    'dispatch-auth-change-to-windows',
     'settings-update',
     'chat-settings-update',
     'router-navigate',
     'backend-auth-state-complete',
-    'main-window-show',
-    'main-window-hide',
   ]);
   for (const channel of notReconstructed) {
     ipcMain.handle(channel, () => {
@@ -310,6 +331,12 @@ function registerIpc(): void {
     'hide-chat-window',
     'minimize-chat-window',
     'get-chat-window-open',
+    'get-main-window-open',
+    'get-main-window-focused',
+    'get-chat-window-focused',
+    'main-window-show',
+    'main-window-hide',
+    'dispatch-auth-change-to-windows',
   ]);
   for (const channel of INVOKE_CHANNELS) {
     if (!handled.has(channel) && !notReconstructed.has(channel)) {
