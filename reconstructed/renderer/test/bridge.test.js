@@ -33,8 +33,12 @@ const CATALOG_INVOKE = [
 
 const CATALOG_RECEIVE = [
   'backend-auth-state-complete', 'chat-window-set-view', 'check-auth', 'error', 'launcher-error',
+  // minecraft_start / minecraft_stop / restart_machine: broker-events
+  // whitelist sweep (preload.js:83/87/88, receive registrations in
+  // main.a563641a.js); the recovered README catalog predates the sweep.
+  'minecraft_start', 'minecraft_stop',
   'microsoft-new-oauth-flow-end', 'microsoft-new-oauth-flow-end-with-info', 'microsoft-oauth-flow-end',
-  'open-about-modal', 'receive-auth-change', 'router-navigate-received', 'sanity-error',
+  'open-about-modal', 'receive-auth-change', 'restart_machine', 'router-navigate-received', 'sanity-error',
   'server-list-error', 'server-list-received', 'settings-update', 'update-available',
   'update-not-available', 'webview-mouseup-receive', 'window-focus',
 ];

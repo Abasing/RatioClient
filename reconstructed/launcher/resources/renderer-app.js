@@ -170,18 +170,27 @@ const INVOKE_CHANNELS = [
   'titlebar-resize',
 ];
 
-/** Channels the original preload lets renderers subscribe to. */
+/**
+ * Channels the original preload lets renderers subscribe to
+ * (API_BRIDGE_RECEIVE_WHITELIST_CHANNELS). minecraft_start, minecraft_stop
+ * and restart_machine were recovered by the broker-events whitelist sweep
+ * (preload.js:83/87/88; receive registrations in main.a563641a.js; the
+ * broker forward at background.js:155 is their only delivery path).
+ */
 const RECEIVE_CHANNELS = [
   'backend-auth-state-complete',
   'chat-window-set-view',
   'check-auth',
   'error',
   'launcher-error',
+  'minecraft_start',
+  'minecraft_stop',
   'microsoft-new-oauth-flow-end',
   'microsoft-new-oauth-flow-end-with-info',
   'microsoft-oauth-flow-end',
   'open-about-modal',
   'receive-auth-change',
+  'restart_machine',
   'router-navigate-received',
   'sanity-error',
   'server-list-error',
