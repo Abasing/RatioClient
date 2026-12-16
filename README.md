@@ -6,7 +6,7 @@ The original application is the reference implementation. The first milestone is
 
 ## Current status
 
-**Stage: reconnaissance.** The original installer has been retrieved, verified, and inventoried; architecture recovery is in progress. There is no buildable reconstruction yet. Build instructions will be added here once the build system is reconstructed and verified.
+**Stage: reconstruction.** The launcher shell builds and boots the reconstructed renderer: the app window (`app.html`) and the chat window (`chat.html`) run the bundles built from `reconstructed/renderer/`, the chat window stays hidden until the recovered `show-chat-window` channel shows it, and the preload exposes the recovered `launcherApp` and `streams` surfaces. Backend flows that depend on the not-yet-reconstructed parts (Microsoft OAuth, native launch pipeline, gRPC stream transport) reject with explicit errors instead of faking behavior. Build instructions will be completed as the remaining subsystems are reconstructed.
 
 ## Objectives
 

@@ -7,15 +7,16 @@ Reconstruction of the Badlion Client 4.5.12 launcher main process. The original 
 This is a skeleton, not a completed reconstruction. What it has:
 
 - Main process structure recovered from the original bundle: forked child process hosting the native core, boot (updater) window gate, electron-updater wiring with the verified behavior flags (`autoDownload = false`, `autoInstallOnAppQuit = false`, one startup check, download triggered explicitly when an update is available, queued updater events, non-fatal errors).
-- Preload bridge with the recovered IPC channel whitelists (`src/ipc-channels.ts`).
+- Preload bridge with the recovered IPC channel whitelists (`src/ipc-channels.ts`) plus the recovered `streams.{request,send,listen,unlisten}` surface (`sendStreamsMessage` routes to the native core, still a stub there).
+- The app window (`resources/app.html`) and chat window (`resources/chat.html`) run the reconstructed renderer bundles (`renderer-app.js` / `chat-app.js`, built from `reconstructed/renderer`) with the recovered window-role globals; the chat window is created hidden and shown by `show-chat-window` (hide/minimize/get-chat-window-open implemented).
 - JSON settings storage (electron-store 8.0.1, same major as the original).
 - Update feed pointed at an inert controlled endpoint (`src/updater-config.ts`); the original endpoint is documented and must not be used against a 4.5.12 baseline (see reconnaissance/NETWORK.md).
 
 What it does not have yet (every unimplemented IPC channel rejects with an explicit error instead of faking behavior):
 
-- The real renderer UI (the original React bundle is not reconstructed).
+- Microsoft OAuth flow, server list handling, native launch paths.
 - The native launcher core (`launcher.node` equivalent: Minecraft launch pipeline, Java management, gRPC clients) — the child process reports a load error and the boot flow mirrors the original failure path.
-- Microsoft OAuth flow, chat window, streams, server list handling.
+- The remaining renderer backend flows (router navigation, settings/backend auth channels) until their main-process or native counterparts are reconstructed.
 
 ## Verify
 
@@ -38,5 +39,5 @@ src/native-client.ts   RPC client for the forked native host child
 src/child-process.ts   child entry hosting the native core
 src/updater.ts         electron-updater controller (recovered flow)
 src/updater-config.ts  controlled update feed configuration
-resources/             window shells (index.html, app.html) + shared renderer slice (own code; mirrors the original shell structure where one bundle serves both windows, role by URL)
+resources/             window shells (index.html boot window, app.html, chat.html), boot/updater renderer slice (renderer.js, own code), renderer.css, and the built renderer bundles (renderer-app.js / chat-app.js from reconstructed/renderer)
 ```
