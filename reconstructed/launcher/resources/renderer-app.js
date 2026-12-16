@@ -1077,7 +1077,12 @@ const mountPlaySection = (root, { bridge, jarUpdateController, store }) => {
  *   available!".
  * - recovered module 98285 (restart-machine modals): the confirm action
  *   invokes launchApp.restartMachine; strings "Restart Required" /
- *   "Restart Now".
+ *   "Restart Now". The restart-machine modal family itself is reconstructed
+ *   with the recovered strings and both variants (update/uninstall) in
+ *   src/broker-events.js, driven by the restart_machine broker event; the
+ *   stub here carried the error-modal-restart title (module 15041) and a
+ *   paraphrased body that does not occur in the bundle, so it was removed
+ *   during the broker-events reconciliation.
  */
 
 const UPDATER_POLL_INTERVAL_MS = 300000;
@@ -1189,33 +1194,12 @@ const mountMcUpdateModal = (root, { bridge, secondsRemaining, visible }) => {
   return container;
 };
 
-const mountRestartMachineModal = (root, { bridge, onConfirm }) => {
-  const container = document.createElement('div');
-  container.className = 'modal-overlay hidden';
-  container.id = 'restartMachineModal';
-
-  const panel = document.createElement('div');
-  panel.className = 'modal-panel';
-
-  const title = document.createElement('h2');
-  title.textContent = 'Restart Required';
-
-  const text = document.createElement('p');
-  text.textContent = 'The launcher needs to restart this machine to finish applying updates.';
-
-  const confirmButton = document.createElement('button');
-  confirmButton.textContent = 'Restart Now';
-  confirmButton.className = 'btn btn-danger';
-  confirmButton.addEventListener('click', async () => {
-    await bridge.invokeLaunchAppMethod('restartMachine');
-    if (onConfirm) onConfirm();
-  });
-
-  panel.append(title, text, confirmButton);
-  container.appendChild(panel);
-  root.appendChild(container);
-  return { show: () => container.classList.remove('hidden'), hide: () => container.classList.add('hidden') };
-};
+// The restart-machine modal family (recovered module 98285) lives in
+// src/broker-events.js: mountRestartMachineModals with the recovered
+// strings and both variants (update/uninstall), driven by the
+// restart_machine broker event. The stub that stood here carried the
+// error-modal-restart title (module 15041) and a paraphrased body that
+// does not occur in the bundle; it was removed in that reconciliation.
 
 
 // ---- src/login-screen.js ----
@@ -1949,6 +1933,1407 @@ const connectAuthStatusWatcher = (root, bridge = createBridge(), options = {}) =
   };
 };
 
+
+// ---- src/broker-events.js ----
+/**
+ * Renderer-direction broker events: minecraft_start / minecraft_stop /
+ * restart_machine, recovered from the 4.5.12 bundle
+ * (app/static/js/main.a563641a.js).
+ *
+ * Delivery: the messageBroker forward is the only path (background.js:155
+ * forwards every broker message as webContents.send(obj.event, data)); the
+ * preload whitelists all three channels (preload.js:83/87/88). All handlers
+ * take no payload (the recovered callbacks ignore their argument).
+ *
+ * Evidence:
+ * - Primary state pair (module 41362, offsets 1671451/1671778; guard
+ *   window.electronMode && "undefined" !== typeof launcherApp):
+ *   minecraft_start -> set running true, dispatch the M.RC(!1) redux action,
+ *   logger.silly("Handling event minecraft_start"), dispatch M.hu(), then
+ *   jsonStorage.get("client_minimize_mc_running") &&
+ *   (logger.silly("Sending window hide since the user opted in"),
+ *   ipcBridge.invoke("main-window-hide")).
+ *   minecraft_stop -> set running false, dispatch M.RC(!1),
+ *   logger.silly("Handling event minecraft_stop"), dispatch M.Vw(), then
+ *   client_minimize_mc_running && (logger.silly("Sending window show since
+ *   the user opted in"), ipcBridge.invoke("main-window-show")) and
+ *   client_close_mc_quit && (logger.silly("Closing client since MC is done
+ *   now and user doesn't like our launcher"),
+ *   ipcBridge.invoke("kill-application")). The M.RC/M.hu/M.Vw dispatches are
+ *   redux action creators of an unrecovered slice; only the running flag and
+ *   the window/quit commands are observable, so only those are implemented.
+ * - Second registration pair (module 10194, the launcher banner component,
+ *   offset 1828289; guard window.electronMode): minecraft_start ->
+ *   G() (pause the current banner <video> element), minecraft_stop ->
+ *   I && X() where I is jsonStorage.get("launcher_play_animation") and X()
+ *   plays it. The video elements are part of the unrecovered React
+ *   presentation tree (ui-kit 82998), so the hook takes the play/pause
+ *   target as an injectable and defaults to a call recorder.
+ * - restart_machine (module 98285, offsets 1998919/2000349):
+ *   launcherApp.ipcBridge.receive("restart_machine", () =>
+ *   dispatch(showModal("restart-machine-modal-update"))); the modal family
+ *   (previously stubbed in src/updater-modals.js with unrecovered strings,
+ *   now recovered) has two variants sharing the confirm action
+ *   n = () => { hideModal(name), launcherApp &&
+ *   invokeLaunchAppMethod("restartMachine", (() => {})) }:
+ *   "restart-machine-modal-update": title t("Computer Restart Required"),
+ *   alert t("Badlion Client Anticheat just received an update that requires
+ *   you to restart your computer to play on BAC enabled servers."),
+ *   body t("Would you like to restart now or later?"), buttons gray
+ *   t("Later") (hide) and yellow t("Restart Now") (confirm).
+ *   "restart-machine-modal-uninstall": same title/body, alert t("Badlion
+ *   Client Anticheat has been uninstalled from your computer, but it
+ *   requires a restart to complete the process."); its Later button also
+ *   persists jsonStorage.set("bac-uninstall-initiated", !0).
+ *   The t("Restart Required") title used by the previous stub belongs to
+ *   error-modal-restart (module 15041, offset 1750774), not this family.
+ *
+ * Chat window: none of these handlers exist in the chat bundle
+ * (main.ce9e20dd.js contains zero registrations for the three events), so
+ * this module is included in the app bundle only.
+ */
+
+/** Verbatim launcherApp.logger.silly messages of the 41362 handlers. */
+const MINECRAFT_EVENT_LOG_MESSAGES = {
+  start: 'Handling event minecraft_start',
+  stop: 'Handling event minecraft_stop',
+  hide: 'Sending window hide since the user opted in',
+  show: 'Sending window show since the user opted in',
+  quit: "Closing client since MC is done now and user doesn't like our launcher",
+};
+
+/** jsonStorage keys the 41362 handlers read. */
+const MINIMIZE_MC_RUNNING_KEY = 'client_minimize_mc_running';
+const CLOSE_MC_QUIT_KEY = 'client_close_mc_quit';
+const PLAY_ANIMATION_KEY = 'launcher_play_animation';
+
+/**
+ * Primary minecraft_start/minecraft_stop handler (module 41362). storage is
+ * the jsonStorage client (get); logger carries the verbatim silly messages;
+ * onStateChange receives {running} (the recovered He(!0)/He(!1) swap; the
+ * redux dispatches M.RC/M.hu/M.Vw are unrecovered and not modeled).
+ */
+const createMinecraftStateController = ({ bridge, storage, logger = { silly: () => {} }, onStateChange = () => {} }) => {
+  let running = false;
+  const setRunning = (value) => {
+    running = value;
+    onStateChange({ running });
+  };
+
+  const handleStart = () => {
+    setRunning(true);
+    logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.start);
+    if (storage.get(MINIMIZE_MC_RUNNING_KEY)) {
+      logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.hide);
+      bridge.invoke('main-window-hide');
+    }
+  };
+
+  const handleStop = () => {
+    setRunning(false);
+    logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.stop);
+    if (storage.get(MINIMIZE_MC_RUNNING_KEY)) {
+      logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.show);
+      bridge.invoke('main-window-show');
+    }
+    if (storage.get(CLOSE_MC_QUIT_KEY)) {
+      logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.quit);
+      bridge.invoke('kill-application');
+    }
+  };
+
+  return {
+    handleStart,
+    handleStop,
+    isRunning: () => running,
+  };
+};
+
+/**
+ * Second registration pair (module 10194 banner component): the animation
+ * target mirrors the recovered banner <video> pause/play calls. The
+ * presence-state side effect (V === RUNNING disables and persists
+ * launcher_play_animation) belongs to the unrecovered presence module and is
+ * not modeled here.
+ */
+const createPlayAnimationHook = ({ bridge, storage, animation = { play: () => {}, pause: () => {} } }) => {
+  const handleStart = () => animation.pause();
+  const handleStop = () => {
+    if (storage.get(PLAY_ANIMATION_KEY)) animation.play();
+  };
+  return { handleStart, handleStop };
+};
+
+/** Recovered 98285 modal strings, verbatim. */
+const RESTART_MACHINE_STRINGS = {
+  title: 'Computer Restart Required',
+  question: 'Would you like to restart now or later?',
+  updateAlert:
+    'Badlion Client Anticheat just received an update that requires you to restart your computer to play on BAC enabled servers.',
+  uninstallAlert:
+    'Badlion Client Anticheat has been uninstalled from your computer, but it requires a restart to complete the process.',
+  later: 'Later',
+  restartNow: 'Restart Now',
+  updateModalName: 'restart-machine-modal-update',
+  uninstallModalName: 'restart-machine-modal-uninstall',
+};
+
+const BAC_UNINSTALL_INITIATED_KEY = 'bac-uninstall-initiated';
+
+/**
+ * restart_machine modal controller (module 98285). show() mirrors
+ * showModal("restart-machine-modal-update") driven by the broker event; the
+ * uninstall variant is shown by the recovered anticheat uninstall flow, so
+ * it is exposed for that consumer rather than wired to a broker event.
+ * confirm() is the recovered n(): hideModal + invokeLaunchAppMethod(
+ * "restartMachine", () => {}).
+ */
+const createRestartMachineController = ({ bridge, storage, onStateChange = () => {} }) => {
+  let shownModal = null;
+  const setShown = (name) => {
+    shownModal = name;
+    onStateChange({ shownModal });
+  };
+
+  const show = (name = RESTART_MACHINE_STRINGS.updateModalName) => {
+    if (name !== RESTART_MACHINE_STRINGS.updateModalName && name !== RESTART_MACHINE_STRINGS.uninstallModalName) {
+      throw new Error(`restart-machine modal not in recovered module 98285: ${name}`);
+    }
+    setShown(name);
+  };
+
+  const hide = (name = shownModal) => {
+    if (name === shownModal) setShown(null);
+  };
+
+  const confirm = () => {
+    const name = shownModal;
+    setShown(null);
+    return bridge.invokeLaunchAppMethod('restartMachine', () => {}).then(() => name);
+  };
+
+  /** Uninstall variant's Later: hide + persist bac-uninstall-initiated. */
+  const later = () => {
+    if (shownModal === RESTART_MACHINE_STRINGS.uninstallModalName) {
+      storage.set(BAC_UNINSTALL_INITIATED_KEY, true);
+    }
+    setShown(null);
+  };
+
+  return {
+    show,
+    hide,
+    confirm,
+    later,
+    isShown: () => shownModal,
+  };
+};
+
+/**
+ * Plain-DOM rendering of the 98285 modal family. variant 'update' (default)
+ * or 'uninstall'; confirm buttons carry the recovered themes
+ * (gray Later, yellow Restart Now).
+ */
+const mountRestartMachineModals = (root, controller) => {
+  const containers = {};
+  for (const variant of ['update', 'uninstall']) {
+    const container = document.createElement('div');
+    container.className = 'modal-overlay hidden';
+    container.id = `restartMachineModal-${variant}`;
+
+    const panel = document.createElement('div');
+    panel.className = 'modal-panel';
+
+    const title = document.createElement('h2');
+    title.textContent = RESTART_MACHINE_STRINGS.title;
+
+    const alert = document.createElement('p');
+    alert.className = 'modal-alert';
+    alert.textContent = variant === 'update' ? RESTART_MACHINE_STRINGS.updateAlert : RESTART_MACHINE_STRINGS.uninstallAlert;
+
+    const question = document.createElement('p');
+    question.textContent = RESTART_MACHINE_STRINGS.question;
+
+    const laterButton = document.createElement('button');
+    laterButton.textContent = RESTART_MACHINE_STRINGS.later;
+    laterButton.className = 'btn btn-secondary';
+    laterButton.addEventListener('click', () => {
+      controller.later();
+      controller.hide();
+    });
+
+    const confirmButton = document.createElement('button');
+    confirmButton.textContent = RESTART_MACHINE_STRINGS.restartNow;
+    confirmButton.className = 'btn btn-danger';
+    confirmButton.addEventListener('click', () => {
+      controller.confirm();
+    });
+
+    panel.append(title, alert, question, laterButton, confirmButton);
+    container.appendChild(panel);
+    root.appendChild(container);
+    containers[variant] = container;
+  }
+
+  return (state) => {
+    const { shownModal } = state;
+    for (const [variant, container] of Object.entries(containers)) {
+      const name = variant === 'update' ? RESTART_MACHINE_STRINGS.updateModalName : RESTART_MACHINE_STRINGS.uninstallModalName;
+      container.classList.toggle('hidden', shownModal !== name);
+    }
+  };
+};
+
+/**
+ * Wire the recovered mount effects into the app window: the 41362 pair
+ * (guard window.electronMode && launcherApp), the 10194 pair and the 98285
+ * restart_machine receive. Returns the unsubscribe function. App-window
+ * only: the chat bundle registers none of these events.
+ */
+const connectBrokerEvents = (bridge = createBridge(), options = {}) => {
+  if (!bridge.available()) return () => {};
+  const { storage, logger, animation, onRestartMachineState } = options;
+  if (!storage) throw new Error('connectBrokerEvents requires the jsonStorage client');
+
+  const minecraft = options.minecraft || createMinecraftStateController({ bridge, storage, logger, onStateChange: options.onMinecraftState });
+  const animationHook = createPlayAnimationHook({ bridge, storage, animation });
+  const restart = options.restartMachine || createRestartMachineController({ bridge, storage, onStateChange: onRestartMachineState });
+
+  const unsubs = [
+    // Module 41362 primary pair.
+    bridge.receive('minecraft_start', () => minecraft.handleStart()),
+    bridge.receive('minecraft_stop', () => minecraft.handleStop()),
+    // Module 10194 second pair (two registrations exist in the bundle).
+    bridge.receive('minecraft_start', () => animationHook.handleStart()),
+    bridge.receive('minecraft_stop', () => animationHook.handleStop()),
+    // Module 98285.
+    bridge.receive('restart_machine', () => restart.show(RESTART_MACHINE_STRINGS.updateModalName)),
+  ];
+  return () => unsubs.forEach((unsub) => unsub());
+};
+
+
+// ---- src/server-list.js ----
+/**
+ * Quick-launch multiplayer server slots and the servers.dat import flow,
+ * recovered from the 4.5.12 bundle (app/static/js/main.a563641a.js module
+ * 53813, declared at offset 1959659).
+ *
+ * Recovered constants: 10 server slots (w), 3 singleplayer world slots (k)
+ * and a 6e4 ms retry delay (C). Exports Ay (the component) / Io (w).
+ *
+ * Flow (recovered call order):
+ * - load() = recovered G(): QuickLaunchService.getItems({jwt}) —
+ *   - payload.err === "User not logged in" with a jwt present:
+ *     setTimeout(load, 6e4) retry;
+ *   - payload.error -> errorMessage(payload.error);
+ *   - payload.success with zero items: when launcherApp is available,
+ *     invoke("get-server-list-file", jsonStorage.get("client_mc_path")
+ *     || await invokeLaunchAppMethod("getMinecraftDir") || "") and register
+ *     the server-list-received / server-list-error handlers; otherwise
+ *     seedDefaults() (the recovered X(), getDefaultItems + addItem per
+ *     default server, then getItems refresh);
+ *   - payload.success with items: update each slot by position
+ *     (updateSlot(position, server_ip, server_name, mc_version,
+ *     icon_texture || "", default_server)); missing positions log
+ *     "Could not find server by position when importing servers. serverItem: ".
+ * - handleReceived (server-list-received): the main process parses
+ *   servers.dat (NBT) and replies with the nested shape
+ *   payload.value.servers.value.value (array of {ip:{value}, name:{value}}).
+ *   The first 10 servers go through addItem({jwt:{jwt, microsoft_jwt},
+ *   item:{server_ip, server_name, mc_version, position}}); per-add success
+ *   surfaces icon errors except "ALREADY_EXISTS", records the item
+ *   (imported_server: true), emits the recovered LAUNCHER_QUICK_LAUNCH_ADD
+ *   analytics event and, once every add resolved, refreshes the slots with
+ *   imported_server: true / default_server: false. Per-add errors show
+ *   "There was an error reaching the quick launch service to add servers
+ *   from your servers.dat file." and the catch logs "Quick launch error
+ *   when importing servers from servers.dat file".
+ * - handleError (server-list-error): truthy errors become
+ *   `Error while loading in multiplayer servers: ${e}` and fall back to
+ *   seedDefaults().
+ * - An errorMessage drives the recovered quick-launch-error-modal
+ *   (showModal/hideModal effect on the error state).
+ *
+ * gRPC transport: the original renderer calls i.BL.grpc.quicklaunch.
+ * QuickLaunchService.{getItems,getDefaultItems,addItem} directly; the
+ * reconstruction routes the same service/method/payload triples through the
+ * streams surface (bridge.streamsRequest, send-streams-request). The client
+ * is injectable so tests drive the controller offline.
+ *
+ * Not reconstructed here (adjacent surfaces of the same module, kept as
+ * named gaps): the singleplayer world slots (get-single-player-list-file /
+ * set-single-player-worlds-json), the slot launch handlers and the banner
+ * carousel. The React presentation (ui-kit 82998) remains a documented gap;
+ * the DOM below mirrors the recovered state transitions with plain nodes.
+ */
+
+/**
+ * Final mc_version fallback of the servers.dat import
+ * (jsonStorage.get("mcVersion") || selector || 56492 j, offset 1964083):
+ * module 56492 is `n.d(t,{j:()=>r});const r="1.8.9"`.
+ */
+const DEFAULT_MC_VERSION = '1.8.9';
+
+const SERVER_SLOT_COUNT = 10; // recovered w
+const WORLD_SLOT_COUNT = 3; // recovered k (singleplayer; flow unrecovered)
+const ITEMS_RETRY_MS = 6e4; // recovered C
+
+const SERVER_LIST_STRINGS = {
+  userNotLoggedIn: 'User not logged in',
+  itemsError:
+    'Unknown Error getting quick launch servers from our backend. Our service may be down.',
+  addDefaultError: 'Unknown Error adding quick launch default server',
+  defaultsError: 'Unknown Error getting Default Quick Launch Servers',
+  importAddError:
+    'There was an error reaching the quick launch service to add servers from your servers.dat file.',
+  checkError:
+    'There was an error reaching the quick launch service to check your quick launch servers.',
+  importPositionError: 'Could not find server by position when importing servers.',
+  itemsPositionError: 'Could not find server by position when importing servers. serverItem: ',
+  updatePositionError: 'Could not update quick launch item because that position does not exist in list. serverItem: ',
+  serverListErrorPrefix: 'Error while loading in multiplayer servers: ',
+  iconServiceError: 'Icon Service Error: ',
+  alreadyExists: 'ALREADY_EXISTS',
+};
+
+const SERVER_LIST_LOG_MESSAGES = {
+  importCatch: 'Quick launch error when importing servers from servers.dat file',
+  seedAddCatch: 'Quick launch error adding default servers from backend',
+  seedRefreshCatch: 'Quick launch error getting default quick launch items from backend.',
+  seedDefaultsCatchTemplate: 'Quick launch default servers from backend. Error: ',
+  loadCatch: 'Quick launch error adding servers after update',
+};
+
+const MIXPANEL_QUICK_LAUNCH_ADD = 'LAUNCHER_QUICK_LAUNCH_ADD';
+
+/** Recovered initial slot shape (Array(w).fill(null).map((e,t)=>({...}))). */
+const createInitialServerSlots = () =>
+  Array(SERVER_SLOT_COUNT)
+    .fill(null)
+    .map((e, t) => ({ server_ip: '', server_name: '', mc_version: '', position: t, icon_texture: '' }));
+
+/**
+ * Default gRPC adapter: the original renderer calls i.BL.grpc.quicklaunch.
+ * QuickLaunchService.<method> directly; the reconstruction maps the same
+ * service/method/payload triples onto the streams surface
+ * (bridge.streamsRequest -> send-streams-request).
+ */
+const createStreamsQuicklaunchClient = (bridge) => ({
+  getItems: (payload) => bridge.streamsRequest('quicklaunch.QuickLaunchService', 'getItems', payload),
+  getDefaultItems: (payload) => bridge.streamsRequest('quicklaunch.QuickLaunchService', 'getDefaultItems', payload),
+  addItem: (payload) => bridge.streamsRequest('quicklaunch.QuickLaunchService', 'addItem', payload),
+});
+
+/**
+ * Controller for the recovered 53813 component. quicklaunch is the gRPC
+ * client ({getItems, getDefaultItems, addItem}, each taking the payload and
+ * resolving {payload}); jwt/microsoftJwt mirror the recovered core
+ * selectors. scheduleTimer exists for tests (the recovered retry is
+ * setTimeout(G, C)).
+ */
+const createServerListController = ({
+  bridge,
+  quicklaunch,
+  storage,
+  jwt = '',
+  microsoftJwt = '',
+  selectedMcVersion = '',
+  defaultMcVersion = DEFAULT_MC_VERSION,
+  logger = { error: () => {}, silly: () => {} },
+  onMixpanel = () => {},
+  scheduleTimer = (fn, ms) => setTimeout(fn, ms),
+}) => {
+  let slots = createInitialServerSlots();
+  let loading = true;
+  let errorMessage = '';
+  const listeners = new Set();
+  const emit = () => listeners.forEach((listener) => listener(getState()));
+  const getState = () => ({ slots, loading, errorMessage });
+
+  const setLoading = (value) => {
+    loading = value;
+    emit();
+  };
+
+  const setError = (message) => {
+    errorMessage = message;
+    emit();
+  };
+
+  // Recovered Y(position, ip, name, version, texture, default_server,
+  // imported_server): with a truthy texture the map writes icon_texture,
+  // otherwise the slot keeps its existing texture; both branches write
+  // default_server: a || !1 and imported_server: i || !1.
+  const updateSlot = (position, serverIp, serverName, mcVersion, iconTexture, defaultServer, importedServer) => {
+    slots = slots.map((slot) =>
+      slot.position === position
+        ? iconTexture
+          ? { ...slot, server_name: serverName, server_ip: serverIp, mc_version: mcVersion, icon_texture: iconTexture, default_server: defaultServer || false, imported_server: importedServer || false }
+          : { ...slot, server_name: serverName, server_ip: serverIp, mc_version: mcVersion, default_server: defaultServer || false, imported_server: importedServer || false }
+        : slot,
+    );
+    emit();
+  };
+
+  const mcVersionForImport = () => storage.get('mcVersion') || selectedMcVersion || defaultMcVersion;
+
+  const buildMixpanelEvent = (mcVersion, serverIp, standard) =>
+    JSON.stringify({
+      domain: 'Launcher',
+      timestamp_web_event: Date.now(),
+      Screen_Width: typeof window !== 'undefined' ? window.innerWidth : 0,
+      Screen_Height: typeof window !== 'undefined' ? window.innerHeight : 0,
+      launch_type: 'server',
+      $mcVersion: mcVersion,
+      $server_type: standard ? 'standard' : 'custom',
+      $serverIP: serverIp,
+    });
+
+  // Recovered X(): seed default servers when the account has none yet.
+  const seedDefaults = () => {
+    if (loading) setLoading(false);
+    return quicklaunch
+      .getDefaultItems({ jwt: jwt || microsoftJwt })
+      .then((result) => {
+        if (result.payload && result.payload.error) {
+          setError(result.payload.error);
+          return;
+        }
+        if (result.payload && result.payload.success) {
+          if (result.payload.items) {
+            let added = 0;
+            result.payload.items.forEach((item, position) => {
+              quicklaunch
+                .addItem({ jwt: { jwt, microsoft_jwt: microsoftJwt }, item: { server_ip: item.server_ip, server_name: item.server_name, mc_version: item.mc_version, position } })
+                .then((addResult) => {
+                  if (addResult.payload && addResult.payload.error) {
+                    setError(addResult.payload.error);
+                  } else if (addResult.payload && addResult.payload.success) {
+                    if (addResult.payload.icon_error && logger) {
+                      logger.error(SERVER_LIST_STRINGS.iconServiceError, addResult.payload.icon_error);
+                    }
+                    onMixpanel(
+                      MIXPANEL_QUICK_LAUNCH_ADD,
+                      buildMixpanelEvent(item.mc_version, item.server_ip, Boolean(item.default_server)),
+                    );
+                    added += 1;
+                    if (added === result.payload.items.length) {
+                      quicklaunch
+                        .getItems({ jwt: jwt || microsoftJwt })
+                        .then((refreshed) => {
+                          if (refreshed.payload && refreshed.payload.error) {
+                            setError(refreshed.payload.error);
+                          } else if (refreshed.payload && refreshed.payload.success) {
+                            const snapshot = slots;
+                            setLoading(false);
+                            refreshed.payload.items.forEach((entry) => {
+                              const at = snapshot.findIndex((slot) => slot.position === entry.position);
+                              if (at !== -1) {
+                                updateSlot(entry.position, entry.server_ip, entry.server_name, entry.mc_version, entry.icon_texture || '', true);
+                              } else {
+                                logger.error(SERVER_LIST_STRINGS.updatePositionError, entry);
+                              }
+                            });
+                          } else {
+                            setError(SERVER_LIST_STRINGS.itemsError);
+                          }
+                        })
+                        .catch(() => logger.error(SERVER_LIST_LOG_MESSAGES.seedRefreshCatch));
+                    }
+                  } else {
+                    setError(SERVER_LIST_STRINGS.addDefaultError);
+                  }
+                })
+                .catch(() => logger.error(SERVER_LIST_LOG_MESSAGES.seedAddCatch));
+            });
+          }
+        } else {
+          setError(SERVER_LIST_STRINGS.defaultsError);
+        }
+      })
+      .catch((error) => logger.error(`${SERVER_LIST_LOG_MESSAGES.seedDefaultsCatchTemplate}${error}`));
+  };
+
+  // server-list-received handler: the nested NBT unwrap
+  // o.value.servers.value.value, first 10 servers added by position.
+  const handleReceived = (raw) => {
+    const payload = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    const servers = payload && payload.value && payload.value.servers && payload.value.servers.value && payload.value.servers.value.value;
+    if (!servers) {
+      seedDefaults();
+      return;
+    }
+    setLoading(false);
+    const imported = [];
+    let done = 0;
+    servers.slice(0, SERVER_SLOT_COUNT).forEach((server, position) => {
+      quicklaunch
+        .addItem({
+          jwt: { jwt, microsoft_jwt: microsoftJwt },
+          item: { server_ip: server.ip.value, server_name: server.name.value, mc_version: mcVersionForImport(), position },
+        })
+        .then((addResult) => {
+          if (addResult.payload && addResult.payload.error) {
+            setError(addResult.payload.error);
+            return;
+          }
+          if (addResult.payload && addResult.payload.success) {
+            if (addResult.payload.icon_error && addResult.payload.icon_error !== SERVER_LIST_STRINGS.alreadyExists) {
+              setError(addResult.payload.icon_error);
+            }
+            imported.push({
+              server_ip: server.ip.value,
+              server_name: server.name.value,
+              mc_version: mcVersionForImport(),
+              icon_texture: addResult.payload.icon_texture || '',
+              position,
+              imported_server: true,
+            });
+            onMixpanel(
+              MIXPANEL_QUICK_LAUNCH_ADD,
+              buildMixpanelEvent(mcVersionForImport(), server.ip.value, Boolean(addResult.payload.default_server)),
+            );
+            done += 1;
+            if (done === imported.length) {
+              imported.forEach((entry) => {
+                const at = slots.findIndex((slot) => slot.position === entry.position);
+                if (at !== -1) {
+                  updateSlot(entry.position, entry.server_ip, entry.server_name, entry.mc_version, entry.icon_texture || '', false, true);
+                } else {
+                  setError(SERVER_LIST_STRINGS.importPositionError);
+                }
+              });
+            }
+          } else {
+            setError(SERVER_LIST_STRINGS.importAddError);
+          }
+        })
+        .catch(() => logger.error(SERVER_LIST_LOG_MESSAGES.importCatch));
+    });
+  };
+
+  const handleError = (message) => {
+    if (message) {
+      setError(`${SERVER_LIST_STRINGS.serverListErrorPrefix}${message}`);
+      seedDefaults();
+    }
+  };
+
+  // servers.dat import: get-server-list-file + the two receives (the
+  // recovered W.current/q.current registrations). Returns the unsubs.
+  const importFromServersDat = () => {
+    const mcPath = storage.get('client_mc_path');
+    return Promise.resolve(
+      mcPath || bridge.invokeLaunchAppMethod('getMinecraftDir') || '',
+    ).then((path) => {
+      bridge.invoke('get-server-list-file', path || '');
+      const unsubReceived = bridge.receive('server-list-received', (payload) => handleReceived(payload));
+      const unsubError = bridge.receive('server-list-error', (message) => handleError(message));
+      return () => {
+        unsubReceived();
+        unsubError();
+      };
+    });
+  };
+
+  // Recovered G(): getItems with the unbounded "User not logged in" retry
+  // (setTimeout(G, C), 6e4 ms — the bundle has no retry cap).
+  const load = () => {
+    return quicklaunch
+      .getItems({ jwt: jwt || microsoftJwt })
+      .then((result) => {
+        if (result.payload && result.payload.err === SERVER_LIST_STRINGS.userNotLoggedIn && (jwt || microsoftJwt)) {
+          scheduleTimer(() => load(), ITEMS_RETRY_MS);
+          return;
+        }
+        if (result.payload && result.payload.error) {
+          setError(result.payload.error);
+          return;
+        }
+        if (result.payload && result.payload.success) {
+          const items = result.payload.items;
+          if (items && items.length === 0) {
+            if (bridge.available()) {
+              importFromServersDat();
+            } else {
+              seedDefaults();
+            }
+            return;
+          }
+          items.forEach((entry) => {
+            const at = slots.findIndex((slot) => slot.position === entry.position);
+            if (at !== -1) {
+              updateSlot(entry.position, entry.server_ip, entry.server_name, entry.mc_version, entry.icon_texture || '', entry.default_server);
+            } else {
+              logger.error(SERVER_LIST_STRINGS.itemsPositionError, entry);
+            }
+          });
+          setLoading(false);
+        } else {
+          setError(SERVER_LIST_STRINGS.checkError);
+          logger.error('QuickLaunchService.getItems gave success false without an error message (could be no uuid)');
+        }
+      })
+      .catch(() => logger.error(SERVER_LIST_LOG_MESSAGES.loadCatch));
+  };
+
+  // Recovered K(): slot reorder on drop (multiplayer tab only, distinct
+  // positions); the swap writes the two positions back into the array.
+  const swapSlots = (sourcePosition, targetPosition) => {
+    if (sourcePosition === targetPosition) return;
+    const next = [...slots];
+    const from = next.findIndex((slot) => slot.position === sourcePosition);
+    const to = next.findIndex((slot) => slot.position === targetPosition);
+    if (from === -1 || to === -1) return;
+    const moved = next[from].position;
+    next[from].position = next[to].position;
+    next[to].position = moved;
+    slots = next;
+    emit();
+  };
+
+  return {
+    load,
+    handleReceived,
+    handleError,
+    seedDefaults,
+    swapSlots,
+    subscribe: (listener) => {
+      listeners.add(listener);
+      listener(getState());
+      return () => listeners.delete(listener);
+    },
+    getState,
+  };
+};
+
+/**
+ * Plain-DOM rendering of the quick-launch slot grid plus the
+ * quick-launch-error-modal. Drag reorder mirrors the recovered K handler
+ * (dataTransfer sourcePosition -> position swap).
+ */
+const mountServerListSection = (root, controller) => {
+  const container = document.createElement('div');
+  container.className = 'quick-launch-container';
+
+  const slots = [];
+  for (let position = 0; position < SERVER_SLOT_COUNT; position += 1) {
+    const slot = document.createElement('div');
+    slot.className = 'quick-launch-slot';
+    slot.dataset.position = String(position);
+    slot.draggable = true;
+    slot.addEventListener('dragstart', (event) => event.dataTransfer.setData('sourcePosition', slot.dataset.position));
+    slot.addEventListener('dragover', (event) => event.preventDefault());
+    slot.addEventListener('drop', (event) => {
+      const source = Number(event.dataTransfer.getData('sourcePosition'));
+      const target = Number(slot.dataset.position);
+      controller.swapSlots(source, target);
+    });
+    slots.push(slot);
+  }
+
+  const render = ({ slots: current }) => {
+    current.forEach((entry, index) => {
+      const slot = slots[index];
+      slot.textContent = entry.server_name
+        ? `${entry.server_name} (${entry.server_ip || entry.mc_version})${entry.imported_server ? ' [imported]' : ''}`
+        : `Slot ${entry.position}`;
+      slot.classList.toggle('filled', Boolean(entry.server_name));
+    });
+    container.replaceChildren(...slots);
+  };
+
+  const errorModal = document.createElement('div');
+  errorModal.className = 'modal-overlay hidden';
+  errorModal.id = 'quickLaunchErrorModal';
+  const panel = document.createElement('div');
+  panel.className = 'modal-panel';
+  const errorLine = document.createElement('p');
+  errorLine.className = 'modal-alert';
+  panel.appendChild(errorLine);
+  errorModal.appendChild(panel);
+  root.appendChild(errorModal);
+
+  const renderError = ({ errorMessage: message }) => {
+    errorLine.textContent = message || '';
+    errorModal.classList.toggle('hidden', !message);
+  };
+
+  const unsubscribe = controller.subscribe((state) => {
+    render(state);
+    renderError(state);
+  });
+  root.appendChild(container);
+  return { unsubscribe, errorModal, render };
+};
+
+/**
+ * Wire the recovered mount effect into the app window: the controller loads
+ * when a jwt is available ((t || n) && (G(), E(!1)) in 53813) and cleans up
+ * its server-list receives on unsubscribe. The reconstruction supplies the
+ * jwt through the options; the auth store carrying the real values is not
+ * reconstructed yet, so load() runs once with the supplied options.
+ */
+const connectServerList = (root, { bridge = createBridge(), quicklaunch, storage, jwt, microsoftJwt, onMixpanel } = {}) => {
+  if (!bridge.available()) return () => {};
+  if (!storage) throw new Error('connectServerList requires the jsonStorage client');
+  const controller = createServerListController({
+    bridge,
+    quicklaunch: quicklaunch || createStreamsQuicklaunchClient(bridge),
+    storage,
+    jwt,
+    microsoftJwt,
+    onMixpanel,
+  });
+  const view = mountServerListSection(root, controller);
+  if (jwt || microsoftJwt) controller.load();
+  return () => {
+    view.unsubscribe();
+  };
+};
+
+
+// ---- src/accounts.js ----
+/**
+ * Accounts / alts surface, recovered from the 4.5.12 bundle
+ * (app/static/js/main.a563641a.js): the alt-manager dropdown (module 69672,
+ * declared at offset 1812183), the alt-manager header variant (module 41612,
+ * declared at offset 1755910), the register modal (module 63293, declared at
+ * offset 2093261) and the logout actions (module 83586, declared at offset
+ * 4669234 with the function-form module declaration that the arrow-form
+ * module scan misses).
+ *
+ * Evidence:
+ * - getAlts (69672, offset 1812919): invokeLaunchAppMethod("getAlts", cb);
+ *   cb parses JSON — t && !t.error -> setProfiles({profiles, activeProfile})
+ *   (parse failure -> t("Could not parse alts.")); -3 === t.error ->
+ *   resetProfiles + showModal("mc-auth-modal") (parse failure of that branch
+ *   -> the same message); every other shape -> t("Could not parse alts.").
+ *   Dropdown header strings: t("No alts") / t("Select One").
+ * - removeAlt (41612 offset 1759577 + 69672 offset 1818058):
+ *   invokeLaunchAppMethod("removeAlt", uuid, cb); cb parses
+ *   {success, error}: success && !error ->
+ *   a) removing the active profile as the last profile: resetProfiles +
+ *      hideDropdown("altManagerHeader") (69672: hideDropdown("altManager")
+ *      + showModal("mc-auth-modal"));
+ *   b) otherwise filter the uuid out; zero remaining -> hideDropdown
+ *      (69672: + mc-auth-modal); one or more -> 69672 re-activates the
+ *      first remaining profile (MX(filtered[0])) / 41612 applies its own
+ *      y() re-activation (semantics unrecovered, modeled as the same
+ *      set-active transition);
+ *   c) then setProfiles({profiles: filtered, activeProfile}) — the recovered
+ *      code re-sets the PREVIOUS activeProfile object even when it was just
+ *      filtered out; preserved verbatim;
+ *   every failure shape -> t("Could not remove alt.").
+ * - saveActiveAlt (41612 offset 1757039 + 69672 offset 1816397):
+ *   invokeLaunchAppMethod("saveActiveAlt", uuid, userID, cb); success &&
+ *   !error -> for the profile with that uuid setActive({uuid, userID,
+ *   displayName, email, accessToken}) + hideDropdown; else/throw ->
+ *   t("Could not set active alt.").
+ * - register (63293, offsets 2093978-2097100): loadAlts seeds the example
+ *   profile list when launcherApp is unavailable (verbatim:
+ *   [{userID:"1", uuid:"eef55197-d8f8-46d9-bab6-57818e38484d",
+ *   displayName:"Badlion", accessToken:"ExampleToken"}]); getAlts failures
+ *   show t("Could not parse profiles.") (thrown parse) / t("Could not parse
+ *   profiles") (error payload — note the missing period in the recovered
+ *   literal) + showModal("mc-auth-modal-register"). Submit gates in order:
+ *   all fields required ("All fields are required."), email fields match
+ *   ("Email fields do not match."), terms checkbox ("You must agree to the
+ *   terms."); then validateSession(value, cb): 0 ->
+ *   registerAccount(value, second, (code, errorString)): 0 -> success
+ *   ("Registration Email Sent" box title); -5 -> "Failed to reach Badlion
+ *   servers. Make sure no firewall or vpn software is blocking
+ *   connections."; -108 -> mc-auth-modal-register + "Your Minecraft session
+ *   has expired. Please login with your Minecraft credentials again.";
+ *   default switches on errorString (INVALID_DATA/INVALID_EMAIL/
+ *   BLOCKED_EMAIL/EMAIL_ALREADY_IN_USE/ALREADY_ACTIVATED/EMAIL_SENDING_
+ *   FAILED/ALREADY_REGISTERED -> fixed messages, ALREADY_REGISTERED and the
+ *   fallback also set a help link). validateSession codes -1/-2 ->
+ *   showModal("error") + ERR_CANT_PARSE template + "There was an error
+ *   creating your account, you may need to authenticate with Mojang and try
+ *   again."; -11/-107 -> showModal("error") + ERR_CANT_CONTACT_MOJANG
+ *   template; -108/-200/default -> mc-auth-modal-register + the recovered
+ *   messages. The ERR_CANT_* constant VALUES live in an unrecovered module
+ *   (p.A) and are exported as named unrecovered placeholders.
+ * - logout (83586, offset 4672315): dispatch LOGOUT_REQUEST ->
+ *   auth.logout() -> LOGOUT_SUCCESS -> window.electronMode &&
+ *   launcherApp -> invokeLaunchAppMethod("logout") and, when the window is
+ *   NOT the chat window
+ *   ("undefined" === typeof window?.electronIsChatWindow), invoke
+ *   ("dispatch-auth-change-to-windows", !1) -> auth.logoutCallback?.();
+ *   rejection -> LOGOUT_ERROR. The redux dispatches are modeled as
+ *   onEvent("LOGOUT_REQUEST"|"LOGOUT_SUCCESS"|"LOGOUT_ERROR"); the auth
+ *   gRPC client is injectable (the original calls a.BL.auth.logout()).
+ *
+ * Catalog note: bridge.js lists logout under module 83586 — verified here
+ * (the invoke sits inside module 83586; the surrounding webpack include at
+ * offset 4674175 references n(83586)). No catalog change was needed.
+ *
+ * The React presentation (ui-kit 82998) remains a documented gap; the DOM
+ * below mirrors the recovered state transitions with plain nodes. The
+ * dropdown/modal families (DarkModal/Dropdown from ui-kit) are rendered as
+ * plain modals with the recovered state transitions.
+ */
+
+const ACCOUNTS_STRINGS = {
+  noAlts: 'No alts',
+  selectOne: 'Select One',
+  couldNotParseAlts: 'Could not parse alts.',
+  couldNotRemoveAlt: 'Could not remove alt.',
+  couldNotSetActiveAlt: 'Could not set active alt.',
+  couldNotParseProfiles: 'Could not parse profiles.',
+  couldNotParseProfilesError: 'Could not parse profiles',
+  allFieldsRequired: 'All fields are required.',
+  emailFieldsDoNotMatch: 'Email fields do not match.',
+  mustAgreeToTerms: 'You must agree to the terms.',
+  registrationEmailSent: 'Registration Email Sent',
+  changeBadlionEmail: 'Change Badlion Email',
+  noProfilesFound:
+    'No profiles found. Make sure you have logged into the Vanilla Minecraft launcher at least once and that you own Minecraft.',
+  registerServerUnreachable:
+    'Failed to reach Badlion servers. Make sure no firewall or vpn software is blocking connections.',
+  sessionExpired: 'Your Minecraft session has expired. Please login with your Minecraft credentials again.',
+  microsoftAuthError: 'There was an error when trying to authenticate with Microsoft servers. Please login again.',
+  registerGenericError: 'Something went wrong when trying to register. Please login with your Minecraft credentials again.',
+  accountCreationError:
+    'There was an error creating your account, you may need to authenticate with Mojang and try again.',
+  forgotPasswordLink: 'https://www.badlion.net/forgot/password',
+  supportLink: 'https://support.badlion.net/hc/requests/new',
+};
+
+/** registerAccount errorString table (module 63293), verbatim. */
+const REGISTER_ERROR_MESSAGES = {
+  INVALID_DATA: 'Invalid data, try again.',
+  INVALID_EMAIL: 'Invalid email, try again.',
+  BLOCKED_EMAIL: 'Blocked email, try again.',
+  EMAIL_ALREADY_IN_USE: 'Email already in use, try again.',
+  ALREADY_ACTIVATED: 'Account already activated, try again.',
+  EMAIL_SENDING_FAILED: 'Failed to send email, try again.',
+  ALREADY_REGISTERED: 'Your account is already registered. Click here to reset your password instead.',
+};
+
+const REGISTER_ERROR_LINKS = {
+  ALREADY_REGISTERED: 'https://www.badlion.net/forgot/password',
+  DEFAULT: 'https://support.badlion.net/hc/requests/new',
+};
+
+// p.A.ERR_CANT_* constant values are not statically recoverable (they live
+// in an unrecovered constants module); the templates below reproduce the
+// recovered `${constant} (${code}).` shape with named placeholders.
+const ERR_CANT_PARSE = 'ERR_CANT_PARSE [unrecovered constant value]';
+const ERR_CANT_CONTACT_MOJANG = 'ERR_CANT_CONTACT_MOJANG [unrecovered constant value]';
+const formatCantParseMessage = (code) => `${ERR_CANT_PARSE} (${code}).`;
+const formatCantContactMojangMessage = (code) => `${ERR_CANT_CONTACT_MOJANG} (${code}).`;
+
+/** Example profile seeded when launcherApp is unavailable (63293, verbatim). */
+const EXAMPLE_PROFILE = {
+  userID: '1',
+  uuid: 'eef55197-d8f8-46d9-bab6-57818e38484d',
+  displayName: 'Badlion',
+  accessToken: 'ExampleToken',
+};
+
+/**
+ * Alt-manager controller (modules 69672/41612). variant mirrors the two
+ * recovered dropdown ids: "altManager" (69672, closes with the mc-auth-modal
+ * on empty) and "altManagerHeader" (41612, no modal on empty).
+ */
+const createAltsController = ({ bridge, variant = 'altManager', onStateChange = () => {} } = {}) => {
+  let profiles = [];
+  let activeProfile = null;
+  let errorMessage = '';
+  let dropdownOpen = false;
+  const emit = () => onStateChange(getState());
+  const getState = () => ({ profiles, activeProfile, errorMessage, dropdownOpen });
+
+  const setProfiles = ({ profiles: next, activeProfile: nextActive }) => {
+    profiles = next;
+    activeProfile = nextActive;
+    emit();
+  };
+
+  const resetProfiles = () => {
+    // Recovered l.wH reset: empty profile list, no active profile.
+    profiles = [];
+    activeProfile = null;
+    emit();
+  };
+
+  const hideDropdown = () => {
+    dropdownOpen = false;
+    emit();
+  };
+
+  // getAlts callback (69672 site). onAuthModal fires for error -3
+  // (showModal("mc-auth-modal")).
+  const handleGetAltsResponse = (raw, { onAuthModal = () => {} } = {}) => {
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      errorMessage = ACCOUNTS_STRINGS.couldNotParseAlts;
+      emit();
+      return;
+    }
+    if (parsed && !parsed.error) {
+      try {
+        const { profiles: next, activeProfile: nextActive } = parsed;
+        setProfiles({ profiles: next, activeProfile: nextActive });
+      } catch {
+        errorMessage = ACCOUNTS_STRINGS.couldNotParseAlts;
+        emit();
+      }
+      return;
+    }
+    if (parsed && parsed.error === -3) {
+      try {
+        resetProfiles();
+        hideDropdown();
+        onAuthModal();
+      } catch {
+        errorMessage = ACCOUNTS_STRINGS.couldNotParseAlts;
+        emit();
+      }
+      return;
+    }
+    errorMessage = ACCOUNTS_STRINGS.couldNotParseAlts;
+    emit();
+  };
+
+  const loadAlts = (options) => {
+    if (!bridge.available()) return Promise.resolve();
+    return bridge.invokeLaunchAppMethod('getAlts', (raw) => handleGetAltsResponse(raw, options));
+  };
+
+  // removeAlt callback (41612 + 69672). onEmpty mirrors the two variants:
+  // 69672 hides "altManager" and shows mc-auth-modal; 41612 only hides
+  // "altManagerHeader".
+  const handleRemoveAltResponse = (raw, uuid, { onEmpty = () => {}, onActivateFirst = () => {} } = {}) => {
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      errorMessage = ACCOUNTS_STRINGS.couldNotRemoveAlt;
+      emit();
+      return;
+    }
+    if (parsed && parsed.success && !parsed.error) {
+      if (activeProfile && activeProfile.uuid === uuid && profiles.length - 1 === 0) {
+        resetProfiles();
+        hideDropdown();
+        onEmpty();
+        return;
+      }
+      const remaining = [];
+      profiles.forEach((profile) => {
+        if (profile.uuid !== uuid) remaining.push(profile);
+      });
+      if (remaining.length === 0) {
+        hideDropdown();
+        onEmpty();
+      } else if (remaining.length >= 1) {
+        // 69672 dispatches MX(e[0]) (set active) before the setProfiles call
+        // below; the setProfiles call then re-uses the PREVIOUS activeProfile
+        // reference, so the recovered final state keeps the old object even
+        // when it was just filtered out. Only the dispatch is transient.
+        onActivateFirst(remaining[0]);
+      }
+      // Recovered quirk: setProfiles re-uses the previous activeProfile
+      // object reference (see above); preserved verbatim.
+      setProfiles({ profiles: remaining, activeProfile });
+      return;
+    }
+    errorMessage = ACCOUNTS_STRINGS.couldNotRemoveAlt;
+    emit();
+  };
+
+  const removeAlt = (uuid, options = {}) => {
+    if (!uuid) {
+      errorMessage = ACCOUNTS_STRINGS.couldNotRemoveAlt;
+      emit();
+      return Promise.resolve();
+    }
+    if (!bridge.available()) {
+      errorMessage = ACCOUNTS_STRINGS.couldNotRemoveAlt;
+      emit();
+      return Promise.resolve();
+    }
+    return bridge.invokeLaunchAppMethod('removeAlt', uuid, (raw) => handleRemoveAltResponse(raw, uuid, options));
+  };
+
+  // saveActiveAlt callback (41612 + 69672).
+  const handleSaveActiveAltResponse = (raw, uuid) => {
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      errorMessage = ACCOUNTS_STRINGS.couldNotSetActiveAlt;
+      emit();
+      return;
+    }
+    if (parsed && parsed.success && !parsed.error) {
+      profiles.forEach((profile) => {
+        if (profile.uuid === uuid) {
+          activeProfile = {
+            uuid: profile.uuid,
+            userID: profile.userID,
+            displayName: profile.displayName,
+            email: profile.email,
+            accessToken: profile.accessToken,
+          };
+          hideDropdown();
+        }
+      });
+      emit();
+      return;
+    }
+    errorMessage = ACCOUNTS_STRINGS.couldNotSetActiveAlt;
+    emit();
+  };
+
+  const saveActiveAlt = (uuid, userID) => {
+    if (!bridge.available()) {
+      errorMessage = ACCOUNTS_STRINGS.couldNotSetActiveAlt;
+      emit();
+      return Promise.resolve();
+    }
+    return bridge.invokeLaunchAppMethod('saveActiveAlt', uuid, userID, (raw) => handleSaveActiveAltResponse(raw, uuid));
+  };
+
+  return {
+    loadAlts,
+    handleGetAltsResponse,
+    removeAlt,
+    saveActiveAlt,
+    setProfiles,
+    resetProfiles,
+    hideDropdown,
+    openDropdown: () => {
+      dropdownOpen = true;
+      emit();
+    },
+    getState,
+  };
+};
+
+/**
+ * Register modal controller (module 63293). validate/register are the
+ * renderer gRPC auth client (a.BL.grpc... via the streams transport in the
+ * reconstruction); onModal mirrors the showModal dispatches
+ * ("error", "mc-auth-modal-register"); onLink carries the recovered help
+ * links (E(...)).
+ */
+const createRegisterController = ({ bridge, validate, register, onModal = () => {}, onLink = () => {}, onStateChange = () => {} } = {}) => {
+  let profiles = [];
+  let loading = false;
+  let success = false;
+  let errorMessage = '';
+  let warningMessage = '';
+  let parseStatus = '';
+  const emit = () => onStateChange(getState());
+  const getState = () => ({ profiles, loading, success, errorMessage, warningMessage, parseStatus });
+
+  // getAlts load (63293): the launcherApp-unavailable branch seeds the
+  // example profile; failures open mc-auth-modal-register.
+  const loadAlts = () => {
+    loading = true;
+    if (!bridge.available()) {
+      loading = false;
+      success = false;
+      profiles = [EXAMPLE_PROFILE];
+      emit();
+      return Promise.resolve();
+    }
+    return bridge.invokeLaunchAppMethod('getAlts', (raw) => {
+      loading = false;
+      errorMessage = '';
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        errorMessage = ACCOUNTS_STRINGS.couldNotParseProfiles;
+        onModal('mc-auth-modal-register');
+        emit();
+        return;
+      }
+      if (parsed && !parsed.error) {
+        try {
+          profiles = [...parsed.profiles];
+        } catch {
+          errorMessage = ACCOUNTS_STRINGS.couldNotParseProfiles;
+          onModal('mc-auth-modal-register');
+          emit();
+          return;
+        }
+      } else {
+        // Recovered literal without the trailing period.
+        errorMessage = ACCOUNTS_STRINGS.couldNotParseProfilesError;
+        onModal('mc-auth-modal-register');
+      }
+      emit();
+    });
+  };
+
+  // registerAccount callback switch (code, errorString).
+  const handleRegisterResponse = (code, errorString) => {
+    if (code === 0) {
+      success = true;
+      emit();
+      return;
+    }
+    if (code === -5) {
+      errorMessage = ACCOUNTS_STRINGS.registerServerUnreachable;
+      emit();
+      return;
+    }
+    if (code === -108) {
+      onModal('mc-auth-modal-register');
+      warningMessage = ACCOUNTS_STRINGS.sessionExpired;
+      emit();
+      return;
+    }
+    const message = REGISTER_ERROR_MESSAGES[errorString];
+    if (message) {
+      errorMessage = message;
+      // Only ALREADY_REGISTERED carries a help link in the recovered table.
+      if (errorString === 'ALREADY_REGISTERED') onLink(REGISTER_ERROR_LINKS.ALREADY_REGISTERED);
+      emit();
+      return;
+    }
+    errorMessage = 'An unknown error occurred, try again or click here to contact support.';
+    onLink(REGISTER_ERROR_LINKS.DEFAULT);
+    emit();
+  };
+
+  // validateSession callback switch.
+  const handleValidateResponse = (code, value, second) => {
+    if (code === 0) {
+      bridge.invokeLaunchAppMethod('registerAccount', value, second, (registerCode, errorString) =>
+        handleRegisterResponse(registerCode, errorString),
+      );
+      return;
+    }
+    if (code === -1 || code === -2) {
+      onModal('error');
+      loading = false;
+      errorMessage = ACCOUNTS_STRINGS.accountCreationError;
+      // The recovered `${p.A.ERR_CANT_PARSE} (${code}).` status template.
+      parseStatus = formatCantParseMessage(code);
+      emit();
+      return;
+    }
+    if (code === -11 || code === -107) {
+      loading = false;
+      onModal('error');
+      parseStatus = formatCantContactMojangMessage(code);
+      emit();
+      return;
+    }
+    if (code === -108) {
+      loading = false;
+      onModal('mc-auth-modal-register');
+      warningMessage = ACCOUNTS_STRINGS.sessionExpired;
+      emit();
+      return;
+    }
+    if (code === -200) {
+      loading = false;
+      onModal('mc-auth-modal-register');
+      warningMessage = ACCOUNTS_STRINGS.microsoftAuthError;
+      emit();
+      return;
+    }
+    loading = false;
+    onModal('mc-auth-modal-register');
+    warningMessage = ACCOUNTS_STRINGS.registerGenericError;
+    emit();
+  };
+
+  // Recovered submit gates, in order, then validateSession -> register.
+  const submit = (value, second, third, { agreed }) => {
+    if (!value || !second || !third) {
+      errorMessage = ACCOUNTS_STRINGS.allFieldsRequired;
+      emit();
+      return Promise.resolve();
+    }
+    if (second !== third) {
+      errorMessage = ACCOUNTS_STRINGS.emailFieldsDoNotMatch;
+      emit();
+      return Promise.resolve();
+    }
+    if (!agreed) {
+      errorMessage = ACCOUNTS_STRINGS.mustAgreeToTerms;
+      emit();
+      return Promise.resolve();
+    }
+    loading = true;
+    emit();
+    if (!bridge.available()) return Promise.resolve();
+    return validate(value, (code) => handleValidateResponse(code, value, second));
+  };
+
+  return { loadAlts, submit, getState };
+};
+
+/**
+ * Logout controller (module 83586). auth is the injectable renderer auth
+ * client ({logout() -> promise}); isChatWindow follows the bundle role
+ * detection and electron mirrors the recovered
+ * window.electronMode && "undefined" !== typeof launcherApp guard (both
+ * injectable so tests run offline). The dispatch-auth-change-to-windows
+ * invoke carries !1 and only runs outside chat windows.
+ */
+const createLogoutController = ({
+  bridge,
+  auth,
+  isChatWindow = typeof window !== 'undefined' && window.electronIsChatWindow !== undefined,
+  electron = typeof window !== 'undefined' && window.electronMode === true && typeof window.launcherApp !== 'undefined',
+  onEvent = () => {},
+} = {}) => {
+  const logout = () => {
+    onEvent('LOGOUT_REQUEST');
+    return Promise.resolve()
+      .then(() => auth.logout())
+      .then(() => {
+        onEvent('LOGOUT_SUCCESS');
+        if (!electron) return;
+        bridge.invokeLaunchAppMethod('logout');
+        if (!isChatWindow) {
+          bridge.invoke('dispatch-auth-change-to-windows', false);
+        }
+        if (auth.logoutCallback) auth.logoutCallback();
+      })
+      .catch(() => onEvent('LOGOUT_ERROR'));
+  };
+  return { logout };
+};
+
+/** Plain-DOM rendering of the alt-manager dropdown (69672). */
+const mountAltManagerDropdown = (root, controller) => {
+  const container = document.createElement('div');
+  container.className = 'alt-manager-dropdown';
+  const header = document.createElement('div');
+  header.className = 'alt-manager-header';
+  const list = document.createElement('div');
+  list.className = 'alt-manager-list';
+
+  const render = ({ profiles: current, activeProfile }) => {
+    header.textContent = current && current.length > 0 ? ACCOUNTS_STRINGS.selectOne : ACCOUNTS_STRINGS.noAlts;
+    list.replaceChildren();
+    (current || []).forEach((profile) => {
+      const row = document.createElement('div');
+      row.className = 'alt-manager-row';
+      row.textContent = profile.displayName;
+      if (activeProfile && activeProfile.uuid === profile.uuid) row.classList.add('active');
+      const select = document.createElement('button');
+      select.textContent = 'Use';
+      select.className = 'btn btn-secondary';
+      select.addEventListener('click', () => controller.saveActiveAlt(profile.uuid, profile.userID));
+      const remove = document.createElement('button');
+      remove.textContent = '\u00d7';
+      remove.className = 'btn modal-close';
+      remove.setAttribute('aria-label', `Remove ${profile.displayName}`);
+      remove.addEventListener('click', () =>
+        controller.removeAlt(profile.uuid, {
+          onEmpty: () => {
+            container.dispatchEvent(new CustomEvent('alts-emptied'));
+          },
+        }),
+      );
+      row.append(select, remove);
+      list.appendChild(row);
+    });
+  };
+
+  const unsubscribe = controller.subscribe?.(render) || (() => {});
+  container.append(header, list);
+  root.appendChild(container);
+  return { container, render, unsubscribe };
+};
+
+/** Plain-DOM rendering of the register modal (module 63293). */
+const mountRegisterModal = (root, controller) => {
+  const container = document.createElement('div');
+  container.className = 'modal-overlay hidden';
+  container.id = 'registerModal';
+
+  const panel = document.createElement('div');
+  panel.className = 'modal-panel';
+
+  const title = document.createElement('h2');
+  title.textContent = ACCOUNTS_STRINGS.changeBadlionEmail;
+
+  const form = document.createElement('form');
+  const inputs = ['first', 'second', 'third'].map((name) => {
+    const input = document.createElement('input');
+    input.name = name;
+    input.className = 'register-input';
+    form.appendChild(input);
+    return input;
+  });
+
+  const agree = document.createElement('input');
+  agree.type = 'checkbox';
+  agree.name = 'agree';
+  form.appendChild(agree);
+
+  const errorLine = document.createElement('p');
+  errorLine.className = 'modal-alert';
+
+  const warningLine = document.createElement('p');
+  warningLine.className = 'modal-alert';
+
+  const submitButton = document.createElement('button');
+  submitButton.type = 'submit';
+  submitButton.textContent = 'Register';
+  submitButton.className = 'btn btn-primary';
+  submitButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    controller.submit(inputs[0].value, inputs[1].value, inputs[2].value, { agreed: agree.checked });
+  });
+
+  form.append(...inputs, agree, submitButton);
+  panel.append(title, form, errorLine, warningLine);
+  container.appendChild(panel);
+  root.appendChild(container);
+
+  const unsubscribe =
+    controller.subscribe?.((state) => {
+      errorLine.textContent = state.errorMessage || '';
+      warningLine.textContent = state.warningMessage || '';
+      title.textContent = state.success ? ACCOUNTS_STRINGS.registrationEmailSent : ACCOUNTS_STRINGS.changeBadlionEmail;
+    }) || (() => {});
+
+  return { container, unsubscribe };
+};
+
+/**
+ * Wire the recovered mount effects into the app window: the alt-manager
+ * dropdown loads its alts on mount (69672 getAlts) and the register modal
+ * loads its profile list (63293). The logout controller is exposed for the
+ * header consumer; its trigger lives in the unrecovered React presentation,
+ * so nothing is invented here.
+ */
+const connectAccounts = (root, { bridge = createBridge(), validate, register, auth } = {}) => {
+  if (!bridge.available()) return () => {};
+  const alts = createAltsController({ bridge, variant: 'altManager' });
+  const dropdown = mountAltManagerDropdown(root, alts);
+  alts.loadAlts({
+    onAuthModal: () => dropdown.container.dispatchEvent(new CustomEvent('auth-modal-required')),
+  });
+
+  const registerController = createRegisterController({ bridge, validate, register });
+  const registerView = mountRegisterModal(root, registerController);
+  registerController.loadAlts();
+
+  const logoutController = auth ? createLogoutController({ bridge, auth }) : null;
+  return () => {
+    dropdown.unsubscribe();
+    registerView.unsubscribe();
+  };
+};
+
 // ---- src/app.js ----
 /**
  * Main-window composition for the reconstructed renderer (app entry).
@@ -1966,6 +3351,9 @@ const connectAuthStatusWatcher = (root, bridge = createBridge(), options = {}) =
  * re-poll with the legacy mc-auth-modal (13716); all three are app-window
  * only (the chat bundle contains none of these handlers).
  */
+
+
+
 
 
 
@@ -2027,6 +3415,15 @@ const bootstrapMainWindow = async (root, options = {}) => {
   root.appendChild(main);
 
   const play = mountPlaySection(main, { bridge, jarUpdateController, store });
+  // Quick-launch multiplayer slots + servers.dat import (53813). The load
+  // gate needs the core jwt selectors, which are not reconstructed yet, so
+  // the controller mounts and subscribes without calling load() (the
+  // recovered (t || n) && (G(), E(!1)) mount effect).
+  connectServerList(main, { bridge, storage });
+  // Accounts surface: alt-manager dropdown (69672 getAlts on mount) and the
+  // register modal (63293 profile list on mount); logout controller stays
+  // unwired (its trigger lives in the unrecovered React presentation).
+  connectAccounts(main, { bridge });
   mountJarProgressModal(main, jarUpdateController);
   await play.refreshVersions();
 
@@ -2036,6 +3433,17 @@ const bootstrapMainWindow = async (root, options = {}) => {
     renderUpdater(state);
   }
   poller.start();
+
+  // Broker-fed minecraft/restart-machine events (41362 primary pair, 10194
+  // banner pair, 98285 restart-machine modal family). The two modal
+  // variants mount hidden and render through the controller state.
+  const restartMachine = createRestartMachineController({
+    bridge,
+    storage,
+    onStateChange: (state) => renderRestartMachine(state),
+  });
+  const renderRestartMachine = mountRestartMachineModals(root, restartMachine);
+  connectBrokerEvents(bridge, { storage, restartMachine });
 
   reportAppLoaded(bridge);
   return { bridge, store, jarUpdateController, play, poller };
