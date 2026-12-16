@@ -8,11 +8,15 @@
 //   sendScreenshot()         x2
 //   launchBLCOnBoot()        x2  - "start on system boot" integration
 //   cancelMicrosoftOAuth()   x2
-//   sendStreamsMessage()     x1
+//   sendStreamsMessage()     x1  - streams.StreamService/ClientStream bridge
 //   sendAnalyticStats()      x1
-//   newMicrosoftOAuth()      x1
-//   microsoftOAuth()         x1  - Microsoft OAuth (login.live.com) flow driver
-//   messageBroker()          x1
+//   newMicrosoftOAuth()      x1  - Microsoft OAuth (login.live.com) flow driver
+//   microsoftOAuth()         x1  - Microsoft OAuth (login.live.com) code handoff
+//   messageBroker()          x1  - native -> main event broker registration
+//   setStreamsCallback()     x1  - incoming stream message callback registration
+//     (recovered at background.js:198-199; the call site spans a newline -
+//     `launchApp\n    .setStreamsCallback(...)` - so single-line literal
+//     counting missed it initially)
 //
 // Renderer-reached names: every `invokeLaunchAppMethod("<name>"` literal in
 // the shipped renderer bundles (static/js/main.a563641a.js and
@@ -59,6 +63,14 @@
 //   uninstallAnticheat()              x1
 //   validateSession()                 x1
 //
+// Renderer call shapes (documented from the bundles; native behavior beyond
+// the wire shape is not statically recoverable, so these remain honest stubs):
+//   getAuthStatus(cb)             - callback receives an integer status code
+//                                   (renderer handles 0 and -11)
+//   validateSession(username, cb) - on code 0 the renderer continues into
+//                                   registerAccount
+//   logout()                      - no arguments
+//
 // checkForJarUpdates is in the renderer set but not called from background.js:
 // it is reconstructed from the recovered state machine (jar-update.ts), as is
 // the background variant checkForBackgroundJarUpdates (jar-update-background.ts,
@@ -77,6 +89,8 @@
 
 import { reconstructCheckForJarUpdates } from './jar-update';
 import { reconstructCheckForBackgroundJarUpdates } from './jar-update-background';
+import { createOAuthSurface, OAuthSurfaceDeps } from './oauth';
+import { createStreamsSurface, StreamsSurfaceDeps } from './streams-bridge';
 
 export type LaunchAppFunction = (...args: unknown[]) => unknown;
 
@@ -89,6 +103,7 @@ export const BACKGROUND_FUNCTION_NAMES = [
   'sendAnalyticStats',
   'sendScreenshot',
   'sendStreamsMessage',
+  'setStreamsCallback',
   'suicide',
 ] as const;
 
@@ -139,6 +154,26 @@ export const RECONSTRUCTED_RENDERER_FUNCTION_NAMES = [
   'checkForBackgroundJarUpdates',
 ] as const;
 
+// Background-set names whose behavior IS reconstructed: the streams bridge
+// (sendStreamsMessage / setStreamsCallback / messageBroker) and the Microsoft
+// OAuth driver (microsoftOAuth / newMicrosoftOAuth / cancelMicrosoftOAuth).
+// See streams-bridge.ts and oauth.ts for the bundle evidence behind each.
+export const RECONSTRUCTED_BACKGROUND_FUNCTION_NAMES = [
+  'cancelMicrosoftOAuth',
+  'messageBroker',
+  'microsoftOAuth',
+  'newMicrosoftOAuth',
+  'sendStreamsMessage',
+  'setStreamsCallback',
+] as const;
+
+export interface RegistryDeps {
+  /** Streams bridge dependencies (Channel, proto registry). */
+  streams?: StreamsSurfaceDeps;
+  /** OAuth driver dependencies (token exchanger, account completer). */
+  oauth?: OAuthSurfaceDeps;
+}
+
 // Complete statically recovered launchApp surface: every name the shipped
 // 4.5.12 bundle can invoke on the native core through the child RPC wire.
 export const ALL_FUNCTION_NAMES = [
@@ -153,10 +188,20 @@ function notReconstructed(name: BackgroundFunctionName | RendererFunctionName): 
   };
 }
 
-export function createRegistry(): Map<string, LaunchAppFunction> {
+export function createRegistry(deps: RegistryDeps = {}): Map<string, LaunchAppFunction> {
   const registry = new Map<string, LaunchAppFunction>();
+  const streams = createStreamsSurface(deps.streams ?? {});
+  const oauth = createOAuthSurface(deps.oauth ?? {});
+  const reconstructedBackground: Record<string, LaunchAppFunction> = {
+    cancelMicrosoftOAuth: oauth.cancelMicrosoftOAuth,
+    messageBroker: streams.messageBroker,
+    microsoftOAuth: oauth.microsoftOAuth,
+    newMicrosoftOAuth: oauth.newMicrosoftOAuth,
+    sendStreamsMessage: streams.sendStreamsMessage,
+    setStreamsCallback: streams.setStreamsCallback,
+  };
   for (const name of BACKGROUND_FUNCTION_NAMES) {
-    registry.set(name, notReconstructed(name));
+    registry.set(name, reconstructedBackground[name] ?? notReconstructed(name));
   }
   for (const name of RENDERER_FUNCTION_NAMES) {
     if (!(RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(name)) {
