@@ -69,15 +69,15 @@
         'titlebar-resize', 'json-storage-get-database', 'json-storage-set-value',
         'invoke-launch-app-method', 'send-streams-request', 'show-chat-window',
         'hide-chat-window', 'minimize-chat-window', 'get-chat-window-open',
+        'get-main-window-open', 'get-main-window-focused', 'get-chat-window-focused',
+        'main-window-show', 'main-window-hide', 'dispatch-auth-change-to-windows',
       ].forEach((c) => impl.appendChild(el('li', undefined, c)));
       // Keep in sync with the notReconstructed set in src/main.ts.
       ['microsoft-oauth-flow-start', 'microsoft-oauth-cancel', 'microsoft-new-oauth-flow-start',
         'microsoft-new-oauth-flow-account-info', 'start-on-system-boot', 'get-server-list-file',
         'get-single-player-list-file', 'get-single-player-worlds-json',
-        'set-single-player-worlds-json', 'get-main-window-open',
-        'get-main-window-focused', 'get-chat-window-focused',
-        'dispatch-auth-change-to-windows', 'settings-update', 'chat-settings-update',
-        'router-navigate', 'backend-auth-state-complete', 'main-window-show', 'main-window-hide',
+        'set-single-player-worlds-json', 'settings-update', 'chat-settings-update',
+        'router-navigate', 'backend-auth-state-complete',
       ].forEach((c) => notImpl.appendChild(el('li', undefined, c)));
       box.appendChild(el('p', 'surface-label', 'implemented:'));
       box.appendChild(impl);

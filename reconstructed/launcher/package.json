@@ -10,7 +10,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "test": "npm run build && node --test test/version-manifest.test.js test/jvm-args.test.js test/launch-pipeline.test.js test/launch-marshalling.test.js test/packaging.test.js",
+    "test": "npm run build && node --test test/version-manifest.test.js test/jvm-args.test.js test/launch-pipeline.test.js test/launch-marshalling.test.js test/packaging.test.js test/window-surface.test.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder --win nsis",
     "start": "electron ."

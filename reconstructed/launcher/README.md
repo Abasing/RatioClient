@@ -25,6 +25,8 @@ What it does not have yet (every unimplemented IPC channel rejects with an expli
 - Installer behavior (packaging): the produced artifact layout, protocol registration through the NSIS config, oneClick/per-machine selection, the uninstall registry key derived from the appId, and code-signing (the recovered publisherName list is the original signature allow-list; the reconstruction does not sign) — all need a Windows installer run against the reference installation.
 - The remaining renderer backend flows (router navigation, settings/backend auth channels) until their main-process or native counterparts are reconstructed.
 
+Implemented since the pipeline round (`src/window-surface.ts`): the six window-surface and auth-fanout channels — `get-main-window-open`, `get-main-window-focused`, `get-chat-window-focused`, `main-window-show`, `main-window-hide`, and `dispatch-auth-change-to-windows` (payload forwarded verbatim to every window on `receive-auth-change`; recovered module 64294 subscribes that channel in each window's jsonStorage). Main-process file-path semantics for the server-list and single-player channels live in the original `background.js` and remain not statically recoverable.
+
 ## Packaging
 
 The electron-builder configuration (package.json `build` section) reproduces the recovered installer facts:
