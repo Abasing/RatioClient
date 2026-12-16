@@ -291,6 +291,10 @@ function registerIpc(): void {
     'titlebar-resize',
     'json-storage-get-database',
     'json-storage-set-value',
+    // Registered directly above (renderer→native bridge); listing it here
+    // keeps the whitelist guard below from registering a second handler,
+    // which Electron rejects at startup.
+    'invoke-launch-app-method',
     'send-streams-request',
     'show-chat-window',
     'hide-chat-window',
