@@ -30,6 +30,24 @@ PACKED unless a field declares `[packed = false]` explicitly, so encoders
 emit the canonical packed wire form and decoders still accept the legacy
 expanded form.
 
+## Recovered field-type inventory
+
+Machine scan of all 18 recovered files (so no consumer has to re-audit the
+surface): the entire recovered message corpus uses exactly three field
+types — `bytes` (29 fields), `string` (9), `int32` (6) — plus one repeated
+field (`store.ProductsGetReq.store_id`, repeated int32) and explicit
+`optional` presence on most fields. There are no maps, oneofs, enums,
+nested/repeated message references, streaming RPCs, or well-known-type
+imports anywhere in the corpus. Two consequences:
+
+- `test/registry-coverage.test.ts` builds representative values for exactly
+  these kinds and fails loudly on any unknown field type, so a future
+  recovered file with a new scalar automatically breaks the suite instead
+  of silently skipping coverage.
+- `test/bytes-contract.test.ts` pins the runtime shape of each kind: bytes
+  decode to plain `Uint8Array` (never `Buffer`), `Buffer` is accepted on
+  encode, and string/int32/repeated fields keep their native JS types.
+
 ## Service wrappers
 
 `src/services/` contains typed wrappers for all 19 recovered services.
@@ -172,9 +190,10 @@ await channel.close();
 
 - `npm run typecheck` — `tsc --noEmit` (clean).
 - `npm test` — compiles and runs the suite with the Node test runner
-  (55 tests, all passing; includes registry-wide coverage that dynamically
+  (61 tests, all passing; includes registry-wide coverage that dynamically
   round-trips all 40 recovered message types, resolves all 47 RPC
-  request/response types, and pins canonical proto3 wire goldens). Requires
+  request/response types, pins canonical proto3 wire goldens, exercises the
+  loader's failure path, and pins the bytes runtime contract). Requires
   Node >= 18.
 
 ## Limitations
