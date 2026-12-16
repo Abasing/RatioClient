@@ -10,6 +10,7 @@ Usage:  python3 scripts/verify_integration.py [--no-fetch] [--skip-tests]
 """
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -77,8 +78,12 @@ def run_tests() -> list[tuple[str, str]]:
             rows.append((pkg_dir, "FAIL tests"))
             sys.stderr.write("\n".join(tail[-15:]) + "\n")
         else:
-            passed = next((ln for ln in tail if "pass " in ln or ln.strip().startswith("ℹ pass")), "")
-            rows.append((pkg_dir, f"PASS ({passed.strip()})" if passed else "PASS"))
+            # Match only the reporter's count line ("ℹ pass 62"), never a
+            # test name that happens to contain the word "pass".
+            passed = next(
+                (ln.strip() for ln in tail if re.search(r"pass\s+\d+\s*$", ln)), ""
+            )
+            rows.append((pkg_dir, f"PASS ({passed})" if passed else "PASS"))
     return rows
 
 
