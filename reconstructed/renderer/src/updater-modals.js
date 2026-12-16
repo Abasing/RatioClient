@@ -15,7 +15,12 @@
  *   available!".
  * - recovered module 98285 (restart-machine modals): the confirm action
  *   invokes launchApp.restartMachine; strings "Restart Required" /
- *   "Restart Now".
+ *   "Restart Now". The restart-machine modal family itself is reconstructed
+ *   with the recovered strings and both variants (update/uninstall) in
+ *   src/broker-events.js, driven by the restart_machine broker event; the
+ *   stub here carried the error-modal-restart title (module 15041) and a
+ *   paraphrased body that does not occur in the bundle, so it was removed
+ *   during the broker-events reconciliation.
  */
 import { createBridge } from './bridge.js';
 
@@ -128,30 +133,9 @@ export const mountMcUpdateModal = (root, { bridge, secondsRemaining, visible }) 
   return container;
 };
 
-export const mountRestartMachineModal = (root, { bridge, onConfirm }) => {
-  const container = document.createElement('div');
-  container.className = 'modal-overlay hidden';
-  container.id = 'restartMachineModal';
-
-  const panel = document.createElement('div');
-  panel.className = 'modal-panel';
-
-  const title = document.createElement('h2');
-  title.textContent = 'Restart Required';
-
-  const text = document.createElement('p');
-  text.textContent = 'The launcher needs to restart this machine to finish applying updates.';
-
-  const confirmButton = document.createElement('button');
-  confirmButton.textContent = 'Restart Now';
-  confirmButton.className = 'btn btn-danger';
-  confirmButton.addEventListener('click', async () => {
-    await bridge.invokeLaunchAppMethod('restartMachine');
-    if (onConfirm) onConfirm();
-  });
-
-  panel.append(title, text, confirmButton);
-  container.appendChild(panel);
-  root.appendChild(container);
-  return { show: () => container.classList.remove('hidden'), hide: () => container.classList.add('hidden') };
-};
+// The restart-machine modal family (recovered module 98285) lives in
+// src/broker-events.js: mountRestartMachineModals with the recovered
+// strings and both variants (update/uninstall), driven by the
+// restart_machine broker event. The stub that stood here carried the
+// error-modal-restart title (module 15041) and a paraphrased body that
+// does not occur in the bundle; it was removed in that reconciliation.
