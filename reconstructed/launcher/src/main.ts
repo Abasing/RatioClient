@@ -7,21 +7,32 @@
 // - serves the recovered IPC whitelist from ipc-channels.ts
 //
 // Not reconstructed yet (returns explicit errors, no fake behavior):
-// - Microsoft OAuth flow, server list handling, native launch paths
+// - server list handling, native launch paths, the token exchange below the
+//   OAuth windows (native-core/src/oauth.ts documents that boundary)
 //
 // Wired: the app window runs the reconstructed renderer bundle
 // (resources/renderer-app.js), a second hidden BrowserWindow runs the
 // chat window bundle (resources/chat.html, shown on 'show-chat-window'),
-// and the streams surface routes stream requests to the native core
-// (sendStreamsMessage, still a stub there).
+// the streams surface routes stream requests to the native core
+// (sendStreamsMessage, still a stub there), the messageBroker consumer
+// relays native events (src/broker-consumer.ts), and the Microsoft OAuth
+// window lifecycle is served by src/oauth-window.ts with the native-core
+// OAuth driver behind it.
 
-import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, clipboard, ipcMain, nativeImage, session, shell } from 'electron';
 import log from 'electron-log';
 import Store from 'electron-store';
 import { join } from 'path';
+import {
+  NativeEventHandler,
+  registerCopyImageHandler,
+  registerMessageBroker,
+  registerMicrosoftPromptHandlers,
+} from './broker-consumer';
 import { INVOKE_CHANNELS, RECEIVE_CHANNELS } from './ipc-channels';
 import { validateLaunchMethodCall } from './launch-marshalling';
 import { NativeClient } from './native-client';
+import { createOAuthWindowController, OAuthWindowController } from './oauth-window';
 import { UpdaterController } from './updater';
 import {
   dispatchAuthChangeToWindows,
@@ -36,10 +47,16 @@ type StoreSchema = Record<string, unknown>;
 
 const jsonDatabase = new Store<StoreSchema>({ name: 'settings' });
 const native = new NativeClient();
+// nativeEventHandler (background.js:143-144): main-process fan-out for the
+// messageBroker forward; the three recovered consumers register on it.
+const nativeEvents = new NativeEventHandler();
 let updaterWindow: BrowserWindow | null = null;
 let mainWindow: BrowserWindow | null = null;
 let chatWindow: BrowserWindow | null = null;
 let updater: UpdaterController | null = null;
+// Assigned inside whenReady: the controller touches session.defaultSession,
+// which is only available after app ready.
+let oauthWindows: OAuthWindowController | null = null;
 
 function sendToActiveWindow(channel: string, data?: unknown): void {
   // Updater/boot window gets priority while it exists (recovered behavior:
@@ -120,8 +137,15 @@ function pathJoin(name: string): string {
   return join(__dirname, name);
 }
 
-function registerIpc(): void {
-  ipcMain.handle('echo', (_e, ...args: unknown[]) => args[0]);
+function registerIpc(oauthWindows: OAuthWindowController): void {
+  // Echo relay (background.js:1384-1389): the renderer invokes echo with a
+  // channel name and args; the main process forwards them to the main
+  // window. The bundle's only echo self-invocation targets check-auth.
+  ipcMain.handle('echo', (_e, channel: unknown, ...args: unknown[]) => {
+    if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+      mainWindow.webContents.send(channel as string, args);
+    }
+  });
 
   ipcMain.handle('app-loaded', () => {
     // Recovered flow (app/updater.js): the boot window asks whether the
@@ -286,12 +310,28 @@ function registerIpc(): void {
     return native.call('sendStreamsMessage', { service, method, payload });
   });
 
+  // Microsoft OAuth window lifecycle (background.js:2259-2274): the invoke
+  // channels open/close the Microsoft windows and hand the new-flow account
+  // info to the native-core driver. The token exchange stays below the
+  // windows (see src/oauth-window.ts).
+  ipcMain.handle('microsoft-oauth-flow-start', () => {
+    oauthWindows.createMicrosoftWindow();
+  });
+
+  ipcMain.handle('microsoft-oauth-cancel', () => {
+    oauthWindows.closeMicrosoftPrompt();
+  });
+
+  ipcMain.handle('microsoft-new-oauth-flow-start', () => {
+    oauthWindows.createNewMicrosoftWindow();
+  });
+
+  ipcMain.handle('microsoft-new-oauth-flow-account-info', (_e, data: unknown) => {
+    oauthWindows.handleMicrosoftAccountInfo(data);
+  });
+
   // Explicitly not reconstructed: reject instead of faking behavior.
   const notReconstructed = new Set<string>([
-    'microsoft-oauth-flow-start',
-    'microsoft-oauth-cancel',
-    'microsoft-new-oauth-flow-start',
-    'microsoft-new-oauth-flow-account-info',
     'start-on-system-boot',
     'get-server-list-file',
     'get-single-player-list-file',
@@ -363,6 +403,48 @@ app.whenReady().then(() => {
     log.info('native core load result', result);
   });
 
+  // Microsoft OAuth window lifecycle (background.js:2017-2281, see
+  // src/oauth-window.ts for the evidence). callNative is the launchApp Proxy
+  // equivalent over the child RPC; the native-core OAuth driver behind it
+  // stays the documented not-reconstructed boundary for the token exchange.
+  const windows = createOAuthWindowController({
+    createWindow: (settings) => new BrowserWindow(settings),
+    getMainWindow: () => mainWindow,
+    callNative: (name, ...args) => {
+      native.call(name, ...args).catch((error: unknown) => {
+        log.error(`native call ${name} failed`, error);
+      });
+    },
+    cookies: session.defaultSession.cookies,
+    logger: log,
+  });
+  oauthWindows = windows;
+
+  // messageBroker registration (background.js:916/927 register the broker
+  // with mainWindow once the main window loads; the skeleton registers at
+  // startup and resolves the forward window lazily — the pipeline guards
+  // every send with the same `if (window)` check, background.js:153-156).
+  registerMessageBroker(
+    { messageBroker: (onData, onEnd) => native.call('messageBroker', onData, onEnd) },
+    nativeEvents,
+    { getWindow: () => mainWindow, logger: log },
+  );
+  // The bundle's full main-direction handler set (background.js:1884-1921).
+  registerCopyImageHandler(nativeEvents, {
+    nativeImage,
+    clipboard,
+    sendScreenshot: (success, cb) => {
+      native.call('sendScreenshot', success, cb).catch((error: unknown) => {
+        log.error('sendScreenshot failed', error);
+      });
+    },
+    logger: log,
+  });
+  registerMicrosoftPromptHandlers(nativeEvents, {
+    onOpen: () => windows.openMicrosoftPrompt(),
+    onClose: () => windows.closeMicrosoftPrompt(),
+  });
+
   updater = new UpdaterController(
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     require('electron-updater').autoUpdater,
@@ -371,7 +453,7 @@ app.whenReady().then(() => {
   );
   updater.init();
 
-  registerIpc();
+  registerIpc(windows);
   createUpdaterWindow();
   // The chat window lives from startup, hidden until the renderer asks for
   // it through 'show-chat-window' (recovered show-chat-window call sites).
