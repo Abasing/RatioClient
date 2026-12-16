@@ -31,6 +31,7 @@ LANE_BRANCHES = [
     "renderer-flows",
     "renderer-flows-2",
     "ci-pipeline",
+    "e2e-wiring",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).
@@ -39,6 +40,7 @@ PACKAGES = [
     ("reconstructed/launcher", False),
     ("reconstructed/native-core", False),
     ("reconstructed/renderer", False),
+    ("reconstructed/e2e", False),
 ]
 
 

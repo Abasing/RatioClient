@@ -112,6 +112,36 @@ jobs:
         working-directory: reconstructed/renderer
         run: npm test
 
+  # Cross-package contract suite: builds grpc -> native-core -> launcher
+  # from source (their node_modules must exist for tsc), then runs the
+  # offline seam tests against the built dists and the renderer ESM sources.
+  e2e:
+    name: e2e package (cross-package contracts)
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            reconstructed/grpc/package-lock.json
+            reconstructed/native-core/package-lock.json
+            reconstructed/launcher/package-lock.json
+
+      - name: Install sibling dependencies (build prerequisites)
+        run: |
+          npm ci --prefix reconstructed/grpc --no-audit --no-fund
+          npm ci --prefix reconstructed/native-core --no-audit --no-fund
+          npm ci --prefix reconstructed/launcher --no-audit --no-fund
+
+      - name: Tests
+        working-directory: reconstructed/e2e
+        run: npm test
+
   # Coordinator gate: every lane branch must be an ancestor of
   # origin/integration. Package verification is covered by the jobs above,
   # so the script runs with --skip-tests; --no-fetch because the checkout
