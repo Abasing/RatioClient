@@ -20,3 +20,6 @@ Thumbs.db
 skills/
 upload/
 scripts/gh-cred.sh
+
+# reconstructed renderer build output
+reconstructed/renderer/dist/

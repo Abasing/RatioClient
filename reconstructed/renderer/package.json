@@ -1,0 +1,12 @@
+{
+  "name": "reconstructed-renderer",
+  "version": "4.5.12",
+  "private": true,
+  "description": "Reconstructed renderer application for the Wing launcher main and chat windows, rebuilt from the recovered Badlion Client 4.5.12 renderer modules.",
+  "type": "module",
+  "scripts": {
+    "extract-phases": "python3 ../../scripts/renderer_extract_phases.py",
+    "build": "node build.js",
+    "test": "node --test test/"
+  }
+}
