@@ -158,6 +158,7 @@ const INVOKE_CHANNELS = [
   'microsoft-new-oauth-flow-account-info',
   'microsoft-new-oauth-flow-start',
   'microsoft-oauth-cancel',
+  'microsoft-oauth-flow-start',
   'router-navigate',
   'send-streams-request',
   'set-single-player-worlds-json',
@@ -230,12 +231,14 @@ const createBridge = () => ({
 
   /**
    * gRPC stream access. The original renderer calls appUtils.BL.grpc.*
-   * streams directly; the reconstructed preload routes them through the
-   * 'send-streams-request' invoke channel until the streams surface
-   * (streams.request/listen) is exposed (see launcher src/main.ts notes).
+   * streams through the preload surface streams.{request,send,listen,
+   * unlisten}; the reconstructed preload exposes the same surface and
+   * routes requests to the native core's sendStreamsMessage entry.
    */
-  streamsRequest: (service, method, payload) =>
-    createBridge().invoke('send-streams-request', { service, method, payload }),
+  streamsRequest: (service, method, payload) => {
+    if (!isElectronRenderer()) return Promise.reject(new Error('launcherApp unavailable'));
+    return window.launcherApp.streams.request(service, method, payload);
+  },
 });
 
 

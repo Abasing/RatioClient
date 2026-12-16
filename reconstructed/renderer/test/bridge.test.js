@@ -25,7 +25,8 @@ const CATALOG_INVOKE = [
   'get-chat-window-focused', 'get-chat-window-open', 'get-main-window-focused', 'get-main-window-open',
   'get-server-list-file', 'hide-chat-window', 'json-storage-get-database', 'json-storage-set-value',
   'kill-application', 'main-window-hide', 'main-window-show', 'microsoft-new-oauth-flow-account-info',
-  'microsoft-new-oauth-flow-start', 'microsoft-oauth-cancel', 'router-navigate', 'send-streams-request',
+  'microsoft-new-oauth-flow-start', 'microsoft-oauth-cancel', 'microsoft-oauth-flow-start',
+  'router-navigate', 'send-streams-request',
   'set-single-player-worlds-json', 'settings-update', 'show-chat-window', 'start-on-system-boot',
   'titlebar-close', 'titlebar-minimize', 'titlebar-resize',
 ];
@@ -65,5 +66,11 @@ test('every receive channel exists in the recovered catalog', () => {
 test('titlebar channels are whitelisted for invoke', () => {
   for (const channel of ['titlebar-close', 'titlebar-minimize', 'titlebar-resize', 'hide-chat-window']) {
     assert.ok(INVOKE_CHANNELS.includes(channel));
+  }
+});
+
+test('broker-fed handler channels are whitelisted for renderer receive (ported from the superseded consolidated variant)', () => {
+  for (const channel of ['check-auth', 'sanity-error', 'launcher-error', 'microsoft-oauth-flow-end']) {
+    assert.ok(RECEIVE_CHANNELS.includes(channel), `${channel} must be whitelisted`);
   }
 });

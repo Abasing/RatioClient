@@ -158,6 +158,7 @@ const INVOKE_CHANNELS = [
   'microsoft-new-oauth-flow-account-info',
   'microsoft-new-oauth-flow-start',
   'microsoft-oauth-cancel',
+  'microsoft-oauth-flow-start',
   'router-navigate',
   'send-streams-request',
   'set-single-player-worlds-json',
@@ -230,12 +231,14 @@ const createBridge = () => ({
 
   /**
    * gRPC stream access. The original renderer calls appUtils.BL.grpc.*
-   * streams directly; the reconstructed preload routes them through the
-   * 'send-streams-request' invoke channel until the streams surface
-   * (streams.request/listen) is exposed (see launcher src/main.ts notes).
+   * streams through the preload surface streams.{request,send,listen,
+   * unlisten}; the reconstructed preload exposes the same surface and
+   * routes requests to the native core's sendStreamsMessage entry.
    */
-  streamsRequest: (service, method, payload) =>
-    createBridge().invoke('send-streams-request', { service, method, payload }),
+  streamsRequest: (service, method, payload) => {
+    if (!isElectronRenderer()) return Promise.reject(new Error('launcherApp unavailable'));
+    return window.launcherApp.streams.request(service, method, payload);
+  },
 });
 
 
@@ -499,9 +502,10 @@ const showErrorModal = (root, { bridge, kind, title, message, actions, link, noC
 };
 
 /**
- * Wire the updater "error" receive into the modal (49051 call site). The
- * "launcher-error" receive moved to broker-events.js (recovered module 94692)
- * with the recovered payload gating (JSON.parse, {err}, nonzero-only modal).
+ * Wire the whitelisted "error" receive surface into the modal (49051 call
+ * site). The "launcher-error" surface belongs to its own recovered module
+ * (94692, launch-error-modal) and is wired by src/launch-errors.js; the
+ * "sanity-error" surface belongs to module 49682 (src/sanity-errors.js).
  */
 const connectErrorHandler = (root, bridge = createBridge()) => {
   const unsubs = [];
@@ -512,342 +516,6 @@ const connectErrorHandler = (root, bridge = createBridge()) => {
       }),
     );
   }
-  return () => unsubs.forEach((unsub) => unsub());
-};
-
-
-// ---- src/broker-events.js ----
-/**
- * Renderer-side handlers for the broker-fed events (native -> renderer).
- *
- * Delivery path (background.js:148-167): the native core pushes a JSON string
- * through the registered messageBroker callback; the main process JSON.parses
- * it, and when the `event` field is set forwards THE WHOLE STRING verbatim to
- * the renderer window (webContents.send(obj.event, data), background.js:155).
- * That forward is the only delivery path for the channels handled here:
- * background.js has NO direct send site for them (verified against the
- * broker-events lane catalog BROKER_EVENT_CATALOG,
- * reconstructed/native-core/src/broker.ts; payload shapes follow that
- * catalog's provenance and were re-extracted from static/js/main.a563641a.js).
- *
- * Recovered handlers, each gated like the bundle
- * ("window.electronMode && window.electronAppOrUpdater === 'app' &&
- * launcherApp") and therefore app-window only - the chat bundle
- * (main.ce9e20dd.js) subscribes to none of them:
- *
- * - check-auth (recovered module 13716): polls
- *   invokeLaunchAppMethod("getAuthStatus") once on mount and again on every
- *   "check-auth" message (payload unconsumed); codes 0 and -11 stay silent,
- *   any other code shows the legacy mc-auth-modal.
- * - sanity-error (recovered module 49682, receive("sanity-error")):
- *   JSON.parse, destructure {err}; truthy err picks the message table entry;
- *   err -4 reads {server} (default "Unknown") and err -10 reads
- *   {maliciousDriver} into runtime template messages; the
- *   "sanity-error-modal" (title "BAC Error", noClose) shows unless err is the
- *   string "0".
- * - launcher-error (recovered module 94692, receive("launcher-error")):
- *   JSON.parse, destructure {err}; truthy err with err !== 0 shows the
- *   "launch-error-modal" (title "Launch Error").
- *
- * Main-direction broker events are NOT renderer handlers: copy-image
- * (background.js:1884-1908), open-microsoft-prompt (1910-1913) and
- * close-microsoft-prompt (1914-1921) are consumed by the main process through
- * nativeEventHandler.on; neither bundle subscribes to them.
- */
-
-
-/** 13716 checkAuthStatus switch: case 0 and case -11 break silently. */
-const AUTH_STATUS_SILENT_CODES = [0, -11];
-
-/**
- * 13716 message table v.DEFAULT, used by app.js as the presentation text when
- * the poll reports a failing auth code (the original dispatches
- * showModal("mc-auth-modal"); the reconstructed app surfaces the failure on
- * the login screen - a documented presentation decision).
- */
-const AUTH_POLL_DEFAULT_ERROR_TEXT = 'Invalid login provided or something else went wrong.';
-
-/** 49682 runtime message templates (i18n.t('...%s...', arg) call sites). */
-const SANITY_ERROR_TEMPLATES = {
-  '-4': 'Something went wrong. It looks like the server "%s" does not have BAC configured properly. Let them know so they can fix it.',
-  '-10': 'Malicious Driver detected: "%s". Make sure your computer drivers are all up to date to fix this problem. Contact support if you need further assistance.',
-};
-
-/** 49682 d[-4] default when the payload carries no server field. */
-const SANITY_UNKNOWN_SERVER_DEFAULT = 'Unknown';
-
-/**
- * 49682 message table d: plain strings, or {msg, link} objects. The "-4" and
- * "-10" entries ship as "" and are runtime-filled by the handler templates.
- * Keyed by the string form of the recovered codes.
- */
-const SANITY_ERROR_MESSAGES = {
-  '-1': 'You are low on disk space on the Badlion Client installation drive. Please free up some space or the Badlion Client might become unstable.',
-  '-2': 'You are low on disk space on your Minecraft installation drive. Please free up some space or the Badlion Client might become unstable.',
-  '-3': 'The Badlion Client is not compatible in a virtual machine environment. Please disable any tools that might enable VM services such as Windows Sandbox, VMWare, VirtualBox, Hyper-V, etc.',
-  '-4': '',
-  '-5': {
-    msg: 'We cannot resolve the Badlion Client servers using your DNS. The client will not work properly until this issue is resolved. Please use the button below to learn more and how to fix this problem.',
-    link: 'https://www.badlion.net/wiki/dns',
-  },
-  '-6': 'We can not connect to the BAC servers. Please ensure that there is no firewall blocking connections or that your internet is not having any connectivity issues.',
-  '-7': 'Your HOSTS file contains mojang.com or badlion.net in it. Please note that cracked account authenticators and messing with this file could cause the Badlion Client to not function properly.',
-  '-8': {
-    msg: 'It appears your graphics drivers might be out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-9': 'Your anticheat installation appears to be corrupted or tampered with. Please disable any conflicting software or contact support if you require further assistance.',
-  '-10': '',
-};
-
-/** 49682 DarkModal: name sanity-error-modal, noClose, title "BAC Error". */
-const SANITY_ERROR_MODAL_NAME = 'sanity-error-modal';
-const SANITY_ERROR_MODAL_TITLE = 'BAC Error';
-const SANITY_ERROR_MODAL_NO_CLOSE = true;
-
-/**
- * 94692 message table p: {msg, link} per code; codes "1" and "0" ship with
- * empty msg/link. Keyed by the string form of the recovered codes.
- */
-const LAUNCHER_ERROR_MESSAGES = {
-  1: { msg: '', link: '' },
-  0: { msg: '', link: '' },
-  '-1': {
-    msg: 'Intel Graphics Drivers are out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-2': {
-    msg: 'Your game has run out of memory. If this continues to happen please submit a bug report.',
-    link: 'https://support.badlion.net/hc/articles/360013931420-Minecraft-has-Run-Out-of-Memory',
-  },
-  '-3': {
-    msg: 'Your game has crashed due to plays.tv. We recommend uninstalling plays.tv as it is not stable with the Badlion Client.',
-    link: 'https://help.plays.tv/support/solutions/articles/12000040373-how-to-do-a-full-uninstall-of-the-plays-app',
-  },
-  '-4': {
-    msg: 'Your game has run out of memory. If this continues to happen please submit a bug report.',
-    link: 'https://support.badlion.net/hc/articles/360013931420-Minecraft-has-Run-Out-of-Memory',
-  },
-  '-5': {
-    msg: 'AMD Graphics Drivers are out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-6': {
-    msg: 'Nvidia Graphics Drivers are out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-7': {
-    msg: 'It appears your graphics drivers might be out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-8': {
-    msg: 'It appears your graphics drivers might be out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-9': {
-    msg: 'OBS seems to have caused your game to crash. We suggest you disable OBS and play without it or update their software.',
-    link: 'https://support.badlion.net/hc/articles/360013931480-OBS-Crash',
-  },
-  '-10': {
-    msg: 'It appears your sound drivers might be out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013991499-Sound-Driver-Crash',
-  },
-  '-11': {
-    msg: 'Action! seems to have caused your game to crash. We suggest you disable Action and play without it or update their software.',
-    link: '',
-  },
-  '-12': {
-    msg: 'LonLifeLSP seems to have caused your game to crash. We suggest you disable LonLifeLSP and play without it or update their software.',
-    link: '',
-  },
-  '-13': {
-    msg: 'It looks like your Windows installation or graphics drivers are out of date. Please update them in order to properly use the Badlion Client.',
-    link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver',
-  },
-  '-14': {
-    msg: 'Your game crashed due to some graphics driver error. Please update your Mac to the latest version to ensure you have any fixes available.',
-    link: 'https://support.apple.com/en-us/HT201541',
-  },
-  '-15': {
-    msg: 'Your game crashed due to a macOS software error. Please ensure that your Mac is on the latest version of macOs to ensure you have any fixes available.',
-    link: 'https://support.apple.com/en-us/HT201541',
-  },
-  '-16': {
-    msg: 'You have too many files opened on your operating system. Close some applications or restart your computer to resolve the problem.',
-    link: '',
-  },
-  '-17': {
-    msg: 'We have detected a crash and reported it automatically to the Badlion servers. We are sorry about the inconvenience and hope to resolve the problems soon. Thanks for your understanding.',
-    link: '',
-  },
-  '-18': {
-    msg: "Your computer hardware is very old and as a result we are forced to use an old less stable version of Java. We can't fix this crash. Consider buying a new PC with better hardware.",
-    link: '',
-  },
-};
-
-/** 94692 DarkModal: name launch-error-modal, title "Launch Error". */
-const LAUNCHER_ERROR_MODAL_NAME = 'launch-error-modal';
-const LAUNCHER_ERROR_MODAL_TITLE = 'Launch Error';
-
-/** Mirrors i18n.t('...%s...', arg): substitutes the first %s placeholder. */
-const formatI18nTemplate = (template, value) => template.replace('%s', String(value));
-
-/**
- * parseSanityErrorPayload (49682 receive handler, pure part).
- *
- * JSON.parse is unguarded exactly as shipped: the main process only forwards
- * parseable broker JSON (background.js:150-166 drops malformed data before
- * the renderer sees it), so malformed renderer input throws SyntaxError here
- * the same way the bundle would. The shipped comparisons are reproduced
- * verbatim, including their mixed strictness: the -4/-10 branches compare
- * numerically (-4 === err) while the modal gate compares against the STRING
- * "0" (the component keeps the code in useState("0")).
- */
-const parseSanityErrorPayload = (payload) => {
-  const parsed = JSON.parse(payload);
-  const { err } = parsed;
-  if (!err) {
-    return { code: err, showModal: false, message: undefined, link: undefined };
-  }
-  let message;
-  let link;
-  if (-4 === err) {
-    let { server } = parsed;
-    server || (server = SANITY_UNKNOWN_SERVER_DEFAULT);
-    message = formatI18nTemplate(SANITY_ERROR_TEMPLATES['-4'], server);
-  } else if (-10 === err) {
-    const { maliciousDriver } = parsed;
-    message = formatI18nTemplate(SANITY_ERROR_TEMPLATES['-10'], maliciousDriver);
-  } else {
-    const entry = SANITY_ERROR_MESSAGES[String(err)];
-    if (typeof entry === 'string') {
-      message = entry;
-    } else if (entry) {
-      message = entry.msg;
-      link = entry.link;
-    }
-  }
-  return { code: err, showModal: '0' !== err, message, link };
-};
-
-/**
- * parseLauncherErrorPayload (94692 receive handler, pure part). Same unguarded
- * JSON.parse as shipped; the modal gate is the numeric strict comparison
- * 0 !== err (so a string "0" WOULD show the modal in the bundle - reproduced).
- */
-const parseLauncherErrorPayload = (payload) => {
-  const parsed = JSON.parse(payload);
-  const { err } = parsed;
-  if (!err) {
-    return { code: err, showModal: false, message: undefined, link: undefined };
-  }
-  const entry = LAUNCHER_ERROR_MESSAGES[String(err)];
-  const message = entry ? entry.msg : undefined;
-  const link = entry ? entry.link : undefined;
-  return { code: err, showModal: 0 !== err, message, link };
-};
-
-const defaultIsAppWindow = () =>
-  typeof window !== 'undefined' &&
-  window.electronMode === true &&
-  Boolean(window.electronAppOrUpdater) &&
-  window.electronAppOrUpdater === 'app' &&
-  Boolean(window.launcherApp);
-
-/**
- * The 13716 auth-status poll: subscribes "check-auth" and polls
- * getAuthStatus immediately and on every message. The original never
- * unsubscribes (useEffect with no cleanup); the returned disposer exists for
- * tests and callers that need to stop, not because the bundle does.
- */
-const createAuthStatusPoller = (options = {}) => {
-  const bridge = options.bridge || createBridge();
-  const onAuthError = options.onAuthError || (() => {});
-  const isAuthModalOpen = options.isAuthModalOpen || (() => false);
-  const isAppWindow = options.isAppWindow || defaultIsAppWindow;
-  let unsubscribe = null;
-
-  const checkAuthStatus = () => {
-    // 13716: "mc-auth-modal" !== currentModal guard.
-    if (isAuthModalOpen()) return;
-    bridge.invokeLaunchAppMethod('getAuthStatus', (code) => {
-      switch (code) {
-        case 0:
-        case -11:
-          break;
-        default:
-          onAuthError(code);
-      }
-    });
-  };
-
-  return {
-    start() {
-      if (unsubscribe || !isAppWindow() || !bridge.available()) return () => {};
-      unsubscribe = bridge.receive('check-auth', () => {
-        // 13716 ignores the message payload entirely.
-        checkAuthStatus();
-      });
-      checkAuthStatus();
-      return () => {
-        if (unsubscribe) unsubscribe();
-        unsubscribe = null;
-      };
-    },
-    checkAuthStatus,
-    isSubscribed: () => unsubscribe !== null,
-  };
-};
-
-/**
- * Wire the sanity-error and launcher-error surfaces into a window root
- * (49682 / 94692 useEffect bodies). One modal instance per name, matching the
- * showModal-if-not-current-modal guards in the bundle. Malformed payloads
- * throw out of the receive callback exactly as shipped.
- */
-const connectBrokerEventSurfaces = (root, options = {}) => {
-  const bridge = options.bridge || createBridge();
-  const showErrorModalFn = options.showErrorModal || showErrorModal;
-  const isAppWindow = options.isAppWindow || defaultIsAppWindow;
-  if (!bridge.available() || !isAppWindow()) return () => {};
-
-  const openModals = new Set();
-  const showModalFor = (name, buildOptions) => {
-    if (openModals.has(name)) return;
-    openModals.add(name);
-    showErrorModalFn(root, {
-      onClose: () => openModals.delete(name),
-      ...buildOptions,
-    });
-  };
-
-  const unsubs = [
-    bridge.receive('sanity-error', (payload) => {
-      const decision = parseSanityErrorPayload(payload);
-      if (decision.showModal) {
-        showModalFor(SANITY_ERROR_MODAL_NAME, {
-          kind: 'error',
-          title: SANITY_ERROR_MODAL_TITLE,
-          message: decision.message ?? '',
-          link: decision.link,
-          noClose: SANITY_ERROR_MODAL_NO_CLOSE,
-        });
-      }
-    }),
-    bridge.receive('launcher-error', (payload) => {
-      const decision = parseLauncherErrorPayload(payload);
-      if (decision.showModal) {
-        showModalFor(LAUNCHER_ERROR_MODAL_NAME, {
-          kind: 'error',
-          title: LAUNCHER_ERROR_MODAL_TITLE,
-          message: decision.message ?? '',
-          link: decision.link,
-          actions: ['dismiss'],
-        });
-      }
-    }),
-  ];
   return () => unsubs.forEach((unsub) => unsub());
 };
 
@@ -1678,6 +1346,600 @@ const mountLoginScreen = (root, controller) => {
   };
 };
 
+
+// ---- src/launch-errors.js ----
+/**
+ * Launch-error modal for the reconstructed renderer.
+ *
+ * Evidence: recovered module 94692 (main.a563641a.js, "launch-error-modal").
+ * The handler subscribes through launcherApp.ipcBridge.receive
+ * ("launcher-error", ...) guarded by window.electronMode &&
+ * window.electronAppOrUpdater === "app" && launcherApp. The payload is the
+ * raw broker-forward JSON string (the main process forwards the whole
+ * message verbatim, background.js:155); the handler parses it and
+ * destructures { err }: a truthy err stores err.toString() as the active
+ * code, and only a non-zero err dispatches showModal("launch-error-modal"),
+ * guarded against the modal already being current
+ * ("launch-error-modal" !== currentModal).
+ *
+ * Rendering uses the recovered per-code table: an entry with a non-empty
+ * link renders the message plus a "More Info" router link; an entry with an
+ * empty link renders an "Understood" button that hides the modal. The
+ * recovered component also contains a bug-report variant for a code "1"
+ * outside the table, but that branch is unreachable there because 1 is a
+ * table key; it is kept as a documented gap, not implemented.
+ *
+ * Broker classification: launcher-error is renderer-direction, delivered
+ * only by the messageBroker forward (no send site in background.js;
+ * whitelisted in preload.js API_BRIDGE_RECEIVE_WHITELIST_CHANNELS).
+ */
+
+const LAUNCH_ERROR_STRINGS = {
+  title: 'Launch Error',
+  crashedAlert: 'Minecraft seems to have crashed. Read more information below.',
+  understood: 'Understood',
+  moreInfo: 'More Info',
+  bugReport: 'Minecraft did not start properly. Please help us fix this problem and submit a bug report using the button below.',
+};
+
+/** Recovered launch error code table (module 94692), verbatim. */
+const LAUNCH_ERROR_MESSAGES = {
+  1: { msg: '', link: '' },
+  0: { msg: '', link: '' },
+  '-1': { msg: 'Intel Graphics Drivers are out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-2': { msg: 'Your game has run out of memory. If this continues to happen please submit a bug report.', link: 'https://support.badlion.net/hc/articles/360013931420-Minecraft-has-Run-Out-of-Memory' },
+  '-3': { msg: 'Your game has crashed due to plays.tv. We recommend uninstalling plays.tv as it is not stable with the Badlion Client.', link: 'https://help.plays.tv/support/solutions/articles/12000040373-how-to-do-a-full-uninstall-of-the-plays-app' },
+  '-4': { msg: 'Your game has run out of memory. If this continues to happen please submit a bug report.', link: 'https://support.badlion.net/hc/articles/360013931420-Minecraft-has-Run-Out-of-Memory' },
+  '-5': { msg: 'AMD Graphics Drivers are out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-6': { msg: 'Nvidia Graphics Drivers are out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-7': { msg: 'It appears your graphics drivers might be out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-8': { msg: 'It appears your graphics drivers might be out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-9': { msg: 'OBS seems to have caused your game to crash. We suggest you disable OBS and play without it or update their software.', link: 'https://support.badlion.net/hc/articles/360013931480-OBS-Crash' },
+  '-10': { msg: 'It appears your sound drivers might be out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013991499-Sound-Driver-Crash' },
+  '-11': { msg: 'Action! seems to have caused your game to crash. We suggest you disable Action and play without it or update their software.', link: '' },
+  '-12': { msg: 'LonLifeLSP seems to have caused your game to crash. We suggest you disable LonLifeLSP and play without it or update their software.', link: '' },
+  '-13': { msg: 'It looks like your Windows installation or graphics drivers are out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-14': { msg: 'Your game crashed due to some graphics driver error. Please update your Mac to the latest version to ensure you have any fixes available.', link: 'https://support.apple.com/en-us/HT201541' },
+  '-15': { msg: 'Your game crashed due to a macOS software error. Please ensure that your Mac is on the latest version of macOs to ensure you have any fixes available.', link: 'https://support.apple.com/en-us/HT201541' },
+  '-16': { msg: 'You have too many files opened on your operating system. Close some applications or restart your computer to resolve the problem.', link: '' },
+  '-17': { msg: 'We have detected a crash and reported it automatically to the Badlion servers. We are sorry about the inconvenience and hope to resolve the problems soon. Thanks for your understanding.', link: '' },
+  '-18': { msg: "Your computer hardware is very old and as a result we are forced to use an old less stable version of Java. We can't fix this crash. Consider buying a new PC with better hardware.", link: '' },
+};
+
+/**
+ * Recovered handler body: JSON.parse, destructure { err }; truthy err ->
+ * code state, 0 !== err -> show the modal. Malformed JSON throws, mirroring
+ * the recovered handler - the broker forward upstream drops unparseable
+ * messages before they reach the renderer (background.js:150-166).
+ */
+const handleLauncherErrorPayload = (data) => {
+  const { err } = JSON.parse(data);
+  if (!err) return { handled: false };
+  return { handled: true, code: err.toString(), showModal: 0 !== err };
+};
+
+/**
+ * Mount the launch-error modal for one code. Table entry with a link ->
+ * "More Info" anchor; empty link -> "Understood" dismiss button. Codes
+ * outside the table mount nothing (recovered fallback is unreachable).
+ */
+const mountLaunchErrorModal = (root, bridge, code, onDismiss) => {
+  const entry = LAUNCH_ERROR_MESSAGES[code];
+  if (!entry) return null;
+
+  const container = document.createElement('div');
+  container.className = 'modal-overlay launch-error-modal';
+
+  const panel = document.createElement('div');
+  panel.className = 'modal-panel';
+
+  const heading = document.createElement('h2');
+  heading.textContent = LAUNCH_ERROR_STRINGS.title;
+
+  const alert = document.createElement('p');
+  alert.className = 'modal-alert';
+  alert.textContent = LAUNCH_ERROR_STRINGS.crashedAlert;
+
+  const text = document.createElement('p');
+  text.textContent = entry.msg;
+
+  panel.append(heading, alert, text);
+
+  if (entry.link) {
+    const link = document.createElement('a');
+    link.className = 'btn btn-primary';
+    link.href = entry.link;
+    link.textContent = LAUNCH_ERROR_STRINGS.moreInfo;
+    panel.appendChild(link);
+  } else {
+    const dismiss = document.createElement('button');
+    dismiss.className = 'btn btn-warning';
+    dismiss.textContent = LAUNCH_ERROR_STRINGS.understood;
+    dismiss.addEventListener('click', () => {
+      container.remove();
+      if (onDismiss) onDismiss();
+    });
+    panel.appendChild(dismiss);
+  }
+
+  container.appendChild(panel);
+  root.appendChild(container);
+  return () => container.remove();
+};
+
+/**
+ * Wire the recovered 94692 subscription. The current-modal guard
+ * ("launch-error-modal" !== currentModal) becomes an open-modal flag: while
+ * a launch-error modal is open, further events keep the existing modal.
+ * The default mount clears the flag through the Understood dismissal.
+ */
+const connectLaunchErrors = (root, bridge = createBridge(), options = {}) => {
+  if (!bridge.available()) return () => {};
+  let open = false;
+  const mount = options.showModal || ((result) => {
+    return mountLaunchErrorModal(root, bridge, result.code, () => { open = false; });
+  });
+  return bridge.receive('launcher-error', (data) => {
+    const result = handleLauncherErrorPayload(data);
+    if (!result.showModal || open) return;
+    open = true;
+    mount(result);
+  });
+};
+
+
+// ---- src/sanity-errors.js ----
+/**
+ * Sanity-error modal for the reconstructed renderer.
+ *
+ * Evidence: recovered module 49682 (main.a563641a.js, "sanity-error-modal").
+ * The handler subscribes through launcherApp.ipcBridge.receive
+ * ("sanity-error", ...) guarded by window.electronMode &&
+ * window.electronAppOrUpdater === "app" && launcherApp. The payload is the
+ * raw broker-forward JSON string (the main process forwards the whole
+ * message verbatim, background.js:155); the handler parses it and
+ * destructures { err }: a truthy err stores err.toString() as the active
+ * code, special-cases -4 and -10, and shows the modal unless err is "0"
+ * (recovered strict comparison; numeric 0 already fails the truthy check).
+ * The show dispatch is guarded against the modal already being current.
+ *
+ * Recovered special cases, mutating the code table at runtime:
+ * - err -4: reads { server }, defaulting to "Unknown", and replaces the
+ *   -4 entry with the server-naming message.
+ * - err -10: reads { maliciousDriver } and replaces the -10 entry with the
+ *   driver-naming message.
+ * This reconstruction formats the message per event instead of mutating the
+ * shared table; the observable per-event text is identical.
+ *
+ * Modal variants (recovered render branch order): codes "-4"/"-9"/"-10"
+ * render the "BAC Error" variant with the (possibly overridden) table text;
+ * object table entries ({msg, link}) render the "Sanity Check" variant with
+ * the entry message and a "Learn More" action; every other code renders the
+ * "Sanity Check" variant whose alert passes d[code] || code as the "%s"
+ * substitution of the recovered i18n call, followed by the correction hint.
+ *
+ * Broker classification: sanity-error is renderer-direction, delivered only
+ * by the messageBroker forward (no send site in background.js; whitelisted
+ * in preload.js API_BRIDGE_RECEIVE_WHITELIST_CHANNELS).
+ */
+
+const SANITY_ERROR_STRINGS = {
+  bacErrorTitle: 'BAC Error',
+  sanityTitle: 'Sanity Check',
+  understood: 'Understood',
+  learnMore: 'Learn More',
+  unknownServer: 'Unknown',
+  serverMessage: 'Something went wrong. It looks like the server "%s" does not have BAC configured properly. Let them know so they can fix it.',
+  driverMessage: 'Malicious Driver detected: "%s". Make sure your computer drivers are all up to date to fix this problem. Contact support if you need further assistance.',
+  brokenAlert: 'Something went wrong when trying to use the Badlion Client.',
+  defaultAlert: 'Something went wrong when trying to use the Badlion Client. Error code: %s',
+  defaultHint: 'Please correct the issue above or bad things might happen.',
+};
+
+/** Recovered sanity code table (module 49682), verbatim; -4/-10 start empty. */
+const SANITY_ERROR_MESSAGES = {
+  '-1': 'You are low on disk space on the Badlion Client installation drive. Please free up some space or the Badlion Client might become unstable.',
+  '-2': 'You are low on disk space on your Minecraft installation drive. Please free up some space or the Badlion Client might become unstable.',
+  '-3': 'The Badlion Client is not compatible in a virtual machine environment. Please disable any tools that might enable VM services such as Windows Sandbox, VMWare, VirtualBox, Hyper-V, etc.',
+  '-4': '',
+  '-5': { msg: 'We cannot resolve the Badlion Client servers using your DNS. The client will not work properly until this issue is resolved. Please use the button below to learn more and how to fix this problem.', link: 'https://www.badlion.net/wiki/dns' },
+  '-6': 'We can not connect to the BAC servers. Please ensure that there is no firewall blocking connections or that your internet is not having any connectivity issues.',
+  '-7': 'Your HOSTS file contains mojang.com or badlion.net in it. Please note that cracked account authenticators and messing with this file could cause the Badlion Client to not function properly.',
+  '-8': { msg: 'It appears your graphics drivers might be out of date. Please update them in order to properly use the Badlion Client.', link: 'https://support.badlion.net/hc/articles/360013931840-Updating-Windows-and-Graphics-Driver' },
+  '-9': 'Your anticheat installation appears to be corrupted or tampered with. Please disable any conflicting software or contact support if you require further assistance.',
+  '-10': '',
+};
+
+/** The recovered i18n "%s" substitution shape. */
+const formatSanityDetail = (template, value) => template.replace('%s', value);
+
+/**
+ * Recovered handler body: JSON.parse, destructure { err }; truthy err ->
+ * code state with the -4/-10 payload reads, modal unless err is "0".
+ * Malformed JSON throws, mirroring the recovered handler - the broker
+ * forward upstream drops unparseable messages before they reach the
+ * renderer (background.js:150-166).
+ */
+const handleSanityErrorPayload = (data) => {
+  const payload = JSON.parse(data);
+  const { err } = payload;
+  if (!err) return { handled: false };
+  const code = err.toString();
+  let server;
+  let maliciousDriver;
+  let message = SANITY_ERROR_MESSAGES[code];
+  if (-4 === err) {
+    server = payload.server;
+    if (!server) server = SANITY_ERROR_STRINGS.unknownServer;
+    message = formatSanityDetail(SANITY_ERROR_STRINGS.serverMessage, server);
+  } else if (-10 === err) {
+    maliciousDriver = payload.maliciousDriver;
+    message = formatSanityDetail(SANITY_ERROR_STRINGS.driverMessage, maliciousDriver);
+  }
+  return { handled: true, code, message, server, maliciousDriver, showModal: '0' !== err };
+};
+
+/** Recovered variant selection: BAC Error, Learn More, or default. */
+const sanityModalVariant = (code) => {
+  if (code === '-4' || code === '-9' || code === '-10') return 'bacError';
+  const entry = SANITY_ERROR_MESSAGES[code];
+  if (entry && typeof entry === 'object') return 'learnMore';
+  return 'default';
+};
+
+/**
+ * Mount the sanity-error modal for one handled payload result. All three
+ * variants are noClose in the recovered component: only their buttons
+ * dismiss (Understood) or navigate (Learn More).
+ */
+const mountSanityErrorModal = (root, bridge, result, onDismiss) => {
+  const variant = sanityModalVariant(result.code);
+  const container = document.createElement('div');
+  container.className = 'modal-overlay sanity-error-modal';
+
+  const panel = document.createElement('div');
+  panel.className = 'modal-panel';
+
+  const heading = document.createElement('h2');
+  const alert = document.createElement('p');
+  alert.className = 'modal-alert';
+
+  if (variant === 'bacError') {
+    heading.textContent = SANITY_ERROR_STRINGS.bacErrorTitle;
+    alert.textContent = result.message;
+    panel.append(heading, alert);
+  } else if (variant === 'learnMore') {
+    const entry = SANITY_ERROR_MESSAGES[result.code];
+    heading.textContent = SANITY_ERROR_STRINGS.sanityTitle;
+    alert.textContent = SANITY_ERROR_STRINGS.brokenAlert;
+    const text = document.createElement('p');
+    text.textContent = entry.msg;
+    const link = document.createElement('a');
+    link.className = 'btn btn-primary';
+    link.href = entry.link;
+    link.textContent = SANITY_ERROR_STRINGS.learnMore;
+    link.addEventListener('click', () => {
+      container.remove();
+      if (onDismiss) onDismiss();
+    });
+    panel.append(heading, alert, text, link);
+  } else {
+    heading.textContent = SANITY_ERROR_STRINGS.sanityTitle;
+    alert.textContent = formatSanityDetail(
+      SANITY_ERROR_STRINGS.defaultAlert,
+      SANITY_ERROR_MESSAGES[result.code] || result.code,
+    );
+    const hint = document.createElement('p');
+    hint.textContent = SANITY_ERROR_STRINGS.defaultHint;
+    const dismiss = document.createElement('button');
+    dismiss.className = 'btn btn-primary';
+    dismiss.textContent = SANITY_ERROR_STRINGS.understood;
+    dismiss.addEventListener('click', () => {
+      container.remove();
+      if (onDismiss) onDismiss();
+    });
+    panel.append(heading, alert, hint, dismiss);
+  }
+
+  container.appendChild(panel);
+  root.appendChild(container);
+  return () => container.remove();
+};
+
+/**
+ * Wire the recovered 49682 subscription. The current-modal guard
+ * ("sanity-error-modal" !== currentModal) becomes an open-modal flag; the
+ * default mount clears it through the Understood / Learn More dismissal.
+ */
+const connectSanityErrors = (root, bridge = createBridge(), options = {}) => {
+  if (!bridge.available()) return () => {};
+  let open = false;
+  const mount = options.showModal || ((result) => {
+    return mountSanityErrorModal(root, bridge, result, () => { open = false; });
+  });
+  return bridge.receive('sanity-error', (data) => {
+    const result = handleSanityErrorPayload(data);
+    if (!result.showModal || open) return;
+    open = true;
+    mount(result);
+  });
+};
+
+
+// ---- src/auth-status.js ----
+/**
+ * check-auth broker flow for the reconstructed renderer: auth-status re-poll
+ * plus the legacy "mc-auth-modal".
+ *
+ * Evidence: recovered module 13716 (main.a563641a.js, recovered at
+ * recovered/renderer/modules/13716-mc-auth-modal.js). The modal component
+ * registers, inside a mount effect guarded by window.electronMode &&
+ * window.electronAppOrUpdater === "app" && launcherApp:
+ * - one initial checkAuthStatus() call (only when no onAuth prop is set),
+ * - launcherApp.ipcBridge.receive("check-auth", () => checkAuthStatus()).
+ * checkAuthStatus skips while the auth modal is current
+ * ("mc-auth-modal" !== currentModal) and re-polls through
+ * launcherApp.invokeLaunchAppMethod("getAuthStatus", callback); the
+ * callback switch treats 0 and -11 as healthy and shows the auth modal for
+ * every other code. showAuthModal is guarded against the modal already
+ * being current.
+ *
+ * The same component registers the legacy OAuth completion
+ * (registerOAuthFlowEnd): "microsoft-oauth-flow-end" payloads are parsed and
+ * destructured { err }; err 0 hides the modal and forwards the parsed
+ * payload (profile fields at the top level) to the auth consumer; err 1 is
+ * ignored; err -50 reads { xstsPayload }, parses its { XErr } and falls back
+ * to -23 when missing; every other err becomes the displayed code.
+ *
+ * The recovered error table v (Mojang -1..-9, Microsoft -20..-24/-50/-100,
+ * Xbox 5000/5001/8000/2148916233/2148916235/2148916238) and the help-link
+ * table y are preserved verbatim, including the recovered render branch:
+ * for codes above 1e3 the table text is only shown together with its help
+ * link when the component's custom-message state is set; otherwise the
+ * recovered component falls back to the -23 message (the custom-message
+ * state is only ever reset to "" in the recovered module).
+ *
+ * Broker classification: check-auth is renderer-direction, delivered only by
+ * the messageBroker forward (no send site in background.js; whitelisted in
+ * preload.js API_BRIDGE_RECEIVE_WHITELIST_CHANNELS); its payload is
+ * unconsumed - the recovered receive callback ignores it, so malformed
+ * payloads still trigger the re-poll.
+ */
+
+const AUTH_MODAL_STRINGS = {
+  title: 'Login to Minecraft',
+  loginButton: 'Login with Microsoft Account',
+  processing: 'Processing login request...this may take a few moments.',
+};
+
+/** getAuthStatus codes the recovered switch treats as healthy. */
+const AUTH_STATUS_OK_CODES = [0, -11];
+
+/** Recovered auth error message table (module 13716), verbatim. */
+const AUTH_ERROR_MESSAGES = {
+  '-1': 'Could not read or parse launcher_profiles.json from your Minecraft directory. If you have not run Minecraft before, please run it before using the Badlion Client or check your settings.',
+  '-2': 'Could not read or parse launcher_profiles.json from your Minecraft directory. If you have not run Minecraft before, please run it before using the Badlion Client or check your settings.',
+  '-3': 'Could not read or parse launcher_profiles.json from your Minecraft directory. If you have not run Minecraft before, please run it before using the Badlion Client or check your settings.',
+  '-4': 'Cannot contact the Mojang Authentication Servers. Maybe they are down? Check your internet connection for any issues.',
+  '-5': 'Cannot contact the Mojang Authentication Servers. Maybe they are down? Check your internet connection for any issues.',
+  '-6': 'No response when contacting Mojang.',
+  '-7': 'Cannot contact the Mojang Authentication Servers. Maybe they are down? Check your internet connection for any issues.',
+  '-8': 'Something went wrong',
+  '-9': 'The Badlion Client only supports premium (paid) Minecraft accounts at this time.',
+  '-20': 'Failed to reach the Microsoft authentication servers. Check your internet connection for any issues.',
+  '-21': 'Something went wrong',
+  '-22': 'The server is busy right now, try again in a few moments.',
+  '-23': 'Something went wrong with the Microsoft login flow. Please contact a Badlion staff member for support if this issue persists.',
+  '-24': 'We could not upgrade you to the newest launcher profile format. Please open and update your regular Minecraft launcher and then try again.',
+  '-50': '',
+  '-100': 'Invalid login credentials.',
+  5000: 'This account does not appear to own Minecraft or have PC Gamepass. Click here to go to www.minecraft.net and purchase the game.',
+  5001: 'This Microsoft account has never used Xbox services before. Please go to xbox.com and sign up for free.',
+  8000: 'Mojang has disabled their authentication system for old accounts. Click here to migrate your account to a Microsoft account.',
+  2148916233: 'This account does not appear to own Minecraft or have PC Gamepass. Click here to go to www.minecraft.net and purchase the game.',
+  2148916235: 'You are trying to access Minecraft from a country that has been banned by Xbox Live.',
+  2148916238: 'Your Microsoft is under the age of 18 and requires parental permission to use the Badlion Client. Please click here for more information.',
+  DEFAULT: 'Invalid login provided or something else went wrong.',
+};
+
+/** Recovered per-code help links (module 13716), verbatim. */
+const AUTH_ERROR_LINKS = {
+  5000: 'https://www.minecraft.net/',
+  5001: 'https://www.xbox.com/',
+  8000: 'https://help.minecraft.net/hc/en-us/articles/4403181904525-How-to-Migrate-Your-Mojang-Account-to-a-Microsoft-Account',
+  2148916233: 'https://www.minecraft.net/',
+  2148916238: 'https://support.badlion.net/hc/articles/360018435560',
+};
+
+/**
+ * Recovered error-content resolution: codes above 1e3 only surface their
+ * table text with the help link when a custom message is set; without one
+ * the recovered component shows the -23 message. Everything else shows
+ * table[code] || DEFAULT as a plain alert. code 0 renders no error content.
+ */
+const resolveAuthError = (code, customError = '') => {
+  if (code === 0) return null;
+  if (code > 1000) {
+    if (customError) return { message: AUTH_ERROR_MESSAGES[code], link: AUTH_ERROR_LINKS[code] };
+    return { message: AUTH_ERROR_MESSAGES['-23'], link: undefined };
+  }
+  return { message: AUTH_ERROR_MESSAGES[code] || AUTH_ERROR_MESSAGES.DEFAULT, link: undefined };
+};
+
+/**
+ * Controller for the check-auth re-poll and the legacy OAuth completion.
+ * The redux showModal/hideModal guards become explicit modal-open state.
+ */
+const createAuthStatusWatcher = (bridge, options = {}) => {
+  const onProblem = options.onProblem || (() => {});
+  const onAuthenticated = options.onAuthenticated || (() => {});
+  let modalOpen = false;
+  let loading = false;
+  let errorCode = 0;
+
+  const showAuthModal = (code) => {
+    if (modalOpen) return;
+    modalOpen = true;
+    errorCode = code;
+    onProblem(code);
+  };
+
+  const closeModal = () => {
+    modalOpen = false;
+    loading = false;
+    errorCode = 0;
+  };
+
+  /** checkAuthStatus (13716): skipped while the auth modal is current. */
+  const pollAuthStatus = () => {
+    if (modalOpen) return;
+    bridge.invokeLaunchAppMethod('getAuthStatus', (code) => {
+      if (code === 0 || code === -11) return;
+      showAuthModal(code);
+    });
+  };
+
+  /** registerOAuthFlowEnd (13716): legacy OAuth completion mapping. */
+  const handleAuthFlowEnd = (data) => {
+    const payload = JSON.parse(data);
+    const { err } = payload;
+    loading = false;
+    if (0 === err) {
+      closeModal();
+      onAuthenticated(payload);
+      return;
+    }
+    if (1 === err) return;
+    if (-50 === err) {
+      if (payload.xstsPayload) {
+        const { XErr } = JSON.parse(payload.xstsPayload);
+        errorCode = XErr || -23;
+      } else {
+        errorCode = -23;
+      }
+      return;
+    }
+    errorCode = err;
+  };
+
+  /** Login button: recovered sets the loading state, then invokes. */
+  const startLegacyFlow = () => {
+    if (loading) return;
+    loading = true;
+    return bridge.invoke('microsoft-oauth-flow-start');
+  };
+
+  /** DarkModal onClose (13716): reset state + microsoft-oauth-cancel. */
+  const cancelLegacyFlow = () => {
+    closeModal();
+    return bridge.invoke('microsoft-oauth-cancel');
+  };
+
+  return {
+    pollAuthStatus,
+    handleAuthFlowEnd,
+    startLegacyFlow,
+    cancelLegacyFlow,
+    closeModal,
+    isModalOpen: () => modalOpen,
+    getErrorCode: () => errorCode,
+    isLoading: () => loading,
+    /**
+     * Mount-effect equivalent: subscribe to both channels, then run the one
+     * initial poll (the recovered component polls on mount when no onAuth
+     * prop is set). Returns the unsubscribe function.
+     */
+    subscribe: () => {
+      const unsubs = [
+        bridge.receive('check-auth', () => pollAuthStatus()),
+        bridge.receive('microsoft-oauth-flow-end', (data) => handleAuthFlowEnd(data)),
+      ];
+      pollAuthStatus();
+      return () => unsubs.forEach((unsub) => unsub());
+    },
+  };
+};
+
+/** DOM rendering of the legacy auth modal ("mc-auth-modal"). */
+const mountAuthModal = (root, controller) => {
+  const container = document.createElement('div');
+  container.className = 'modal-overlay mc-auth-modal';
+
+  const panel = document.createElement('div');
+  panel.className = 'modal-panel';
+
+  const heading = document.createElement('h2');
+  heading.textContent = AUTH_MODAL_STRINGS.title;
+
+  // Recovered error content: plain alert, or the alert wrapped in the help
+  // link (buttons.N_ {to: y[code]}) when resolveAuthError returned one.
+  const resolved = resolveAuthError(controller.getErrorCode());
+  const errorLine = document.createElement('p');
+  errorLine.className = 'modal-alert';
+  if (resolved) {
+    if (resolved.link) {
+      const alertLink = document.createElement('a');
+      alertLink.className = 'modal-alert';
+      alertLink.href = resolved.link;
+      alertLink.textContent = resolved.message;
+      panel.appendChild(alertLink);
+    } else {
+      errorLine.textContent = resolved.message;
+      panel.appendChild(errorLine);
+    }
+  }
+
+  const button = document.createElement('button');
+  button.className = 'btn btn-primary';
+  button.textContent = AUTH_MODAL_STRINGS.loginButton;
+  button.addEventListener('click', () => {
+    controller.startLegacyFlow();
+    if (controller.isLoading()) {
+      button.disabled = true;
+      errorLine.textContent = AUTH_MODAL_STRINGS.processing;
+      if (!errorLine.isConnected) panel.appendChild(errorLine);
+    }
+  });
+
+  // The recovered DarkModal carries its own close affordance wired to the
+  // onClose handler (reset state + microsoft-oauth-cancel); the glyph is
+  // presentation-only, the behavior is the recovered onClose body.
+  const close = document.createElement('button');
+  close.className = 'btn modal-close';
+  close.setAttribute('aria-label', 'Close');
+  close.textContent = '\u00d7';
+  close.addEventListener('click', () => {
+    controller.cancelLegacyFlow();
+    container.remove();
+  });
+
+  panel.append(button, close);
+  container.appendChild(panel);
+  root.appendChild(container);
+  return () => container.remove();
+};
+
+/**
+ * Wire the recovered 13716 mount effect into the app window. The watcher
+ * subscribes to check-auth and microsoft-oauth-flow-end, polls once on
+ * mount, and mounts the auth modal for every getAuthStatus code outside
+ * 0/-11. The recovered subscribe is receive-based; this module never
+ * invents channels (both are whitelisted and catalogued for 13716).
+ */
+const connectAuthStatusWatcher = (root, bridge = createBridge(), options = {}) => {
+  if (!bridge.available()) return () => {};
+  const mountModal = options.mountModal || ((controller) => mountAuthModal(root, controller));
+  const controller = createAuthStatusWatcher(bridge, {
+    ...options,
+    onProblem: () => mountModal(controller),
+  });
+  const unsubscribe = controller.subscribe();
+  return () => {
+    unsubscribe();
+    controller.closeModal();
+  };
+};
+
 // ---- src/app.js ----
 /**
  * Main-window composition for the reconstructed renderer (app entry).
@@ -1688,11 +1950,15 @@ const mountLoginScreen = (root, controller) => {
  * authenticated, then the main screen with the play section (63016) and the
  * jar-patcher progress modal (62186); updater (49051), minecraft-update
  * (83245) and restart-machine (98285) modals mount hidden; the error modal
- * family (15041) listens on the updater error surface and the broker-fed
- * event surfaces (13716 check-auth poll, 49682 sanity-error, 94692
- * launcher-error) run app-window-side; the boot gate reports appLoaded
- * through the 41362 call site once mounted.
+ * family (15041) listens on the whitelisted error surfaces; the boot gate
+ * reports appLoaded through the 41362 call site once mounted. The
+ * broker-fed error surfaces mount their own recovered handlers: the launch
+ * error modal (94692), the sanity-error modal (49682) and the check-auth
+ * re-poll with the legacy mc-auth-modal (13716); all three are app-window
+ * only (the chat bundle contains none of these handlers).
  */
+
+
 
 
 
@@ -1722,25 +1988,13 @@ const bootstrapMainWindow = async (root, options = {}) => {
   installAdditionalArgsHook(bridge);
   mountTitleBar(root, bridge);
   connectErrorHandler(root, bridge);
-  // Broker-fed event surfaces (13716 check-auth poll, 49682 sanity-error,
-  // 94692 launcher-error); the module gates to the app-window role like the
-  // bundle's useEffect guards, and the chat window subscribes to none of
-  // these channels (main.ce9e20dd.js).
-  connectBrokerEventSurfaces(root, { bridge });
-
-  let loginSurface = null;
-  // 13716 mounts the getAuthStatus poll inside the legacy auth modal for the
-  // window lifetime; the reconstruction starts it with the login phase. The
-  // original default branch dispatches showModal("mc-auth-modal"); the
-  // reconstructed app surfaces the failure on the login screen with the
-  // 13716 v.DEFAULT text (documented presentation decision).
-  const authStatusPoller = createAuthStatusPoller({
-    bridge,
-    onAuthError: () => {
-      if (loginSurface) loginSurface.showError(AUTH_POLL_DEFAULT_ERROR_TEXT);
-    },
-  });
-  authStatusPoller.start();
+  // Broker-fed error surfaces (94692 launcher-error, 49682 sanity-error,
+  // 13716 check-auth re-poll + legacy mc-auth-modal), each wired by its own
+  // recovered module. App-window only: the chat bundle contains none of
+  // these handlers (main.ce9e20dd.js).
+  connectLaunchErrors(root, bridge);
+  connectSanityErrors(root, bridge);
+  connectAuthStatusWatcher(root, bridge);
 
   const loginDone = options.loginDone
     ? Promise.resolve(options.loginDone)
@@ -1754,7 +2008,6 @@ const bootstrapMainWindow = async (root, options = {}) => {
           onError: (message) => screen.showError(message),
         });
         const screen = mountLoginScreen(root, controller);
-        loginSurface = screen;
         controller.start();
       });
 
@@ -1776,7 +2029,7 @@ const bootstrapMainWindow = async (root, options = {}) => {
   poller.start();
 
   reportAppLoaded(bridge);
-  return { bridge, store, jarUpdateController, play, poller, authStatusPoller };
+  return { bridge, store, jarUpdateController, play, poller };
 };
 
   // Entry composition happens after all definitions exist.

@@ -86,9 +86,10 @@ export const showErrorModal = (root, { bridge, kind, title, message, actions, li
 };
 
 /**
- * Wire the updater "error" receive into the modal (49051 call site). The
- * "launcher-error" receive moved to broker-events.js (recovered module 94692)
- * with the recovered payload gating (JSON.parse, {err}, nonzero-only modal).
+ * Wire the whitelisted "error" receive surface into the modal (49051 call
+ * site). The "launcher-error" surface belongs to its own recovered module
+ * (94692, launch-error-modal) and is wired by src/launch-errors.js; the
+ * "sanity-error" surface belongs to module 49682 (src/sanity-errors.js).
  */
 export const connectErrorHandler = (root, bridge = createBridge()) => {
   const unsubs = [];

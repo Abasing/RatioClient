@@ -23,11 +23,13 @@ src/                   ES-module sources (tests import them directly)
   jar-progress.js      progress modal with the recovered 62186 progress algorithm
   updater-modals.js    electron-updater poller (49051), minecraft-update (83245), restart-machine (98285)
   error-handler.js     error modal family (15041)
-  broker-events.js     broker-fed event handlers: check-auth poll (13716), sanity-error (49682), launcher-error (94692)
+  launch-errors.js     launch-error-modal: launcher-error receive (94692)
+  sanity-errors.js     sanity-error modal variants (49682)
+  auth-status.js       check-auth re-poll + legacy mc-auth-modal (13716)
   app.js               main-window composition (app.html entry)
   chat.js              chat window entry (52234: two-panel layout, divider persistence)
 build.js               zero-dependency bundler -> dist/renderer-app.js, dist/chat-app.js
-test/                  node:test suites (50 tests)
+test/                  node:test suites (65 tests)
 ```
 
 ## Build and test
@@ -70,8 +72,10 @@ exposes the full `streams.{request,listen}` surface.
 | `src/store.js` | 64294 | `json-storage-get-database` / `json-storage-set-value`, chat window never writes |
 | `src/chat.js` | 52234 | divider clamp 25-50%, debounced persistence of `chat_window_left_panel_width` (default 30), `chat-window-set-view` receive, `getOperatingSystemInfo` invoke |
 | `src/boot-gate.js` | 80434, 41362, 44743 | `window.launcherLoadAdditionalArgs` -> `setAdditionalArgs`, `appLoaded()` after mount, 7 settings getters |
-| `src/error-handler.js` | 15041 | modal strings ("Error", "Restart Required", "Restart Now", "Understood", "Submit Bug Report", "Updater"), updater `error` receive; the `launcher-error` receive moved to `src/broker-events.js` with the recovered payload gating |
-| `src/broker-events.js` | 13716, 49682, 94692 | `check-auth` -> immediate + per-message `getAuthStatus` poll (0/-11 silent, else auth error), `sanity-error` `{err, server?, maliciousDriver?}` message table verbatim incl. the -4 "Unknown" server fallback and -10 driver template, `launcher-error` `{err}` nonzero -> launch-error-modal; modal names/titles "sanity-error-modal" ("BAC Error", noClose) and "launch-error-modal" ("Launch Error"); delivery path is the background.js:155 broker forward (no direct background.js send sites; catalog cross-checked against `reconstructed/native-core/src/broker.ts` on the broker-events branch) |
+| `src/error-handler.js` | 15041 | modal strings ("Error", "Restart Required", "Restart Now", "Understood", "Submit Bug Report", "Updater"), `error` receive |
+| `src/launch-errors.js` | 94692 | `launcher-error` receive, `{err}` destructure, nonzero-only `launch-error-modal`, 1/0/-1..-18 message+link table, "More Info" vs "Understood" variants |
+| `src/sanity-errors.js` | 49682 | `sanity-error` receive, `{err}` destructure, -4 reads `server` (default "Unknown"), -10 reads `maliciousDriver`, -1..-10 table, "BAC Error" / "Sanity Check" variants |
+| `src/auth-status.js` | 13716 | `check-auth` re-poll via `getAuthStatus` (0/-11 healthy), legacy `mc-auth-modal` error tables v/y verbatim, `microsoft-oauth-flow-end` `{err, xstsPayload}` mapping (0 auth, 1 ignored, -50 XErr, else code), `microsoft-oauth-flow-start` / `microsoft-oauth-cancel` |
 
 Unresolved (kept as named gaps, not invented): the Qg/ui/Xk modal families
 and the `errorCodes.*` message constants (unrecovered modules 59063/50188)
@@ -79,12 +83,47 @@ surface as bare result codes to the error subscriber; the `assetsUpdateFound`
 launch-message modal dispatch; the full React component tree (this
 reconstruction renders the same flows and strings with plain DOM components;
 porting the recovered React modules is future work once the ui-kit module
-82998 is recovered). The legacy mc-auth-modal component (its OAuth-end
-payload handling and error/help-link tables) is not reconstructed - the
-check-auth poll contract is. Main-direction broker events (`copy-image`,
+82998 is recovered). The legacy mc-auth-modal is reconstructed as a plain-DOM
+modal (src/auth-status.js) carrying the recovered tables v/y, the
+`microsoft-oauth-flow-end` mapping and the OAuth start/cancel channels; the
+recovered React component itself (ui-kit 82998) remains a presentation gap.
+Main-direction broker events (`copy-image`,
 `open-microsoft-prompt`, `close-microsoft-prompt`) are main-process
 consumers in background.js and have no renderer subscription in either
 bundle, so they have no renderer handlers here.
+
+## Broker-fed error flows
+
+The messageBroker forward is the only delivery path for the renderer-direction
+broker events: the main process forwards every well-formed broker message
+verbatim (`background.js:155`, `webContents.send(obj.event, data)`), and
+`background.js` contains no send site for these channels. The payloads below
+are therefore JSON strings, parsed by each handler exactly as the recovered
+code does (no parse guard; malformed messages are dropped upstream by the
+broker registration catch, background.js:150-166):
+
+- `check-auth` (13716): payload unconsumed; the handler re-polls
+  `getAuthStatus`, treating 0 and -11 as healthy and opening the legacy
+  auth modal for every other code.
+- `sanity-error` (49682): `{err: number, server?, maliciousDriver?}`;
+  modal unless err is "0"; -4 names the server, -10 names the driver.
+- `launcher-error` (94692): `{err: number}`; nonzero err opens the
+  launch-error-modal with the recovered per-code table.
+
+All three handlers run in the app window only: the recovered subscriptions
+are guarded by `window.electronAppOrUpdater === "app"` and the chat bundle
+(main.ce9e20dd.js) contains none of these channels. They are therefore
+bundled into renderer-app.js only.
+
+Channels deliberately not reconstructed in the renderer (verified, not
+assumed): `copy-image`, `open-microsoft-prompt` and `close-microsoft-prompt`
+are main-direction broker events consumed by `nativeEventHandler.on` in
+`background.js:1884-1921` (clipboard copy + `launchApp.sendScreenshot`
+ack; Microsoft window creation/close). The renderer bundle contains zero
+occurrences of them and the preload receive whitelist
+(API_BRIDGE_RECEIVE_WHITELIST_CHANNELS) does not list them, so there is no
+renderer-side behavior to reconstruct; the flows stay in the main-process
+lane.
 
 ## Recovery-method reproduction
 
