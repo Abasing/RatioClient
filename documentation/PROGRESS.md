@@ -12,20 +12,22 @@
 - Original runtime pinned: Electron 30.0.6 / Chrome 124.0.6367
 - Renderer module inventory and 20 priority modules recovered from the app bundle (`recovered/renderer/`, `renderer-recovery` branch)
 - Reconstructed renderer application with build and test harness: bundles ship as classic-script IIFEs, 34 tests pass (`reconstructed/renderer/`, `renderer-recovery` branch)
-- gRPC protocol layer over the 18 recovered proto files with typed wrappers for the seven priority services (`reconstructed/grpc/`, merged into `native-core`)
+- gRPC protocol layer over the 18 recovered proto files with typed wrappers for all 19 recovered services, canonical proto3 packed-encoding normalization, wire-conformance goldens and a registry-wide round-trip suite (`reconstructed/grpc/`, `grpc-layer` branch)
 - Shell wired to the reconstructed renderer: app.html runs the renderer bundle, the chat window runs hidden behind the recovered show/hide/minimize/get-chat-window-open channels, and the preload exposes the streams surface routed to the native core's sendStreamsMessage (65e9137, 972f38d, 58aec65)
+- Native-core streams and auth surface: sendStreamsMessage routes through the recovered streams.StreamService codecs over the injected Channel, setStreamsCallback delivers decoded responses (45-name launchApp surface), Microsoft OAuth driver reconstructs the authorize URL and code capture with the token exchange left an explicit injected-exchanger stub (`streams-auth` branch)
+- Minecraft launch pipeline inputs reconstructed from renderer bundle evidence: version manifest parsing/selection with the recovered build-type visibility rules, the exact 12-argument JVM additional-args assembly, launchClient wire order and status-code decision mapping (`launch-pipeline` branch)
+- Consolidation: `grpc-layer` + `streams-auth` + `launch-pipeline` merged onto the integration tree; all four suites pass together (148 tests, 0 failures)
 
 ## Current
 
-- Integration branch: launcher shell boots the reconstructed renderer for app.html and chat.html
+- Integration branch carries every reconstructed module: renderer, launcher shell, launch pipeline, native core (streams/auth), and the full gRPC layer
 
 ## Next
 
-1. Reconstruct the native-core gRPC stream clients (`sendStreamsMessage` is still a stub) so the microsoftAuth login flow completes end to end
-2. Reimplement `messageBroker` RPC paths and the Minecraft launch pipeline inputs (version manifest, JVM args) — requires runtime observation on Windows
-3. Microsoft OAuth flow reconstruction (login.live.com code exchange via native core)
-4. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
-5. Packaging (electron-builder) once the launcher is more complete
+1. Reconstruct the native-core messageBroker event surface: the broker callback is registered but delivers nothing; event names and payload shapes must be mined from the main-process forwarding region and the recovered renderer handlers, then emitted from the jar-update machine and launch flow with typed payloads
+2. Launcher native-surface marshalling depth (argument validation for the recovered 12-argument setAdditionalArgs and 8-argument launchClient shapes before crossing the child RPC boundary) and packaging prep (electron-builder configuration from the recovered NSIS installer layout)
+3. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
+4. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
 
 ## Recovered artifacts
 
@@ -41,6 +43,7 @@
 
 ## Build status
 
-- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); verified locally and enforced by the `Verify` workflow on every push.
+- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 28 tests pass; verified locally and enforced by the `Verify` workflow on every push.
 - `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 34 tests pass. On Node 24 run plain `node --test` — the `--test <dir>` invocation does not discover the suite there.
-- `reconstructed/grpc`: 25 tests pass. `reconstructed/native-core`: 15 tests pass.
+- `reconstructed/grpc`: 55 tests pass (19 services, 47 RPCs, packed-encoding conformance).
+- `reconstructed/native-core`: 31 tests pass (streams bridge, OAuth driver, protocol host, jar-update machine).
