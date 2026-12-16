@@ -1,6 +1,6 @@
 # Wing native-core (reconstruction skeleton)
 
-Reconstruction of the Badlion Client 4.5.12 native launcher core host: the child process behind `app/child-process.js` that loaded `native-modules/launcher.node` and answered RPC from the launcher main process. The original core is a native module (embedded type names: `LaunchMinecraftWorker`, `CheckJavaWorker`, `SetJavaWorker`, `CloseMinecraftWorker`, `versionservice`/`MinecraftPatcherService` gRPC stubs); this package provides the JS host, the function registry, and the one flow whose wire behavior is statically recovered (`checkForJarUpdates`).
+Reconstruction of the Badlion Client 4.5.12 native launcher core host: the child process behind `app/child-process.js` that loaded `native-modules/launcher.node` and answered RPC from the launcher main process. The original core is a native module (embedded type names: `LaunchMinecraftWorker`, `CheckJavaWorker`, `SetJavaWorker`, `CloseMinecraftWorker`, `versionservice`/`MinecraftPatcherService` gRPC stubs); this package provides the JS host, the function registry, the statically recovered jar-update state machine, the streams service bridge (`sendStreamsMessage` over `streams.StreamService/ClientStream`), and the Microsoft OAuth flow driver.
 
 ## Wire protocol
 
@@ -25,13 +25,15 @@ The original main-process handler rejects with the literal string `'native funct
 
 ## Registered functions
 
-The complete statically recovered launchApp surface: **44 names** = 9 from `reference/asar/app/background.js` direct `launchApp.<name>` call sites + 35 renderer `invokeLaunchAppMethod("<name>")` literals in `static/js/main.a563641a.js` / `static/js/main.ce9e20dd.js` (reached through preload's `launch-app-invoke-method` IPC and dispatched by `background.js` line 1273 onto the same Proxy-backed launchApp object, i.e. the same child RPC wire). **2 renderer names are reconstructed** (`checkForJarUpdates`, `checkForBackgroundJarUpdates`); the remaining 42 names are honest stubs.
+The complete statically recovered launchApp surface: **45 names** = 10 from `reference/asar/app/background.js` direct `launchApp.<name>` call sites + 34 renderer `invokeLaunchAppMethod("<name>")` literals in `static/js/main.a563641a.js` / `static/js/main.ce9e20dd.js` (reached through preload's `launch-app-invoke-method` IPC and dispatched by `background.js` line 1273 onto the same Proxy-backed launchApp object, i.e. the same child RPC wire) + the reconstructed `checkForJarUpdates`. The call-site walk originally counted 9 background names: `setStreamsCallback` was missed because its call site spans a newline (`launchApp` + `.setStreamsCallback`, background.js:198-199). **8 names are reconstructed** — 6 background (`sendStreamsMessage`, `setStreamsCallback`, `messageBroker`, `microsoftOAuth`, `newMicrosoftOAuth`, `cancelMicrosoftOAuth`) plus 2 renderer (`checkForJarUpdates`, `checkForBackgroundJarUpdates`); the remaining 37 are honest stubs.
 
-- background.js direct calls: `suicide`, `sendScreenshot`, `launchBLCOnBoot`, `cancelMicrosoftOAuth` (2 call sites each), `sendStreamsMessage`, `sendAnalyticStats`, `newMicrosoftOAuth`, `microsoftOAuth`, `messageBroker` (1 each)
+- background.js direct calls, reconstructed: `sendStreamsMessage`, `setStreamsCallback`, `messageBroker`, `microsoftOAuth`, `newMicrosoftOAuth` (1 call site each), `cancelMicrosoftOAuth` (2 call sites)
+- background.js direct calls, honest stubs: `suicide`, `sendScreenshot`, `launchBLCOnBoot` (2 call sites each), `sendAnalyticStats` (1)
 - renderer only, reconstructed: `checkForJarUpdates`, `checkForBackgroundJarUpdates`
-- renderer only, honest stubs (occurrence counts): `getMinecraftDir` (5), `isClientOpen` (5), `setAdditionalArgs` (4), `getAlts`, `getOperatingSystemInfo`, `openPathSelector`, `removeAlt`, `saveActiveAlt`, `setJavaDir`, `setMinecraftDir` (2 each), `cancelBackgroundPatching`, `checkForJavaVersion`, `closeClient`, `customJarVersion`, `getAuthStatus`, `getAvailableVersions`, `getDefaultJavaDir`, `getDefaultMemory`, `getDefaultMinecraftDir`, `getDesktopDimensions`, `getJavaDir`, `getMaxMemory`, `hasOptifineInstalled`, `installOptifine`, `isAnticheatInstalled`, `isBLCLaunchedOnBoot`, `launchClient`, `logout`, `registerAccount`, `restartMachine`, `submitLogs`, `uninstallAnticheat`, `validateSession` (1 each)
+- renderer only, honest stubs (occurrence counts): `getMinecraftDir` (5), `isClientOpen` (5), `setAdditionalArgs` (4), `getAlts`, `getOperatingSystemInfo`, `openPathSelector`, `removeAlt`, `saveActiveAlt`, `setJavaDir`, `setMinecraftDir` (2 each), `cancelBackgroundPatching`, `checkForJavaVersion`, `closeClient`, `customJarVersion`, `getAvailableVersions`, `getDefaultJavaDir`, `getDefaultMemory`, `getDefaultMinecraftDir`, `getDesktopDimensions`, `getJavaDir`, `getMaxMemory`, `hasOptifineInstalled`, `installOptifine`, `isAnticheatInstalled`, `isBLCLaunchedOnBoot`, `isClientOpen`, `launchClient`, `registerAccount`, `restartMachine`, `submitLogs`, `uninstallAnticheat` (1 each)
+- renderer only, honest stubs with documented call shapes: `getAuthStatus(cb)` (callback carries an integer status code; the renderer handles 0 and -11), `validateSession(username, cb)` (on code 0 the renderer continues into `registerAccount`), `logout()` (no arguments)
 
-Each stub fails with `not reconstructed: <name>`; names missing from the registry fail with `native function not available: <name>`. Per-name behaviors beyond the two reconstructed variants are not statically recovered and are deliberately not invented.
+Each stub fails with `not reconstructed: <name>`; names missing from the registry fail with `native function not available: <name>`. Per-name behaviors beyond the reconstructed variants are not statically recovered and are deliberately not invented.
 
 ## Jar-update machines
 
@@ -42,6 +44,18 @@ Both variants share the recovered 54-state machine (`src/jar-update.ts`, module 
 `checkForBackgroundJarUpdates(uuid, versions, 4, onData, onDone)` (`src/jar-update-background.ts`): `versions` is an array of `{mcVersion, insiderBuild, testBuild, optifine}` built by the renderer from jsonStorage `recently_used_versions` (launched within 30 days, plus lettered/snapshot versions); the literal `4` sentinel is passed through (semantics not recoverable). Every event carries a top-level `mcVersion`; the done callback receives an OBJECT keyed by mcVersion with per-version completion codes (renderer switch: 0 = done updating, -36 = silent skip, default = error). This reconstruction walks the machine per version sequentially and always reports 0 per version.
 
 Placeholder values (monotonic percent, empty names, 0 bytesPerSec, `BLClient.jar` fileName) stand in for native patcher output. Patch-server contact, file layout, and hash logic are deliberately absent.
+
+## Streams bridge
+
+`sendStreamsMessage`, `setStreamsCallback`, and `messageBroker` are reconstructed from `background.js:177-290` and `:148`. The wire contract: `sendStreamsMessage` receives ONE JSON-string argument `{service, streamsMessageId, data}` and RESOLVES with an integer code — `0` (SUCCESS_CODE) or one of `SEND_MESSAGE_ERROR_CODES` (`-1` INVALID_ARGUMENTS, `-2` NOT_LOGGED_IN, `-3` RATE_LIMITED, `-4` INVALID_REQUEST_JSON, `-5` PROTECTED_FIELDS_USED, `-6` INTERNAL_ERROR); it never rejects for expected failure modes (background.js:264-289 switches on the resolved code). Responses do not travel on the send promise: the native core invokes the callback registered through `setStreamsCallback` with every incoming message (a JSON string carrying the same `streamsMessageId`), and the main process routes by id (background.js:236-253) or forwards to both windows as `receive-streams-message` (background.js:203-208). The callback setter resolves `0` ("registered") — any other value blocks requests main-side (background.js:227-229). `messageBroker` registers the native->main event broker (JSON with an `event` field, background.js:148).
+
+Routing is real end to end: the payload is wrapped into the recovered `streams.StreamsByteMessage` (`bytes message = 1`), sent through the typed `streams.StreamService/ClientStream` client (`reconstructed/grpc`, `wing-grpc` dependency) over the injected `Channel`, and the response frame is decoded and delivered to the registered callback. Transport failures resolve `-6` (INTERNAL_ERROR); a missing `Channel` rejects with an explicit configuration error (a config state the original never had). NOT-RECONSTRUCTED, deliberately: the application-layer encryption of the ByteMessage payload (frames carry the raw payload bytes; tests echo them over the real codecs), the login-state gate behind `-2`, rate limiting behind `-3`, protected-field rules behind `-5`, and any native event source that would feed `messageBroker`.
+
+## Microsoft OAuth driver
+
+The main process owns the browser flow: it loads the recovered authorize URL (background.js:2116-2119 — `login.live.com/oauth20_authorize.srf`, `client_id=00000000402b5328`, `response_type=code`, Xboxlive scope, `oauth20_desktop.srf` redirect; pinned verbatim by a test, and documented in reconnaissance/NETWORK.md line 56), intercepts the redirect (background.js:2064-2095), and handles OAuth error values MAIN-side (`access_denied` -> 1, `server_error`/`temporarily_unavailable` -> -22, other -> -23; never reaching the native core). The native core is called ONLY with a captured code: `microsoftOAuth(code, onData)` then performs the login.live.com code exchange (documentation/PROGRESS.md: "code exchange via native core") and later invokes `onData`, whose payload the main process forwards verbatim to the renderer as `microsoft-oauth-flow-end` (background.js:1966-1972).
+
+NOT-RECONSTRUCTED, deliberately: the token exchange itself — no token endpoint exists anywhere in the shipped bundle (0 hits for `oauth20_token` in `reference/asar/app`). The exchange is injected (`microsoftTokenExchanger`); without one the driver rejects with the documented not-reconstructed error. Same for `newMicrosoftOAuth(accountInfo, onData)` (the native account-link completion; `newMicrosoftAccountCompleter`) — its payload is forwarded as `microsoft-new-oauth-flow-end-with-info` (background.js:1994-2000). `cancelMicrosoftOAuth(onData)` (background.js:2105, 2214) marks an in-flight exchange cancelled (a late exchanger result is swallowed, matching the destroyed-window flow) and resolves without invoking its callback (the main process ignores it).
 
 ## Loading
 
@@ -54,21 +68,23 @@ Two interchangeable topologies, both exercised by tests:
 
 ```sh
 npm install
-npm test           # build + integration tests + recovered-skeleton end-to-end test
+npm test           # setup:grpc (sibling wing-grpc dependency, built with declarations) + build + integration + streams/OAuth + end-to-end tests
 npm run typecheck
 ```
 
-The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
+The suite is 31 tests across three files. `test/streams-auth.test.ts` covers the streams bridge round trip through the REAL recovered codecs over an in-memory Channel, the documented error codes, and the OAuth driver control flow with injected fakes — no network. The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
 
 ## Layout
 
 ```
 src/protocol.ts             wire message types + skeleton/original mapping
-src/registry.ts             function registry (44 recovered names), honest stubs, launcher.node overlay
+src/registry.ts             function registry (45 recovered names), honest stubs, launcher.node overlay
 src/jar-update.ts           checkForJarUpdates 54-state machine + shared event payloads
 src/jar-update-background.ts checkForBackgroundJarUpdates multi-version variant
-src/host.ts                 RPC dispatch (NativeHost) + child entry wiring
+src/streams-bridge.ts       streams service bridge (sendStreamsMessage / setStreamsCallback / messageBroker)
+src/oauth.ts                Microsoft OAuth flow driver (microsoftOAuth / newMicrosoftOAuth / cancelMicrosoftOAuth)
+src/host.ts                 RPC dispatch (NativeHost, async native_result) + child entry wiring
 src/child.ts                fork entry (topology 1)
 src/launchapp.ts            launcher.node substitute module export (topology 2)
-test/                       integration tests (node:test) + recovered-skeleton end-to-end
+test/                       integration tests + streams/OAuth suite (node:test) + recovered-skeleton end-to-end
 ```
