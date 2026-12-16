@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Wing</title>
+    <link rel="stylesheet" href="./renderer.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Window-role globals, mirrored from the original chat.html
+      // (reference/asar/app/chat.html lines 31-35): the bundle entry checks
+      // window.electronIsChatWindow to dispatch to the chat bootstrap and
+      // jsonStorage writes stay disabled in this window (64294).
+      window.electronMode = true;
+      window.electronAppOrUpdater = 'app';
+      window.electronIsChatWindow = true;
+    </script>
+    <script src="./chat-app.js"></script>
+    <!-- Deviation from the original: reference/asar/app/chat.js intercepts
+         beforeunload and reroutes the OS close into hide-chat-window. That
+         guard also cancels app.quit() in Electron, and the skeleton quit path
+         has no recovered counterpart for it yet, so it is not wired here;
+         the title bar close button already maps to hide-chat-window (17685). -->
+  </body>
+</html>

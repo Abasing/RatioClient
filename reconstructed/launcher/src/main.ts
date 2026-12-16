@@ -7,8 +7,11 @@
 // - serves the recovered IPC whitelist from ipc-channels.ts
 //
 // Not reconstructed yet (returns explicit errors, no fake behavior):
-// - the real renderer UI (React bundle), chat window, streams
 // - Microsoft OAuth flow, server list handling, native launch paths
+//
+// Wired: the app window runs the reconstructed renderer bundle
+// (resources/renderer-app.js) and a second hidden BrowserWindow runs the
+// chat window bundle (resources/chat.html, shown on 'show-chat-window').
 
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import log from 'electron-log';
@@ -25,6 +28,7 @@ const jsonDatabase = new Store<StoreSchema>({ name: 'settings' });
 const native = new NativeClient();
 let updaterWindow: BrowserWindow | null = null;
 let mainWindow: BrowserWindow | null = null;
+let chatWindow: BrowserWindow | null = null;
 let updater: UpdaterController | null = null;
 
 function sendToActiveWindow(channel: string, data?: unknown): void {
@@ -70,6 +74,33 @@ function createMainWindow(): void {
     mainWindow = null;
   });
   void mainWindow.loadFile(resourcePath('app.html'));
+}
+
+// Recovered structure (reference/asar/app/chat.html + renderer module
+// 52234): the chat window is a second BrowserWindow running the same
+// renderer bundle in the chat role - chat.html sets
+// window.electronIsChatWindow the way the original page does, which makes
+// the bundle dispatch to the chat bootstrap and keeps jsonStorage writes
+// disabled (64294). It is created hidden and only shown by the recovered
+// 'show-chat-window' channel (call sites 41362, 48373, 59160, 82318).
+function createChatWindow(): void {
+  if (chatWindow && !chatWindow.isDestroyed()) {
+    return;
+  }
+  chatWindow = new BrowserWindow({
+    width: 1000,
+    height: 700,
+    show: false,
+    title: 'Wing',
+    webPreferences: {
+      preload: pathJoin('preload.js'),
+      contextIsolation: true,
+    },
+  });
+  chatWindow.on('closed', () => {
+    chatWindow = null;
+  });
+  void chatWindow.loadFile(resourcePath('chat.html'));
 }
 
 function resourcePath(name: string): string {
@@ -128,6 +159,30 @@ function registerIpc(): void {
     return true;
   });
 
+  // Chat window channels (recovered renderer modules 52234/17685/82318):
+  // the chat title bar maps close/minimize onto hide/minimize-chat-window,
+  // and get-chat-window-open reports whether the chat window is currently
+  // visible. The window is created hidden at startup and shown here.
+  ipcMain.handle('show-chat-window', () => {
+    createChatWindow();
+    chatWindow?.show();
+    return true;
+  });
+
+  ipcMain.handle('hide-chat-window', () => {
+    chatWindow?.hide();
+    return true;
+  });
+
+  ipcMain.handle('minimize-chat-window', () => {
+    chatWindow?.minimize();
+    return true;
+  });
+
+  ipcMain.handle('get-chat-window-open', () =>
+    Boolean(chatWindow && !chatWindow.isDestroyed() && chatWindow.isVisible()),
+  );
+
   ipcMain.handle('json-storage-get-database', () => jsonDatabase.store);
 
   ipcMain.handle('json-storage-set-value', (_e, key: string, value: unknown) => {
@@ -183,12 +238,8 @@ function registerIpc(): void {
     'get-single-player-worlds-json',
     'set-single-player-worlds-json',
     'send-streams-request',
-    'show-chat-window',
-    'hide-chat-window',
-    'minimize-chat-window',
     'get-main-window-open',
     'get-main-window-focused',
-    'get-chat-window-open',
     'get-chat-window-focused',
     'dispatch-auth-change-to-windows',
     'settings-update',
@@ -218,6 +269,10 @@ function registerIpc(): void {
     'titlebar-resize',
     'json-storage-get-database',
     'json-storage-set-value',
+    'show-chat-window',
+    'hide-chat-window',
+    'minimize-chat-window',
+    'get-chat-window-open',
   ]);
   for (const channel of INVOKE_CHANNELS) {
     if (!handled.has(channel) && !notReconstructed.has(channel)) {
@@ -254,6 +309,9 @@ app.whenReady().then(() => {
 
   registerIpc();
   createUpdaterWindow();
+  // The chat window lives from startup, hidden until the renderer asks for
+  // it through 'show-chat-window' (recovered show-chat-window call sites).
+  createChatWindow();
 
   // Recovered behavior: one startup check; download starts automatically when
   // an update is available (AUTO_DOWNLOAD=false only disables silent download
