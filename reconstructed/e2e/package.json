@@ -1,0 +1,11 @@
+{
+  "name": "wing-e2e",
+  "version": "4.5.12",
+  "private": true,
+  "description": "Cross-package contract tests: native-core broker events parsed by the recovered renderer handlers, and launcher launch-method shapes carried through wing-grpc clients over an in-memory channel.",
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix ../grpc run build && npm --prefix ../native-core run --silent build && npm --prefix ../launcher run build",
+    "test": "npm run --silent setup && node --test test/*.test.js"
+  }
+}
