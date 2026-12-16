@@ -20,87 +20,23 @@ import {
   CHECK_FOR_JAR_UPDATES_DATA_CALLBACK_INDEX,
   CHECK_FOR_JAR_UPDATES_DONE_CALLBACK_INDEX,
   JAR_UPDATE_STATES,
-  LaunchAppFunction,
-  NativeHost,
   NativeReply,
-  NativeRpcRequest,
+  RECONSTRUCTED_BACKGROUND_FUNCTION_NAMES,
   RECONSTRUCTED_RENDERER_FUNCTION_NAMES,
   RENDERER_FUNCTION_NAMES,
   augmentRegistryWithNativeModule,
   createRegistry,
   loadNativeModule,
 } from '../src';
+import { CapturingClient, CallbackFn } from './capturing-client';
 
-type CallbackFn = (...args: unknown[]) => void;
-
-interface PendingCall {
-  resolve: (value: unknown) => void;
-  reject: (reason: unknown) => void;
-  callbacks: Map<number, CallbackFn>;
-}
-
-// Mirrors NativeClient: function arguments become null placeholders at their
-// indexes, replies are routed by type, native_callback dispatches through the
-// per-callbackId callback map.
-class CapturingClient {
-  readonly messages: NativeReply[] = [];
-  private nextCallbackId = 0;
-  private readonly pending = new Map<number, PendingCall>();
-  readonly host: NativeHost;
-
-  constructor(registry: Map<string, LaunchAppFunction>) {
-    this.host = new NativeHost(registry, (message) => {
-      this.messages.push(message);
-      this.route(message);
-    });
-  }
-
-  get lastCallbackId(): number {
-    return this.nextCallbackId;
-  }
-
-  call(name: string, ...args: unknown[]): Promise<unknown> {
-    return new Promise((resolve, reject) => {
-      const callbackId = ++this.nextCallbackId;
-      const callbacks = new Map<number, CallbackFn>();
-      const functionsToSend: number[] = [];
-      const callArgs = args.map((value, index) => {
-        if (typeof value === 'function') {
-          callbacks.set(index, value as CallbackFn);
-          functionsToSend.push(index);
-          return null; // placeholder; rebuilt in the host
-        }
-        return value;
-      });
-      this.pending.set(callbackId, { resolve, reject, callbacks });
-      const request: NativeRpcRequest = { functionName: name, args: callArgs, callbackId, functionsToSend };
-      this.host.handleMessage(request);
-    });
-  }
-
-  private route(message: NativeReply): void {
-    switch (message.type) {
-      case 'native_result':
-        this.pending.get(message.callbackId)?.resolve(message.result);
-        break;
-      case 'native_error':
-        this.pending.get(message.callbackId)?.reject(new Error(String(message.error)));
-        break;
-      case 'native_callback': {
-        const callback = this.pending.get(message.callbackId)?.callbacks.get(message.index);
-        callback?.(...message.args);
-        break;
-      }
-      default:
-        break;
-    }
-  }
-}
-
-test('every background.js launchApp method is registered and rejects honestly', async () => {
+test('every unreconstructed background.js launchApp method rejects honestly', async () => {
   const client = new CapturingClient(createRegistry());
   let expectedCallbackId = 0;
-  for (const name of BACKGROUND_FUNCTION_NAMES) {
+  const stubbedNames = BACKGROUND_FUNCTION_NAMES.filter(
+    (name) => !(RECONSTRUCTED_BACKGROUND_FUNCTION_NAMES as readonly string[]).includes(name),
+  );
+  for (const name of stubbedNames) {
     expectedCallbackId += 1;
     await assert.rejects(client.call(name), { message: `not reconstructed: ${name}` });
     assert.deepEqual(client.messages[client.messages.length - 1], {
@@ -109,16 +45,18 @@ test('every background.js launchApp method is registered and rejects honestly', 
       error: `not reconstructed: ${name}`,
     });
   }
-  assert.equal(client.messages.length, BACKGROUND_FUNCTION_NAMES.length);
+  // The reconstructed background names (streams bridge + OAuth driver) are
+  // covered by streams-auth.test.ts.
+  assert.equal(client.messages.length, stubbedNames.length);
 });
 
 test('the full recovered surface (background + renderer + jar update) is registered without gaps or duplicates', () => {
   const registry = createRegistry();
   assert.equal(new Set(ALL_FUNCTION_NAMES).size, ALL_FUNCTION_NAMES.length);
   assert.equal(registry.size, ALL_FUNCTION_NAMES.length);
-  // 9 background.js direct calls + 34 renderer invokeLaunchAppMethod names +
+  // 10 background.js direct calls + 34 renderer invokeLaunchAppMethod names +
   // the reconstructed checkForJarUpdates.
-  assert.equal(ALL_FUNCTION_NAMES.length, 44);
+  assert.equal(ALL_FUNCTION_NAMES.length, 45);
   for (const name of ALL_FUNCTION_NAMES) {
     assert.equal(typeof registry.get(name), 'function', `missing registry entry: ${name}`);
   }
