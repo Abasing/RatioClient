@@ -2,16 +2,48 @@ name: Verify
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  typecheck:
-    name: Launcher typecheck
+  # Reconstructed gRPC layer: declaration build + node:test suite.
+  grpc:
+    name: grpc package (tsc + tests)
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: reconstructed/grpc/package-lock.json
+
+      - name: Install dependencies
+        working-directory: reconstructed/grpc
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check
+        working-directory: reconstructed/grpc
+        run: npm run typecheck
+
+      - name: Tests
+        working-directory: reconstructed/grpc
+        run: npm test
+
+  # Launcher main process: tsc build + node:test suite. The Electron
+  # download is skipped: only the TypeScript surface is verified here.
+  launcher:
+    name: launcher package (typecheck + tests)
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -23,10 +55,74 @@ jobs:
 
       - name: Install dependencies
         working-directory: reconstructed/launcher
-        env:
-          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-        run: npm ci
+        run: npm ci --no-audit --no-fund
 
       - name: Type-check
         working-directory: reconstructed/launcher
         run: npm run typecheck
+
+      - name: Tests
+        working-directory: reconstructed/launcher
+        run: npm test
+
+  # Native launcher core: its test script runs setup:grpc first, which
+  # installs and builds the sibling wing-grpc workspace dependency.
+  native-core:
+    name: native-core package (tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            reconstructed/native-core/package-lock.json
+            reconstructed/grpc/package-lock.json
+
+      - name: Install dependencies
+        working-directory: reconstructed/native-core
+        run: npm ci --no-audit --no-fund
+
+      - name: Tests
+        working-directory: reconstructed/native-core
+        run: npm test
+
+  # Renderer: zero-dependency harness, verified on both LTS maintenance (20)
+  # and current (24) runners; the harness must keep working across Node
+  # versions (the test script uses pattern-less discovery for that reason).
+  # The verbatim reference-bundle assertions skip when reference/ is absent,
+  # which is the case in CI (the workspace is bootstrap-only, gitignored).
+  renderer:
+    name: renderer package (tests, node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Tests
+        working-directory: reconstructed/renderer
+        run: npm test
+
+  # Coordinator gate: every lane branch must be an ancestor of
+  # origin/integration. Package verification is covered by the jobs above,
+  # so the script runs with --skip-tests; --no-fetch because the checkout
+  # above already has the full history.
+  integration:
+    name: lane ancestry gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Lane ancestry matrix
+        run: python3 scripts/verify_integration.py --skip-tests --no-fetch
