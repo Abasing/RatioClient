@@ -30,6 +30,7 @@ LANE_BRANCHES = [
     "window-surface",
     "renderer-flows",
     "renderer-flows-2",
+    "ci-pipeline",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).
