@@ -161,6 +161,19 @@ Renderer-side window globals observed in the bundle:
 | `webview-mouseup-receive` | - | 54218 |
 | `window-focus` | - | 10194 |
 
+### Other launcherApp API call sites (non-invokeLaunchAppMethod)
+
+| `launcherApp.restart` | 15041, 49051, 69448, 75222, 83245, 83315, 89219 |
+| `launcherApp.shutdown` | 29179 |
+| `launcherApp.appLoaded` | 41362, 70402 |
+| `launcherApp.appLoadError` | 41362 |
+| `launcherApp.setJWT` | 9269, 28307, 35943, 55484, 83586, 88997 |
+| `launcherApp.openExternalLink` | 4699, 9269, 28307, 59160, 71304 |
+| `launcherApp.logger` | 7968, 24076, 24836, 26813, 34380, 40703, 41362, 53813, 63016, 65094, 80066, 86376 |
+
+(`launcherApp.logger` is used for diagnostics in the bridge-heavy modules;
+ `streams.*` call sites are documented in reconnaissance/NETWORK.md.)
+
 ### Recovered modules
 
 | File | Module | Role |

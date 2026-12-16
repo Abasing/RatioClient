@@ -260,6 +260,29 @@ def main():
         rec_ids = ", ".join(str(i) for i in sorted(set(chans[name]["receive"]))) or "-"
         A(f"| `{name}` | {inv_ids} | {rec_ids} |")
     A("")
+    A("### Other launcherApp API call sites (non-invokeLaunchAppMethod)")
+    A("")
+    api = {}
+    for (fname, mid), m in sorted(inv_map.items()):
+        if m.get("nested") or "entryText" not in m:
+            continue
+        entry = m["entryText"]
+        for name in ["restart", "shutdown", "appLoaded", "appLoadError",
+                     "setJWT", "openExternalLink", "logger"]:
+            hits = re.findall(r"launcherApp\." + name + r"\b", entry)
+            if hits:
+                api.setdefault(name, set()).update([mid] * 0 or [mid])
+        for name in ["streams.request", "streams.send", "streams.listen", "streams.unlisten"]:
+            if "launcherApp." + name in entry or ("streams" + "." + name.split(".")[1]) in entry and "launcherApp.streams" in entry:
+                pass
+    for name in ["restart", "shutdown", "appLoaded", "appLoadError", "setJWT",
+                 "openExternalLink", "logger"]:
+        ids = ", ".join(str(i) for i in sorted(api.get(name, set()))) or "-"
+        A(f"| `launcherApp.{name}` | {ids} |")
+    A("")
+    A("(`launcherApp.logger` is used for diagnostics in the bridge-heavy modules;")
+    A(" `streams.*` call sites are documented in reconnaissance/NETWORK.md.)")
+    A("")
     A("### Recovered modules")
     A("")
     A("| File | Module | Role |")
