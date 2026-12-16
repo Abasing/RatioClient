@@ -20,7 +20,7 @@ var webpackModule63016 = {
     "use strict";
     n.a(e, async (e, r) => {
       try {
-        n.d(t, { A: () => w });
+        n.d(t, { A: () => launchClient });
         var appUtils = n(55799),
           a = n(35908),
           i = n(65094),

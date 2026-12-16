@@ -455,7 +455,7 @@ var webpackModule65094 = {
                           appEntry.M.dispatch((0, mcUpdaterSlice.uP)(!1)),
                           e || appEntry.M.dispatch(showModal("jar-patcher")),
                           appEntry.M.dispatch((0, minecraftSlice.Ts)()),
-                          v(
+                          modalProgressListener(
                             i18n.A.t(
                               "Applying new jar patch... this may take a few minutes. Please be patient.",
                             ),
@@ -467,21 +467,21 @@ var webpackModule65094 = {
                         appEntry.M.dispatch((0, mcUpdaterSlice.N9)(!0));
                         break;
                       case "checkAssets":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Processing Minecraft assets {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
                           n,
                         );
                       case "downloadAssets":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Downloading Minecraft assets {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
                           n,
                         );
                       case "buildCache":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Building assets cache for faster startup time {percent}{/percent}%...",
                             { percent: () => t.percent },
@@ -489,7 +489,7 @@ var webpackModule65094 = {
                           n,
                         );
                       case "patchDataProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Reading {fileName}{/fileName} patch data {percent}{/percent}%...",
                             { fileName: () => o, percent: () => t.percent },
@@ -498,7 +498,7 @@ var webpackModule65094 = {
                           o,
                         );
                       case "loadOriginalJarProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Loading {fileName}{/fileName} files to be patched {percent}{/percent}%...",
                             { fileName: () => o, percent: () => t.percent },
@@ -507,7 +507,7 @@ var webpackModule65094 = {
                           o,
                         );
                       case "copyJarProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Loading {fileName}{/fileName} files to be copied {percent}{/percent}%...",
                             { fileName: () => o, percent: () => t.percent },
@@ -516,7 +516,7 @@ var webpackModule65094 = {
                           o,
                         );
                       case "patchFilesProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Patching {fileName}{/fileName} files {percent}{/percent}%...", {
                             fileName: () => o,
                             percent: () => t.percent,
@@ -525,7 +525,7 @@ var webpackModule65094 = {
                           o,
                         );
                       case "addFilesProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Building {fileName}{/fileName} {percent}{/percent}%...", {
                             fileName: () => o,
                             percent: () => t.percent,
@@ -534,7 +534,7 @@ var webpackModule65094 = {
                           o,
                         );
                       case "writeJarPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Writing {fileName}{/fileName} {percent}{/percent}%...", {
                             fileName: () => o,
                             percent: () => t.percent,
@@ -544,7 +544,7 @@ var webpackModule65094 = {
                         );
                       case "unzipBadlionAssetsReceiveRate":
                       case "unzipBadlionAssetsPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Unzipping Badlion assets {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
@@ -554,7 +554,7 @@ var webpackModule65094 = {
                       case "dependencyDownloadPercentComplete":
                       case "assetsDownloadReceiveRate":
                       case "assetsDownloadPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Downloading {name}{/name}: {percent}{/percent}% ({bytesPerSecond}{/bytesPerSecond})...",
                             {
@@ -566,7 +566,7 @@ var webpackModule65094 = {
                           n,
                         );
                       case "checkNativeDependency":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Installing native dependencies for {name}{/name}...", {
                             name: () => t.name,
                           }),
@@ -574,7 +574,7 @@ var webpackModule65094 = {
                         );
                       case "patchDownloadDownloadReceiveRate":
                       case "patchDownloadDownloadPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Downloading patch files: {percent}{/percent}% ({bytesPerSecond}{/bytesPerSecond})...",
                             {
@@ -587,7 +587,7 @@ var webpackModule65094 = {
                       case "downloadBadlionAssets":
                       case "downloadBadlionAssetsDownloadReceiveRate":
                       case "downloadBadlionAssetsDownloadPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Downloading Badlion asset file: {name}{/name} {percent}{/percent}% ({bytesPerSecond}{/bytesPerSecond})...",
                             {
@@ -601,7 +601,7 @@ var webpackModule65094 = {
                       case "downloadBadlionAssetPatch":
                       case "downloadBadlionAssetPatchDownloadReceiveRate":
                       case "downloadBadlionAssetPatchDownloadPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Downloading Badlion asset patch: {name}{/name} {percent}{/percent}% ({bytesPerSecond}{/bytesPerSecond})...",
                             {
@@ -613,14 +613,14 @@ var webpackModule65094 = {
                           n,
                         );
                       case "patchBadlionAssetFile":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Patching Badlion Asset {name}{/name}", { name: () => t.name }),
                           n,
                         );
                       case "downloadBadlionAssetsJson":
                       case "downloadBadlionAssetsJsonDownloadReceiveRate":
                       case "downloadBadlionAssetsJsonDownloadPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Downloading Badlion assets json file: {percent}{/percent}% ({bytesPerSecond}{/bytesPerSecond})...",
                             {
@@ -632,7 +632,7 @@ var webpackModule65094 = {
                         );
                       case "downloadBadlionAssetsZipDownloadReceiveRate":
                       case "downloadBadlionAssetsZipDownloadPercentComplete":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t(
                             "Downloading Badlion assets zip file: {percent}{/percent}% ({bytesPerSecond}{/bytesPerSecond})...",
                             {
@@ -643,7 +643,7 @@ var webpackModule65094 = {
                           n,
                         );
                       case "jarHashProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Checking jar {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
@@ -652,7 +652,7 @@ var webpackModule65094 = {
                       case "checkTargetJarHashProgress":
                       case "checkBLJarHashProgress":
                       case "hashMojangJarHashProgress":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Hashing jar {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
@@ -665,7 +665,7 @@ var webpackModule65094 = {
                       case "cleanupOldFiles":
                         return modalProgressListener(i18n.A.t("Cleaning assets directory..."), n);
                       case "checkingCache":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Loading Badlion assets cache {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
@@ -678,7 +678,7 @@ var webpackModule65094 = {
                       case "parsingAssets":
                         return modalProgressListener(i18n.A.t("Starting Mojang asset workers for downloading..."), n);
                       case "downloadIndividualBadlionAssets":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Downloading Badlion assets {percent}{/percent}%...", {
                             percent: () => t.percent,
                           }),
@@ -693,7 +693,7 @@ var webpackModule65094 = {
                       case "parsingDependencies":
                         return modalProgressListener(i18n.A.t("Parsing dependencies needed to launch Minecraft..."), n);
                       case "verifyJar":
-                        return v(
+                        return modalProgressListener(
                           i18n.A.t("Verifying {fileName}{/fileName}...", { fileName: () => o }),
                           n,
                           o,

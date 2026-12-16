@@ -14,7 +14,7 @@ var webpackModule80434 = {
     "use strict";
     n.a(e, async (e, r) => {
       try {
-        n.d(t, { M: () => store, b: () => m });
+        n.d(t, { M: () => store, b: () => history });
         var react = n(50016),
           reactDom = n(39013),
           router = n(20381),
