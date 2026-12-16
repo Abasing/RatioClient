@@ -27,6 +27,7 @@ LANE_BRANCHES = [
     "resources-recovery",
     "launch-hardening",
     "broker-events",
+    "window-surface",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).
