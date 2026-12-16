@@ -7,6 +7,7 @@
 
 export * from './loader';
 export * from './codec';
+export * from './clients';
 
 export * from './transport/channel';
 export * from './transport/memory';
