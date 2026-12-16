@@ -24,6 +24,8 @@ LANE_BRANCHES = [
     "native-core",
     "renderer-recovery",
     "resources-recovery",
+    "launch-hardening",
+    "broker-events",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).
