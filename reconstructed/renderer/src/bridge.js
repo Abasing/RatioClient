@@ -139,10 +139,12 @@ export const createBridge = () => ({
 
   /**
    * gRPC stream access. The original renderer calls appUtils.BL.grpc.*
-   * streams directly; the reconstructed preload routes them through the
-   * 'send-streams-request' invoke channel until the streams surface
-   * (streams.request/listen) is exposed (see launcher src/main.ts notes).
+   * streams through the preload surface streams.{request,send,listen,
+   * unlisten}; the reconstructed preload exposes the same surface and
+   * routes requests to the native core's sendStreamsMessage entry.
    */
-  streamsRequest: (service, method, payload) =>
-    createBridge().invoke('send-streams-request', { service, method, payload }),
+  streamsRequest: (service, method, payload) => {
+    if (!isElectronRenderer()) return Promise.reject(new Error('launcherApp unavailable'));
+    return window.launcherApp.streams.request(service, method, payload);
+  },
 });

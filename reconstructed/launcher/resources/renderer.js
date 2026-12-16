@@ -49,14 +49,14 @@
       ['echo', 'app-loaded', 'updater-mounted', 'check-for-updates', 'open-main-window',
         'kill-application', 'badlion-shutdown', 'titlebar-minimize', 'titlebar-close',
         'titlebar-resize', 'json-storage-get-database', 'json-storage-set-value',
-        'invoke-launch-app-method', 'show-chat-window', 'hide-chat-window',
-        'minimize-chat-window', 'get-chat-window-open',
+        'invoke-launch-app-method', 'send-streams-request', 'show-chat-window',
+        'hide-chat-window', 'minimize-chat-window', 'get-chat-window-open',
       ].forEach((c) => impl.appendChild(el('li', undefined, c)));
       // Keep in sync with the notReconstructed set in src/main.ts.
       ['microsoft-oauth-flow-start', 'microsoft-oauth-cancel', 'microsoft-new-oauth-flow-start',
         'microsoft-new-oauth-flow-account-info', 'start-on-system-boot', 'get-server-list-file',
         'get-single-player-list-file', 'get-single-player-worlds-json',
-        'set-single-player-worlds-json', 'send-streams-request', 'get-main-window-open',
+        'set-single-player-worlds-json', 'get-main-window-open',
         'get-main-window-focused', 'get-chat-window-focused',
         'dispatch-auth-change-to-windows', 'settings-update', 'chat-settings-update',
         'router-navigate', 'backend-auth-state-complete', 'main-window-show', 'main-window-hide',

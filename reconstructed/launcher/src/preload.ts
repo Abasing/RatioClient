@@ -71,8 +71,27 @@ const invokeLaunchAppMethod = (method: string, ...args: unknown[]): Promise<unkn
   });
 };
 
+// Recovered stream access (recovered/renderer/README.md): the original
+// preload exposes streams.{request,send,listen,unlisten}. Only request has a
+// recovered renderer call site (the microsoftAuth login stream, module
+// 35943); it is forwarded over the whitelisted 'send-streams-request'
+// channel to the main process, which routes it to the native core. The
+// other three methods have no statically recovered call sites and reject
+// explicitly instead of inventing semantics.
+const streams = {
+  request: (service: string, method: string, payload: unknown): Promise<unknown> =>
+    invoke('send-streams-request', { service, method, payload }),
+  send: (): Promise<unknown> =>
+    Promise.reject(new Error('stream method not reconstructed yet: send')),
+  listen: (): Promise<unknown> =>
+    Promise.reject(new Error('stream method not reconstructed yet: listen')),
+  unlisten: (): Promise<unknown> =>
+    Promise.reject(new Error('stream method not reconstructed yet: unlisten')),
+};
+
 contextBridge.exposeInMainWorld('launcherApp', {
   ipcBridge: { invoke, on },
+  streams,
   // app-loaded is an internal channel the original preload calls directly;
   // it is not part of the renderer-facing API_BRIDGE whitelist.
   appLoaded: () => ipcRenderer.invoke('app-loaded'),

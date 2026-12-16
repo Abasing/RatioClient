@@ -10,8 +10,10 @@
 // - Microsoft OAuth flow, server list handling, native launch paths
 //
 // Wired: the app window runs the reconstructed renderer bundle
-// (resources/renderer-app.js) and a second hidden BrowserWindow runs the
-// chat window bundle (resources/chat.html, shown on 'show-chat-window').
+// (resources/renderer-app.js), a second hidden BrowserWindow runs the
+// chat window bundle (resources/chat.html, shown on 'show-chat-window'),
+// and the streams surface routes stream requests to the native core
+// (sendStreamsMessage, still a stub there).
 
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import log from 'electron-log';
@@ -226,6 +228,27 @@ function registerIpc(): void {
     },
   );
 
+  // Streams transport (recovered preload surface streams.{request,send,
+  // listen,unlisten}, renderer call site: the microsoftAuth login stream,
+  // module 35943). Requests arrive as {service, method, payload} and are
+  // forwarded to the native core's sendStreamsMessage entry (background.js
+  // direct launchApp call site, registered in reconstructed/native-core).
+  // Its real signature is not statically recovered, so the skeleton forwards
+  // the envelope as one argument; the native-core entry is a stub until its
+  // gRPC clients are reconstructed, and the stub error surfaces to the
+  // renderer's login error state unchanged.
+  ipcMain.handle('send-streams-request', (_e, request: unknown) => {
+    const { service, method, payload } = (request ?? {}) as {
+      service?: unknown;
+      method?: unknown;
+      payload?: unknown;
+    };
+    if (typeof service !== 'string' || typeof method !== 'string') {
+      throw new Error('send-streams-request expects { service, method, payload }');
+    }
+    return native.call('sendStreamsMessage', { service, method, payload });
+  });
+
   // Explicitly not reconstructed: reject instead of faking behavior.
   const notReconstructed = new Set<string>([
     'microsoft-oauth-flow-start',
@@ -237,7 +260,6 @@ function registerIpc(): void {
     'get-single-player-list-file',
     'get-single-player-worlds-json',
     'set-single-player-worlds-json',
-    'send-streams-request',
     'get-main-window-open',
     'get-main-window-focused',
     'get-chat-window-focused',
@@ -269,6 +291,7 @@ function registerIpc(): void {
     'titlebar-resize',
     'json-storage-get-database',
     'json-storage-set-value',
+    'send-streams-request',
     'show-chat-window',
     'hide-chat-window',
     'minimize-chat-window',
