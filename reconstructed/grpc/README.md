@@ -69,7 +69,9 @@ Wrapper conventions:
   are omitted in decode output (protobufjs represents their presence via
   synthetic oneofs); `null` is accepted as unset on encode.
 - `encode` validates against the recovered schema first and throws on
-  mismatch.
+  mismatch. `decode` failures surface the recovered type name
+  (`cannot decode <type>: <reason>`) instead of a bare protobufjs range
+  error from deep call stacks.
 
 ## Per-service status
 

@@ -56,8 +56,19 @@ export function makeCodec<T>(registry: ProtoRegistry, typeName: string): Codec<T
       return writer.finish();
     },
     decode(bytes: Uint8Array): T {
-      const message = type.decode(bytes);
-      const object = type.toObject(message, { defaults: true, arrays: true });
+      let object: Record<string, unknown>;
+      try {
+        const message = type.decode(bytes);
+        object = type.toObject(message, { defaults: true, arrays: true }) as Record<
+          string,
+          unknown
+        >;
+      } catch (err) {
+        // Surface the recovered type name with the failure instead of a bare
+        // protobufjs RangeError ("index out of range") from deep call stacks.
+        const reason = err instanceof Error ? err.message : String(err);
+        throw new Error(`cannot decode ${typeName}: ${reason}`);
+      }
       return normalizeBytes(object) as T;
     },
   };
