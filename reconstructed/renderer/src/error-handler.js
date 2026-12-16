@@ -26,9 +26,12 @@ export const ERROR_MODAL_STRINGS = {
 
 /**
  * Error presentation contract shared by every modal variant.
- * kind: "error" | "warning"; actions: restart | submitLogs | dismiss.
+ * kind: "error" | "warning"; actions: restart | submitLogs | dismiss;
+ * link: optional external link anchor (94692 table entries carry links);
+ * noClose: render without dismiss buttons (49682 sanity modal ships noClose);
+ * onClose: invoked when the modal is removed.
  */
-export const showErrorModal = (root, { bridge, kind, title, message, actions }) => {
+export const showErrorModal = (root, { bridge, kind, title, message, actions, link, noClose, onClose }) => {
   const container = document.createElement('div');
   container.className = `modal-overlay ${kind === 'warning' ? 'warning' : ''}`.trim();
 
@@ -43,30 +46,49 @@ export const showErrorModal = (root, { bridge, kind, title, message, actions }) 
 
   panel.append(heading, text);
 
-  for (const action of actions || ['dismiss']) {
-    const button = document.createElement('button');
-    button.className = `btn ${action === 'restart' ? 'btn-danger' : ''}`.trim();
-    if (action === 'restart') {
-      button.textContent = ERROR_MODAL_STRINGS.restartNow;
-      button.addEventListener('click', () => bridge.restart());
-    } else if (action === 'submitLogs') {
-      button.textContent = ERROR_MODAL_STRINGS.submitBugReport;
-      button.addEventListener('click', () => bridge.invokeLaunchAppMethod('submitLogs'));
-    } else {
-      button.textContent = ERROR_MODAL_STRINGS.understood;
-      button.addEventListener('click', () => container.remove());
+  if (link) {
+    const anchor = document.createElement('a');
+    anchor.href = link;
+    anchor.target = '_blank';
+    anchor.rel = 'noreferrer';
+    anchor.className = 'btn';
+    anchor.textContent = link;
+    panel.appendChild(anchor);
+  }
+
+  if (!noClose) {
+    for (const action of actions || ['dismiss']) {
+      const button = document.createElement('button');
+      button.className = `btn ${action === 'restart' ? 'btn-danger' : ''}`.trim();
+      if (action === 'restart') {
+        button.textContent = ERROR_MODAL_STRINGS.restartNow;
+        button.addEventListener('click', () => bridge.restart());
+      } else if (action === 'submitLogs') {
+        button.textContent = ERROR_MODAL_STRINGS.submitBugReport;
+        button.addEventListener('click', () => bridge.invokeLaunchAppMethod('submitLogs'));
+      } else {
+        button.textContent = ERROR_MODAL_STRINGS.understood;
+        button.addEventListener('click', () => {
+          container.remove();
+          if (onClose) onClose();
+        });
+      }
+      panel.appendChild(button);
     }
-    panel.appendChild(button);
   }
 
   container.appendChild(panel);
   root.appendChild(container);
-  return () => container.remove();
+  return () => {
+    container.remove();
+    if (onClose) onClose();
+  };
 };
 
 /**
- * Wire the whitelisted error surfaces into the modal:
- * "error" receive (49051 call site) and "launcher-error" receive (94692).
+ * Wire the updater "error" receive into the modal (49051 call site). The
+ * "launcher-error" receive moved to broker-events.js (recovered module 94692)
+ * with the recovered payload gating (JSON.parse, {err}, nonzero-only modal).
  */
 export const connectErrorHandler = (root, bridge = createBridge()) => {
   const unsubs = [];
@@ -74,9 +96,6 @@ export const connectErrorHandler = (root, bridge = createBridge()) => {
     unsubs.push(
       bridge.receive('error', () => {
         showErrorModal(root, { bridge, kind: 'error', title: ERROR_MODAL_STRINGS.updater, message: '', actions: ['dismiss'] });
-      }),
-      bridge.receive('launcher-error', (payload) => {
-        showErrorModal(root, { bridge, kind: 'error', message: String(payload), actions: ['dismiss'] });
       }),
     );
   }
