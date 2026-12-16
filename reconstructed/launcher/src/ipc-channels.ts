@@ -62,6 +62,14 @@ export const RECEIVE_CHANNELS = [
   'check-auth',
   'microsoft-oauth-flow-end',
   'microsoft-new-oauth-flow-end',
+  // Recovered receive channels the reconstructed renderer subscribes to at
+  // startup (recovered/renderer/README.md whitelist table): chat view
+  // switching (module 52234), the new-OAuth completion payload (35943) and
+  // the auth-change fan-out (4294, 64294, 83586). Without them the preload
+  // receive guard rejects the renderer's own subscriptions.
+  'chat-window-set-view',
+  'microsoft-new-oauth-flow-end-with-info',
+  'receive-auth-change',
   // Skeleton transport channel for invokeLaunchAppMethod progress/callback
   // delivery (see preload.ts; payload: { callId, index?, args? } for progress
   // and { callId, done: true, result? | error? } for completion).

@@ -1,10 +1,10 @@
 // Shared renderer slice for the reconstructed launcher.
 //
-// Mirrors the recovered 4.5.12 structure: one script serves both windows and
-// the window role comes from the URL (index.html = boot/updater window,
-// app.html = main window). The full React UI is not reconstructed yet; this
-// slice reproduces the recovered boot gate and updater states, and an honest
-// status page for the main window.
+// Mirrors the recovered 4.5.12 structure: the boot (updater) window role
+// comes from the URL (index.html = boot/updater window). The boot/updater
+// states (index.html) and the honest main-window status page (kept only for
+// the boot-gate error path; app.html now loads the reconstructed renderer
+// bundle renderer-app.js) live in this one script.
 (function () {
   'use strict';
 

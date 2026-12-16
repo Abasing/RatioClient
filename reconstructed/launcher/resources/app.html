@@ -7,6 +7,13 @@
   </head>
   <body>
     <div id="root"></div>
-    <script src="./renderer.js"></script>
+    <script>
+      // Window-role globals, mirrored from the original app.html
+      // (reference/asar/app/app.html lines 29-32): the renderer bundle and
+      // the launcherApp bridge guard on these values.
+      window.electronMode = true;
+      window.electronAppOrUpdater = 'app';
+    </script>
+    <script src="./renderer-app.js"></script>
   </body>
 </html>
