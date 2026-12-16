@@ -1,15 +1,27 @@
 // Shared renderer slice for the reconstructed launcher.
 //
 // Mirrors the recovered 4.5.12 structure: the boot (updater) window role
-// comes from the URL (index.html = boot/updater window). The boot/updater
-// states (index.html) and the honest main-window status page (kept only for
-// the boot-gate error path; app.html now loads the reconstructed renderer
-// bundle renderer-app.js) live in this one script.
+// comes from the URL (index.html = boot/updater window). The window markup
+// files are the original 4.5.12 markup copied verbatim from
+// reference/asar/app (provenance in recovered/assets/README.md); every one
+// of them loads this shim, but the original script bundles (app.js, chat.js,
+// static/js/main.*.js) are not redistributed, so this shim injects the
+// reconstructed bundles built by reconstructed/renderer/build.js instead.
+// The honest status page is kept for windows with no reconstructed bundle.
 (function () {
   'use strict';
 
   const root = document.getElementById('root');
-  const isBootWindow = location.pathname.endsWith('index.html');
+  const path = location.pathname;
+  const isBootWindow = path.endsWith('index.html');
+  const isMainWindow = path.endsWith('app.html');
+  const isChatWindow = path.endsWith('chat.html');
+
+  function injectBundle(src) {
+    const script = document.createElement('script');
+    script.src = src;
+    document.body.appendChild(script);
+  }
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -18,11 +30,17 @@
     return node;
   }
 
+  if (isMainWindow || isChatWindow) {
+    // Main/chat window slice: the reconstructed renderer bundle renders the
+    // full launcher UI into #root (renderer lane build artifacts, kept under
+    // resources/ next to the markup they attach to).
+    injectBundle(isMainWindow ? './renderer-app.js' : './chat-app.js');
+    return;
+  }
+
   if (!isBootWindow) {
-    // Main window slice. The original window renders the full launcher UI;
-    // until that bundle is reconstructed this is the honest status page: it
-    // reports the core state, runtime versions, and the recovered IPC
-    // surface state (kept in sync with src/main.ts).
+    // Status page fallback: it reports the core state, runtime versions, and
+    // the recovered IPC surface state (kept in sync with src/main.ts).
     (async () => {
       const box = el('div', 'box');
       box.appendChild(el('h1', undefined, 'Wing launcher'));
