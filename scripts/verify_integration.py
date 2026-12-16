@@ -28,6 +28,8 @@ LANE_BRANCHES = [
     "launch-hardening",
     "broker-events",
     "window-surface",
+    "renderer-flows",
+    "renderer-flows-2",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).
@@ -35,6 +37,7 @@ PACKAGES = [
     ("reconstructed/grpc", True),
     ("reconstructed/launcher", False),
     ("reconstructed/native-core", False),
+    ("reconstructed/renderer", False),
 ]
 
 
