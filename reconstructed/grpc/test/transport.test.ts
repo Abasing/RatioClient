@@ -9,6 +9,8 @@ import { createRpcCaller, fullMethod } from '../src/transport/rpc';
 import * as mcauth from '../src/services/mcauth';
 import * as servermapping from '../src/services/servermapping';
 import * as versionservice from '../src/services/versionservice';
+import * as streams from '../src/services/streams';
+import * as store from '../src/services/store';
 
 const registry = loadProtoRegistry();
 
@@ -98,5 +100,37 @@ test('MinecraftPatcherService client routes distinct update RPCs independently',
   const request = { message: utf8('check-for-update-payload') };
   const response = await client.checkForUpdate(request);
   assert.deepEqual(response, { message: utf8('update-available') });
+  await channel.close();
+});
+
+test('StreamService client round-trips through the in-memory channel', async () => {
+  const codecs = streams.makeStreamsCodecs(registry);
+  const channel = new InMemoryChannel({
+    [fullMethod(streams.STREAMS_SERVICE, 'ClientStream')]: (request) => ({ payload: request.payload }),
+  });
+  const client = streams.createStreamServiceClient(createRpcCaller(channel), codecs);
+  await channel.connect();
+  const response = await client.clientStream({ message: utf8('streams-request') });
+  assert.deepEqual(response, { message: utf8('streams-request') });
+  await channel.close();
+});
+
+test('Products client encodes store ids and returns the catalog response', async () => {
+  const codecs = store.makeStoreCodecs(registry);
+  const channel = new InMemoryChannel({
+    [fullMethod(store.STORE_PRODUCTS_SERVICE, 'GetClient')]: (request) => {
+      const decoded = codecs.ProductsGetReq.decode(request.payload);
+      if (decoded.uuid !== 'player-uuid' || decoded.store_id === undefined) {
+        throw new Error(`unexpected request: ${JSON.stringify(decoded)}`);
+      }
+      return {
+        payload: codecs.ProductsGetClientRes.encode({ json: '{"products":[]}' }),
+      };
+    },
+  });
+  const client = store.createProductsClient(createRpcCaller(channel), codecs);
+  await channel.connect();
+  const response = await client.getClient({ uuid: 'player-uuid', store_id: [1, 2] });
+  assert.deepEqual(response, { json: '{"products":[]}' });
   await channel.close();
 });
