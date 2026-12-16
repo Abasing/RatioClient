@@ -23,10 +23,11 @@ src/                   ES-module sources (tests import them directly)
   jar-progress.js      progress modal with the recovered 62186 progress algorithm
   updater-modals.js    electron-updater poller (49051), minecraft-update (83245), restart-machine (98285)
   error-handler.js     error modal family (15041)
+  broker-events.js     broker-fed event handlers: check-auth poll (13716), sanity-error (49682), launcher-error (94692)
   app.js               main-window composition (app.html entry)
   chat.js              chat window entry (52234: two-panel layout, divider persistence)
 build.js               zero-dependency bundler -> dist/renderer-app.js, dist/chat-app.js
-test/                  node:test suites (34 tests)
+test/                  node:test suites (50 tests)
 ```
 
 ## Build and test
@@ -69,7 +70,8 @@ exposes the full `streams.{request,listen}` surface.
 | `src/store.js` | 64294 | `json-storage-get-database` / `json-storage-set-value`, chat window never writes |
 | `src/chat.js` | 52234 | divider clamp 25-50%, debounced persistence of `chat_window_left_panel_width` (default 30), `chat-window-set-view` receive, `getOperatingSystemInfo` invoke |
 | `src/boot-gate.js` | 80434, 41362, 44743 | `window.launcherLoadAdditionalArgs` -> `setAdditionalArgs`, `appLoaded()` after mount, 7 settings getters |
-| `src/error-handler.js` | 15041 | modal strings ("Error", "Restart Required", "Restart Now", "Understood", "Submit Bug Report", "Updater"), `launcher-error` receive |
+| `src/error-handler.js` | 15041 | modal strings ("Error", "Restart Required", "Restart Now", "Understood", "Submit Bug Report", "Updater"), updater `error` receive; the `launcher-error` receive moved to `src/broker-events.js` with the recovered payload gating |
+| `src/broker-events.js` | 13716, 49682, 94692 | `check-auth` -> immediate + per-message `getAuthStatus` poll (0/-11 silent, else auth error), `sanity-error` `{err, server?, maliciousDriver?}` message table verbatim incl. the -4 "Unknown" server fallback and -10 driver template, `launcher-error` `{err}` nonzero -> launch-error-modal; modal names/titles "sanity-error-modal" ("BAC Error", noClose) and "launch-error-modal" ("Launch Error"); delivery path is the background.js:155 broker forward (no direct background.js send sites; catalog cross-checked against `reconstructed/native-core/src/broker.ts` on the broker-events branch) |
 
 Unresolved (kept as named gaps, not invented): the Qg/ui/Xk modal families
 and the `errorCodes.*` message constants (unrecovered modules 59063/50188)
@@ -77,7 +79,12 @@ surface as bare result codes to the error subscriber; the `assetsUpdateFound`
 launch-message modal dispatch; the full React component tree (this
 reconstruction renders the same flows and strings with plain DOM components;
 porting the recovered React modules is future work once the ui-kit module
-82998 is recovered).
+82998 is recovered). The legacy mc-auth-modal component (its OAuth-end
+payload handling and error/help-link tables) is not reconstructed - the
+check-auth poll contract is. Main-direction broker events (`copy-image`,
+`open-microsoft-prompt`, `close-microsoft-prompt`) are main-process
+consumers in background.js and have no renderer subscription in either
+bundle, so they have no renderer handlers here.
 
 ## Recovery-method reproduction
 

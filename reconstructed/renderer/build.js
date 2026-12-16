@@ -47,7 +47,7 @@ const footer = `
 })();
 `;
 
-const shared = ['jar-phases.js', 'bridge.js', 'store.js', 'boot-gate.js', 'titlebar.js', 'error-handler.js', 'jar-update-controller.js', 'jar-progress.js', 'play-section.js', 'updater-modals.js', 'login-screen.js'];
+const shared = ['jar-phases.js', 'bridge.js', 'store.js', 'boot-gate.js', 'titlebar.js', 'error-handler.js', 'broker-events.js', 'jar-update-controller.js', 'jar-progress.js', 'play-section.js', 'updater-modals.js', 'login-screen.js'];
 
 mkdirSync(join(here, 'dist'), { recursive: true });
 
