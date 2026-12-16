@@ -1,0 +1,49 @@
+/* Reconstructed renderer styles. Layout mirrors the recovered components'
+ * structural classes (title bar #161616 background per module 17685 css). */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Segoe UI', system-ui, sans-serif; background: #101010; color: #e8e8e8; }
+#root { height: 100%; }
+.hidden { display: none !important; }
+
+.title-bar {
+  position: fixed; top: 0; left: 0; width: 100%; overflow: hidden;
+  background-color: #161616; z-index: 999; height: 32px; display: flex;
+  justify-content: flex-end; align-items: stretch;
+}
+.title-btn { width: 40px; border: none; background: transparent; color: #fff; cursor: pointer; float: right; transition: background-color 0.2s ease; }
+.title-btn:hover { background-color: #2d2d2d; }
+.title-btn.close:hover { background-color: #b04; }
+
+.login-screen { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.login-logo { font-size: 42px; letter-spacing: 4px; }
+.login-hint { color: #9a9a9a; }
+.login-error { color: #ff6b6b; min-height: 1.2em; }
+
+.main-screen { height: 100%; padding: 56px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+.play-section { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+.version-select { background: #1c1c1c; color: #e8e8e8; border: 1px solid #333; padding: 8px; }
+.play-status { color: #9a9a9a; min-height: 1.2em; }
+
+.btn { border: 1px solid #444; background: #222; color: #eee; padding: 8px 16px; cursor: pointer; }
+.btn:hover { background: #2c2c2c; }
+.btn-primary { background: #2757a8; border-color: #2757a8; }
+.btn-danger { background: #a82727; border-color: #a82727; }
+.btn-play { font-size: 18px; font-weight: 700; letter-spacing: 2px; padding: 12px; background: #2f9e44; border-color: #2f9e44; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-panel { background: #1b1b1b; border: 1px solid #333; padding: 24px; min-width: 320px; max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+.modal-panel h2 { font-size: 18px; }
+
+.progress-track { height: 8px; background: #2a2a2a; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: #2f9e44; transition: width 0.2s ease; }
+.jar-progress-message { color: #bdbdbd; min-height: 1.2em; }
+.phase-strip { display: flex; gap: 4px; }
+.phase-cell { flex-grow: 1; text-align: center; font-size: 11px; padding: 6px 2px; background: #222; color: #777; border-radius: 3px; }
+.phase-cell.active { color: #fff; background: #2757a8; }
+.phase-cell.done { color: #c9f7d4; background: #1f5c31; }
+
+.chat-window { height: 100%; padding-top: 32px; display: flex; }
+.chat-left-panel { background: #181818; min-width: 120px; }
+.chat-divider { width: 4px; background: #2a2a2a; cursor: col-resize; }
+.chat-right-panel { flex-grow: 1; background: #121212; }
