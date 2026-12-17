@@ -332,10 +332,10 @@
     },
     {
       "id": "ci-verify-workflow",
-      "name": "CI verify workflow",
+      "name": "CI workflows",
       "group": "Process and governance",
       "role": "process",
-      "summary": "Seven-job GitHub Actions workflow (grpc, launcher, native-core, renderer on Node 20 and 24, cross-package e2e, lane ancestry gate) running on every push; green on integration.",
+      "summary": "GitHub Actions workflows: the seven-job Verify workflow (grpc, launcher, native-core, renderer on Node 20 and 24, cross-package e2e, lane ancestry gate) running on every push, and the Progress workflow executing suites, generating the progress data and deploying the Pages dashboards.",
       "recovery": "not-applicable",
       "implementation": "reconstructed",
       "verification": "behavior-verified",
@@ -345,7 +345,8 @@
       ],
       "outstanding": [],
       "paths": [
-        ".github/workflows/verify.yml"
+        ".github/workflows/verify.yml",
+        ".github/workflows/progress.yml"
       ]
     },
     {

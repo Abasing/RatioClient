@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_utc": "2026-12-17",
-  "commit": "976ca2941f40892f4f5c878ca0f3e19404a2b699",
+  "commit": "5b5b115e2db6d236f6887a1aab611549e79bb197",
   "source": "scripts/verify_integration.py (full gate) and GitHub Actions Verify run #25 on integration",
   "gate": {
     "lanes_tracked": 15,
@@ -30,7 +30,7 @@
       "command": "npm test"
     },
     "reconstructed/renderer": {
-      "pass": 114,
+      "pass": 136,
       "fail": 0,
       "skipped": 1,
       "command": "npm test"
