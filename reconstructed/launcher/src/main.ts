@@ -19,7 +19,7 @@ import log from 'electron-log';
 import Store from 'electron-store';
 import { wireLauncherMain, LauncherWiringHandle, WiringDeps } from './main-wiring';
 import { NativeClient } from './native-client';
-import { UpdaterController } from './updater';
+import { UpdaterController, UpdaterInstallHooks } from './updater';
 import { RECEIVE_CHANNELS } from './ipc-channels';
 
 type StoreSchema = Record<string, unknown>;
@@ -52,9 +52,44 @@ const sendToActiveWindow = (channel: string, data?: unknown): void => {
   }
 };
 
+// Install-path hooks for the update-downloaded branch (background.js
+// 1182-1208). getActiveWindow() === updaterWindow means the visible main
+// window did NOT win the getActiveWindow order (842-848) and the updater
+// window is alive; handleShutdown is late-bound from the wiring handle (the
+// recovered handleShutdown is a wiring-local function, 1077-1105).
+const installHooks: UpdaterInstallHooks = {
+  isUpdaterWindowActive: () => {
+    const main = windows.mainWindow as WiringDeps['windows']['mainWindow'] | null;
+    const updater = windows.updaterWindow as WiringDeps['windows']['updaterWindow'] | null;
+    return !(main && !main.isDestroyed() && main.isVisible()) && !!(updater && !updater.isDestroyed());
+  },
+  removeShutdownListeners: () => {
+    // ensureSafeQuitAndInstall (1108-1120).
+    app.removeAllListeners('window-all-closed');
+    for (const window of BrowserWindow.getAllWindows()) {
+      window.removeAllListeners('close');
+      window.removeAllListeners('closed');
+    }
+  },
+  suicide: (onDone: () => void) => {
+    native
+      .call('suicide', onDone)
+      .catch((error: unknown) => log.error('native suicide failed', error));
+  },
+  // Bound to the wiring handle below; installs can only occur once the
+  // process is wired, so the late binding matches the recovered lifetime.
+  handleShutdown: () => {
+    log.error('handleShutdown called before wiring completed');
+  },
+  exit: () => app.exit(),
+  platform: process.platform,
+  scheduleTimeout: (fn, ms) => setTimeout(fn, ms),
+  scheduleImmediate: (fn) => setImmediate(fn),
+};
+
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const autoUpdater = require('electron-updater').autoUpdater;
-const updater = new UpdaterController(autoUpdater, log, sendToActiveWindow);
+const updater = new UpdaterController(autoUpdater, log, sendToActiveWindow, installHooks);
 
 let wired = false;
 native.on('load', (result: { status: string; error?: string }) => {
@@ -93,6 +128,7 @@ native.on('load', (result: { status: string; error?: string }) => {
   } satisfies WiringDeps;
 
   const wiring: LauncherWiringHandle = wireLauncherMain(deps);
+  installHooks.handleShutdown = () => wiring.shutdown();
   log.info('launcher wired', { steps: wiring.steps.length });
 });
 

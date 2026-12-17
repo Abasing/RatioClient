@@ -222,6 +222,8 @@ export interface WiringStore {
 export interface WiringUpdaterController {
   init(): void;
   checkForUpdates(): Promise<void>;
+  /** Bare, not-awaited check for the 'check-for-updates' IPC channel (1390-1392): no download trigger, no catch. */
+  bareCheckForUpdates(): void;
   onMounted(): void;
 }
 
@@ -795,7 +797,10 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
     }
   });
   deps.ipcMain.handle('check-for-updates', () => {
-    void deps.updaterController?.checkForUpdates(); // 1390-1392, not awaited
+    // 1390-1392: the bundle calls bare autoUpdater.checkForUpdates() here -
+    // not awaited, no download trigger and no catch. The startup check
+    // (1245-1262) is the only path that downloads and classifies failures.
+    deps.updaterController?.bareCheckForUpdates();
   });
   deps.ipcMain.handle('updater-mounted', () => {
     deps.logger.info('Received updater-mounted event.');

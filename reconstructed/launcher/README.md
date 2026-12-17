@@ -102,6 +102,19 @@ Not specified in the config because the values were not recovered: `oneClick`/`p
 
 Toolchain limitation: the NSIS target cannot be built in this sandbox (no Wine/NSIS); `npm run dist` / `npm run pack` are declared but unexecuted, and electron-builder itself is intentionally not pinned in `devDependencies` because the original builder version is not recovered. Verify `test/packaging.test.js` for the config assertions; producing an installer and comparing it against the original layout is pending a Windows build environment.
 
+## Updater subsystem (round 3)
+
+`src/updater.ts` was re-derived line-by-line against the 4.5.12 bundle and now pins the recovered semantics that the earlier paraphrase diverged from. Evidence offsets are background.js line numbers in the bootstrapped reference workspace:
+
+- Configuration (1158-1163, 1242): `autoInstallOnAppQuit = false`, `autoDownload = false` — the reconstructed controller had imported `AUTO_DOWNLOAD` but never applied it.
+- Queue (1121-1154, timers map 683-690): per-message-type 500 ms `setInterval` retry while the updater component is unmounted; a new event of the same type replaces the pending timer, so events coalesce per type with the latest args winning. `updater-mounted` (1393-1396) only flips the flag; pending timers pick it up on their next tick — there is no explicit flush.
+- Payload fidelity (1182-1207): only `download-progress` carries data; `checking-for-update`, `update-available`, `update-not-available`, `update-downloaded` and `error` are forwarded without arguments (the paraphrase forwarded the update info with three of them).
+- Install path (1182-1208): when `getActiveWindow() === updaterWindow` (842-848; the paraphrase tested a `webContents` URL substring plus focus instead), `ensureSafeQuitAndInstall` (1108-1120) removes the app `window-all-closed` listener and every window's close/closed listeners, then macOS uses `setImmediate -> quitAndInstall(true, true)` and Windows uses `setTimeout 1000ms -> native suicide() -> quitAndInstall(true, true) -> handleShutdown() -> app.exit()`. The recovered chain is the "processes do not terminate otherwise" sequence; the paraphrase had no native step at all.
+- Network classification (1215-1221): exact message equality against six Chromium codes — `ERR_CONNECTION_CLOSE`, `ERR_NAME_NOT_RESOLVED` and `ERR_CONNECTION_TIMED_OUT` were missing from the paraphrase, which also used substring matching.
+- Check paths: the startup check (1245-1262) downloads when the result carries a cancellation token and classifies its own failures (verbatim wording, including the bundle's "Network Error when checking downloading update" quirk at 1230-1236); the `check-for-updates` IPC handler (1390-1392) is a bare, not-awaited `autoUpdater.checkForUpdates()` with no download trigger and no catch — the paraphrase routed it through the downloading startup path.
+
+`test/updater.test.js` (14 tests) pins all of the above with fake timers and structural fakes.
+
 ## Verify
 
 ```sh

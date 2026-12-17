@@ -10,7 +10,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "test": "npm run build && node --test test/version-manifest.test.js test/jvm-args.test.js test/launch-pipeline.test.js test/launch-marshalling.test.js test/packaging.test.js test/window-surface.test.js test/broker-consumer.test.js test/oauth-window.test.js test/streams-request.test.js test/boot-order.test.js test/lifecycle-hooks.test.js test/main-surface.test.js",
+    "test": "npm run build && node --test test/version-manifest.test.js test/jvm-args.test.js test/launch-pipeline.test.js test/launch-marshalling.test.js test/packaging.test.js test/window-surface.test.js test/broker-consumer.test.js test/oauth-window.test.js test/streams-request.test.js test/boot-order.test.js test/lifecycle-hooks.test.js test/main-surface.test.js test/updater.test.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder --win nsis",
     "start": "electron ."
@@ -35,7 +35,9 @@
     "protocols": [
       {
         "name": "badlion",
-        "schemes": ["badlion"]
+        "schemes": [
+          "badlion"
+        ]
       }
     ],
     "publisherName": [
@@ -43,9 +45,14 @@
       "ESL Gaming GmbH",
       "Moonsworth, LLC"
     ],
-    "files": ["dist/**/*", "resources/**/*"],
+    "files": [
+      "dist/**/*",
+      "resources/**/*"
+    ],
     "win": {
-      "target": ["nsis"]
+      "target": [
+        "nsis"
+      ]
     }
   }
 }

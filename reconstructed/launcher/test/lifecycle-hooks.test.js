@@ -151,7 +151,7 @@ function makeDeps(overrides = {}) {
     native,
     store: { store: db, get: (k) => db[k], set: (k, v) => { db[k] = v; }, delete: (k) => { delete db[k]; } },
     logger: { silly() {}, verbose() {}, info() {}, warn() {}, error() {}, debug() {} },
-    updaterController: { init() {}, checkForUpdates: async () => {}, onMounted() {} },
+    updaterController: { init() {}, checkForUpdates: async () => {}, bareCheckForUpdates() {}, onMounted() {} },
     windows: { updaterWindow: null, mainWindow: null },
     loadError: null,
     platform: 'linux',

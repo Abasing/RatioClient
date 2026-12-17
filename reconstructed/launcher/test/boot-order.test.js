@@ -149,6 +149,9 @@ function makeDeps(overrides = {}) {
     checkForUpdates: async () => {
       updater.checkCalls += 1;
     },
+    bareCheckForUpdates() {
+      updater.bareCheckCalls = (updater.bareCheckCalls ?? 0) + 1;
+    },
     onMounted() {
       updater.mountedCalls += 1;
     },
