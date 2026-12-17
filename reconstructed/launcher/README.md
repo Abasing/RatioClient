@@ -76,7 +76,6 @@ Every remaining whitelist member is implemented with its recovered body: `get-ap
 | --- | --- | --- |
 | `webview-mouseup` handler | 1847-1851 | Registered in the bundle but absent from the invoke whitelist (preload.js:45-81) — unreachable from the renderer; same treatment as `microsoft-new-oauth-cancel` (2275-2281) |
 | Asset-cache express server | 1731-1754 | Needs the bundle's `express` + `fileCacheMiddleware`; no IPC surface, runtime-only HTTP behavior |
-| Tray + context menu | 1003-1057 | UI surface outside the main-direction sweep categories (needs Tray/icon assets); documented for a later round |
 | Window-state persistence factory | 44-110 | `createWindow` restores/saves `window-state-<name>.json` through jetpack; the skeleton keeps the literal settings |
 | `echo` self-invocations other than `check-auth` | — | None exist in the bundle (verified by the native-core catalog sweep) |
 
@@ -125,6 +124,18 @@ The two channels that were previously rejected on the `nbt` dependency are imple
 
 `test/server-list.test.js` (12 tests) pins the reader against synthetic wire fixtures and — when the reference workspace is bootstrapped — differential-tests the reader's output deep-equal against the SHIPPED prismarine-nbt parser; the handler tests run against real temp directories. `test/main-surface.test.js` exercises the wired channels.
 
+## Tray surface (round 5)
+
+The tray block rejected in the round-2 sweep is implemented in `showMainWindow` (background.js 1003-1056), verbatim:
+
+- Context menu via `Menu.buildFromTemplate` with the three recovered items — `Show Badlion Client` -> `mainWindow.show()`, `Minimize to Tray` -> `mainWindow.hide()`, a separator, `Quit` -> `mainWindow.close()` — each guarded with the bundle's `mainWindow && !isDestroyed() && webContents` check (1006-1034), including the bundle's own comments.
+- Icon path per platform (1036-1042): Windows `icon.ico`, otherwise `small/small.png`, resolved against the app dir (`__dirname` in the bundle; the reconstruction's `resources/` directory, which electron-builder already packages). `logger.info('path to icon', iconpath)` preserved.
+- `new Tray(nativeImage.createFromPath(iconpath))` (1048), `setToolTip('Badlion Client')` (1049), `setContextMenu` (1050) and the `double-click` -> `mainWindow.show()` handler (1052-1055).
+- Teardown at all three recovered sites: `handleShutdown` (1079-1082), `before-quit` (1819-1822) and `will-quit` (1833-1835). The bundle rebuilds the menu and creates a fresh Tray on every `showMainWindow` call (the recovered behavior — the old instance is only replaced); mirrored.
+- The tray icons are recovered assets copied from the 4.5.12 app bundle into `resources/` (`icon.ico` sha256 3d20dbc4…, `small/small.png` sha256 871736ee…, plus the shipped `small/small@1.25x.png`).
+
+`test/main-surface.test.js` pins the menu template, item behaviors, the per-platform icon paths and the three destroy sites with a recording Tray fake.
+
 ## Verify
 
 ```sh
@@ -162,5 +173,5 @@ src/window-surface.ts     window-state helpers + auth fan-out primitive
 src/nbt.ts                self-contained NBT reader (prismarine-nbt 2.5.0 parse semantics)
 src/server-list.ts        get-server-list-file + single-player discovery handlers
 test/                  node --test suites over the compiled dist/ modules (explicit file list in package.json)
-resources/             window shells (index.html boot window, app.html, chat.html), boot/updater renderer slice (renderer.js, own code), renderer.css, and the built renderer bundles (renderer-app.js / chat-app.js from reconstructed/renderer)
+resources/             window shells (index.html boot window, app.html, chat.html), boot/updater renderer slice (renderer.js, own code), renderer.css, the recovered tray icons (icon.ico, small/), and the built renderer bundles (renderer-app.js / chat-app.js from reconstructed/renderer)
 ```

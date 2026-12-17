@@ -248,6 +248,8 @@ export interface WiringDeps {
   session: WiringSession | null;
   clipboard: { writeImage(image: unknown): void };
   nativeImage: { createFromPath(path: string): { isEmpty(): boolean } };
+  /** electron.Tray; the tray surface is created in showMainWindow (1048). */
+  Tray: TrayConstructor;
   shell: { openExternal(href: string): Promise<unknown> };
   native: WiringNative;
   store: WiringStore;
@@ -275,6 +277,16 @@ export interface LauncherWiringHandle {
   /** Clears the visibility analytics interval (skeleton hygiene). */
   stopAnalyticsTimer(): void;
 }
+
+// Tray surface (1048-1055): tooltip, context menu, double-click show.
+export interface TrayLike {
+  setToolTip(toolTip: string): void;
+  setContextMenu(menu: unknown): void;
+  on(event: string, listener: () => void): void;
+  destroy(): void;
+}
+
+export type TrayConstructor = new (icon: unknown) => TrayLike;
 
 const timers_ = (deps: WiringDeps) =>
   deps.timers ?? {
@@ -342,6 +354,8 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
   let updaterMounted = false;
   let chatWindowStateSavedOnQuit = false;
   let analyticsTimer: unknown = null;
+  // Save the tray (837-838, module scope in the bundle).
+  let tray: TrayLike | null = null;
 
   // getActiveWindow (842-848): the visible main window wins over the
   // updater window.
@@ -453,10 +467,14 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
     }
   };
 
-  // handleShutdown (1077-1105). The bundle also destroys its tray here
-  // (1079-1082); the skeleton has no tray surface (see README).
+  // handleShutdown (1077-1105): destroys the tray first (1079-1082), then
+  // every window, mirroring the bundle's teardown order.
   const handleShutdown = (): void => {
     deps.logger.info('handleShutdown called');
+    // Destroy tray if present
+    if (tray) {
+      tray.destroy();
+    }
     if (updaterWindow && !updaterWindow.isDestroyed() && updaterWindow.webContents) {
       updaterWindow.destroy();
     }
@@ -472,10 +490,9 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
   };
 
   // showMainWindow (932-1076): bounds clamp, focus relay registration,
-  // updater-window teardown, the opensMinimized gate, 'main-window-ready'
-  // and the 1s visibility analytics interval (1063-1075). The tray block
-  // (1003-1060) is not wired: UI surface outside this sweep's categories,
-  // see README "Rejected surfaces".
+  // updater-window teardown, the opensMinimized gate, the tray block
+  // (1003-1056), 'main-window-ready' and the 1s visibility analytics
+  // interval (1063-1075).
   const showMainWindow = (): void => {
     if (!mainWindow) {
       return;
@@ -531,6 +548,59 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
       deps.logger.silly('main window focused.');
     } else {
       deps.logger.silly('Not showing main window as `opensMinimized` was true.');
+    }
+    // Tray + context menu (1003-1056): built once per showMainWindow call;
+    // the bundle keeps both show/minimize visible and never recreates the
+    // menu (1004).
+    const contextMenu = deps.Menu.buildFromTemplate([
+      // Probably safer to have both show/minimize visible at all times and don't recreate context menu
+      {
+        label: 'Show Badlion Client',
+        click: () => {
+          if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+            mainWindow.show();
+          }
+        },
+      },
+      {
+        label: 'Minimize to Tray',
+        click: () => {
+          if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+            mainWindow.hide();
+          }
+        },
+      },
+      { type: 'separator' },
+      {
+        label: 'Quit',
+        click: () => {
+          // Triggers our 'close' callback event above to shut down tray/C++ properly
+          if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+            mainWindow.close();
+          }
+        },
+      },
+    ]);
+    let iconpath: string | undefined;
+    // Windows uses .ico (1036-1042). The bundle resolves against its app
+    // dir (__dirname); the reconstruction keeps the window shells and
+    // recovered icon assets in resources/.
+    if (isWindows) {
+      iconpath = `${deps.dirname}/../resources/icon.ico`;
+    } else {
+      iconpath = `${deps.dirname}/../resources/small/small.png`;
+    }
+    deps.logger.info('path to icon', iconpath);
+    if (iconpath) {
+      tray = new deps.Tray(deps.nativeImage.createFromPath(iconpath));
+      tray.setToolTip('Badlion Client');
+      tray.setContextMenu(contextMenu);
+      // Show window on tray icon click
+      tray.on('double-click', () => {
+        if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+          mainWindow.show();
+        }
+      });
     }
     deps.logger.info('main window shown.');
     mainWindow.webContents.send('main-window-ready');
@@ -1131,7 +1201,10 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
     // Closing via the start bar (1816-1824)
     deps.app.on('before-quit', () => {
       deps.logger.info('before-quit received');
-      // Destroy tray if present — the skeleton has no tray surface (1820-1822)
+      // Destroy tray if present
+      if (tray) {
+        tray.destroy();
+      }
       saveChatWindowState();
     });
     record('before-quit hook (background.js:1817-1824)');
@@ -1148,6 +1221,10 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
       deps.logger.verbose(
         `will-quit received, quitting. (mainWindowPrompted=${mainWindowPrompted ? 'true' : 'false'})`,
       );
+      // Destroy tray if present (1833-1835)
+      if (tray) {
+        tray.destroy();
+      }
       // Sometimes if you close the client fast enough, will not fire off
       // before-quit or window-all-closed (1836-1841)
       if (!mainWindowPrompted) {

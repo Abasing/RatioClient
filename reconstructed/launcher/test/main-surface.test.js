@@ -17,6 +17,22 @@ const {
   LAUNCH_APP_CALLBACK_SENTINEL,
 } = require('../dist/ipc-channels.js');
 
+class FakeTray {
+  constructor(icon) {
+    FakeTray.instances.push(this);
+    this.icon = icon;
+    this.toolTip = null;
+    this.menu = null;
+    this.handlers = {};
+    this.destroyCalls = 0;
+  }
+  setToolTip(t) { this.toolTip = t; }
+  setContextMenu(m) { this.menu = m; }
+  on(ev, fn) { this.handlers[ev] = fn; }
+  destroy() { this.destroyCalls += 1; }
+}
+FakeTray.instances = [];
+
 function makeDeps(overrides = {}) {
   const ipc = {
     handlers: {},
@@ -159,6 +175,7 @@ function makeDeps(overrides = {}) {
     },
     clipboard: { writeImage() {} },
     nativeImage: { createFromPath: () => ({ isEmpty: () => true }) },
+    Tray: FakeTray,
     shell: { openExternal: async () => {} },
     native,
     store: { store: db, get: (k) => db[k], set: (k, v) => { db[k] = v; }, delete: (k) => { delete db[k]; } },
@@ -172,7 +189,7 @@ function makeDeps(overrides = {}) {
     timers: { setInterval: () => 0, clearInterval: () => {} },
     ...overrides,
   };
-  return { deps, ipc, app, windowsCreated, native, db };
+  return { deps, ipc, app, windowsCreated, native, db, trayInstances: FakeTray.instances, FakeTray };
 }
 
 const fakeEvent = (senderId) => ({
@@ -607,4 +624,82 @@ test('catalog snapshot: the registered invoke channels equal the bundle handler 
       `${channel} must exist in the shipped bundle`,
     );
   }
+});
+
+test('the tray surface is created by showMainWindow with the recovered menu and icons (1003-1056)', () => {
+  // background.js:1003-1056. The tray is created inside showMainWindow with
+  // the verbatim three-item context menu, the platform-dependent icon path
+  // (Windows uses .ico), the 'Badlion Client' tooltip and the
+  // double-click show handler.
+  const menuTemplates = [];
+  const { deps, ipc, windowsCreated, trayInstances } = makeDeps({
+    Menu: {
+      buildFromTemplate: (template) => {
+        menuTemplates.push(template);
+        return { template };
+      },
+      setApplicationMenu: () => {},
+    },
+    nativeImage: { createFromPath: (p) => ({ isEmpty: () => true, sourcePath: p }) },
+  });
+  wireLauncherMain(deps);
+  const main = windowsCreated[1];
+
+  trayInstances.length = 0; // FakeTray.instances is shared across tests
+  ipc.handlers['open-main-window']();
+  assert.equal(trayInstances.length, 1);
+  const tray = trayInstances[0];
+  // The bundle passes nativeImage.createFromPath(iconpath) to the Tray.
+  assert.equal(tray.icon.sourcePath, '/app/dist/../resources/small/small.png');
+  assert.equal(tray.toolTip, 'Badlion Client');
+  assert.ok(tray.menu, 'context menu attached');
+
+  const template = menuTemplates.at(-1);
+  assert.deepEqual(
+    template.map((item) => item.label ?? item.type),
+    ['Show Badlion Client', 'Minimize to Tray', 'separator', 'Quit'],
+  );
+
+  // Menu item behaviors (1006-1034).
+  main.shown = 0;
+  template[0].click();
+  assert.equal(main.shown, 1, 'Show Badlion Client -> mainWindow.show()');
+  template[1].click();
+  assert.equal(main.visible, false, 'Minimize to Tray -> mainWindow.hide()');
+  template[3].click();
+  assert.equal(main.closedBy, 'close', 'Quit -> mainWindow.close()');
+
+  // double-click shows the window (1052-1055).
+  tray.handlers['double-click']();
+  assert.equal(main.shown, 2, 'double-click -> mainWindow.show()');
+});
+
+test('the tray icon path uses the Windows .ico asset on win32 (1036-1042)', () => {
+  const { deps, ipc, trayInstances } = makeDeps({
+    platform: 'win32',
+    nativeImage: { createFromPath: (p) => ({ isEmpty: () => true, sourcePath: p }) },
+  });
+  wireLauncherMain(deps);
+  trayInstances.length = 0;
+  ipc.handlers['open-main-window']();
+  assert.equal(trayInstances.length, 1);
+  assert.equal(trayInstances[0].icon.sourcePath, '/app/dist/../resources/icon.ico');
+});
+
+test('the tray is destroyed on shutdown, before-quit and will-quit (1080, 1820, 1833)', () => {
+  const { deps, ipc, app, trayInstances } = makeDeps();
+  wireLauncherMain(deps);
+  trayInstances.length = 0;
+  ipc.handlers['open-main-window']();
+  const tray = trayInstances[0];
+  assert.equal(tray.destroyCalls, 0);
+
+  ipc.handlers['badlion-shutdown']();
+  assert.equal(tray.destroyCalls, 1, 'handleShutdown destroys the tray first (1079-1082)');
+
+  app.handlers['before-quit'].forEach((fn) => fn());
+  assert.equal(tray.destroyCalls, 2, 'before-quit destroys the tray (1820-1822)');
+
+  app.handlers['will-quit'].forEach((fn) => fn());
+  assert.equal(tray.destroyCalls, 3, 'will-quit destroys the tray (1833-1835)');
 });

@@ -14,7 +14,7 @@
 // electron deps. The token exchange below the OAuth windows stays the
 // documented not-reconstructed boundary (src/oauth-window.ts header).
 
-import { app, BrowserWindow, clipboard, ipcMain, Menu, nativeImage, protocol, screen, session, shell } from 'electron';
+import { app, BrowserWindow, clipboard, ipcMain, Menu, nativeImage, protocol, screen, session, shell, Tray } from 'electron';
 import log from 'electron-log';
 import Store from 'electron-store';
 import { wireLauncherMain, LauncherWiringHandle, WiringDeps } from './main-wiring';
@@ -115,6 +115,7 @@ native.on('load', (result: { status: string; error?: string }) => {
     session: session.defaultSession as unknown as WiringDeps['session'],
     clipboard,
     nativeImage,
+    Tray: Tray as unknown as WiringDeps['Tray'],
     shell,
     native,
     store: jsonDatabase as unknown as WiringDeps['store'],

@@ -11,6 +11,22 @@ const {
   CHAT_WINDOW_SETTINGS,
 } = require('../dist/main-wiring.js');
 
+class FakeTray {
+  constructor(icon) {
+    FakeTray.instances.push(this);
+    this.icon = icon;
+    this.toolTip = null;
+    this.menu = null;
+    this.handlers = {};
+    this.destroyCalls = 0;
+  }
+  setToolTip(t) { this.toolTip = t; }
+  setContextMenu(m) { this.menu = m; }
+  on(ev, fn) { this.handlers[ev] = fn; }
+  destroy() { this.destroyCalls += 1; }
+}
+FakeTray.instances = [];
+
 function makeDeps(overrides = {}) {
   const ipc = {
     handlers: {},
@@ -171,6 +187,7 @@ function makeDeps(overrides = {}) {
     },
     clipboard: { writeImage() {} },
     nativeImage: { createFromPath: () => ({ isEmpty: () => true }) },
+    Tray: FakeTray,
     shell: { openExternal: async () => {} },
     native,
     store: { store: db, get: (k) => db[k], set: (k, v) => { db[k] = v; }, delete: (k) => { delete db[k]; } },
@@ -192,7 +209,7 @@ function makeDeps(overrides = {}) {
     },
     ...overrides,
   };
-  return { deps, ipc, app, windowsCreated, native, updater, timers, db };
+  return { deps, ipc, app, windowsCreated, native, updater, timers, db, trayInstances: FakeTray.instances, FakeTray };
 }
 
 const BODY_PHASE_STEPS = [
