@@ -31,6 +31,7 @@ class FakeTray {
 FakeTray.instances = [];
 
 function makeDeps(overrides = {}) {
+  const assetCacheStarts = [];
   const ipc = {
     handlers: {},
     registered: [],
@@ -205,6 +206,8 @@ function makeDeps(overrides = {}) {
     argv: [],
     dirname: '/app/dist',
     userDataPath: fs.mkdtempSync(path.join(os.tmpdir(), 'wing-winst-')),
+    appDataPath: fs.mkdtempSync(path.join(os.tmpdir(), 'wing-appdata-')),
+    startAssetCacheServer: (options) => { assetCacheStarts.push(options); return { close() {} }; },
     timers: {
       setInterval: (fn, ms) => {
         timers.scheduled.push({ fn, ms });
@@ -216,7 +219,7 @@ function makeDeps(overrides = {}) {
     },
     ...overrides,
   };
-  return { deps, ipc, app, windowsCreated, native, updater, timers, db, trayInstances: FakeTray.instances, FakeTray };
+  return { deps, ipc, app, windowsCreated, native, updater, timers, db, trayInstances: FakeTray.instances, FakeTray, assetCacheStarts };
 }
 
 const BODY_PHASE_STEPS = [
@@ -234,6 +237,7 @@ const WHEN_READY_STEPS = [
   'single-instance guard (background.js:1707-1711)',
   'badlion protocol (background.js:1714-1722)',
   '--login opensMinimized check (background.js:1724-1729)',
+  'asset cache webserver (background.js:1731-1754)',
   'updater window (background.js:1762-1810)',
   'init main window (background.js:884-931, hidden)',
   'remove microsoft cookies (background.js:1815)',
@@ -256,6 +260,22 @@ test('the whenReady phase runs in the recovered order after the body phase', () 
   const { deps } = makeDeps();
   const wiring = wireLauncherMain(deps);
   assert.deepEqual(wiring.steps, [...BODY_PHASE_STEPS, ...WHEN_READY_STEPS]);
+});
+
+test('the asset cache server is started once with the recovered appData path', () => {
+  // background.js 1712/1738: app.getPath('appData') feeds the cache dir
+  // `<appData>/Badlion Client/tmp`; the setup sits between the --login
+  // check (1724-1729) and the puny-monitor shrink (1755-1761).
+  const { deps, assetCacheStarts } = makeDeps();
+  const wiring = wireLauncherMain(deps);
+  assert.equal(assetCacheStarts.length, 1);
+  assert.equal(typeof deps.appDataPath, 'string');
+  assert.ok(deps.appDataPath.length > 0);
+  const cacheStepIndex = wiring.steps.indexOf('asset cache webserver (background.js:1731-1754)');
+  assert.equal(
+    wiring.steps.indexOf('--login opensMinimized check (background.js:1724-1729)') + 1,
+    cacheStepIndex,
+  );
 });
 
 test('windows are created updater-first, main hidden, chat hidden with its partition', () => {

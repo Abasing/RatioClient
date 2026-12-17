@@ -34,6 +34,7 @@ class FakeTray {
 FakeTray.instances = [];
 
 function makeDeps(overrides = {}) {
+  const assetCacheStarts = [];
   const ipc = {
     handlers: {},
     ons: {},
@@ -190,10 +191,12 @@ function makeDeps(overrides = {}) {
     argv: [],
     dirname: '/app/dist',
     userDataPath: fs.mkdtempSync(path.join(os.tmpdir(), 'wing-winst-')),
+    appDataPath: fs.mkdtempSync(path.join(os.tmpdir(), 'wing-appdata-')),
+    startAssetCacheServer: (options) => { assetCacheStarts.push(options); return { close() {} }; },
     timers: { setInterval: () => 0, clearInterval: () => {} },
     ...overrides,
   };
-  return { deps, ipc, app, windowsCreated, native, db, trayInstances: FakeTray.instances, FakeTray };
+  return { deps, ipc, app, windowsCreated, native, db, trayInstances: FakeTray.instances, FakeTray, assetCacheStarts };
 }
 
 const fakeEvent = (senderId) => ({

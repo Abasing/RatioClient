@@ -18,6 +18,7 @@ import { app, BrowserWindow, clipboard, ipcMain, Menu, nativeImage, protocol, sc
 import log from 'electron-log';
 import Store from 'electron-store';
 import { wireLauncherMain, LauncherWiringHandle, WiringDeps } from './main-wiring';
+import { startAssetCacheServer } from './asset-cache';
 import { NativeClient } from './native-client';
 import { UpdaterController, UpdaterInstallHooks } from './updater';
 import { RECEIVE_CHANNELS } from './ipc-channels';
@@ -127,6 +128,8 @@ native.on('load', (result: { status: string; error?: string }) => {
     argv: process.argv.slice(1),
     dirname: __dirname,
     userDataPath: app.getPath('userData'),
+    appDataPath: app.getPath('appData'),
+    startAssetCacheServer,
   } satisfies WiringDeps;
 
   const wiring: LauncherWiringHandle = wireLauncherMain(deps);

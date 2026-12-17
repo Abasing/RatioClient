@@ -75,7 +75,6 @@ Every remaining whitelist member is implemented with its recovered body: `get-ap
 | Surface | Evidence | Reason |
 | --- | --- | --- |
 | `webview-mouseup` handler | 1847-1851 | Registered in the bundle but absent from the invoke whitelist (preload.js:45-81) — unreachable from the renderer; same treatment as `microsoft-new-oauth-cancel` (2275-2281) |
-| Asset-cache express server | 1731-1754 | Needs the bundle's `express` + `fileCacheMiddleware`; no IPC surface, runtime-only HTTP behavior |
 | `echo` self-invocations other than `check-auth` | — | None exist in the bundle (verified by the native-core catalog sweep) |
 
 Deliberate stubs kept from earlier rounds: the OAuth token exchange and native account-link completion (native-core boundary), `sendStreamsMessage` application-layer payload handling (native-core streams bridge), and the updater download/install flow behind `electron-updater` (documented in `src/updater.ts`).
@@ -146,6 +145,16 @@ The last rejected surface from the round-2 sweep is implemented: the module-scop
 - deps additions: `userDataPath` (app.getPath('userData')) and `screen.getAllDisplays`.
 
 `test/window-state.test.js` (7 tests) pins restore, clamping, the truthy-bounds quirk, the corrupt-file fallback, atomic save, the minimized/maximized skip and the write-failure log.
+
+## Asset cache webserver (round 7)
+
+The last rejected surface from the round-2 sweep that was statically recoverable is implemented: the asset cache webserver (background.js 1731-1754) lives in `src/asset-cache.ts`. It uses the exact dependency versions shipped in the 4.5.12 asar (`node_modules/express/package.json` -> 4.20.0, `node_modules/express-asset-file-cache-middleware/package.json` -> 1.3.0, resolving node-fetch 2.7.0 / get-folder-size 2.0.1 like the shipped tree).
+
+- One express route, verbatim chain (1732-1741): `GET /assets/:asset_id` sets `res.locals.fetchUrl = https://assets.badlion.net/client/launcher_cache/<asset_id>`, then the shipped `fileCacheMiddleware({ cacheDir: path.join(appDataPath, '/Badlion Client/tmp'), maxSize: 128 * 1024 * 1024 })`, then the final handler answering `res.locals.buffer` with the middleware-derived `Content-Type`/`Content-Length`.
+- The server listens on `PORT + 1` = **6466** (`const PORT = 6465` at 840, `app.listen(PORT + 1)` at 1747). The windows never load from it — app.html/updater.html/chat.html all use `loadFile` (897/1769/2349).
+- Boot position preserved: between the `--login opensMinimized` check (1724-1729) and the puny-monitor shrink (1755-1761), recorded by `test/boot-order.test.js`; the starter is injected through `WiringDeps.startAssetCacheServer` so tests never bind the port, and production passes the real implementation from `src/main.ts` (`app.getPath('appData')`, 1712).
+- Error handling mirrors the bundle: the whole setup sits in a try/catch and a listen failure logs `local express server failed to startup` (1750-1752); the success log `local express server setup` fires right after `listen()` is initiated (1749).
+- Shipped quirks pinned by `test/asset-cache.test.js` (9 tests), all recovered behavior, not fixed: the middleware's non-recursive `mkdirSync` makes a fresh `<appData>` root (no `Badlion Client` parent — the bundle creates it nowhere; background.js references it only at 1738) answer 500 with ENOENT; the cache layout is `tmp/<bucket1>/<bucket2>/<sha256>/<base64("contentType:contentLength")>`; warm hits touch the file (utimesSync) and never fetch; LRU eviction removes entries in atime order via unlink+rmdir and logs an error on the emptied tree (`unlinkSync('')`); the middleware catch answers `res.status(500).send(e.message)`. Tests run fully offline by redirecting the middleware's internal `require('node-fetch')` to a local fixture server through the require cache.
 
 ## Verify
 

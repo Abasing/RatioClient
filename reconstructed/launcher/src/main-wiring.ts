@@ -27,9 +27,8 @@
 // launchApp surface: every native interaction goes through the injected
 // native client (src/native-client.ts NativeClient.call — the Proxy
 // equivalent of callNativeFunction 704-732). The token exchange below the
-// OAuth windows and the asset-cache express server (1731-1754) are the
-// documented not-reconstructed boundaries; rejected surfaces are cited at
-// their registration sites below.
+// OAuth windows is the documented not-reconstructed boundary; rejected
+// surfaces are cited at their registration sites below.
 
 import {
   createOAuthWindowController,
@@ -44,6 +43,7 @@ import {
   LAUNCH_APP_CALLBACK_RESPONSE_CHANNEL,
 } from './ipc-channels';
 import { validateLaunchMethodCall } from './launch-marshalling';
+import type { AssetCacheServer } from './asset-cache';
 import {
   NativeEventHandler,
   registerCopyImageHandler,
@@ -265,6 +265,13 @@ export interface WiringDeps {
   dirname: string;
   /** electron.app.getPath('userData') — window-state files live here (45). */
   userDataPath: string;
+  /** electron.app.getPath('appData') — the asset cache dir lives here (1712). */
+  appDataPath: string;
+  /**
+   * Asset cache webserver starter (1731-1754). Injected so tests never bind
+   * the real port; production passes src/asset-cache.ts startAssetCacheServer.
+   */
+  startAssetCacheServer: (options: { appDataPath: string }, logger: WiringLogger) => AssetCacheServer;
   /** Interval/clear injection so tests never leak real timers. */
   timers?: {
     setInterval(handler: () => void, ms: number): unknown;
@@ -1150,9 +1157,13 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
     }
     record('--login opensMinimized check (background.js:1724-1729)');
 
-    // Asset cache webserver (1731-1754): NOT reconstructed — needs the
-    // bundle's express dependency and fileCacheMiddleware; no IPC surface.
-    // See README "Rejected surfaces".
+    // Asset cache webserver (1731-1754): one express route proxying
+    // assets.badlion.net/client/launcher_cache/<asset_id> through the
+    // shipped LRU file cache (128 MiB at <appData>/Badlion Client/tmp),
+    // listening on PORT + 1 = 6466 (PORT is 6465, background.js:840). The
+    // windows never load from it (loadFile at 897/1769/2349).
+    deps.startAssetCacheServer({ appDataPath: deps.appDataPath }, deps.logger);
+    record('asset cache webserver (background.js:1731-1754)');
 
     // Shrink main screen if they have a puny monitor (1755-1761)
     const mainWindowSettings: Record<string, unknown> = { ...MAIN_WINDOW_SETTINGS };
