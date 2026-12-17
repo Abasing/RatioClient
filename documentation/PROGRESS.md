@@ -38,7 +38,7 @@
 ## Current
 
 - Integration branch carries every reconstructed module: renderer (incl. broker handlers, server-list import, accounts/alts), launcher shell (window surface + marshalling + packaging + OAuth windows + broker consumers + recovered updater semantics + tray + window-state + asset cache), launch pipeline, native core (streams/auth/broker + callback payload schemas), the cross-package e2e contract suite, and the full gRPC layer; `scripts/verify_integration.py` gates 17 lane branches, and the GitHub Actions `Verify` workflow is green on `integration`
-- In-flight lanes: `native-launch-surface` (lane two; branch created from the current tip, work not yet pushed); it merges through the coordinator after its suites go green. The previously in-flight `native-callbacks` and `renderer-presentation` lanes are merged (9114cc4, e94c8bc)
+- No lanes in flight: `native-launch-surface` (launchApp surface contracts and the js-determined commands in the native-core lane) merged at 8a48f92 after its suite went green on its branch (58 pass); `native-callbacks`, `renderer-presentation` and every earlier lane are merged (9114cc4, e94c8bc)
 
 ## Next
 

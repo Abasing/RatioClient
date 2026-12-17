@@ -36,6 +36,7 @@ LANE_BRANCHES = [
     "renderer-accounts",
     "native-callbacks",
     "renderer-presentation",
+    "native-launch-surface",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).

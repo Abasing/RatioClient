@@ -33,10 +33,12 @@ class LaneListIntegrityTests(unittest.TestCase):
             self.assertNotIn(" ", branch)
 
     def test_merged_lanes_are_tracked(self):
-        # Both lanes were merged (9114cc4, e94c8bc); the gate must keep
-        # checking them so a future unmerge cannot go unnoticed.
+        # These lanes were merged (9114cc4, e94c8bc, native-launch-surface);
+        # the gate must keep checking them so a future unmerge cannot go
+        # unnoticed.
         self.assertIn("native-callbacks", gate.LANE_BRANCHES)
         self.assertIn("renderer-presentation", gate.LANE_BRANCHES)
+        self.assertIn("native-launch-surface", gate.LANE_BRANCHES)
 
     def test_every_package_dir_exists_with_a_manifest(self):
         for pkg_dir, with_tsc in gate.PACKAGES:
