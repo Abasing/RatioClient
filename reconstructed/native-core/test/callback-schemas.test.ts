@@ -15,9 +15,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   CALLBACK_PAYLOAD_SCHEMAS,
+  AltResultPayload,
   AvailableVersionsPayload,
   BackgroundJarUpdateProgressPayload,
   CustomJarVersionResultPayload,
+  GetAltsPayload,
   JAR_UPDATE_STATES,
   JavaVersionProgressPayload,
   LaunchClientProgressPayload,
@@ -32,7 +34,7 @@ import {
 import { CapturingClient } from './capturing-client';
 
 const EVIDENCE_PATTERN =
-  /(background\.js|child-process\.js|main\.a563641a\.js|main\.ce9e20dd\.js):\d/;
+  /(background\.js|child-process\.js|preload\.js|main\.a563641a\.js|main\.ce9e20dd\.js):\d/;
 
 // Decoded examples carrying exactly the declared fields (placeholder values
 // from the recovered payloads).
@@ -46,6 +48,8 @@ const DECODED_EXAMPLES: {
   JavaVersionProgressPayload: JavaVersionProgressPayload;
   CustomJarVersionResultPayload: CustomJarVersionResultPayload;
   AvailableVersionsPayload: AvailableVersionsPayload;
+  GetAltsPayload: GetAltsPayload;
+  AltResultPayload: AltResultPayload;
 } = {
   MessageBrokerEventData: { event: 'copy-image' },
   StreamsCallbackPayload: { streamsMessageId: '0b8d0e8e-1c64-4b52-9d73-2d9d1c9a4b7f' },
@@ -76,6 +80,26 @@ const DECODED_EXAMPLES: {
   AvailableVersionsPayload: {
     versions: [{ version: '1.12.2', buildType: 'PRODUCTION', latest: true, displayName: '1.12.2' }],
   },
+  // Round 4: success-shape example for getAlts (the -3 failure variant
+  // carries only {error} - see the schema evidence). The profile field set is
+  // the one the saveActiveAlt consumer rebuilds (main.a563641a.js:1757039).
+  GetAltsPayload: {
+    profiles: [
+      {
+        uuid: 'eef55197-0000-0000-0000-000000000000',
+        userID: '1',
+        displayName: 'Badlion',
+        email: 'player@example.com',
+        accessToken: 'ExampleToken',
+      },
+    ],
+    activeProfile: {
+      uuid: 'eef55197-0000-0000-0000-000000000000',
+      userID: '1',
+      displayName: 'Badlion',
+    },
+  },
+  AltResultPayload: { success: false, error: 'not-found' },
 };
 
 // Recovered call shapes: total argument count + callback positions, with the
@@ -100,6 +124,14 @@ const CALL_SHAPES: {
   { method: 'registerAccount', args: 3, callbackIndexes: [2], evidence: 'main.a563641a.js:2095187' },
   { method: 'submitLogs', args: 1, callbackIndexes: [0], evidence: 'main.a563641a.js:1655683' },
   { method: 'setJavaDir', args: 2, callbackIndexes: [1], evidence: 'main.a563641a.js:7060 (module 80434)' },
+  // Round 4 additions.
+  { method: 'getAlts', args: 1, callbackIndexes: [0], evidence: 'main.a563641a.js:1812919 (module 69672)' },
+  { method: 'saveActiveAlt', args: 3, callbackIndexes: [2], evidence: 'main.a563641a.js:1757039 (module 41612: uuid, userID, callback)' },
+  { method: 'removeAlt', args: 2, callbackIndexes: [1], evidence: 'main.a563641a.js:1759577 (module 41612: uuid, callback)' },
+  { method: 'isAnticheatInstalled', args: 1, callbackIndexes: [0], evidence: 'main.a563641a.js:1732837 (module 7742)' },
+  { method: 'uninstallAnticheat', args: 1, callbackIndexes: [0], evidence: 'main.a563641a.js:1734107 (module 7742)' },
+  { method: 'restartMachine', args: 1, callbackIndexes: [0], evidence: 'main.a563641a.js:1999098 (module 98285)' },
+  { method: 'setJWT', args: 2, callbackIndexes: [1], evidence: 'preload.js:317' },
   { method: 'messageBroker', args: 2, callbackIndexes: [0, 1], evidence: 'background.js:148-167' },
   { method: 'setStreamsCallback', args: 1, callbackIndexes: [0], evidence: 'background.js:198-199' },
   { method: 'sendScreenshot', args: 2, callbackIndexes: [1], evidence: 'background.js:1896-1898/1904-1906' },
@@ -299,6 +331,8 @@ test('opaque callback payloads are recorded with explicit rejection reasons', ()
     'newMicrosoftOAuth',
     'messageBroker',
     'setMinecraftDir',
+    'restartMachine',
+    'setJWT',
   ].sort();
   assert.deepEqual(
     REJECTED_CALLBACK_PAYLOADS.map((entry) => entry.method).sort(),

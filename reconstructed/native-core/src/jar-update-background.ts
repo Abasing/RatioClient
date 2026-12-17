@@ -44,6 +44,46 @@ import {
 } from './jar-update';
 import { LaunchAppFunction } from './registry';
 
+// Shared controller between checkForBackgroundJarUpdates and the
+// cancelBackgroundPatching command (round 4). Cancellation is checked
+// BETWEEN versions: whether the native core interrupts a walk mid-version,
+// emits a cancellation progress event on either channel, or still calls the
+// interrupted walk's done callback is not statically recoverable, so this
+// host stops silently before the next version and never calls the done
+// callback of a cancelled walk (documented gap).
+export interface BackgroundWalkController {
+  /** Marks a walk active; called once per checkForBackgroundJarUpdates call. */
+  beginWalk(): void;
+  /** Clears the active walk and the cancelled flag. */
+  endWalk(): void;
+  isCancelled(): boolean;
+  /** Marks the active walk cancelled. Returns false when none is active. */
+  cancelActiveWalk(): boolean;
+}
+
+export function createBackgroundWalkController(): BackgroundWalkController {
+  const state = { active: 0, cancelled: false };
+  return {
+    beginWalk(): void {
+      state.active += 1;
+    },
+    endWalk(): void {
+      state.active = Math.max(0, state.active - 1);
+      state.cancelled = false;
+    },
+    isCancelled(): boolean {
+      return state.cancelled;
+    },
+    cancelActiveWalk(): boolean {
+      if (state.active === 0) {
+        return false;
+      }
+      state.cancelled = true;
+      return true;
+    },
+  };
+}
+
 // Version request shape built by the renderer from jsonStorage
 // 'recently_used_versions' + betaJar/testJar/optifine flags. Only mcVersion
 // is string-typed with confidence; the flags pass through untouched.
@@ -118,10 +158,13 @@ function validateCheckForBackgroundJarUpdatesArgs(args: unknown[]): ValidatedBac
   };
 }
 
-export function reconstructCheckForBackgroundJarUpdates(): LaunchAppFunction {
+export function reconstructCheckForBackgroundJarUpdates(
+  controller?: BackgroundWalkController,
+): LaunchAppFunction {
   return (...args: unknown[]) => {
     const { versions, onData, onDone } = validateCheckForBackgroundJarUpdatesArgs(args);
     const codes: BackgroundJarUpdateCodes = {};
+    controller?.beginWalk();
 
     // Sequential per-version walks; each version's done code lands in the
     // shared object, and the recovered done callback receives the whole
@@ -130,7 +173,14 @@ export function reconstructCheckForBackgroundJarUpdates(): LaunchAppFunction {
     // native_result reply, matching the primary checkForJarUpdates walk;
     // later versions start on the event loop after the previous walk ends.
     const runVersion = (index: number): void => {
+      if (controller?.isCancelled()) {
+        // Cancelled between versions (cancelBackgroundPatching): stop
+        // silently, without the done callback (recovered behavior gap).
+        controller?.endWalk();
+        return;
+      }
       if (index >= versions.length) {
+        controller?.endWalk();
         onDone(codes);
         return;
       }
