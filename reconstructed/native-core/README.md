@@ -21,7 +21,7 @@ Replies (child -> main) follow the skeleton (`reconstructed/launcher/src/native-
 | `{ type: 'native_error', callbackId, error }` | `{ type: 'node_child_process_error', callback_id, error }` |
 | `{ type: 'native_callback', callbackId, index, args }` | `{ type: 'node_child_process_callback', callback_id, callback_index, callback_args }` |
 
-The original main-process handler rejects with the literal string `'native function not found'` and ignores the error payload; the skeleton rejects with `new Error(String(msg.error))` and forwards the payload. This host targets the skeleton behavior.
+The original main-process handler rejects with the literal string `'native function not found'` and ignores the error payload; the skeleton rejects with `new Error(String(msg.error))` and forwards the payload. This host targets the skeleton behavior. The payloads carried by `node_child_process_callback` are catalogued per method in "Round 3 — callback payload schemas" below.
 
 ## Registered functions
 
@@ -77,6 +77,46 @@ The main process owns the browser flow: it loads the recovered authorize URL (ba
 
 NOT-RECONSTRUCTED, deliberately: the token exchange itself — no token endpoint exists anywhere in the shipped bundle (0 hits for `oauth20_token` in `reference/asar/app`). The exchange is injected (`microsoftTokenExchanger`); without one the driver rejects with the documented not-reconstructed error. Same for `newMicrosoftOAuth(accountInfo, onData)` (the native account-link completion; `newMicrosoftAccountCompleter`) — its payload is forwarded as `microsoft-new-oauth-flow-end-with-info` (background.js:1994-2000). `cancelMicrosoftOAuth(onData)` (background.js:2105, 2214) marks an in-flight exchange cancelled (a late exchanger result is swallowed, matching the destroyed-window flow) and resolves without invoking its callback (the main process ignores it).
 
+## Round 3 — callback payload schemas
+
+Every `node_child_process_callback` dispatch and every `callback_args` consumer is catalogued in `src/protocol.ts` (`CALLBACK_PAYLOAD_SCHEMAS`, `REJECTED_CALLBACK_PAYLOADS`) as an additive typed extension: the wire messages themselves are untouched (the launcher skeleton and the e2e suite pin them).
+
+Transport, re-verified against the extracted bundle in this workspace: the child replaces every `functionsToSend` argument with a shim that sends `{ type: 'node_child_process_callback', callback_id, callback_index, callback_args }` (child-process.js:34-42, field at :36); the main handler rehydrates the dispatch positionally — `callbacks.get(msg.callback_id).functions.get(msg.callback_index)(...msg.callback_args)`, with the map built by `callNativeFunction` (background.js:2395-2401 and :704-722); the renderer relay forwards the same array as `event.sender.send('launch-app-invoke-callback-response', invocationHash, { index, callbackArgs })` (background.js:1273-1293).
+
+Recovered schemas — 21 entries over 16 methods; each pinned by a test asserting exact field names plus a decoded example, with the evidence offsets quoted in the assertion message:
+
+| Method | Callback index | callback_args | Evidence |
+| --- | --- | --- | --- |
+| `messageBroker` | 0 | JSON string; `event` consumed main-side, rest forwarded verbatim | background.js:148-167 |
+| `setStreamsCallback` | 0 | JSON string; `streamsMessageId` consumed, rest opaque | background.js:198-209, 236-253 |
+| `launchClient` | 5 | progress JSON `{type, percent?, name?, bytesPerSec?}` | main.a563641a.js:1649893, :1644672 |
+| `launchClient` | 6 | integer status code (module 51401 XU enum) | main.a563641a.js:1639953, :1643860 |
+| `installOptifine` | 4 | progress JSON `{type, percent?, bytesPerSec?}` | main.a563641a.js:1652732, :1652822/1653411/1654000 |
+| `installOptifine` | 5 | integer done code (only 0 consumed) | main.a563641a.js:1654461 |
+| `hasOptifineInstalled` | 4 | integer (0 = installed) | main.a563641a.js:1652230 |
+| `checkForJarUpdates` | 6 | progress JSON `{type, extra_data?, percent?, bytesPerSec?, name?}` | main.a563641a.js:21097, :1933080 |
+| `checkForJarUpdates` | 7 | integer completion code | main.a563641a.js:27095-27930 |
+| `checkForBackgroundJarUpdates` | 3 | same fields + top-level `mcVersion` | main.a563641a.js:14151, :14059 |
+| `checkForBackgroundJarUpdates` | 4 | object keyed by mcVersion -> completion code | main.a563641a.js:20225 |
+| `checkForJavaVersion` | 0 | progress JSON `{type, percent?, extra_data?: {java?}}` | main.ce9e20dd.js:1958632, :1947225 |
+| `checkForJavaVersion` | 1 | integer (0 -> resolve(false), -1 -> reject, other -> resolve(true)) | main.ce9e20dd.js:1947225-1947382 |
+| `closeClient` | 0 | integer (0/-1/-2 quiet, -3 force-quit failure) | main.a563641a.js:11161 |
+| `customJarVersion` | 1 | JSON `{err}` | main.a563641a.js:1824492 |
+| `getAvailableVersions` | 0 | JSON `{versions: [{version, buildType, latest?, displayName?}]}` | main.a563641a.js:1994595, :1995741 |
+| `getAuthStatus` | 0 | integer (0/-11 handled) | main.a563641a.js:1945607 |
+| `validateSession` | 1 | integer | main.a563641a.js:2095062 |
+| `registerAccount` | 2 | `(code: number, err?: string)` — err enum INVALID_DATA / INVALID_EMAIL / BLOCKED_EMAIL / EMAIL_ALREADY_IN_USE / ALREADY_ACTIVATED / EMAIL_SENDING_FAILED / ALREADY_REGISTERED | main.a563641a.js:2095187 |
+| `submitLogs` | 0 | `(code: number, link: string)` — 0 navigates to `/bug-report?link=<link>` | main.a563641a.js:1655683 |
+| `setJavaDir` | 1 | integer (0/-1/-2/-3/-4) | main.a563641a.js:1691802, :7060 |
+
+Explicit rejections (genuinely opaque, recorded in `REJECTED_CALLBACK_PAYLOADS`): `sendAnalyticStats`[1], `suicide`[0], `sendScreenshot`[1], and `cancelMicrosoftOAuth`[0] consume nothing (no-consumption); `launchBLCOnBoot`[1] is logging-only; `microsoftOAuth`[1] and `newMicrosoftOAuth`[1] are forwarded verbatim with no decode anywhere in the bundle (forwarded-verbatim); `messageBroker` onEnd[1] is a positional noop; `setMinecraftDir` passes no callback at any recovered call site (no-recovered-call-site, main.a563641a.js:7060 + :1691487).
+
+Jar-update machine corrections (P2; done switch at main.a563641a.js offsets 27095-27930, string table module 50188 at 27932): `-27` dispatches the Minecraft-update countdown starter (module 69448 Qg, offset 2161955) — not an assets error; `-33` is the unsupported-Windows (10/11 required) modal — the already-open text belongs to the `isClientOpen` pre-launch guard (offset 1652067); `-34` is the too-old-for-Minecraft-1.17+ modal. Switch-only case labels are now documented in `STATE_PAYLOAD_SHAPES`: `unzipBadlionAssetsReceiveRate` (offsets 22891 primary / 15898 background, percent group) and `fetchingUpdateInformation` (offset 20003, background switch only, no fields); the background switch additionally lacks `cancellingBackgroundPatching` (primary-only, offset 26996). Lettered versions are only pushed when a `snapshots` key exists in `recently_used_versions`, and the `patchFiles` phase carries `repeated:3` in module 34205. The recovered `checkForBackgroundJarUpdates` call site (5 arguments, done callback receiving the per-version codes object) is confirmed against the reconstruction — no code change needed.
+
+`setup:grpc --declaration` (P3): the declaration output IS consumed. `wing-grpc`'s package.json exposes `"types": "dist/src/index.d.ts"`, and native-core resolves it (`src/streams-bridge.ts:43`, `test/streams-auth.test.ts:13` import from `wing-grpc`); the CLI flag also mirrors the sibling tsconfig's own `"declaration": true`. Kept and documented rather than dropped.
+
+Launcher-side divergence notes for the coordinator (launcher-owned, untouched here): `planInstallOptifineCall` (reconstructed/launcher/src/launch-pipeline.ts:159-165) models 5 arguments with one callback, while the bundle passes 6 (progress at 4, done at 5; main.a563641a.js:1652732/:1654461); `planCheckForJarUpdatesCall` (launch-pipeline.ts:112-125) models the wrapper-level 7-argument call with its 7th argument labeled "progress", while the native wire call issued by module 65094 P is 8 arguments (progress 6, done 7) — native-core keeps the wire truth and validates 8.
+
 ## Loading
 
 Two interchangeable topologies, both exercised by tests:
@@ -92,12 +132,12 @@ npm test           # setup:grpc (sibling wing-grpc dependency, built with declar
 npm run typecheck
 ```
 
-The suite is 39 tests across four files. `test/broker.test.ts` covers the broker catalog, per-event serialization shapes, the buffer-until-registration policy, and delivery ordering through the registry wire. `test/streams-auth.test.ts` covers the streams bridge round trip through the REAL recovered codecs over an in-memory Channel, the documented error codes, and the OAuth driver control flow with injected fakes — no network. The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
+The suite is 47 tests across five files. `test/callback-schemas.test.ts` pins every recovered callback payload schema: each entry is asserted to carry bundle evidence (file + offset), decoded examples must expose exactly the declared field names (nested containers included), the recovered call shapes (arity + callback indexes) must be fully covered by schemas or explicit rejections, the jar-update walks must emit only schema fields with per-state keys matching `STATE_PAYLOAD_SHAPES`, and the `native_callback` wire message is asserted unchanged (additive-only guarantee). `test/broker.test.ts` covers the broker catalog, per-event serialization shapes, the buffer-until-registration policy, and delivery ordering through the registry wire. `test/streams-auth.test.ts` covers the streams bridge round trip through the REAL recovered codecs over an in-memory Channel, the documented error codes, and the OAuth driver control flow with injected fakes — no network. The end-to-end test (`test/e2e-skeleton.test.ts`) compiles the sibling skeleton's `native-client.ts` and `child-process.ts` into a gitignored build dir and runs load report, the full 54-state `checkForJarUpdates` walk, a stub rejection, and an unknown-function rejection through the real skeleton client and child host over real Node IPC. It skips when the sibling `reconstructed/launcher` sources are not present.
 
 ## Layout
 
 ```
-src/protocol.ts             wire message types + skeleton/original mapping
+src/protocol.ts             wire message types + skeleton/original mapping + recovered callback payload schemas
 src/registry.ts             function registry (45 recovered names), honest stubs, launcher.node overlay
 src/jar-update.ts           checkForJarUpdates 54-state machine + shared event payloads
 src/jar-update-background.ts checkForBackgroundJarUpdates multi-version variant
