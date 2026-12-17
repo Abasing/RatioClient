@@ -1,6 +1,16 @@
-// Launcher IPC channel surface, recovered from the 4.5.12 app/preload.js
-// whitelist (API_BRIDGE_INVOKE_WHITELIST_CHANNELS / API_BRIDGE_RECEIVE_WHITELIST_CHANNELS).
-// Channel names are as shipped; comments describe each channel's observed role.
+// Launcher IPC channel catalogs, recovered verbatim from the 4.5.12
+// app/preload.js whitelists (API_BRIDGE_INVOKE_WHITELIST_CHANNELS 45-81,
+// API_BRIDGE_RECEIVE_WHITELIST_CHANNELS 82-116).
+//
+// Channels the preload calls DIRECTLY (outside the whitelisted bridge) are
+// exported separately: launch-app-invoke-method (preload.js:197),
+// launch-app-invoke-callback-response (preload.js:172), get-app-loaded
+// (209), get-app-load-error (213), get-app-version (205) and
+// restart-application (218). The main process registers handlers for the
+// whitelisted surface plus these direct channels; webview-mouseup
+// (background.js:1847) and microsoft-new-oauth-cancel (background.js:2275)
+// are the two registered-in-background handlers with no reachable renderer
+// path and stay unwired.
 
 export const INVOKE_CHANNELS = [
   'open-main-window',
@@ -38,11 +48,6 @@ export const INVOKE_CHANNELS = [
   'chat-settings-update',
   'router-navigate',
   'backend-auth-state-complete',
-  // Skeleton transport for the recovered renderer→native bridge
-  // (invokeLaunchAppMethod, e.g. checkForJarUpdates). The original exposes
-  // this through the preload Proxy with in-process callbacks; structured
-  // clone cannot carry functions, so the skeleton marshals them by index.
-  'invoke-launch-app-method',
 ] as const;
 
 export const RECEIVE_CHANNELS = [
@@ -62,19 +67,32 @@ export const RECEIVE_CHANNELS = [
   'check-auth',
   'microsoft-oauth-flow-end',
   'microsoft-new-oauth-flow-end',
-  // Recovered receive channels the reconstructed renderer subscribes to at
-  // startup (recovered/renderer/README.md whitelist table): chat view
-  // switching (module 52234), the new-OAuth completion payload (35943) and
-  // the auth-change fan-out (4294, 64294, 83586). Without them the preload
-  // receive guard rejects the renderer's own subscriptions.
-  'chat-window-set-view',
   'microsoft-new-oauth-flow-end-with-info',
+  'server-list-received',
+  'server-list-error',
+  'single-player-list-received',
+  'single-player-list-error',
+  'get-single-player-json-received',
+  'set-single-player-json-received',
+  'receive-streams-message',
+  'main-window-ready',
   'receive-auth-change',
-  // Skeleton transport channel for invokeLaunchAppMethod progress/callback
-  // delivery (see preload.ts; payload: { callId, index?, args? } for progress
-  // and { callId, done: true, result? | error? } for completion).
-  'launch-app-callback',
+  'chat-window-set-view',
+  'settings-update',
+  'chat-settings-update',
+  'router-navigate-received',
+  'webview-mouseup-receive',
+  'backend-auth-state-complete',
+  'open-about-modal',
 ] as const;
+
+// Renderer->native transport (preload.js:181-201): trailing function
+// arguments are replaced with the sentinel token, an invocationHash keys the
+// callbacks, and the main process returns invocations over the same channel
+// while callbacks come back on the response channel (preload.js:172-177).
+export const LAUNCH_APP_INVOKE_METHOD_CHANNEL = 'launch-app-invoke-method';
+export const LAUNCH_APP_CALLBACK_RESPONSE_CHANNEL = 'launch-app-invoke-callback-response';
+export const LAUNCH_APP_CALLBACK_SENTINEL = '__invokeLaunchAppMethod__callback__';
 
 // Preload configuration block as shipped in app/preload.js:
 //   { isDev: false, updaterEnabled: true, enableAutoupdaterLogger: true, logLevel: 'silly' }

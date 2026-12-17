@@ -410,3 +410,114 @@ test('override position and size replace the main-window centering inputs', () =
   // windowX = 0 + (800 - 1000) / 2 = -100; windowY = 0 + (600 - 650) / 2 = -25.
   assert.deepEqual(created[0].positionSet, [-100, -25]);
 });
+
+// -- P3 window edge semantics (round 2 sweep) --
+
+test('did-fail-load is log-only: no teardown, no retry, no native call', () => {
+  // background.js:2112-2114: logger.error with the full event args and
+  // nothing else. Same body for the new flow at 2221-2223.
+  const { controller, created, nativeCalls, logger, mainWindow } = buildController();
+  controller.openMicrosoftPrompt();
+  const win = created[0];
+
+  win.handlers['did-fail-load']({ errorCode: -3 }, -3, 'ERR_ABORTED', MICROSOFT_OAUTH_AUTHORIZE_URL, true, 1, 1);
+  assert.ok(
+    logger.calls.error.some((a) => a[0] === 'microsoftWindow did-fail-load'),
+    'the recovered log label',
+  );
+  assert.equal(win.destroyed, false, 'no window teardown');
+  assert.equal(win.closedBy, null, 'no close call');
+  assert.deepEqual(nativeCalls, [], 'no cancel/retry reaches the native core');
+  assert.deepEqual(mainWindow.sent, [], 'no flow error is sent');
+
+  // The new flow logs under its own label.
+  const { controller: c2, created: created2, logger: logger2 } = buildController();
+  c2.createNewMicrosoftWindow();
+  created2[0].handlers['did-fail-load']({ errorCode: -2 }, -2, 'ERR_FAILED', NEW_MICROSOFT_OAUTH_AUTHORIZE_URL, true, 1, 1);
+  assert.ok(logger2.calls.error.some((a) => a[0] === 'newMicrosoftWindow did-fail-load'));
+});
+
+test('no ready-to-show, focus or blur handlers are registered on the prompt windows', () => {
+  // P3: the recovered settings carry show:true (630/645) and the creation
+  // body (2046-2139/2165-2252) registers no ready-to-show and no
+  // focus/blur listeners; the only focus calls are direct .focus() calls.
+  const { controller, created } = buildController();
+  controller.openMicrosoftPrompt();
+  controller.createNewMicrosoftWindow();
+  for (const win of created) {
+    for (const banned of ['ready-to-show', 'focus', 'blur']) {
+      assert.equal(win.handlers[banned], undefined, `no ${banned} handler`);
+    }
+  }
+});
+
+test('navigation listeners attach to webContents when the surface provides it', () => {
+  // background.js registers will-navigate/will-redirect/did-fail-load on
+  // webContents (2057/2064/2112 and 2173/2184/2221); 'closed' stays on the
+  // window (2097/2206).
+  const created = [];
+  const controller = createOAuthWindowController({
+    createWindow: (settings) => {
+      const win = fakeOAuthWindow();
+      const wcHandlers = {};
+      win.wcHandlers = wcHandlers;
+      win.webContents = {
+        on: (event, listener) => {
+          wcHandlers[event] = listener;
+        },
+      };
+      win.settings = settings;
+      created.push(win);
+      return win;
+    },
+    getMainWindow: () => fakeMainWindow(),
+    callNative: () => {},
+    logger: fakeLogger(),
+  });
+  controller.openMicrosoftPrompt();
+  const win = created[0];
+  assert.deepEqual(
+    Object.keys(win.wcHandlers).sort(),
+    ['did-fail-load', 'will-navigate', 'will-redirect'],
+    'navigation events attach to webContents',
+  );
+  assert.deepEqual(Object.keys(win.handlers), ['closed'], 'closed stays window-level');
+
+  // The webContents-attached redirect interception behaves identically.
+  const event = { prevented: false, preventDefault() { event.prevented = true; } };
+  win.wcHandlers['will-redirect'](event, DESKTOP_REDIRECT);
+  assert.equal(event.prevented, true);
+});
+
+test('destroyMicrosoftWindows kills both prompt windows without the cancel path', () => {
+  // handleShutdown (1091-1100) destroys the Microsoft windows directly —
+  // destroy() never fires 'closed', so no cancelMicrosoftOAuth and no
+  // flow-error send.
+  const { controller, created, nativeCalls, mainWindow } = buildController();
+  controller.openMicrosoftPrompt();
+  controller.createNewMicrosoftWindow();
+  assert.equal(created.length, 2);
+
+  controller.destroyMicrosoftWindows();
+  assert.ok(created.every((w) => w.destroyed));
+  assert.deepEqual(nativeCalls, [], 'no cancel on the shutdown path');
+  assert.deepEqual(mainWindow.sent, [], 'no flow-error fan-out on the shutdown path');
+
+  // Idempotent: a second call is a no-op.
+  assert.doesNotThrow(() => controller.destroyMicrosoftWindows());
+});
+
+test('cleanupMicrosoftCookies runs without a window (boot-time cleanup)', () => {
+  // background.js:1815 calls removeMicrosoftCookies() at boot, before any
+  // prompt window exists.
+  const removed = [];
+  const cookies = {
+    get: async () => [{ name: 'MSAuth', domain: '.live.com', path: '/', secure: true }],
+    remove: async (url, name) => removed.push([url, name]),
+  };
+  const { controller } = buildController({ cookies });
+  assert.doesNotThrow(() => controller.cleanupMicrosoftCookies());
+  return new Promise((resolve) => setImmediate(resolve)).then(() => {
+    assert.deepEqual(removed, [['https://www.live.com/', 'MSAuth']]);
+  });
+});

@@ -16,7 +16,7 @@ This is a skeleton, not a completed reconstruction. What it has:
   - JVM inputs: the exact 12-argument `setAdditionalArgs` push (heap `-Xmx{memory}M`, resolution defaults 854x480, boolean defaults, `1024 * KB/s` download limit), memory bounds (min 1024, step 128, fallbacks 9999/1024) and the `setJavaDir` result codes. The JVM command line itself is assembled inside launcher.node (LaunchMinecraftWorker).
   - Launch wire shapes: `launchClient(version, optifine, betaJar, testJar, blcVersionNumber, progress, callback, quickLaunchServer)`, the module 51401 status-code table with the module 4236 decision mapping, `checkForJarUpdates` / `checkForBackgroundJarUpdates`, `hasOptifineInstalled` / `installOptifine`, `checkForJavaVersion` (0 = up to date, -1 = error, other = update needed), `closeClient`, `customJarVersion` and `launchBLCOnBoot` (start-on-system-boot / `--setlogin`, Windows string values only).
   - Recovered launch order: startup pushes `setAdditionalArgs` + `setMinecraftDir` + `setJavaDir` once (module 80434), the launch click re-pushes `setAdditionalArgs`, then `checkForJarUpdates` runs before `launchClient`; the flow is skipped while the renderer's `stopLaunch` flag is set.
-- Wire-shape validation at the renderer→native boundary (`src/launch-marshalling.ts`, wired into the `invoke-launch-app-method` dispatch): every call is checked against the recovered argument shapes before it crosses the child RPC boundary — `launchClient` 8 args, `setAdditionalArgs` 12 args (including the raw resolution slots the first launch-time push forwards without fallbacks), `setJavaDir` (string + result callback) / `getJavaDir` (zero args), `setMinecraftDir` / `getMinecraftDir`, `checkForJavaVersion` (two callbacks), `closeClient` (one callback), the zero-argument getters and `getAvailableVersions`. Mismatches reject with an explicit error naming the argument and the bundle evidence; method names without a recovered shape keep the verbatim pass-through contract of the original Proxy surface. Result-code classifiers (`classifySetJavaDirResult`, `classifyCloseClientResult`) reuse the recovered code tables.
+- Wire-shape validation at the renderer→native boundary (`src/launch-marshalling.ts`, wired into the `launch-app-invoke-method` dispatch): every call is checked against the recovered argument shapes before it crosses the child RPC boundary — `launchClient` 8 args, `setAdditionalArgs` 12 args (including the raw resolution slots the first launch-time push forwards without fallbacks), `setJavaDir` (string + result callback) / `getJavaDir` (zero args), `setMinecraftDir` / `getMinecraftDir`, `checkForJavaVersion` (two callbacks), `closeClient` (one callback), the zero-argument getters and `getAvailableVersions`. Mismatches reject with an explicit error naming the argument and the bundle evidence; method names without a recovered shape keep the verbatim pass-through contract of the original Proxy surface. Result-code classifiers (`classifySetJavaDirResult`, `classifyCloseClientResult`) reuse the recovered code tables.
 
 What it does not have yet (every unimplemented IPC channel rejects with an explicit error instead of faking behavior):
 
@@ -25,7 +25,7 @@ What it does not have yet (every unimplemented IPC channel rejects with an expli
 - Installer behavior (packaging): the produced artifact layout, protocol registration through the NSIS config, oneClick/per-machine selection, the uninstall registry key derived from the appId, and code-signing (the recovered publisherName list is the original signature allow-list; the reconstruction does not sign) — all need a Windows installer run against the reference installation.
 - The remaining renderer backend flows (router navigation, settings/backend auth channels) until their main-process or native counterparts are reconstructed.
 
-Implemented since the pipeline round (`src/window-surface.ts`): the six window-surface and auth-fanout channels — `get-main-window-open`, `get-main-window-focused`, `get-chat-window-focused`, `main-window-show`, `main-window-hide`, and `dispatch-auth-change-to-windows` (payload forwarded verbatim to every window on `receive-auth-change`; recovered module 64294 subscribes that channel in each window's jsonStorage). Main-process file-path semantics for the server-list and single-player channels live in the original `background.js` and remain not statically recoverable.
+Implemented since the pipeline round (`src/window-surface.ts`): the window-surface channels — `get-main-window-open`, `get-main-window-focused`, `get-chat-window-focused`, `main-window-show`, `main-window-hide`, and `dispatch-auth-change-to-windows`. Note: the bundle delivers `receive-auth-change` to the CHAT WINDOW only (background.js:1397-1402) despite the channel name; the wiring follows that, and the generic fan-out helper stays in `window-surface.ts` with its module 64294 evidence.
 
 ## OAuth window lifecycle and broker events
 
@@ -37,6 +37,52 @@ The launcher main-process surfaces the merged renderer-flows lanes left to main 
 - IPC and echo: `microsoft-oauth-flow-start` / `microsoft-oauth-cancel` / `microsoft-new-oauth-flow-start` / `microsoft-new-oauth-flow-account-info` are wired per 2259-2274. `microsoft-new-oauth-cancel` has a background.js handler (2276-2281) but no preload whitelist entry (`reference/asar/app/preload.js`), so no renderer can invoke it and the skeleton keeps it unwired. The echo handler now relays `(channel, args)` to the main window per 1384-1389 (the bundle's only echo self-invocation targets `check-auth`).
 
 NOT-RECONSTRUCTED, deliberately: the token exchange and the native account-link completion below the windows. The controller routes `microsoftOAuth` / `newMicrosoftOAuth` / `cancelMicrosoftOAuth` / `sendScreenshot` through the child RPC (`src/native-client.ts`) into the native-core driver (`reconstructed/native-core/src/oauth.ts`), which documents that boundary — no token endpoint exists anywhere in the shipped bundle. Without a reconstructed native core these calls surface the stub errors; the window lifecycle, interception and forwarding around them is complete.
+
+## Main-direction completeness sweep (round 2)
+
+A static inventory of every main-direction surface in `background.js`, diffed against the wiring. All evidence is `reference/asar/app/background.js` unless noted; `preload.js` line numbers refer to `reference/asar/app/preload.js`. The full order is pinned by `test/boot-order.test.js` (step recorder), the lifecycle hooks by `test/lifecycle-hooks.test.js`, the ipc surface by `test/main-surface.test.js` (with bundle-extracted catalog snapshots), and the streams transport by `test/streams-request.test.js`.
+
+### Boot order (src/main-wiring.ts)
+
+Recovered sequence, mirrored in `wireLauncherMain` and asserted as an exact step list:
+
+1. Module scope: fork the native host (2364-2366) and wait for its load report; `asyncMain` runs on the load message with the load error when the child failed (2369-2379, 2377). The child exiting terminates the app with its code (2404-2415, skeleton: the native client reports the load error; `main.ts` wires once on the first load event).
+2. asyncMain body phase (synchronous): GPU switches (`disable_electron_gpu` store flag + `disable-gpu-sandbox`, `autoplay-policy`, `disable-http-cache`, 735-743), application menu with the macOS About → `open-about-modal` item (757-836), single-instance lock + `second-instance` handler (849-861), json-storage listeners (529-547, registered at module scope in the bundle), every ipc handler (1273-2323), the three `nativeEventHandler.on` consumers (1884-1921) and the OAuth controller.
+3. whenReady phase (1690-1882): `setAppUserModelId('net.badlion.client')` 1691, `--setlogin` argv handling (quit deferred into the `launchBLCOnBoot` callback, 1699-1704), the lock guard (`!acquiredLock` → quit before anything else, 1707-1711), badlion:// protocol claim + `registerFileProtocol` (1714-1722, the `substring(7)` quirk preserved verbatim), `--login` → `opensMinimized` (1724-1729), screen shrink below 1400x800 to the 1260x725 minimum (1755-1761), updater window + dom-ready/ready-to-show → auto-updater init + the single startup check (1763-1797, 1243-1256), updater closed before the main prompt → `suicide()` → shutdown (1798-1810), hidden main window via `initMainWindow` (884-931/1813), boot-time Microsoft cookie cleanup (1815), `before-quit` (1817-1824), `will-finish-launching`→`open-url` preventDefault (1825-1830), `will-quit` force-exit while `!mainWindowPrompted` (1831-1842), `window-all-closed` → quit (1843-1846), `web-contents-created` webview security hooks (1853-1871), chat window (1873), streams broker registration with `setStreamsCallback` (1875-1881).
+4. `launchApp.messageBroker` registers on the main window's dom-ready OR ready-to-show, once (911-929) — i.e. after window creation, never at boot; pinned by test.
+5. `open-main-window` (1297-1300) runs the recovered `showMainWindow` (932-1076): bounds clamp to the minimum, focus/blur handlers sending `window-focus` `lost-focus`/`gain-focus` (948-963), `closed` closing the OAuth + chat windows (965-982), updater-window teardown (984-990), the `opensMinimized` gate with the `show_chat_window` restore (991-1002), `main-window-ready` (1062) and the 1s visibility analytics interval via `sendAnalyticStats` (1063-1075).
+
+### Streams transport (src/streams.ts)
+
+`registerStreamsMessageBroker` (192-219) registers `send-streams-request` per 196 and pushes one `setStreamsCallback` to the native core; every incoming message is emitted main-side and forwarded verbatim to the main and chat windows as `receive-streams-message` (203-208). `streamsRequest` (223-290): the `{service, streamsMessageId, data}` envelope, response matching by id on the main-process emitter, the 30s timeout (190), fire-and-forget sends resolving `{success, messageId}` (274-277) and the `SEND_MESSAGE_ERROR_CODES` mapping (180-187). `callbackHandlerRegistered` gates requests (227-229). The preload exposes the bundle's `streams.{request,send,listen,unlisten}` surface (preload.js:265-290) with the renderer's `(service, method, payload)` convention mapped onto the `(service, data)` wire.
+
+### Renderer→native transport
+
+Aligned to the shipped preload: `invokeLaunchAppMethod` replaces trailing function arguments with the `__invokeLaunchAppMethod__callback__` sentinel (preload.js:183), invokes `launch-app-invoke-method` DIRECTLY (preload.js:197 — not a whitelist member), and delivers callbacks through `launch-app-invoke-callback-response` as `(invocationHash, {index, callbackArgs})` (preload.js:172-177). The main handler (1273-1293) guards the load error, rehydrates the callbacks onto `event.sender`, and returns the invocation result; the skeleton keeps its wire-shape validation ahead of the RPC boundary. The shipped hash is md5-based; this skeleton derives an equally unique token without the md5 dependency — the matching contract is unchanged and documented in `src/preload.ts`.
+
+### Handler surface
+
+Every remaining whitelist member is implemented with its recovered body: `get-app-loaded` / `get-app-load-error` / `get-app-version` (1294-1296), `restart-application` (1306-1322), `main-window-show` with the minimized→maximize + focus body (1331-1340), `titlebar-resize` as a maximize/unmaximize TOGGLE with no size arguments (1350-1359), `titlebar-close`/`titlebar-minimize` targeting the main window only (1342-1365), `start-on-system-boot` (1367-1382: Windows string → `launchBLCOnBoot`, macOS boolean → `setLoginItemSettings`), `echo` (1384-1389), `router-navigate` → `router-navigate-received` (1403-1407), `backend-auth-state-complete` relay (2253-2258), `settings-update` / `chat-settings-update` cross-window relays keyed on `event.sender.id` (2312-2323), `get-single-player-worlds-json` / `set-single-player-worlds-json` (1623-1689, in `src/single-player.ts`), `badlion-shutdown` → `handleShutdown` (2282-2284, 1077-1105), and the chat-window handlers (2285-2342). `json-storage-set-value` deletes on `undefined` (537-546); `json-storage-get-database` answers `event.returnValue` (530-536) plus an invoke handler the reconstructed renderer uses.
+
+### OAuth/prompt window edge semantics (P3, verified)
+
+- `did-fail-load` (2112-2114 / 2221-2223) is log-only: `logger.error` with the full event args, no preventDefault, no retry, no teardown. `will-navigate`/`will-redirect`/`did-fail-load` attach to webContents (2057/2064/2112, 2173/2184/2221); `closed` stays window-level (2097/2206).
+- No `ready-to-show` handler on the Microsoft windows — the recovered settings carry `show: true` (630/645). No focus/blur handlers — only direct `.focus()` calls (2133/2137/2246/2250).
+- Taskbar/parenting: `setParentWindow(mainWindow)` only when `setParentAsMainWindow` (2050-2052/2169-2171); otherwise `setAlwaysOnTop(true, 'pop-up-menu')` (2130-2132/2243-2245); no `skipTaskbar` in the recovered settings.
+
+### Rejected surfaces (with reasons)
+
+| Surface | Evidence | Reason |
+| --- | --- | --- |
+| `get-server-list-file` + `server-list-received/error` | 1409-1457 | Requires the bundle's `nbt` dependency (servers.dat parse, 1429) — outside the no-new-npm-dependencies boundary |
+| `get-single-player-list-file` + `single-player-list-received/error` | 1591-1621, 1518-1590, readLevelFile 1447-1516 | Same `nbt` dependency (level.dat parse) |
+| `webview-mouseup` handler | 1847-1851 | Registered in the bundle but absent from the invoke whitelist (preload.js:45-81) — unreachable from the renderer; same treatment as `microsoft-new-oauth-cancel` (2275-2281) |
+| Asset-cache express server | 1731-1754 | Needs the bundle's `express` + `fileCacheMiddleware`; no IPC surface, runtime-only HTTP behavior |
+| Tray + context menu | 1003-1057 | UI surface outside the main-direction sweep categories (needs Tray/icon assets); documented for a later round |
+| Window-state persistence factory | 44-110 | `createWindow` restores/saves `window-state-<name>.json` through jetpack; the skeleton keeps the literal settings |
+| `echo` self-invocations other than `check-auth` | — | None exist in the bundle (verified by the native-core catalog sweep) |
+
+Deliberate stubs kept from earlier rounds: the OAuth token exchange and native account-link completion (native-core boundary), `sendStreamsMessage` application-layer payload handling (native-core streams bridge), and the updater download/install flow behind `electron-updater` (documented in `src/updater.ts`).
 
 ## Packaging
 
@@ -61,8 +107,10 @@ Toolchain limitation: the NSIS target cannot be built in this sandbox (no Wine/N
 ```sh
 npm install        # ELECTRON_SKIP_BINARY_DOWNLOAD=1 to skip the runtime binary
 npm run typecheck
-npm test           # builds dist/ then runs node --test on test/*.test.js
+npm test           # builds dist/ then runs node --test over the explicit file list in package.json
 ```
+
+Catalog snapshot tests extract the whitelists and channel literals from `reference/asar/app/background.js` + `preload.js` (bootstrapped by `scripts/bootstrap_reference.sh`, gitignored) and skip gracefully when the corpus is absent.
 
 ## Run
 
@@ -71,9 +119,12 @@ Requires the Electron runtime (`npm run build && npm start`). Without a reconstr
 ## Layout
 
 ```
-src/main.ts            Electron main process
-src/preload.ts         contextBridge (launcherApp API)
-src/ipc-channels.ts    recovered IPC whitelists + preload config defaults
+src/main.ts            Electron entry: fork the native host at module scope, wire on the load report
+src/main-wiring.ts     recovered boot sequence, ipc handler surface, app hooks (P1/P2)
+src/preload.ts         contextBridge (launcherApp API, bundle-shape launchApp transport)
+src/ipc-channels.ts    recovered IPC whitelists + launchApp transport constants
+src/streams.ts         streams transport (send-streams-request, setStreamsCallback fan-out)
+src/single-player.ts   quick-launch worlds-json handlers (fs only)
 src/native-client.ts   RPC client for the forked native host child
 src/child-process.ts   child entry hosting the native core
 src/updater.ts         electron-updater controller (recovered flow)
@@ -81,9 +132,10 @@ src/updater-config.ts  controlled update feed configuration
 src/version-manifest.ts  available-versions parsing/selection + recently-used cache
 src/jvm-args.ts        setAdditionalArgs 12-arg push, memory bounds, launcher dirs
 src/launch-pipeline.ts launch/jar-update/java-check wire shapes + status tables
-src/launch-marshalling.ts  invoke-launch-app-method wire-shape validation + result classifiers
+src/launch-marshalling.ts  launch-app-invoke-method wire-shape validation + result classifiers
 src/broker-consumer.ts    messageBroker registration, parse/forward pipeline, main-direction consumers
 src/oauth-window.ts       Microsoft OAuth window lifecycle + completion senders
-test/                  node --test suites over the compiled dist/ modules (includes packaging.test.js config assertions)
+src/window-surface.ts     window-state helpers + auth fan-out primitive
+test/                  node --test suites over the compiled dist/ modules (explicit file list in package.json)
 resources/             window shells (index.html boot window, app.html, chat.html), boot/updater renderer slice (renderer.js, own code), renderer.css, and the built renderer bundles (renderer-app.js / chat-app.js from reconstructed/renderer)
 ```

@@ -31,7 +31,22 @@
 //   NO preload whitelist entry (app/preload.js), so no renderer can invoke
 //   it; the skeleton keeps the whitelist as shipped and does not wire it.
 // - Cookie cleanup 1935-1951: live.com cookies are removed from the
-//   default session whenever a Microsoft window closes (2104, 2209).
+//   default session whenever a Microsoft window closes (2104, 2209) and at
+//   boot (1815).
+//
+// P3 window edge semantics (verified 2046-2139 / 2165-2252):
+// - did-fail-load (2112-2114 / 2221-2223) is LOG-ONLY: logger.error with
+//   the full event args, no preventDefault, no retry, no window close.
+//   will-navigate / will-redirect / did-fail-load attach to webContents.
+// - No ready-to-show handler: the recovered settings carry show: true
+//   (630/645), so the window is visible from creation.
+// - No focus/blur handlers on the Microsoft windows: the only focus calls
+//   are the re-entry focus (2137/2250) and the post-creation focus
+//   (2133/2246).
+// - Taskbar/parenting: setParentWindow(mainWindow) only when
+//   setParentAsMainWindow (2050-2052/2169-2171); otherwise
+//   setAlwaysOnTop(true, 'pop-up-menu') (2130-2132/2243-2245); no
+//   skipTaskbar anywhere in the recovered settings.
 //
 // The native-core OAuth driver (reconstructed/native-core/src/oauth.ts) is
 // reached through the launchApp RPC surface (NativeClient.call in
@@ -102,7 +117,9 @@ export interface OAuthWindowHandle {
   destroy(): void;
   close(): void;
   isDestroyed(): boolean;
-  webContents?: unknown;
+  webContents?: {
+    on(event: string, listener: (...args: unknown[]) => void): void;
+  };
 }
 
 export interface OAuthWindowDeps {
@@ -147,6 +164,10 @@ export interface OAuthWindowController {
   closeNewMicrosoftPrompt(): void;
   /** handleMSAccountInfo (1991-2001); ipc microsoft-new-oauth-flow-account-info (2272-2274). */
   handleMicrosoftAccountInfo(accountInfo: unknown): void;
+  /** removeMicrosoftCookies (1930-1951); called at boot (1815). */
+  cleanupMicrosoftCookies(): void;
+  /** handleShutdown teardown (1091-1100): destroy both Microsoft windows. */
+  destroyMicrosoftWindows(): void;
 }
 
 // background.js:623-637, verbatim (devTools from the shipped isDev=false).
@@ -230,7 +251,8 @@ interface WindowFlow {
 
 export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowController {
   // Cookie cleanup (background.js:1930-1951). Fires whenever a Microsoft
-  // window closes; live.com cookies are removed from the default session.
+  // window closes (2104, 2209) and at boot (1815); live.com cookies are
+  // removed from the default session.
   const buildCookieUrl = (cookie: OAuthCookie): string => {
     let url = '';
     url += cookie.secure ? 'https://' : 'http://';
@@ -246,11 +268,10 @@ export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowC
     }
   };
   const removeMicrosoftCookies = (): void => {
-    const cookies = deps.cookies;
-    if (!cookies) {
+    if (!deps.cookies) {
       return;
     }
-    cookies
+    deps.cookies
       .get({})
       .then((list) => {
         list.forEach(removeMicrosoftCookie);
@@ -362,6 +383,22 @@ export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowC
     }
   };
 
+  // webContents-level attachment (background.js:2057, 2064, 2112 / 2173,
+  // 2184, 2221): the navigation events are registered on the webContents
+  // object, not the window. Fakes without webContents.on fall back to the
+  // window-level emitter.
+  const attachWebContentsEvent = (
+    win: OAuthWindowHandle,
+    event: string,
+    listener: (...args: unknown[]) => void,
+  ): void => {
+    if (win.webContents && typeof win.webContents.on === 'function') {
+      win.webContents.on(event, listener);
+    } else {
+      win.on(event, listener);
+    }
+  };
+
   // Shared window body of createMicrosoftWindow (2017-2113) and
   // createNewMicrosoftWindow (2115-2257); the two flows differ only in
   // settings, authorize URL and completion handlers.
@@ -398,8 +435,8 @@ export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowC
     let closeDetected = false;
     // The security allow-list check is commented out in the bundle
     // (2050-2060): the listener is registered but performs no check.
-    win.on('will-navigate', () => {});
-    win.on('will-redirect', (...args: unknown[]) => {
+    attachWebContentsEvent(win, 'will-navigate', () => {});
+    attachWebContentsEvent(win, 'will-redirect', (...args: unknown[]) => {
       const event = args[0] as { preventDefault(): void };
       const url = String(args[1]);
       // Successful oAuth flow (2065-2068)
@@ -448,7 +485,9 @@ export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowC
         flow.sendFlowError(1);
       }
     });
-    win.on('did-fail-load', (...args: unknown[]) => {
+    attachWebContentsEvent(win, 'did-fail-load', (...args: unknown[]) => {
+      // Log-only (2112-2114 / 2221-2223): no preventDefault, no retry, no
+      // window teardown.
       deps.logger?.error(`${flow.logLabel} did-fail-load`, ...args);
     });
     win.loadURL(flow.authorizeUrl, {
@@ -498,5 +537,17 @@ export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowC
       closeIfAlive(flows.new);
     },
     handleMicrosoftAccountInfo: handleMSAccountInfo,
+    // removeMicrosoftCookies at boot (1815).
+    cleanupMicrosoftCookies: removeMicrosoftCookies,
+    // handleShutdown teardown (1091-1100): destroy() kills the windows
+    // without the closed-cancel path, exactly like the bundle's shutdown.
+    destroyMicrosoftWindows: () => {
+      for (const flow of [flows.microsoft, flows.new]) {
+        if (flow.window && !flow.window.isDestroyed() && flow.window.webContents) {
+          flow.window.destroy();
+          flow.window = null;
+        }
+      }
+    },
   };
 }
