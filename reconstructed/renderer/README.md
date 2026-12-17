@@ -29,10 +29,11 @@ src/                   ES-module sources (tests import them directly)
   broker-events.js     minecraft_start/minecraft_stop/restart_machine handlers (41362, 10194, 98285) + presence actions (81839)
   server-list.js       quick-launch slots, slot launch/remove/edit flows, servers.dat import, world slots (53813, 40703, 86376, 94523, 15174, 18755, 26463)
   accounts.js          alt-manager dropdown/header, register modal + open trigger, logout actions (69672, 41612, 63293, 83586, 32777, 85763)
+  banner.js            launcher banner: img/video pairs, play/pause + focus receives, RUNNING persist, media selection (10194, 57141, 92451, 92593)
   app.js               main-window composition (app.html entry)
   chat.js              chat window entry (52234: two-panel layout, divider persistence)
 build.js               zero-dependency bundler -> dist/renderer-app.js, dist/chat-app.js
-test/                  node:test suites (137 tests: 136 pass + 1 DOM-environment skip)
+test/                  node:test suites (148 tests: 147 pass + 1 DOM-environment skip)
 ```
 
 ## Build and test
@@ -81,6 +82,7 @@ exposes the full `streams.{request,listen}` surface.
 | `src/auth-status.js` | 13716 | `check-auth` re-poll via `getAuthStatus` (0/-11 healthy), legacy `mc-auth-modal` error tables v/y verbatim, `microsoft-oauth-flow-end` `{err, xstsPayload}` mapping (0 auth, 1 ignored, -50 XErr, else code), `microsoft-oauth-flow-start` / `microsoft-oauth-cancel` |
 | `src/broker-events.js` | 41362, 10194, 98285, 81839 | `minecraft_start`/`minecraft_stop` primary pair (running swap + `main-window-hide`/`main-window-show` per `client_minimize_mc_running`, `kill-application` per `client_close_mc_quit`, verbatim silly log lines; both bundle registrations wired), the 10194 banner animation pair (`launcher_play_animation`-gated pause/play), `restart_machine` -> the recovered 98285 modal family (`restart-machine-modal-update` / `-uninstall`, `Computer Restart Required`, `Later`/`Restart Now`, confirm -> `invokeLaunchAppMethod("restartMachine", cb)`, uninstall `Later` persists `bac-uninstall-initiated`); the 41362 dispatches model the recovered 81839 presence actions (`LAUNCH_CANCELLED{stopLaunch:false}`, `MINECRAFT_START{processStatus:RUNNING}`, `MINECRAFT_STOP{processStatus:IDLE}`) and the launch flow's `MINECRAFT_LAUNCHING` |
 | `src/server-list.js` | 53813, 40703, 86376, 94523, 15174, 18755, 26463, 44743, 10194 | 10 server slots / 3 world slots / 6e4 ms retry constants, `getItems` -> zero items -> `get-server-list-file` (`client_mc_path` || awaited `getMinecraftDir`) -> nested `payload.value.servers.value.value` import (first 10 via `QuickLaunchService.addItem`), `server-list-error` prefix `Error while loading in multiplayer servers: `, default-seeding fallback via `getDefaultItems` + `LAUNCHER_QUICK_LAUNCH_ADD` analytics shape, slot reorder drop handler; slot launch (40703 K): blcVersion === Q.BLC4 guard, imported-slot edit modal, status routing (`jar-patcher`/`launch-message`/`optifine-installer`), version-list guard (`VERSION_DOES_NOT_EXIST`), `launch-client` modal when non-electron, the 13-arg `setAdditionalArgs` chain (44743 defaults 854x480, verbatim unset coercions), `MINECRAFT_LAUNCHING` dispatch and the 63016 orchestrator handoff with `quickLaunchServer` = `multiplayer:<ip>` / `singleplayer:<folder|name>` + `LAUNCHER_LAUNCH_GAME`; `removeItem` / `updateItemBulk` (failed_items keeps the recovered empty-message quirk) / `updateItem`+`addItem` modal saves (86376: IP locked on edit, 18755 icon-error logging); world slots persist through `set-single-player-worlds-json` (`{newData, minecraftPath}`), first-set ADD event, 26463 comparator downgrade warning; the 15174 error modal maps codes through the 18755 tables (`table[code] || code`); statically `singlePlayerImports` stays `[]` in 53813 (no setter call; zero `get-single-player-*` bundle hits), so the world-discovery producer stays an injected empty list |
+| `src/banner.js` | 10194, 57141, 92451, 92593 | launcher banner (round 3): the img/video pair construction verbatim (muted/loop/draggable, zIndex -1, height 240, objectFit cover, display toggling vs `launcher_play_animation`), the window-focus/minecraft_start/minecraft_stop receive pair (the bundle's second registration, cleaned up on unmount), the RUNNING effect persisting `launcher_play_animation: false`, the toggle gate -> `minecraft-running-modal`, slide direction ltr/rtl with re-sync, `blc3`/`blcVersion` writes, media selection (absolute URLs as-is, relative prefixed `http://localhost:6466/assets/`, fallback assets 16776/5709), ZJ button labels/themes and the 15e3 ms autoplay with wrap-around; overlay icon binaries stay typed constants (42702/90064, inline base64, payloads not reproduced) |
 | `src/accounts.js` | 69672, 41612, 63293, 83586, 32777, 85763 | `getAlts` parse/`-3` -> `mc-auth-modal`, `removeAlt` (last-active reset, re-activation dispatch, verbatim stale-activeProfile quirk), `saveActiveAlt` set-active shape, register gates (`All fields are required.` / `Email fields do not match.` / `You must agree to the terms.`) + `validateSession`/`registerAccount` code tables (0/-5/-108, -1/-2, -11/-107, -200, INVALID_DATA..ALREADY_REGISTERED with the forgot/support links), example-profile dev fallback (verbatim uuid), `ERR_CANT_PARSE` / `ERR_CANT_CONTACT_MOJANG` recovered verbatim from module 32777 (export A), the register-modal open trigger (63293 offset 2098061: the "No profiles found" box button -> `showModal("mc-auth-modal-register")`; all eight bundle sites live in 63293), logout (83586): `LOGOUT_REQUEST/SUCCESS/ERROR`, native `logout`, `dispatch-auth-change-to-windows(!1)` outside chat windows; the recovered user-menu trigger (85763 offset 1763228: `t("Logout")` item -> hideDropdown + `coreModule.logout()`) stays unwired until a menu consumer exists |
 
 Unresolved (kept as named gaps, not invented): the Qg/ui/Xk modal families
@@ -88,11 +90,12 @@ and the `errorCodes.*` message constants (unrecovered modules 59063/50188)
 surface as bare result codes to the error subscriber; the `assetsUpdateFound`
 launch-message modal dispatch; the full React component tree (this
 reconstruction renders the same flows and strings with plain DOM components;
-porting the recovered React modules is future work once the ui-kit module
-82998 is recovered). The legacy mc-auth-modal is reconstructed as a plain-DOM
+round 3 established that module 82998 is the kit re-export barrel while the
+banner component 10194 constructs its own `<video>` elements - mirrored in
+src/banner.js - and the remaining React screens stay future work). The
+legacy mc-auth-modal is reconstructed as a plain-DOM
 modal (src/auth-status.js) carrying the recovered tables v/y, the
-`microsoft-oauth-flow-end` mapping and the OAuth start/cancel channels; the
-recovered React component itself (ui-kit 82998) remains a presentation gap.
+`microsoft-oauth-flow-end` mapping and the OAuth start/cancel channels.
 Main-direction broker events (`copy-image`,
 `open-microsoft-prompt`, `close-microsoft-prompt`) are main-process
 consumers in background.js and have no renderer subscription in either
@@ -150,3 +153,43 @@ recovered modules by `scripts/renderer_extract_phases.py` and
 never drift from the recovered evidence. Re-run the scripts to regenerate;
 `test/jar-phases.test.js` and `test/jar-messages.test.js` assert every
 extracted string appears verbatim inside the recovered module files.
+
+## Round 3 — banner presentation (module 10194) and recovery extension
+
+Round 3 recovered the presentation surface behind the round-1/2 "banner
+animation video elements" gap and corrected its attribution:
+
+- Module **82998** is not a component module: it is the kit re-export
+  barrel (function-form declaration at offset 5511621, Object.defineProperty
+  getters for DarkModal/Block/Flex/Icon/... re-exported from dep modules
+  3671..14020). The earlier docs attributed the banner `<video>` elements to
+  it; that was imprecise.
+- The banner `<video>` elements are constructed by module **10194** itself
+  (offsets 1831105 fallback pair, 1833205 carousel item map). 10194 exports
+  A (the component) and Q (numeric BLC enum {BLC2:2, BLC3:3, BLC4:4}) and
+  owns the full banner semantics recovered in `src/banner.js`: the
+  `launcher_play_animation` display toggling, the window-focus /
+  minecraft_start / minecraft_stop receive pair (the bundle's second
+  registration; unregistered on unmount), the RUNNING effect that persists
+  `launcher_play_animation: false`, the toggle gate routing to
+  `minecraft-running-modal` while Minecraft runs, slide direction ltr/rtl
+  with re-sync, the `blc3`/`blcVersion` mount writes, the media-selection
+  rule (absolute URLs as-is, relative prefixed `http://localhost:6466/assets/`,
+  fallback assets from modules 16776/5709) and the ZJ button labels
+  ("Buy Now" / "Upgrade" / "Learn More") with theme yellow for ZJ.SUB.
+- Runtime binaries stay typed constants: the play/pause overlay icons are
+  inline base64 PNG data URIs (module 42702 shown when paused, offset
+  6169038; module 90064 shown when playing, offset 6168707) and their
+  payloads are declared, not reproduced. The vendor carousel chrome
+  (alice-carousel, module 53863) is reduced to the recovered autoplay
+  interval (15e3 ms) and wrap-around arrows/dots (92451/92593); the skeleton
+  shimmer presenter (84393) and the settings-page premium banner video
+  (module 71039, offset 1766494, the 708x200 "Upgrade Now" video inside the
+  jar-patcher modal) remain named gaps.
+- `recovered/renderer/` grew from 19 to 39 recovered files: 20 more modules
+  extracted through the read-only pipeline as formatted copies with verified
+  annotations (role, exports, offsets, reconstructed surface in each file
+  header), including the banner source 10194, the kit barrel 82998, the
+  jar-patcher modal 71039, the premium.home slice 57141 and the presence
+  slice 81839. All 39 files pass the literal-sequence / number-multiset
+  verification (`scripts/renderer_verify.py`).

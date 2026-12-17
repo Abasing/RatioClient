@@ -23,7 +23,8 @@ preserved, uncertain names are left minified and flagged in the file header.
 4. `scripts/renderer_verify.py` re-parses each recovered file and compares
     the ordered sequence of string/template literals and the number-literal
     multiset against the original module; `node --check` runs over every
-    recovered file. 19/19 recovered files pass both checks.
+    recovered file. 39/39 recovered files pass both checks (19 hand-recovered
+    + 20 round-3 formatted copies).
 5. Reproducibility: re-running the extraction yields byte-identical module
     text, and each entry text appears verbatim inside the bundle.
 
@@ -198,11 +199,41 @@ Renderer-side window globals observed in the bundle:
 | `modules/83315-*.js` | 83315 | MC update thunks (duplicate of 69448 logic) |
 | `modules/98285-*.js` | 98285 | restart-machine modals (restart_machine channel) |
 
+### Round-3 additions (formatted copies, verified 20/20)
+
+The one-paragraph annotation per module (role, exports, offsets, link to any
+reconstructed surface) is in each file's header; the pipeline is the same
+extract -> prettier -> verify chain without hand renames (identifiers stay
+minified).
+
+| File | Module | Role |
+| --- | --- | --- |
+| `modules/10194-launcher-banner.js` | 10194 | launcher banner + play-section shell; exports A (component) and Q (BLC enum); constructs the banner `<video>` elements itself (offsets 1831105/1833205) with `launcher_play_animation` display toggling, the window-focus/minecraft_start/minecraft_stop receive pair, the RUNNING persist effect and the minecraft-running-modal toggle gate; reconstructed in `reconstructed/renderer/src/banner.js` |
+| `modules/82998-ui-kit-barrel.js` | 82998 | UI-kit re-export barrel (function-form decl @5511621): Object.defineProperty getters for DarkModal/DarkBox/Block/Flex/Heading/Button/Icon/Alert/Accordion/... from dep modules 3671..14020; no component bodies — the earlier "the banner videos are part of ui-kit 82998" attribution was imprecise and is corrected |
+| `modules/71039-jar-patcher-modal.js` | 71039 | jar-patcher DarkModal ("Update Available", hideJarPatcherModal checkbox = `client_hide_jar_patching`, store utm link); premium banner video @1766494 |
+| `modules/57141-home-data-slice.js` | 57141 | premium.home slice: HOME_DATA_* types, `Home.getData({exclude_blogs: true})` thunk, cd selector, AQ reducer default state, ZJ numeric button enum {MICRO:0, SUB:1, OTHER:2} |
+| `modules/11006-launch-container-barrel.js` | 11006 | launch-container barrel: F5 -> 34380 (version select), Nu -> 55928 (play panel), Y9 -> 10194 (banner) |
+| `modules/92451-banner-arrow.js` | 92451 | carousel prev/next arrow presenter (storeLeftArrow/storeRightArrow 60px icons, hover scale) |
+| `modules/92593-banner-dot.js` | 92593 | carousel dot indicator (70x6px bar, accent var colors, scaleY active) |
+| `modules/4201-launch-status-dropdown.js` | 4201 | launch-container status dropdown (click-outside, getDropdown + 81839 background-patch selectors) |
+| `modules/55928-play-panel.js` | 55928 | play panel: launch orchestrator (63016), closeClient (7643), presence/updater selectors; one of the setAdditionalArgs call sites |
+| `modules/34380-version-select.js` | 34380 | version select component; `getAvailableVersions` call site, isTester gate, 56492 "1.8.9" default |
+| `modules/26463-version-compare.js` | 26463 | gn version comparator (prefix-dash then numeric localeCompare), W5 truncation, Bx color; reconstructed in src/server-list.js |
+| `modules/18755-quick-launch-error-tables.js` | 18755 | quick-launch error table s (12 codes) + icon-error table r (4 codes); rendered by 15174 as `table[code] || code` |
+| `modules/81839-presence-actions.js` | 81839 | presence/status slice: $4 enum, MINECRAFT_* types/creators (RC/hu/Vw/nV...), selectors, reducer default; reconstructed in src/broker-events.js |
+| `modules/32777-error-message-table.js` | 32777 | server error-message table (export A, ~50 codes incl. ERR_CANT_PARSE / ERR_CANT_CONTACT_MOJANG); consumed by 63293 |
+| `modules/36916-version-slice-barrel.js` | 36916 | version-slice re-export barrel (Bn/Kq/Pg from 73891, CA/HF/QL/su/tn from 68462) |
+| `modules/10050-modal-actions.js` | 10050 | modal redux actions: showModal/hideModal/clearModals -> UI_MODAL_SHOW/HIDE/CLEAR (types from 76315) |
+| `modules/25073-modal-reducer.js` | 25073 | modal reducer: a modal stack (SHOW prepends + dedupes, HIDE removes, CLEAR empties) |
+| `modules/14563-auth-selectors.js` | 14563 | auth/account selectors: getJwt/getMicrosoftJWT/getUuid, permission/role flags, hasBlc2/3/4Access |
+| `modules/36863-minecraft-status-actions.js` | 36863 | parallel minecraft status creators mapped to ClientLauncherState (91633) + the 96176 type table |
+| `modules/55799-bl-utils-barrel.js` | 55799 | BL gRPC namespace + jsonStorage (64294) + the utils barrel every component imports through |
+
 Not yet recovered by hand (documented only, priority P0): module 89219 - the
 31 KB game settings page; its bridge calls (start-on-system-boot x3,
 openPathSelector x2, setMinecraftDir, setJavaDir, setAdditionalArgs, echo)
-are listed in the catalog below; the jar-patcher settings toggle is module
-71039 (`client_hide_jar_patching`).
+are listed in the catalog below; the jar-patcher settings modal (71039) is
+now available as a round-3 formatted copy.
 
 ## Module inventory (all ids)
 

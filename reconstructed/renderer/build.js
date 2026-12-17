@@ -47,7 +47,7 @@ const footer = `
 })();
 `;
 
-const shared = ['jar-phases.js', 'bridge.js', 'store.js', 'boot-gate.js', 'titlebar.js', 'error-handler.js', 'jar-update-controller.js', 'jar-progress.js', 'play-section.js', 'updater-modals.js', 'login-screen.js', 'launch-errors.js', 'sanity-errors.js', 'auth-status.js', 'broker-events.js', 'server-list.js', 'accounts.js'];
+const shared = ['jar-phases.js', 'bridge.js', 'store.js', 'boot-gate.js', 'titlebar.js', 'error-handler.js', 'jar-update-controller.js', 'jar-progress.js', 'play-section.js', 'updater-modals.js', 'login-screen.js', 'launch-errors.js', 'sanity-errors.js', 'auth-status.js', 'broker-events.js', 'server-list.js', 'accounts.js', 'banner.js'];
 
 mkdirSync(join(here, 'dist'), { recursive: true });
 

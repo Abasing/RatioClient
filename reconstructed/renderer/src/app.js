@@ -28,6 +28,7 @@ import { connectLaunchErrors } from './launch-errors.js';
 import { connectSanityErrors } from './sanity-errors.js';
 import { connectAuthStatusWatcher } from './auth-status.js';
 import { connectBrokerEvents, createRestartMachineController, mountRestartMachineModals } from './broker-events.js';
+import { connectBanner } from './banner.js';
 import { connectServerList } from './server-list.js';
 import { connectAccounts } from './accounts.js';
 
@@ -78,6 +79,17 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   main.className = 'main-screen';
   root.appendChild(main);
 
+  // Launcher banner (10194): the recovered banner component with the
+  // img/video pairs, the play/pause toggle and the bundle's second
+  // minecraft_start/stop receive pair. The RUNNING gates read the broker
+  // controller's running flag (the 81839 processStatus equivalent).
+  let minecraftRunning = false;
+  const banner = connectBanner(main, {
+    bridge,
+    storage,
+    processStatus: () => (minecraftRunning ? 'RUNNING' : 'IDLE'),
+  });
+
   const play = mountPlaySection(main, { bridge, jarUpdateController, store });
   // Quick-launch multiplayer slots + servers.dat import (53813). Slot clicks
   // route through the same 63016 orchestrator the play button uses: the
@@ -127,7 +139,13 @@ export const bootstrapMainWindow = async (root, options = {}) => {
     onStateChange: (state) => renderRestartMachine(state),
   });
   const renderRestartMachine = mountRestartMachineModals(root, restartMachine);
-  connectBrokerEvents(bridge, { storage, restartMachine });
+  connectBrokerEvents(bridge, {
+    storage,
+    restartMachine,
+    onMinecraftState: (state) => {
+      minecraftRunning = state.running;
+    },
+  });
 
   reportAppLoaded(bridge);
   return { bridge, store, jarUpdateController, play, poller };
