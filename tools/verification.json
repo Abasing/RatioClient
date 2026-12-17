@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "recorded_utc": "2026-12-17",
-  "commit": "28b7a5c",
-  "source": "scripts/verify_integration.py (full gate, reference corpus present, renderer dist rebuilt byte-identical to the committed bundles) green at this commit; GitHub Actions Verify+Progress runs execute the same suites on integration",
+  "commit": "50e3d69",
+  "source": "scripts/verify_integration.py (full gate, reference corpus present) green at this commit together with the tooling suites executed locally; no reconstructed source changed in the tooling round, so the byte-identity of the committed renderer bundles validated at the renderer merge (e94c8bc) stands; GitHub Actions Verify+Progress runs execute the same suites on integration",
   "gate": {
-    "lanes_tracked": 15,
+    "lanes_tracked": 17,
     "result": "GREEN"
   },
   "packages": {
@@ -37,6 +37,12 @@
       "fail": 0,
       "skipped": 0,
       "command": "npm test"
+    },
+    "tooling": {
+      "pass": 88,
+      "fail": 0,
+      "skipped": 0,
+      "command": "python3 -m unittest discover -s tools/test && python3 -m unittest discover -s scripts/test"
     }
   }
 }
