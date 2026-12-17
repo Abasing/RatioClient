@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "date_utc": "2026-12-17",
+      "commit": "976ca2941f40892f4f5c878ca0f3e19404a2b699",
+      "inventory_schema_version": 1,
+      "component_total": 18,
+      "engineering_total": 7,
+      "reconstruction_progress": {
+        "numerator": 5,
+        "denominator": 7
+      },
+      "reconstructed_tested": 5,
+      "verified_components": 11,
+      "tests_pass": 328,
+      "tests_fail": 0,
+      "tests_skipped": 1,
+      "lanes_tracked": 15,
+      "gate_result": "GREEN",
+      "outstanding_items": 15,
+      "blocked_components": 1,
+      "agents_last_updated": "2026-12-17",
+      "agents_last_reviewed": "2026-12-17"
+    }
+  ]
+}
