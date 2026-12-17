@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "recorded_utc": "2026-12-17",
-  "commit": "f0e1221c1f11aaba188e50ea5dae97453315ac61",
-  "source": "scripts/verify_integration.py (full gate) and GitHub Actions Verify run #25 on integration",
+  "commit": "ba28cdf0c6c428e77ea862b5c6cecf377de12d51",
+  "source": "scripts/verify_integration.py (full gate, reference corpus present, renderer dist rebuilt) and GitHub Actions Verify+Progress runs green on integration at this commit",
   "gate": {
     "lanes_tracked": 15,
     "result": "GREEN",
@@ -18,7 +18,7 @@
       "command": "npm test"
     },
     "reconstructed/launcher": {
-      "pass": 156,
+      "pass": 170,
       "fail": 0,
       "skipped": 0,
       "command": "npm test"

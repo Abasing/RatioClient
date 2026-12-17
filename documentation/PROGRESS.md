@@ -25,17 +25,20 @@
 - CI pipeline: `.github/workflows/verify.yml` runs seven jobs on every push (grpc tsc+tests, launcher, native-core, renderer on Node 20 and 24, cross-package e2e contracts, lane ancestry gate); green on `integration` since the grpc Node 20 test-glob fix (8235eaa) (`ci-pipeline`, `e2e-wiring` branches)
 - OAuth window lifecycle and main-direction broker consumers: the two-callback `messageBroker` relay with verbatim main-window forward and exception isolation, `copy-image` with the recovered clipboard/ack texts, prompt-window open/close, and the full Microsoft window lifecycle (settings, center-over-main, `will-redirect` interception, closed-cancel suppression, live.com cookie cleanup, verbatim authorize URLs, main-side error mapping) (`oauth-broker-main` branch)
 - Renderer accounts surfaces: `minecraft_start`/`minecraft_stop` handler pair (module 41362 primary state + 10194 banner animation), `restart_machine` modal family (98285) replacing the paraphrased stub, quick-launch server-list flow with servers.dat import (53813), and the alts/register/logout surface (69672/41612/63293/83586) (`renderer-accounts` branch)
+- Launcher main-direction surface sweep: the full recovered boot sequence with the exact order pinned by `test/boot-order.test.js`, every recovered `ipcMain` handler body (background.js 1294-2323) and the app lifecycle hooks, including the main-process-only channels (`get-server-list-file`, `get-single-player-*`, `start-on-system-boot`, `settings-update`, `router-navigate`, `backend-auth-state-complete`) that previously kept explicit rejections (`oauth-broker-main` round 2, 67f32e2)
+- Updater subsystem recovery (round 3): `src/updater.ts` re-derived line-by-line from background.js — per-message-type 500 ms interval queue with coalescing (1121-1154), payload fidelity (only `download-progress` carries data, 1182-1207), the recovered install path (`getActiveWindow() === updaterWindow` gate, `ensureSafeQuitAndInstall`, macOS `setImmediate` vs Windows `setTimeout 1000ms -> native suicide() -> quitAndInstall(true,true) -> handleShutdown() -> app.exit()`, 1182-1208), the six-code exact network classification (1215-1221), and the bare no-catch `check-for-updates` IPC handler (1390-1392); the prior paraphrase missed `autoDownload = false`, forwarded payloads the original does not send, and had no native install step; pinned by `test/updater.test.js` (14 tests)
 - Progress tracking system: evidence-based component inventory (`tools/component_inventory.json`, every tracked file claimed by exactly one component), deterministic generator (`tools/progress.py`) with executed-test-only reporting, current and historical dashboards deployed to GitHub Pages on pushes to `integration` (`.github/workflows/progress.yml`); live at https://zaminmc.github.io/WingClient/progress.html — the dashboards are the authoritative progress view, this file tracks narrative status. The generator also emits the reconstruction-progress badge (`docs/progress-badge.svg`) shown in the README badge row; the first Pages deployment was confirmed live on 2026-12-17.
 
 ## Current
 
-- Integration branch carries every reconstructed module: renderer (incl. broker handlers, server-list import, accounts/alts), launcher shell (window surface + marshalling + packaging + OAuth windows + broker consumers), launch pipeline, native core (streams/auth/broker), the cross-package e2e contract suite, and the full gRPC layer; `scripts/verify_integration.py` gates 15 lane branches, and the GitHub Actions `Verify` workflow is green on `integration`
+- Integration branch carries every reconstructed module: renderer (incl. broker handlers, server-list import, accounts/alts), launcher shell (window surface + marshalling + packaging + OAuth windows + broker consumers + recovered updater semantics), launch pipeline, native core (streams/auth/broker), the cross-package e2e contract suite, and the full gRPC layer; `scripts/verify_integration.py` gates 15 lane branches, and the GitHub Actions `Verify` workflow is green on `integration`
+- In-flight lanes: `native-callbacks` (native-core callback payload schema recovery) and `renderer-presentation` (82998 banner/ui-kit recovery plus the recovered-sources annotation sweep); they merge through the coordinator after their suites go green
 
 ## Next
 
-1. Main-process-only IPC semantics (`get-server-list-file`, `get-single-player-*`, `start-on-system-boot`, `settings-update`, `router-navigate`, `backend-auth-state-complete`) need `background.js` mining — statically blocked until the reference asar is re-extracted in a workspace; the channels keep rejecting with explicit errors meanwhile
-2. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
-3. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
+1. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
+2. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
+3. Live-network validation of the gRPC layer against the real backend (blocked: channel endpoints are constructed at runtime and not yet extracted)
 
 ## Recovered artifacts
 
@@ -51,8 +54,10 @@
 
 ## Build status
 
-- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 101 tests pass (OAuth window lifecycle, broker consumer, window surface, marshalling, packaging); verified locally and in CI.
-- `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 115 tests (114 pass, 1 DOM-environment skip). The committed `resources/renderer-app.js` must stay byte-identical to a fresh build from merged src (composition test asserts the surface markers).
+Recorded by the full local gate (`scripts/verify_integration.py`, reference corpus present, renderer dist rebuilt) at `ba28cdf0`; the GitHub Actions `Verify` and `Progress` workflows are green on the same commit. CI runners (no reference corpus, no dist) execute the same suites with the reference-dependent snapshot tests skipped.
+
+- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 170 tests pass (recovered updater semantics incl. 14 updater tests, boot order, OAuth window lifecycle, broker consumer, window surface, marshalling, packaging, main-direction surface); verified locally and in CI (CI additionally skips 7 reference-corpus snapshot tests).
+- `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 137 tests (136 pass, 1 DOM-environment skip; CI skips 10 reference-corpus verbatim tests additionally). The committed `resources/renderer-app.js` must stay byte-identical to a fresh build from merged src (composition test asserts the surface markers).
 - `reconstructed/grpc`: 61 tests pass (19 services, 47 RPCs, packed-encoding conformance, loader failure path, bytes contract). CI runs on Node 20: the test script uses shell-expanded explicit files, not runner-side globs.
 - `reconstructed/native-core`: 39 tests pass (streams bridge, OAuth driver, broker event surface, protocol host, jar-update machine).
 - `reconstructed/e2e`: 13 tests pass (cross-package catalog-direction contracts against the built dists and renderer ESM sources).
