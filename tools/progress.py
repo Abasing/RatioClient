@@ -21,8 +21,9 @@ Metric rules (enforced, not advisory):
   and commit. Nothing is inferred.
 
 Outputs:
-- <output>/progress.json  current machine-readable progress (site data)
-- <output>/history.json   snapshot ledger plus the derived daily series
+- <output>/progress.json       current machine-readable progress (site data)
+- <output>/history.json        snapshot ledger plus the derived daily series
+- <output>/progress-badge.svg  reconstruction-progress badge consumed by the README
 """
 
 import argparse
@@ -315,6 +316,79 @@ def component_site_data(components, claims, commit, today):
     return rendered, counts
 
 
+# Approximate DejaVu Sans 11px advance widths for badge text measurement. The
+# badge renders the same font stack as the native GitHub workflow badges so the
+# README badge row looks uniform; padding stays generous so text never clips.
+_BADGE_DEFAULT_WIDTH = 6.9
+_BADGE_CHAR_WIDTHS = {
+    " ": 3.5, ".": 3.5, ",": 3.5, ":": 3.5, "-": 4.2,
+    "i": 3.2, "j": 3.2, "l": 3.2, "1": 7.0,
+    "f": 4.0, "r": 4.6, "t": 4.4, "%": 10.2, "/": 4.4,
+}
+
+
+def _badge_text_width(text):
+    return sum(_BADGE_CHAR_WIDTHS.get(char, _BADGE_DEFAULT_WIDTH) for char in text)
+
+
+def render_progress_badge(numerator, denominator):
+    """Deterministic reconstruction-progress badge, geometry matched to the
+    native GitHub workflow badges (20px tall, 3px radius, same gradients)."""
+    if denominator > 0:
+        percent = 100 * numerator // denominator  # floor: never inflate
+        value = f"{percent}%"
+        label_text = f"reconstruction progress: {value}"
+    else:
+        value = "n/a"
+        label_text = "reconstruction progress: n/a"
+    label = "reconstruction progress"
+    label_w = round(_badge_text_width(label) + 20)
+    value_w = round(_badge_text_width(value) + 16)
+    total = label_w + value_w
+    mid_label = label_w / 2
+    inner = value_w - 3.061
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="20" '
+        f'role="img" aria-label="{label_text}">\n'
+        f"  <title>{label_text}</title>\n"
+        f"  <defs>\n"
+        f'    <linearGradient id="badge-label-fill" x1="50%" y1="0%" x2="50%" y2="100%">\n'
+        f'      <stop stop-color="#444D56" offset="0%"></stop>\n'
+        f'      <stop stop-color="#24292E" offset="100%"></stop>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="badge-value-fill" x1="50%" y1="0%" x2="50%" y2="100%">\n'
+        f'      <stop stop-color="#0E7BD6" offset="0%"></stop>\n'
+        f'      <stop stop-color="#0969DA" offset="100%"></stop>\n'
+        f"    </linearGradient>\n"
+        f"  </defs>\n"
+        f'  <g fill="none" fill-rule="evenodd">\n'
+        f'    <g font-family="\'DejaVu Sans\',Verdana,Geneva,sans-serif" font-size="11">\n'
+        f'      <path id="badge-label-bg" d="M0,3 C0,1.3431 1.3431,0 3,0 L{label_w},0 '
+        f'L{label_w},20 L3,20 C1.3431,20 0,18.6569 0,17 L0,3 Z" '
+        f'fill="url(#badge-label-fill)" fill-rule="nonzero"></path>\n'
+        f'      <text fill="#010101" fill-opacity=".3">\n'
+        f'        <tspan x="{mid_label}" y="15" text-anchor="middle" aria-hidden="true">{label}</tspan>\n'
+        f"      </text>\n"
+        f'      <text fill="#FFFFFF">\n'
+        f'        <tspan x="{mid_label}" y="14" text-anchor="middle">{label}</tspan>\n'
+        f"      </text>\n"
+        f"    </g>\n"
+        f'    <g transform="translate({label_w})" font-family="\'DejaVu Sans\',Verdana,Geneva,sans-serif" font-size="11">\n'
+        f'      <path d="M0 0h{inner}C{value_w - 1.371} 0 {value_w} 1.343 {value_w} 3v14'
+        f'c0 1.657-1.371 3-3.061 3H0V0z" id="badge-value-bg" '
+        f'fill="url(#badge-value-fill)" fill-rule="nonzero"></path>\n'
+        f'      <text fill="#010101" fill-opacity=".3" aria-hidden="true">\n'
+        f'        <tspan x="{value_w / 2}" y="15" text-anchor="middle">{value}</tspan>\n'
+        f"      </text>\n"
+        f'      <text fill="#FFFFFF">\n'
+        f'        <tspan x="{value_w / 2}" y="14" text-anchor="middle">{value}</tspan>\n'
+        f"      </text>\n"
+        f"    </g>\n"
+        f"  </g>\n"
+        f"</svg>\n"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default=str(ROOT / "docs"), help="site output directory")
@@ -436,6 +510,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     dump_json(out / "progress.json", progress_doc)
     dump_json(out / "history.json", history_doc)
+    (out / "progress-badge.svg").write_text(
+        render_progress_badge(
+            snapshot["reconstruction_progress"]["numerator"],
+            snapshot["reconstruction_progress"]["denominator"]),
+        encoding="utf-8")
 
     # Keep tools/history.json as the persistent ledger.
     ledger = Path(args.history)

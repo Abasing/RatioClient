@@ -259,8 +259,6 @@
         "reconstructed/renderer/test/composition.test.js"
       ],
       "outstanding": [
-        "Singleplayer world slots and quick-launch slot launch handlers (adjacent flows, not yet recovered)",
-        "ERR_CANT_* constant values remain named placeholders (unrecovered module)",
         "Banner animation video elements (module 82998) are the documented presentation gap"
       ],
       "paths": [
@@ -366,7 +364,7 @@
         "docs/history.html"
       ],
       "outstanding": [
-        "First Pages deployment needs to be confirmed live"
+        "Badge SVG (docs/progress-badge.svg) needs a confirmed first deployment to Pages"
       ],
       "paths": [
         "tools/**",

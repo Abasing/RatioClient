@@ -35,4 +35,5 @@ reconstructed/renderer/dist/
 # persistent ledger is tools/history.json, which is tracked)
 docs/progress.json
 docs/history.json
+docs/progress-badge.svg
 test-results.json
