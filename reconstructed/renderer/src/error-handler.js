@@ -10,6 +10,7 @@
  * navigates through the bug report flow (recovered module 70402, submitLogs).
  */
 import { createBridge } from './bridge.js';
+import { submitLogs } from './bug-report.js';
 
 export const ERROR_MODAL_STRINGS = {
   error: 'Error',
@@ -65,7 +66,19 @@ export const showErrorModal = (root, { bridge, kind, title, message, actions, li
         button.addEventListener('click', () => bridge.restart());
       } else if (action === 'submitLogs') {
         button.textContent = ERROR_MODAL_STRINGS.submitBugReport;
-        button.addEventListener('click', () => bridge.invokeLaunchAppMethod('submitLogs'));
+        // Recovered 70402 submitLogs flow: appLoaded gate, the launchApp
+        // "submitLogs" call with the (resultCode, uploadUrl) callback, then
+        // the /bug-report navigation. The /bug-report screen body is an
+        // unrecovered route (named gap); the helper carries the recovered
+        // navigation contract and records the resolved link.
+        button.addEventListener('click', () => {
+          submitLogs({
+            bridge,
+            onNavigate: (link) => {
+              container.dataset.bugReportLink = link;
+            },
+          });
+        });
       } else {
         button.textContent = ERROR_MODAL_STRINGS.understood;
         button.addEventListener('click', () => {

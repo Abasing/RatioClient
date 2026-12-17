@@ -31,6 +31,7 @@ import { connectBrokerEvents, createRestartMachineController, mountRestartMachin
 import { connectBanner } from './banner.js';
 import { connectServerList } from './server-list.js';
 import { connectAccounts } from './accounts.js';
+import { createJarPatcherModalController, mountJarPatcherModal } from './jar-patcher-modal.js';
 
 /** Launch flags read from jsonStorage (63016 call sites: betaJar, testJar, optifine). */
 const readLaunchFlags = (storage) => ({
@@ -95,6 +96,17 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   });
 
   const play = mountPlaySection(main, { bridge, jarUpdateController, store, storage });
+
+  // Jar-patcher modal (71039): "Update Available" + the hideJarPatcherModal
+  // checkbox persisting client_hide_jar_patching (with the shipped e.select()
+  // quirk) + Cancel Launch -> closeClient (7643). The patching flag mirrors
+  // the 81839 XW selector through the jar controller's active state.
+  const jarPatcherController = createJarPatcherModalController({
+    bridge,
+    storage,
+    isPatching: () => jarUpdateController.isActive(),
+  });
+  const jarPatcherView = mountJarPatcherModal(root, jarPatcherController, { storage });
   // Quick-launch multiplayer slots + servers.dat import (53813). Slot clicks
   // route through the same 63016 orchestrator the play button uses: the
   // recovered 40703 slot item calls c.A directly with quickLaunchServer =
@@ -106,6 +118,10 @@ export const bootstrapMainWindow = async (root, options = {}) => {
     bridge,
     storage,
     uuid: store.getState().uuid,
+    onModal: (name) => {
+      // The recovered 40703 status routing opens the jar-patcher modal.
+      if (name === 'jar-patcher') jarPatcherView.setVisible(true);
+    },
     launcher: {
       launch: ({ uuid: launchUuid, mcVersion, quickLaunchServer }) => {
         const state = store.getState();
@@ -127,6 +143,8 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   mountJarProgressModal(main, jarUpdateController);
   mountMcUpdateModal(root, { bridge, controller: mcUpdater });
   await play.refreshVersions();
+  // The 71039 version row renders the version-slice HF selection.
+  jarPatcherView.setVersion(play.versionController.getState().version.version || '1.8.9');
 
   const poller = createUpdaterPoller({ bridge, onState: render });
   const renderUpdater = mountUpdaterModal(main, poller);
