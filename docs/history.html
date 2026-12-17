@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WingClient - Progress history</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 16px 48px; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f6f8fa; color: #1f2328; }
+  @media (prefers-color-scheme: dark) { body { background: #0d1117; color: #c9d1d9; } }
+  main { max-width: 1180px; margin: 0 auto; }
+  header.page { padding: 28px 0 8px; }
+  header.page h1 { margin: 0 0 4px; font-size: 24px; }
+  header.page .meta { color: #59636e; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { header.page .meta { color: #8b949e; } }
+  header.page a { color: #0969da; }
+  @media (prefers-color-scheme: dark) { header.page a { color: #58a6ff; } }
+  nav.pages { font-size: 14px; margin-bottom: 12px; }
+  nav.pages a { color: #0969da; text-decoration: none; margin-right: 16px; }
+  @media (prefers-color-scheme: dark) { nav.pages a { color: #58a6ff; } }
+  nav.pages a[aria-current="page"] { font-weight: 600; text-decoration: underline; }
+  section { margin-top: 28px; }
+  section > h2 { font-size: 18px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+  @media (prefers-color-scheme: dark) { section > h2 { border-color: #30363d; } }
+  .chartbox { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+  @media (prefers-color-scheme: dark) { .chartbox { background: #161b22; border-color: #30363d; } }
+  .chartbox h3 { margin: 0 0 4px; font-size: 14px; }
+  .chartbox .sub { font-size: 12.5px; color: #59636e; margin-bottom: 8px; }
+  @media (prefers-color-scheme: dark) { .chartbox .sub { color: #8b949e; } }
+  svg text { font-family: inherit; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: #fff; border: 1px solid #d0d7de; }
+  @media (prefers-color-scheme: dark) { table { background: #161b22; border-color: #30363d; } }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #eaeef2; vertical-align: top; }
+  @media (prefers-color-scheme: dark) { th, td { border-color: #21262d; } }
+  tr:last-child td { border-bottom: none; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #59636e; background: #f6f8fa; }
+  @media (prefers-color-scheme: dark) { th { color: #8b949e; background: #0d1117; } }
+  td a { color: #0969da; text-decoration: none; }
+  @media (prefers-color-scheme: dark) { td a { color: #58a6ff; } }
+  .up { color: #1a7f37; font-weight: 600; }
+  .down { color: #cf222e; font-weight: 600; }
+  .flat { color: #59636e; }
+  @media (prefers-color-scheme: dark) { .up { color: #3fb950; } .down { color: #f85149; } .flat { color: #8b949e; } }
+  .mark { background: #fff1c9; border-radius: 4px; padding: 0 6px; font-size: 12px; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .mark { background: rgba(187,128,9,.2); } }
+  .note { background: #fff; border: 1px solid #d0d7de; border-left: 4px solid #0969da; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; }
+  @media (prefers-color-scheme: dark) { .note { background: #161b22; border-color: #30363d; } }
+  #error { display: none; background: #ffebe9; border: 1px solid #cf222e; color: #a40e26; padding: 12px 16px; border-radius: 6px; margin: 20px 0; }
+  footer { margin-top: 36px; font-size: 12.5px; color: #59636e; }
+  @media (prefers-color-scheme: dark) { footer { color: #8b949e; } }
+  a:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="page">
+    <h1>WingClient progress history</h1>
+    <nav class="pages" aria-label="Dashboards">
+      <a href="progress.html">Current progress</a>
+      <a href="history.html" aria-current="page">Progress history</a>
+      <a href="https://github.com/ZaminMC/WingClient">Repository</a>
+    </nav>
+    <p class="meta" id="generated">Loading history data&hellip;</p>
+  </header>
+
+  <div id="error" role="alert"></div>
+
+  <section>
+    <h2>Trends</h2>
+    <div class="note" id="comparability"></div>
+    <div id="charts"></div>
+  </section>
+
+  <section>
+    <h2>Snapshots</h2>
+    <p class="note" id="startnote"></p>
+    <div id="snapshots"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+<script>
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+
+function render(data) {
+  const series = data.daily_series || [];
+  const snapshots = data.snapshots || [];
+  document.getElementById("generated").textContent =
+    "Generated " + data.generated_utc + " - " + snapshots.length + " snapshot(s), " + series.length + " day(s) recorded.";
+
+  document.getElementById("comparability").textContent = data.comparability || "";
+
+  if (snapshots.length > 0) {
+    const first = snapshots[0];
+    document.getElementById("startnote").textContent =
+      "Tracking begins " + first.date_utc + " at commit " + first.commit.slice(0, 10) +
+      ". Earlier development predates this system; those states are not comparable and were not fabricated. " +
+      "Snapshots are keyed by commit SHA and refreshed in place when the same commit is re-measured; the daily series takes the last snapshot per UTC date.";
+  } else {
+    document.getElementById("startnote").textContent = "No snapshots recorded yet.";
+  }
+
+  drawChart("Engineering components reconstructed and executed-tested",
+    "Component count out of the engineering denominator recorded on each snapshot.", series, "reconstructed_tested", "engineering_total");
+  drawChart("Executed test passes",
+    "Sum of executed passing tests across the verified packages, as recorded on each snapshot.", series, "tests_pass", null);
+  drawChart("Verified components",
+    "Components whose verification state is an executed check.", series, "verified_components", "component_total");
+
+  renderTable(snapshots);
+  document.getElementById("footer").textContent =
+    "Static GitHub Pages dashboard; generated by tools/progress.py. Historical snapshots are appended by the progress workflow and committed back with [skip ci].";
+}
+
+function svgEl(tag, attrs, textContent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (textContent !== undefined) node.textContent = textContent;
+  return node;
+}
+
+function drawChart(title, subtitle, series, valueKey, totalKey) {
+  const box = document.createElement("div");
+  box.className = "chartbox";
+  box.appendChild(Object.assign(document.createElement("h3"), { textContent: title }));
+  box.appendChild(Object.assign(document.createElement("div"), { className: "sub", textContent: subtitle }));
+
+  const W = 900, H = 240, LEFT = 46, RIGHT = 16, TOP = 16, BOTTOM = 34;
+  const innerW = W - LEFT - RIGHT, innerH = H - TOP - BOTTOM;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": title });
+
+  if (series.length === 0) {
+    box.appendChild(svg);
+    document.getElementById("charts").appendChild(box);
+    return;
+  }
+
+  const maxYRaw = Math.max(...series.map(p => p[valueKey]), 1);
+  const totalChanged = series.some((p, i) => i > 0 && series[i - 1][totalKey || "component_total"] !== p[totalKey || "component_total"]);
+  const maxVal = totalChanged ? maxYRaw + 1 : maxYRaw;
+  const y = v => TOP + innerH - (v / maxVal) * innerH;
+  const step = series.length > 1 ? innerW / (series.length - 1) : 0;
+  const x = i => LEFT + (series.length > 1 ? i * step : innerW / 2);
+
+  // Grid + y ticks. Small scales use integer steps to avoid fractional labels.
+  const tickCount = maxVal <= 8 ? Math.max(maxVal, 1) : 4;
+  for (let t = 0; t <= tickCount; t++) {
+    const v = Math.round(maxVal * t / tickCount);
+    const yy = y(v);
+    svg.appendChild(svgEl("line", { x1: LEFT, x2: W - RIGHT, y1: yy, y2: yy, stroke: "currentColor", "stroke-opacity": "0.12" }));
+    svg.appendChild(svgEl("text", { x: LEFT - 8, y: yy + 4, "text-anchor": "end", "font-size": "11", fill: "currentColor", "fill-opacity": "0.6" }, String(v)));
+  }
+
+  // Comparability markers: inventory totals changed between consecutive points.
+  for (let i = 1; i < series.length; i++) {
+    if (totalKey && series[i - 1][totalKey] !== series[i][totalKey]) {
+      const xx = (x(i - 1) + x(i)) / 2;
+      svg.appendChild(svgEl("line", { x1: xx, x2: xx, y1: TOP, y2: TOP + innerH, stroke: "currentColor", "stroke-opacity": "0.35", "stroke-dasharray": "4 4" }));
+      const label = svgEl("text", { x: xx + 4, y: TOP + 12, "font-size": "10.5", fill: "currentColor", "fill-opacity": "0.65" },
+        `inventory ${series[i - 1][totalKey]} -> ${series[i][totalKey]}: not directly comparable`);
+      svg.appendChild(label);
+    }
+  }
+
+  // Area + line + dots.
+  if (series.length > 1) {
+    const points = series.map((p, i) => `${x(i)},${y(p[valueKey])}`).join(" ");
+    svg.appendChild(svgEl("polyline", { points: `${LEFT},${TOP + innerH} ${points} ${x(series.length - 1)},${TOP + innerH}`, fill: "currentColor", "fill-opacity": "0.08", stroke: "none" }));
+    svg.appendChild(svgEl("polyline", { points, fill: "none", stroke: "currentColor", "stroke-width": "2" }));
+  }
+  series.forEach((p, i) => {
+    const dot = svgEl("circle", { cx: x(i), cy: y(p[valueKey]), r: 3.5, fill: "currentColor" });
+    const t = svgEl("title", {},
+      `${p.date_utc} @ ${p.commit.slice(0, 10)}: ${valueKey} = ${p[valueKey]}` +
+      (totalKey ? ` (of ${p[totalKey]} total)` : ""));
+    dot.appendChild(t);
+    svg.appendChild(dot);
+  });
+
+  // X labels: first, last, and spread.
+  const labelIdx = new Set();
+  if (series.length <= 8) series.forEach((_, i) => labelIdx.add(i));
+  else { labelIdx.add(0); labelIdx.add(series.length - 1); const stepL = Math.floor(series.length / 6); for (let i = stepL; i < series.length - 1; i += stepL) labelIdx.add(i); }
+  labelIdx.forEach(i => {
+    svg.appendChild(svgEl("text", { x: x(i), y: H - 12, "text-anchor": "middle", "font-size": "11", fill: "currentColor", "fill-opacity": "0.65" }, series[i].date_utc));
+  });
+
+  box.appendChild(svg);
+  document.getElementById("charts").appendChild(box);
+}
+
+function delta(current, previous, key) {
+  if (!previous) return { text: "-", cls: "flat" };
+  const d = current[key] - previous[key];
+  if (d > 0) return { text: "+" + d, cls: "up" };
+  if (d < 0) return { text: String(d), cls: "down" };
+  return { text: "0", cls: "flat" };
+}
+
+function renderTable(snapshots) {
+  const host = document.getElementById("snapshots");
+  const table = document.createElement("table");
+  table.setAttribute("aria-label", "Progress snapshots");
+  const thead = document.createElement("thead");
+  const headers = ["Date (UTC)", "Commit", "Reconstructed+tested", "Verified components", "Tests pass", "Tests fail", "Skipped", "Lanes", "Gate", "AGENTS.md updated", "Notes"];
+  const tr = document.createElement("tr");
+  headers.forEach(h => { const th = document.createElement("th"); th.setAttribute("scope", "col"); th.textContent = h; tr.appendChild(th); });
+  thead.appendChild(tr);
+  table.appendChild(thead);
+  const tbody = document.createElement("tbody");
+  snapshots.forEach((s, i) => {
+    const prev = i > 0 ? snapshots[i - 1] : null;
+    const row = document.createElement("tr");
+    const cells = [];
+    const dateTd = document.createElement("td"); dateTd.textContent = s.date_utc; cells.push(dateTd);
+    const shaTd = document.createElement("td");
+    const a = document.createElement("a");
+    a.href = "https://github.com/ZaminMC/WingClient/commit/" + s.commit;
+    a.textContent = s.commit.slice(0, 10);
+    shaTd.appendChild(a); cells.push(shaTd);
+    const d1 = delta(s, prev, "reconstructed_tested");
+    const rt = document.createElement("td"); rt.textContent = `${s.reconstructed_tested} / ${s.engineering_total} `; const d1s = document.createElement("span"); d1s.className = d1.cls; d1s.textContent = d1.text; rt.appendChild(d1s); cells.push(rt);
+    const d2 = delta(s, prev, "verified_components");
+    const vc = document.createElement("td"); vc.textContent = s.verified_components; const d2s = document.createElement("span"); d2s.className = d2.cls; d2s.textContent = " " + d2.text; vc.appendChild(d2s); cells.push(vc);
+    const d3 = delta(s, prev, "tests_pass");
+    const tp = document.createElement("td"); tp.textContent = s.tests_pass; const d3s = document.createElement("span"); d3s.className = d3.cls; d3s.textContent = " " + d3.text; tp.appendChild(d3s); cells.push(tp);
+    const tf = document.createElement("td"); tf.textContent = s.tests_fail; cells.push(tf);
+    const ts = document.createElement("td"); ts.textContent = s.tests_skipped; cells.push(ts);
+    const ln = document.createElement("td"); ln.textContent = s.lanes_tracked; cells.push(ln);
+    const gt = document.createElement("td"); gt.textContent = s.gate_result; cells.push(gt);
+    const ag = document.createElement("td"); ag.textContent = s.agents_last_updated; cells.push(ag);
+    const notes = [];
+    if (prev) {
+      if (prev.component_total !== s.component_total || prev.engineering_total !== s.engineering_total) {
+        const m = document.createElement("span"); m.className = "mark";
+        m.textContent = `inventory ${prev.engineering_total}->${s.engineering_total} eng. / ${prev.component_total}->${s.component_total} total: not directly comparable`;
+        notes.push(m);
+      }
+    }
+    const nt = document.createElement("td"); notes.forEach(n => nt.appendChild(n)); cells.push(nt);
+    cells.forEach(c => row.appendChild(c));
+    tbody.appendChild(row);
+  });
+  table.appendChild(tbody);
+  host.appendChild(table);
+}
+
+fetch("history.json")
+  .then(r => { if (!r.ok) throw new Error("history.json HTTP " + r.status); return r.json(); })
+  .then(render)
+  .catch(err => {
+    const box = document.getElementById("error");
+    box.style.display = "block";
+    box.textContent = "Could not load history.json: " + err.message + ". Regenerate with: python3 tools/progress.py";
+  });
+</script>
+</body>
+</html>

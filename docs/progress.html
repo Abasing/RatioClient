@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WingClient - Reconstruction progress</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 16px 48px; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f6f8fa; color: #1f2328; }
+  @media (prefers-color-scheme: dark) { body { background: #0d1117; color: #c9d1d9; } }
+  main { max-width: 1180px; margin: 0 auto; }
+  header.page { padding: 28px 0 8px; }
+  header.page h1 { margin: 0 0 4px; font-size: 24px; }
+  header.page .meta { color: #59636e; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { header.page .meta { color: #8b949e; } }
+  header.page a { color: #0969da; }
+  @media (prefers-color-scheme: dark) { header.page a { color: #58a6ff; } }
+  nav.pages { font-size: 14px; margin-bottom: 12px; }
+  nav.pages a { color: #0969da; text-decoration: none; margin-right: 16px; }
+  @media (prefers-color-scheme: dark) { nav.pages a { color: #58a6ff; } }
+  nav.pages a[aria-current="page"] { font-weight: 600; text-decoration: underline; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 16px; background: #fff; }
+  @media (prefers-color-scheme: dark) { .card { border-color: #30363d; background: #161b22; } }
+  .card h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #59636e; }
+  @media (prefers-color-scheme: dark) { .card h2 { color: #8b949e; } }
+  .card .value { font-size: 26px; font-weight: 600; line-height: 1.2; }
+  .card .value small { font-size: 14px; font-weight: 400; color: #59636e; }
+  @media (prefers-color-scheme: dark) { .card .value small { color: #8b949e; } }
+  .card .detail { font-size: 12.5px; color: #59636e; margin-top: 6px; }
+  @media (prefers-color-scheme: dark) { .card .detail { color: #8b949e; } }
+  .bar { height: 8px; border-radius: 4px; background: #d0d7de; margin-top: 8px; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .bar { background: #21262d; } }
+  .bar > span { display: block; height: 100%; background: #1a7f37; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 500; border: 1px solid; white-space: nowrap; }
+  .pill.high, .pill.behavior-verified, .pill.recovered, .pill.reconstructed, .pill.tested, .pill.GREEN { background: #dafbe1; border-color: #1a7f37; color: #116329; }
+  .pill.medium, .pill.static-analysis-only, .pill.partial, .pill.analyzed { background: #fff1c9; border-color: #9a6700; color: #7d4e00; }
+  .pill.low, .pill.unverified, .pill.stubbed, .pill.discovered, .pill.unknown { background: #f0f0f0; border-color: #8c959f; color: #59636e; }
+  .pill.blocked { background: #ffebe9; border-color: #cf222e; color: #a40e26; }
+  .pill.not-applicable, .pill.not-started { background: transparent; border-color: #d0d7de; color: #59636e; }
+  @media (prefers-color-scheme: dark) {
+    .pill.high, .pill.behavior-verified, .pill.recovered, .pill.reconstructed, .pill.tested, .pill.GREEN { background: rgba(46,160,67,.15); border-color: #2ea043; color: #3fb950; }
+    .pill.medium, .pill.static-analysis-only, .pill.partial, .pill.analyzed { background: rgba(187,128,9,.15); border-color: #bb8009; color: #d29922; }
+    .pill.low, .pill.unverified, .pill.stubbed, .pill.discovered, .pill.unknown { background: rgba(139,148,158,.15); border-color: #484f58; color: #8b949e; }
+    .pill.blocked { background: rgba(248,81,73,.15); border-color: #f85149; color: #f85149; }
+    .pill.not-applicable, .pill.not-started { border-color: #30363d; color: #8b949e; }
+  }
+  section { margin-top: 28px; }
+  section > h2 { font-size: 18px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+  @media (prefers-color-scheme: dark) { section > h2 { border-color: #30363d; } }
+  .grouph { font-size: 14px; font-weight: 600; margin: 18px 0 6px; color: #59636e; }
+  @media (prefers-color-scheme: dark) { .grouph { color: #8b949e; } }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; }
+  @media (prefers-color-scheme: dark) { table { background: #161b22; border-color: #30363d; } }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #eaeef2; vertical-align: top; }
+  @media (prefers-color-scheme: dark) { th, td { border-color: #21262d; } }
+  tr:last-child td { border-bottom: none; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #59636e; background: #f6f8fa; }
+  @media (prefers-color-scheme: dark) { th { color: #8b949e; background: #0d1117; } }
+  td .name { font-weight: 600; }
+  td .sum { color: #59636e; font-size: 12.5px; display: block; margin-top: 2px; }
+  @media (prefers-color-scheme: dark) { td .sum { color: #8b949e; } }
+  td ul { margin: 0; padding-left: 16px; }
+  td a { color: #0969da; text-decoration: none; }
+  @media (prefers-color-scheme: dark) { td a { color: #58a6ff; } }
+  .outlist { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px 0; }
+  @media (prefers-color-scheme: dark) { .outlist { background: #161b22; border-color: #30363d; } }
+  .outlist li { padding: 5px 14px; font-size: 13.5px; }
+  .outlist li b { font-weight: 600; }
+  .note { background: #fff; border: 1px solid #d0d7de; border-left: 4px solid #0969da; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; }
+  @media (prefers-color-scheme: dark) { .note { background: #161b22; border-color: #30363d; } }
+  dl.defs dt { font-weight: 600; margin-top: 10px; font-size: 13.5px; }
+  dl.defs dd { margin: 2px 0 0; font-size: 13px; color: #59636e; }
+  @media (prefers-color-scheme: dark) { dl.defs dd { color: #8b949e; } }
+  #error { display: none; background: #ffebe9; border: 1px solid #cf222e; color: #a40e26; padding: 12px 16px; border-radius: 6px; margin: 20px 0; }
+  footer { margin-top: 36px; font-size: 12.5px; color: #59636e; }
+  @media (prefers-color-scheme: dark) { footer { color: #8b949e; } }
+  a:focus-visible, .pill:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="page">
+    <h1>WingClient reconstruction progress</h1>
+    <nav class="pages" aria-label="Dashboards">
+      <a href="progress.html" aria-current="page">Current progress</a>
+      <a href="history.html">Progress history</a>
+      <a href="https://github.com/ZaminMC/WingClient">Repository</a>
+      <a href="https://github.com/ZaminMC/WingClient/blob/integration/tools/component_inventory.json">Component inventory</a>
+    </nav>
+    <p class="meta" id="generated">Loading progress data&hellip;</p>
+  </header>
+
+  <div id="error" role="alert"></div>
+
+  <section class="cards" id="cards" aria-label="Progress cards"></section>
+
+  <section id="components-section">
+    <h2>Component breakdown</h2>
+    <p class="detail" style="font-size:13px;color:#59636e">Every tracked repository file is claimed by exactly one component (coverage is enforced by the generator). States are evidence-based classifications defined in the <a href="#definitions">measurement definitions</a> below; they are never LOC or file-count proxies.</p>
+    <div id="components"></div>
+  </section>
+
+  <section id="outstanding-section">
+    <h2>Outstanding reconstruction work</h2>
+    <ul class="outlist" id="outstanding"></ul>
+  </section>
+
+  <section id="potential-section">
+    <h2>Potential progress</h2>
+    <div class="note" id="potential"></div>
+  </section>
+
+  <section id="definitions-section">
+    <h2>Measurement definitions</h2>
+    <dl class="defs" id="definitions"></dl>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+<script>
+"use strict";
+function el(tag, attrs, children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("aria") || k === "role") node.setAttribute(k, v);
+    else if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  (children || []).forEach(c => node.appendChild(c));
+  return node;
+}
+function pill(state) {
+  return el("span", { class: "pill " + state, text: state.replace(/-/g, " ") });
+}
+function card(title, valueNode, detailNode) {
+  const c = el("div", { class: "card" });
+  c.appendChild(el("h2", { text: title }));
+  c.appendChild(valueNode);
+  if (detailNode) c.appendChild(detailNode);
+  return c;
+}
+function text(value, small) {
+  const v = el("div", { class: "value" });
+  v.textContent = value;
+  if (small) v.appendChild(el("small", { text: " " + small }));
+  return v;
+}
+function detail(s) { return el("div", { class: "detail", text: s }); }
+
+function render(data) {
+  const cards = document.getElementById("cards");
+  const g = data.cards;
+
+  const p = g.reconstruction_progress;
+  const pct = Math.round(100 * p.numerator / p.denominator);
+  const prog = text(p.numerator + " / " + p.denominator, "(" + pct + "%)");
+  const bar = el("div", { class: "bar", role: "img", "aria-label": pct + " percent" });
+  bar.appendChild(el("span"));
+  bar.firstChild.style.width = pct + "%";
+  cards.appendChild(card("Reconstruction progress", prog, el("div", {}, [
+    detail(p.label + "."),
+    bar
+  ])));
+
+  const t = g.tests;
+  cards.appendChild(card("Executed tests", text(t.pass + " pass", t.fail + " fail, " + t.skipped + " skipped"),
+    detail(Object.keys(t.packages).length + " packages; every count is an executed run, dated in the table below.")));
+
+  cards.appendChild(card("Verified components", text(g.verified_components + " / " + g.component_total),
+    detail("Components whose verification is an executed check (tested or behavior-verified).")));
+
+  cards.appendChild(card("Integration gate", text(g.gate.result, g.gate.lanes_tracked + " lanes"),
+    detail("verify_integration.py ancestry matrix + all package suites.")));
+
+  cards.appendChild(card("Outstanding work", text(String(g.outstanding_items)),
+    detail("Open items with a named component; see the list below.")));
+
+  cards.appendChild(card("Blocked verification", text(String(g.blocked_components.length)),
+    detail(g.blocked_components.length ? g.blocked_components.join(", ") : "none")));
+
+  cards.appendChild(card("Inventory coverage", text(g.coverage.tracked_files - g.coverage.unclaimed_files + " / " + g.coverage.tracked_files, "files"),
+    detail("Every tracked file claimed by exactly one inventory component; generation fails otherwise.")));
+
+  const a = g.agents_md;
+  cards.appendChild(card("AGENTS.md maintenance", text(a.days_since_update + "d", "since update"),
+    detail("Updated " + a.last_updated + ", reviewed " + a.last_reviewed + " (UTC); " + a.commits_since_last_update + " commits since the last content update.")));
+
+  // Component tables, grouped.
+  const groups = {};
+  data.components.forEach(c => { (groups[c.group] = groups[c.group] || []).push(c); });
+  const host = document.getElementById("components");
+  Object.keys(groups).forEach(group => {
+    host.appendChild(el("div", { class: "grouph", text: group + " - " + groups[group].length + " components" }));
+    const table = el("table", { "aria-label": group });
+    const thead = el("thead");
+    thead.appendChild(el("tr", {}, ["Component", "Recovery", "Implementation", "Verification", "Confidence", "Files", "Evidence / outstanding"]
+      .map(h => el("th", { scope: "col", text: h }))));
+    table.appendChild(thead);
+    const tbody = el("tbody");
+    groups[group].forEach(c => {
+      const name = el("td", {}, [
+        el("span", { class: "name", text: c.name }),
+        el("span", { class: "sum", text: c.summary })
+      ]);
+      const ev = el("td");
+      const ul = el("ul");
+      c.evidence.forEach(link => {
+        const label = decodeURIComponent(link.split("/blob/" + data.commit + "/")[1] || link);
+        ul.appendChild(el("li", {}, [el("a", { href: link, text: label })]));
+      });
+      c.outstanding.forEach(o => ul.appendChild(el("li", { text: "Outstanding: " + o })));
+      ev.appendChild(ul);
+      tbody.appendChild(el("tr", {}, [
+        name,
+        el("td", {}, [pill(c.recovery)]),
+        el("td", {}, [pill(c.implementation)]),
+        el("td", {}, [pill(c.verification)]),
+        el("td", {}, [pill(c.confidence)]),
+        el("td", { text: String(c.files) }),
+        ev
+      ]));
+    });
+    table.appendChild(tbody);
+    host.appendChild(table);
+  });
+
+  // Per-package executed results.
+  const sec = document.getElementById("outstanding-section");
+  const testsTable = el("table", { "aria-label": "Executed test results per package" }, [
+    (() => {
+      const th = el("thead");
+      th.appendChild(el("tr", {}, ["Package", "Pass", "Fail", "Skipped", "Executed (UTC)", "Commit", "Evidence"].map(h => el("th", { scope: "col", text: h }))));
+      return th;
+    })()
+  ]);
+  const tb = el("tbody");
+  Object.entries(t.packages).forEach(([pkg, r]) => {
+    tb.appendChild(el("tr", {}, [
+      el("td", {}, [el("a", { href: data.repository + "/tree/" + data.commit + "/" + pkg, text: pkg })]),
+      el("td", { text: String(r.pass) }),
+      el("td", { text: String(r.fail) }),
+      el("td", { text: String(r.skipped) }),
+      el("td", { text: r.executed_utc }),
+      el("td", {}, [el("a", { href: data.repository + "/commit/" + r.commit, text: String(r.commit).slice(0, 7) })]),
+      el("td", { text: r.evidence })
+    ]));
+  });
+  testsTable.appendChild(tb);
+  const th3 = el("h3", { text: "Executed test results per package", style: "font-size:14px;margin:18px 0 8px" });
+  sec.insertBefore(th3, sec.querySelector(".outlist"));
+  sec.insertBefore(testsTable, sec.querySelector(".outlist"));
+
+  const out = document.getElementById("outstanding");
+  data.outstanding.forEach(o => {
+    const li = el("li");
+    li.appendChild(el("b", { text: o.component + ": " }));
+    li.appendChild(document.createTextNode(o.item));
+    out.appendChild(li);
+  });
+
+  document.getElementById("potential").textContent = data.potential_progress.reason;
+
+  const defs = document.getElementById("definitions");
+  Object.entries(data.definitions).forEach(([k, v]) => {
+    defs.appendChild(el("dt", { text: k.replace(/_/g, " ") }));
+    defs.appendChild(el("dd", { text: v }));
+  });
+
+  document.getElementById("generated").innerHTML = "";
+  document.getElementById("generated").appendChild(el("span", { text: "Generated " + data.generated_utc + " from commit " }));
+  document.getElementById("generated").appendChild(el("a", { href: data.repository + "/commit/" + data.commit, text: data.commit.slice(0, 10) }));
+  document.getElementById("generated").appendChild(el("span", { text: " on branch " + data.branch + ". Dashboard source: tools/progress.py + docs/progress.html." }));
+  document.getElementById("footer").textContent = "Static GitHub Pages dashboard; data generated deterministically by tools/progress.py from tools/component_inventory.json, tools/verification.json and tools/history.json. No external frameworks.";
+}
+
+fetch("progress.json")
+  .then(r => { if (!r.ok) throw new Error("progress.json HTTP " + r.status); return r.json(); })
+  .then(render)
+  .catch(err => {
+    const box = document.getElementById("error");
+    box.style.display = "block";
+    box.textContent = "Could not load progress.json: " + err.message + ". Regenerate with: python3 tools/progress.py";
+  });
+</script>
+</body>
+</html>
