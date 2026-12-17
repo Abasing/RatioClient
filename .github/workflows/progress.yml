@@ -38,11 +38,13 @@ jobs:
       - name: Install suite dependencies
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        # e2e has no package-lock by design (the lane keeps it pristine and
+        # its suite needs no node_modules of its own); the other three
+        # packages provide the tsc toolchain that the e2e setup chain uses.
         run: |
           npm ci --prefix reconstructed/grpc --no-audit --no-fund
           npm ci --prefix reconstructed/native-core --no-audit --no-fund
           npm ci --prefix reconstructed/launcher --no-audit --no-fund
-          npm ci --prefix reconstructed/e2e --no-audit --no-fund
 
       # Live evidence: execute the suites and capture the counts that the
       # generator reports. A failing suite fails this job before anything is
