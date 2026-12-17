@@ -1,5 +1,9 @@
 AGENTS.md
 
+Document maintenance metadata (UTC dates, see section 19)
+- Last updated: 2026-12-17 (UTC)
+- Last reviewed: 2026-12-17 (UTC)
+
 Project
 
 - Project: Wing Client
@@ -748,3 +752,29 @@ The reconstructed application is the foundation.
 Wing is what comes after.
 
 initial goal is to reconstruct 1:1 badlion after we will do substential changes.
+
+---
+
+19. AGENTS.md maintenance (every agent, every turn)
+
+This document is continuously maintained as project knowledge, not a task diary. It must not go stale as development progresses.
+
+Every agent working in this repository must:
+
+1. Read this document at the beginning of every task (including resumed work and separate agent instances).
+2. Review whether its information is still accurate against the current repository state.
+3. Update it whenever repository architecture, development phases, engineering decisions, build instructions, workflows, conventions or important discoveries change.
+4. Record newly established facts and important changes in the appropriate section.
+5. Remove or correct obsolete instructions instead of leaving them to mislead later agents.
+6. Update the "Last updated" date when the document's content is modified.
+7. Update the "Last reviewed" date whenever the document has been reviewed, even if no content change was necessary. The two dates are separate on purpose: a review does not imply the content changed.
+8. Use UTC dates in YYYY-MM-DD form.
+9. Commit AGENTS.md updates alongside the work they belong to.
+
+Make surgical updates. Preserve useful existing instructions. Do not rewrite the document on every turn and do not duplicate the progress dashboards or transient task state here - that belongs in documentation/PROGRESS.md and the generated progress system (tools/progress.py, docs/progress.json).
+
+The progress system validates this metadata: tools/progress.py parses the dates above, reports days since update/review and the number of commits since the last update, and fails generation when the block is missing.
+
+MANDATORY, EVERY TURN:
+
+Before ending every task or agent turn, review AGENTS.md, update its Last reviewed date, incorporate any durable discoveries or changed instructions, and ensure the committed version reflects the current repository state. If nothing has changed except the review date, update only that metadata.
