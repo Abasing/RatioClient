@@ -26,10 +26,13 @@ src/                   ES-module sources (tests import them directly)
   launch-errors.js     launch-error-modal: launcher-error receive (94692)
   sanity-errors.js     sanity-error modal variants (49682)
   auth-status.js       check-auth re-poll + legacy mc-auth-modal (13716)
+  broker-events.js     minecraft_start/minecraft_stop/restart_machine handlers (41362, 10194, 98285)
+  server-list.js       quick-launch slots + servers.dat import flow (53813)
+  accounts.js          alt-manager dropdown/header, register modal, logout actions (69672, 41612, 63293, 83586)
   app.js               main-window composition (app.html entry)
   chat.js              chat window entry (52234: two-panel layout, divider persistence)
 build.js               zero-dependency bundler -> dist/renderer-app.js, dist/chat-app.js
-test/                  node:test suites (65 tests)
+test/                  node:test suites (115 tests: 114 pass + 1 DOM-environment skip)
 ```
 
 ## Build and test
@@ -68,7 +71,7 @@ exposes the full `streams.{request,listen}` surface.
 | `src/play-section.js` | 63016, 73952 | `isClientOpen` guard ("Client is already open."), `hasOptifineInstalled` (0 = installed), `installOptifine` JSON progress strings, handover `{version, optifine, betaJar, testJar, blcVersionNumber, progress, callback, quickLaunchServer}` |
 | `src/login-screen.js` | 35943, 13716 | `microsoft-new-oauth-flow-start` / `-end` / `-end-with-info`, error strings "Microsoft login window closed." / "Microsoft login error: %s.", `microsoftAuth` stream `{auth_token, fill_ip: true, source: "mwlauncher"}`, `setJWT` gated on `electronAppOrUpdater === "app"` |
 | `src/titlebar.js` | 17685 | `titlebar-close` / `titlebar-resize` / `titlebar-minimize`; chat-window rerouting to `hide-chat-window` / `minimize-chat-window`, resize omitted |
-| `src/updater-modals.js` | 49051, 83245, 98285 | `check-for-updates` poll every 3e5 ms in the "app" window only, `update-available` / `update-not-available` / `error` receive, 6e4 ms auto-hide, "A new Minecraft or Optifine update is available!", restart-machine via `launchApp.restartMachine` |
+| `src/updater-modals.js` | 49051, 83245 | `check-for-updates` poll every 3e5 ms in the "app" window only, `update-available` / `update-not-available` / `error` receive, 6e4 ms auto-hide, "A new Minecraft or Optifine update is available!"; the restart-machine stub (98285) moved to src/broker-events.js with the recovered strings — the stub here carried the error-modal-restart title (15041) and a paraphrased body that does not occur in the bundle |
 | `src/store.js` | 64294 | `json-storage-get-database` / `json-storage-set-value`, chat window never writes |
 | `src/chat.js` | 52234 | divider clamp 25-50%, debounced persistence of `chat_window_left_panel_width` (default 30), `chat-window-set-view` receive, `getOperatingSystemInfo` invoke |
 | `src/boot-gate.js` | 80434, 41362, 44743 | `window.launcherLoadAdditionalArgs` -> `setAdditionalArgs`, `appLoaded()` after mount, 7 settings getters |
@@ -76,6 +79,9 @@ exposes the full `streams.{request,listen}` surface.
 | `src/launch-errors.js` | 94692 | `launcher-error` receive, `{err}` destructure, nonzero-only `launch-error-modal`, 1/0/-1..-18 message+link table, "More Info" vs "Understood" variants |
 | `src/sanity-errors.js` | 49682 | `sanity-error` receive, `{err}` destructure, -4 reads `server` (default "Unknown"), -10 reads `maliciousDriver`, -1..-10 table, "BAC Error" / "Sanity Check" variants |
 | `src/auth-status.js` | 13716 | `check-auth` re-poll via `getAuthStatus` (0/-11 healthy), legacy `mc-auth-modal` error tables v/y verbatim, `microsoft-oauth-flow-end` `{err, xstsPayload}` mapping (0 auth, 1 ignored, -50 XErr, else code), `microsoft-oauth-flow-start` / `microsoft-oauth-cancel` |
+| `src/broker-events.js` | 41362, 10194, 98285 | `minecraft_start`/`minecraft_stop` primary pair (running swap + `main-window-hide`/`main-window-show` per `client_minimize_mc_running`, `kill-application` per `client_close_mc_quit`, verbatim silly log lines; both bundle registrations wired), the 10194 banner animation pair (`launcher_play_animation`-gated pause/play), `restart_machine` -> the recovered 98285 modal family (`restart-machine-modal-update` / `-uninstall`, `Computer Restart Required`, `Later`/`Restart Now`, confirm -> `invokeLaunchAppMethod("restartMachine", cb)`, uninstall `Later` persists `bac-uninstall-initiated`) |
+| `src/server-list.js` | 53813 | 10 server slots / 3 world slots / 6e4 ms retry constants, `getItems` -> zero items -> `get-server-list-file` (`client_mc_path` || awaited `getMinecraftDir`) -> nested `payload.value.servers.value.value` import (first 10 via `QuickLaunchService.addItem`), `server-list-error` prefix `Error while loading in multiplayer servers: `, default-seeding fallback via `getDefaultItems` + `LAUNCHER_QUICK_LAUNCH_ADD` analytics shape, slot reorder drop handler; singleplayer world flow kept as a named gap |
+| `src/accounts.js` | 69672, 41612, 63293, 83586 | `getAlts` parse/`-3` -> `mc-auth-modal`, `removeAlt` (last-active reset, re-activation dispatch, verbatim stale-activeProfile quirk), `saveActiveAlt` set-active shape, register gates (`All fields are required.` / `Email fields do not match.` / `You must agree to the terms.`) + `validateSession`/`registerAccount` code tables (0/-5/-108, -1/-2, -11/-107, -200, INVALID_DATA..ALREADY_REGISTERED with the forgot/support links), example-profile dev fallback (verbatim uuid), logout (83586): `LOGOUT_REQUEST/SUCCESS/ERROR`, native `logout`, `dispatch-auth-change-to-windows(!1)` outside chat windows |
 
 Unresolved (kept as named gaps, not invented): the Qg/ui/Xk modal families
 and the `errorCodes.*` message constants (unrecovered modules 59063/50188)
@@ -109,11 +115,22 @@ broker registration catch, background.js:150-166):
   modal unless err is "0"; -4 names the server, -10 names the driver.
 - `launcher-error` (94692): `{err: number}`; nonzero err opens the
   launch-error-modal with the recovered per-code table.
+- `minecraft_start` (41362 + 10194): no payload; running swap, window hide
+  per `client_minimize_mc_running`, banner animation pause (second
+  registration).
+- `minecraft_stop` (41362 + 10194): no payload; running swap, window show
+  per `client_minimize_mc_running`, `kill-application` per
+  `client_close_mc_quit`, banner animation play when
+  `launcher_play_animation` is set (second registration).
+- `restart_machine` (98285): no payload; shows the
+  `restart-machine-modal-update` modal whose Restart Now action hides it and
+  invokes `invokeLaunchAppMethod("restartMachine", () => {})`.
 
-All three handlers run in the app window only: the recovered subscriptions
-are guarded by `window.electronAppOrUpdater === "app"` and the chat bundle
+All six handler registrations above run in the app window only: the
+recovered subscriptions are guarded by `window.electronMode` (and
+`window.electronAppOrUpdater === "app"` where recovered) and the chat bundle
 (main.ce9e20dd.js) contains none of these channels. They are therefore
-bundled into renderer-app.js only.
+bundled into renderer-app.js only (asserted by test/composition.test.js).
 
 Channels deliberately not reconstructed in the renderer (verified, not
 assumed): `copy-image`, `open-microsoft-prompt` and `close-microsoft-prompt`

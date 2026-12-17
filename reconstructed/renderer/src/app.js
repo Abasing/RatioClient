@@ -27,6 +27,9 @@ import { connectErrorHandler } from './error-handler.js';
 import { connectLaunchErrors } from './launch-errors.js';
 import { connectSanityErrors } from './sanity-errors.js';
 import { connectAuthStatusWatcher } from './auth-status.js';
+import { connectBrokerEvents, createRestartMachineController, mountRestartMachineModals } from './broker-events.js';
+import { connectServerList } from './server-list.js';
+import { connectAccounts } from './accounts.js';
 
 /** Launch flags read from jsonStorage (63016 call sites: betaJar, testJar, optifine). */
 const readLaunchFlags = (storage) => ({
@@ -76,6 +79,15 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   root.appendChild(main);
 
   const play = mountPlaySection(main, { bridge, jarUpdateController, store });
+  // Quick-launch multiplayer slots + servers.dat import (53813). The load
+  // gate needs the core jwt selectors, which are not reconstructed yet, so
+  // the controller mounts and subscribes without calling load() (the
+  // recovered (t || n) && (G(), E(!1)) mount effect).
+  connectServerList(main, { bridge, storage });
+  // Accounts surface: alt-manager dropdown (69672 getAlts on mount) and the
+  // register modal (63293 profile list on mount); logout controller stays
+  // unwired (its trigger lives in the unrecovered React presentation).
+  connectAccounts(main, { bridge });
   mountJarProgressModal(main, jarUpdateController);
   await play.refreshVersions();
 
@@ -85,6 +97,17 @@ export const bootstrapMainWindow = async (root, options = {}) => {
     renderUpdater(state);
   }
   poller.start();
+
+  // Broker-fed minecraft/restart-machine events (41362 primary pair, 10194
+  // banner pair, 98285 restart-machine modal family). The two modal
+  // variants mount hidden and render through the controller state.
+  const restartMachine = createRestartMachineController({
+    bridge,
+    storage,
+    onStateChange: (state) => renderRestartMachine(state),
+  });
+  const renderRestartMachine = mountRestartMachineModals(root, restartMachine);
+  connectBrokerEvents(bridge, { storage, restartMachine });
 
   reportAppLoaded(bridge);
   return { bridge, store, jarUpdateController, play, poller };
