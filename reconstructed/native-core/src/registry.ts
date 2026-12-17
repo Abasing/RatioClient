@@ -88,10 +88,18 @@
 // 'native function not available: <name>' path (skeleton behavior).
 
 import { reconstructCheckForJarUpdates } from './jar-update';
-import { reconstructCheckForBackgroundJarUpdates } from './jar-update-background';
+import {
+  reconstructCheckForBackgroundJarUpdates,
+  createBackgroundWalkController,
+} from './jar-update-background';
 import { createBrokerEmitter } from './broker';
 import { createOAuthSurface, OAuthSurfaceDeps } from './oauth';
 import { createStreamsSurface, StreamsSurfaceDeps } from './streams-bridge';
+import {
+  createLaunchAppCommands,
+  guardedNotReconstructed,
+  launchAppCallShape,
+} from './launchapp-surface';
 
 export type LaunchAppFunction = (...args: unknown[]) => unknown;
 
@@ -155,6 +163,24 @@ export const RECONSTRUCTED_RENDERER_FUNCTION_NAMES = [
   'checkForBackgroundJarUpdates',
 ] as const;
 
+// Renderer-set commands implemented in round 4 from renderer-persisted
+// evidence (launchapp-surface.ts): the js-determined subset of the former
+// honest stubs.
+export const RECONSTRUCTED_SURFACE_FUNCTION_NAMES = [
+  'cancelBackgroundPatching',
+  'logout',
+  'setAdditionalArgs',
+  'setJavaDir',
+  'setMinecraftDir',
+] as const;
+
+// Name reached ONLY through preload's own invokeLaunchAppMethod users
+// (preload.js:316-321) - it has no invokeLaunchAppMethod literal in the
+// renderer bundles, which is why the original literal scan missed it.
+// Discovered and registered in round 4; wire shape (jwt string, success
+// callback at index 1), behavior native-boundary.
+export const PRELOAD_FUNCTION_NAMES = ['setJWT'] as const;
+
 // Background-set names whose behavior IS reconstructed: the streams bridge
 // (sendStreamsMessage / setStreamsCallback / messageBroker), the broker event
 // surface behind messageBroker (broker.ts), and the Microsoft OAuth driver
@@ -179,13 +205,17 @@ export interface RegistryDeps {
 
 // Complete statically recovered launchApp surface: every name the shipped
 // 4.5.12 bundle can invoke on the native core through the child RPC wire.
+// 10 background.js direct calls + 34 renderer invokeLaunchAppMethod names +
+// the preload-only setJWT (preload.js:316-321, round 4) + the reconstructed
+// checkForJarUpdates.
 export const ALL_FUNCTION_NAMES = [
   ...BACKGROUND_FUNCTION_NAMES,
   ...RENDERER_FUNCTION_NAMES,
+  ...PRELOAD_FUNCTION_NAMES,
   'checkForJarUpdates',
 ] as const;
 
-function notReconstructed(name: BackgroundFunctionName | RendererFunctionName): LaunchAppFunction {
+function notReconstructed(name: BackgroundFunctionName | RendererFunctionName | 'setJWT'): LaunchAppFunction {
   return () => {
     throw new Error(`not reconstructed: ${name}`);
   };
@@ -208,16 +238,39 @@ export function createRegistry(deps: RegistryDeps = {}): Map<string, LaunchAppFu
     sendStreamsMessage: streams.sendStreamsMessage,
     setStreamsCallback: streams.setStreamsCallback,
   };
+  // Round 4: the js-determined commands share a walk controller with the
+  // background jar-update walk so cancelBackgroundPatching stops it.
+  const backgroundWalks = createBackgroundWalkController();
+  const commands = createLaunchAppCommands({ backgroundWalks });
   for (const name of BACKGROUND_FUNCTION_NAMES) {
-    registry.set(name, reconstructedBackground[name] ?? notReconstructed(name));
-  }
-  for (const name of RENDERER_FUNCTION_NAMES) {
-    if (!(RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(name)) {
-      registry.set(name, notReconstructed(name));
+    const reconstructed = reconstructedBackground[name];
+    if (reconstructed) {
+      registry.set(name, reconstructed);
+    } else {
+      const shape = launchAppCallShape(name);
+      registry.set(name, shape ? guardedNotReconstructed(shape) : notReconstructed(name));
     }
   }
+  for (const name of RENDERER_FUNCTION_NAMES) {
+    if ((RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(name)) {
+      continue; // registered below from their dedicated modules
+    }
+    if ((RECONSTRUCTED_SURFACE_FUNCTION_NAMES as readonly string[]).includes(name)) {
+      registry.set(name, commands[name]);
+      continue;
+    }
+    const shape = launchAppCallShape(name);
+    registry.set(name, shape ? guardedNotReconstructed(shape) : notReconstructed(name));
+  }
+  for (const name of PRELOAD_FUNCTION_NAMES) {
+    const shape = launchAppCallShape(name);
+    registry.set(name, shape ? guardedNotReconstructed(shape) : notReconstructed(name));
+  }
   registry.set('checkForJarUpdates', reconstructCheckForJarUpdates());
-  registry.set('checkForBackgroundJarUpdates', reconstructCheckForBackgroundJarUpdates());
+  registry.set(
+    'checkForBackgroundJarUpdates',
+    reconstructCheckForBackgroundJarUpdates(backgroundWalks),
+  );
   return registry;
 }
 

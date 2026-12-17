@@ -225,7 +225,7 @@ test('cancelMicrosoftOAuth validates its callback argument', async () => {
   });
 });
 
-test('getAuthStatus / validateSession / logout remain honest stubs (renderer-documented shapes)', async () => {
+test('getAuthStatus / validateSession remain honest stubs; logout is a round-4 command', async () => {
   const client = new CapturingClient(createRegistry());
   await assert.rejects(client.call('getAuthStatus', () => {}), {
     message: 'not reconstructed: getAuthStatus',
@@ -233,7 +233,9 @@ test('getAuthStatus / validateSession / logout remain honest stubs (renderer-doc
   await assert.rejects(client.call('validateSession', 'user', () => {}), {
     message: 'not reconstructed: validateSession',
   });
-  await assert.rejects(client.call('logout'), { message: 'not reconstructed: logout' });
+  // logout moved from honest stub to implemented command in round 4
+  // (main.a563641a.js:4672315: zero-argument, fire-and-forget).
+  assert.equal(await client.call('logout'), undefined);
 });
 
 test('async registered functions report native_result only after resolution', async () => {

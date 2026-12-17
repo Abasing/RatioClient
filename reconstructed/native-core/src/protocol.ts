@@ -165,6 +165,40 @@ export interface MessageBrokerEventData {
   event: string;
 }
 
+// Round 4 additions (additive typed extensions; existing shapes untouched).
+
+// One alt/account profile. Field set provenance: the saveActiveAlt consumer
+// rebuilds activeProfile as {uuid, userID, displayName, email, accessToken}
+// (main.a563641a.js:1757039, module 41612); email/accessToken are omitted by
+// the renderer's non-electron dummy profile (module 63293), so they are
+// optional here.
+export interface AltProfileEntry {
+  uuid: string;
+  userID: string;
+  displayName: string;
+  email?: string;
+  accessToken?: string;
+}
+
+// getAlts result (callback index 0, both sites JSON.parse the payload):
+// success shape { profiles, activeProfile } destructured at
+// main.a563641a.js:1812919 (module 69672); the failure variant carries only
+// { error: -3 } (no accounts -> mc-auth-modal), so `error` is optional.
+export interface GetAltsPayload {
+  profiles: AltProfileEntry[];
+  activeProfile: AltProfileEntry;
+  error?: number;
+}
+
+// saveActiveAlt (callback index 2) / removeAlt (callback index 1) result:
+// JSON { success, error? } consumed via `t.success && !t.error`
+// (main.a563641a.js:1757039 / :1759577, module 41612; :1816397 / :1818058,
+// module 69672).
+export interface AltResultPayload {
+  success: boolean;
+  error?: string;
+}
+
 // setStreamsCallback data: a JSON string whose parsed object carries
 // streamsMessageId (background.js:236-253 routes by it); the resolved
 // response object beyond that field is opaque and forwarded unparsed.
@@ -384,6 +418,55 @@ export const CALLBACK_PAYLOAD_SCHEMAS: readonly CallbackPayloadSchema[] = [
       'main.a563641a.js:7060 (module 80434 entrypoint pushes with a callback)',
     ],
   },
+  // Round 4 additions.
+  {
+    method: 'getAlts',
+    callbackIndex: 0,
+    args: ['json:GetAltsPayload'],
+    fields: ['profiles', 'activeProfile'],
+    nestedFields: { 'profiles[]': ['uuid', 'userID', 'displayName', 'email', 'accessToken'] },
+    evidence: [
+      'main.a563641a.js:1812919 (module 69672: JSON.parse; {profiles, activeProfile} destructure; -3===t.error -> mc-auth-modal failure variant)',
+      'main.a563641a.js:2094093 (module 63293 register screen consumes r.profiles)',
+      'main.a563641a.js:1757039 (profile field set uuid/userID/displayName/email/accessToken)',
+    ],
+  },
+  {
+    method: 'saveActiveAlt',
+    callbackIndex: 2,
+    args: ['json:AltResultPayload'],
+    fields: ['success', 'error'],
+    evidence: [
+      'main.a563641a.js:1757039 (module 41612: t.success && !t.error gate)',
+      'main.a563641a.js:1816397 (module 69672: identical consumer)',
+    ],
+  },
+  {
+    method: 'removeAlt',
+    callbackIndex: 1,
+    args: ['json:AltResultPayload'],
+    fields: ['success', 'error'],
+    evidence: [
+      'main.a563641a.js:1759577 (module 41612: t.success && !t.error gate)',
+      'main.a563641a.js:1818058 (module 69672: identical consumer)',
+    ],
+  },
+  {
+    method: 'isAnticheatInstalled',
+    callbackIndex: 0,
+    args: ['integer'],
+    evidence: [
+      'main.a563641a.js:1732837 (module 7742: 0 === e -> bac-uninstallation-modal unless bac-uninstall-initiated)',
+    ],
+  },
+  {
+    method: 'uninstallAnticheat',
+    callbackIndex: 0,
+    args: ['integer'],
+    evidence: [
+      'main.a563641a.js:1734107 (module 7742: 2 in use, -2/1 pending machine restart, 0 done, default could-not-uninstall)',
+    ],
+  },
 ];
 
 // Explicit rejections: callback positions whose payloads are genuinely opaque
@@ -457,6 +540,23 @@ export const REJECTED_CALLBACK_PAYLOADS: readonly RejectedCallbackPayload[] = [
     evidence: [
       'main.a563641a.js:7060 (module 80434 entrypoint)',
       'main.a563641a.js:1691487 (settings call site passes no callback)',
+    ],
+  },
+  // Round 4 additions.
+  {
+    method: 'restartMachine',
+    callbackIndex: 0,
+    reason: 'no-consumption',
+    evidence: [
+      'main.a563641a.js:1999098 (module 98285: invokeLaunchAppMethod("restartMachine", ()=>{}) - empty ack callback, resolved value ignored)',
+    ],
+  },
+  {
+    method: 'setJWT',
+    callbackIndex: 1,
+    reason: 'forwarded-verbatim',
+    evidence: [
+      'preload.js:316-321 (success forwarded unparsed to backend-auth-state-complete and the invoke promise; no decode anywhere)',
     ],
   },
 ];

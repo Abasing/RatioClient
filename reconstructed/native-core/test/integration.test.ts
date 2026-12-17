@@ -20,15 +20,64 @@ import {
   CHECK_FOR_JAR_UPDATES_DATA_CALLBACK_INDEX,
   CHECK_FOR_JAR_UPDATES_DONE_CALLBACK_INDEX,
   JAR_UPDATE_STATES,
+  LAUNCHAPP_CALL_SHAPES,
+  LaunchAppCallShape,
   NativeReply,
+  PRELOAD_FUNCTION_NAMES,
   RECONSTRUCTED_BACKGROUND_FUNCTION_NAMES,
   RECONSTRUCTED_RENDERER_FUNCTION_NAMES,
+  RECONSTRUCTED_SURFACE_FUNCTION_NAMES,
   RENDERER_FUNCTION_NAMES,
   augmentRegistryWithNativeModule,
   createRegistry,
   loadNativeModule,
 } from '../src';
 import { CapturingClient, CallbackFn } from './capturing-client';
+
+// Round 4 helpers: every stub call in the walks carries the recovered wire
+// shape, because the registry guards now validate it before rejecting.
+
+const SHAPE_BY_NAME = new Map<string, LaunchAppCallShape>(
+  LAUNCHAPP_CALL_SHAPES.map((shape) => [shape.name, shape]),
+);
+
+// Synthesizes one correct-shaped argument list from a recovered call shape:
+// callbacks at the recovered indexes, sample values elsewhere.
+function recoveredCallArgs(shape: LaunchAppCallShape): unknown[] {
+  const args: unknown[] = new Array(shape.arity).fill(null);
+  for (const [indexText, kind] of Object.entries(shape.valueArgs)) {
+    const index = Number(indexText);
+    switch (kind) {
+      case 'string':
+        args[index] = 'sample-string';
+        break;
+      case 'json-string':
+        args[index] = JSON.stringify({ isVisible: true });
+        break;
+      case 'boolean':
+        args[index] = true;
+        break;
+      case 'number':
+        args[index] = 4; // BLC4 from the recovered BLC enum, main.a563641a.js:1827392
+        break;
+    }
+  }
+  for (const index of shape.callbackIndexes) {
+    args[index] = () => {};
+  }
+  return args;
+}
+
+function isStubbedRendererName(name: string): boolean {
+  return (
+    !(RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(
+      name as (typeof RECONSTRUCTED_RENDERER_FUNCTION_NAMES)[number],
+    ) &&
+    !(RECONSTRUCTED_SURFACE_FUNCTION_NAMES as readonly string[]).includes(
+      name as (typeof RECONSTRUCTED_SURFACE_FUNCTION_NAMES)[number],
+    )
+  );
+}
 
 test('every unreconstructed background.js launchApp method rejects honestly', async () => {
   const client = new CapturingClient(createRegistry());
@@ -38,7 +87,11 @@ test('every unreconstructed background.js launchApp method rejects honestly', as
   );
   for (const name of stubbedNames) {
     expectedCallbackId += 1;
-    await assert.rejects(client.call(name), { message: `not reconstructed: ${name}` });
+    // Round 4: the call carries the recovered wire shape (the guards validate
+    // it before rejecting); e.g. suicide(callback), sendScreenshot(true, cb).
+    await assert.rejects(client.call(name, ...recoveredCallArgs(SHAPE_BY_NAME.get(name)!)), {
+      message: `not reconstructed: ${name}`,
+    });
     assert.deepEqual(client.messages[client.messages.length - 1], {
       type: 'native_error',
       callbackId: expectedCallbackId,
@@ -50,38 +103,40 @@ test('every unreconstructed background.js launchApp method rejects honestly', as
   assert.equal(client.messages.length, stubbedNames.length);
 });
 
-test('the full recovered surface (background + renderer + jar update) is registered without gaps or duplicates', () => {
+test('the full recovered surface (background + renderer + preload + jar update) is registered without gaps or duplicates', () => {
   const registry = createRegistry();
   assert.equal(new Set(ALL_FUNCTION_NAMES).size, ALL_FUNCTION_NAMES.length);
   assert.equal(registry.size, ALL_FUNCTION_NAMES.length);
-  // 10 background.js direct calls + 34 renderer invokeLaunchAppMethod names +
-  // the reconstructed checkForJarUpdates.
-  assert.equal(ALL_FUNCTION_NAMES.length, 45);
+  // 10 background.js direct calls + 34 renderer invokeLaunchAppMethod names
+  // + the preload-only setJWT (round 4, preload.js:316-321) + the
+  // reconstructed checkForJarUpdates.
+  assert.equal(ALL_FUNCTION_NAMES.length, 46);
+  assert.equal(PRELOAD_FUNCTION_NAMES.length, 1);
   for (const name of ALL_FUNCTION_NAMES) {
     assert.equal(typeof registry.get(name), 'function', `missing registry entry: ${name}`);
   }
 });
 
-test('every renderer invokeLaunchAppMethod name dispatches as an honest stub', async () => {
+test('every guarded renderer invokeLaunchAppMethod name validates the recovered shape, then rejects honestly', async () => {
   const client = new CapturingClient(createRegistry());
   let expectedCallbackId = 0;
   for (const name of RENDERER_FUNCTION_NAMES) {
-    if ((RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(name)) {
-      continue; // reconstructed variants are covered by their own tests
+    if (!isStubbedRendererName(name)) {
+      continue; // reconstructed variants and round-4 commands are covered by their own tests
     }
     expectedCallbackId += 1;
-    await assert.rejects(client.call(name), { message: `not reconstructed: ${name}` });
+    const shape = SHAPE_BY_NAME.get(name);
+    assert.ok(shape, `no recovered call shape registered for ${name}`);
+    await assert.rejects(client.call(name, ...recoveredCallArgs(shape)), {
+      message: `not reconstructed: ${name}`,
+    });
     assert.deepEqual(client.messages[client.messages.length - 1], {
       type: 'native_error',
       callbackId: expectedCallbackId,
       error: `not reconstructed: ${name}`,
     });
   }
-  // RENDERER_FUNCTION_NAMES holds only the stub names; the reconstructed
-  // renderer variant checkForBackgroundJarUpdates is excluded from the walk.
-  const stubbedNames = RENDERER_FUNCTION_NAMES.filter(
-    (name) => !(RECONSTRUCTED_RENDERER_FUNCTION_NAMES as readonly string[]).includes(name),
-  );
+  const stubbedNames = RENDERER_FUNCTION_NAMES.filter(isStubbedRendererName);
   assert.equal(client.messages.length, stubbedNames.length);
 });
 
@@ -396,7 +451,9 @@ test('forked entry reports the JS-host load message and answers RPC over real IP
 
   const rpcReply = await new Promise<NativeReply>((resolve) => {
     child.once('message', (message: NativeReply) => resolve(message));
-    child.send({ functionName: 'suicide', args: [], callbackId: 1, functionsToSend: [] });
+    // Round 4: suicide's recovered wire shape is (callback) - background.js:1199
+    // - so the wire call carries the placeholder at index 0.
+    child.send({ functionName: 'suicide', args: [null], callbackId: 1, functionsToSend: [0] });
   });
   assert.deepEqual(rpcReply, { type: 'native_error', callbackId: 1, error: 'not reconstructed: suicide' });
 });

@@ -6,3 +6,4 @@ export * from './broker';
 export * from './streams-bridge';
 export * from './oauth';
 export * from './host';
+export * from './launchapp-surface';
