@@ -20,19 +20,21 @@
 - Broker event surface: typed six-event catalog (`copy-image`, `open/close-microsoft-prompt`, `check-auth`, `sanity-error`, `launcher-error`) with the recovered two-callback `messageBroker` contract and the buffer-until-registration policy labeled a reconstruction decision (`broker-events` branch)
 - Window surface: the main/chat window state getters, `main-window-show`/`main-window-hide`, and the `dispatch-auth-change-to-windows` fan-out on `receive-auth-change` (module 64294's per-window jsonStorage contract) move from explicit rejection to tested handlers (`window-surface` branch)
 - grpc-layer depth: loader failure-path coverage, bytes runtime-contract pins, and the recovered field-type inventory documented (bytes 29 / string 9 / int32 6; no maps, oneofs, enums, streaming, or well-known imports)
-- Consolidation: every lane merged onto the integration tree; `scripts/verify_integration.py` gates 9 lane branches and all suites together (167 tests, 0 failures)
+- Consolidation: every lane merged onto the integration tree; `scripts/verify_integration.py` gates all lane branches and all suites together
+- Renderer flows: broker-fed handlers reconstructed per surface (`check-auth` re-poll with the 13716 table, `sanity-error` 49682 and `launcher-error` 94692 modal surfaces, shipped-quirk fidelity), replacing the merged catalog with the per-surface variants (`renderer-flows`, `renderer-flows-2` branches)
+- CI pipeline: `.github/workflows/verify.yml` runs seven jobs on every push (grpc tsc+tests, launcher, native-core, renderer on Node 20 and 24, cross-package e2e contracts, lane ancestry gate); green on `integration` since the grpc Node 20 test-glob fix (8235eaa) (`ci-pipeline`, `e2e-wiring` branches)
+- OAuth window lifecycle and main-direction broker consumers: the two-callback `messageBroker` relay with verbatim main-window forward and exception isolation, `copy-image` with the recovered clipboard/ack texts, prompt-window open/close, and the full Microsoft window lifecycle (settings, center-over-main, `will-redirect` interception, closed-cancel suppression, live.com cookie cleanup, verbatim authorize URLs, main-side error mapping) (`oauth-broker-main` branch)
+- Renderer accounts surfaces: `minecraft_start`/`minecraft_stop` handler pair (module 41362 primary state + 10194 banner animation), `restart_machine` modal family (98285) replacing the paraphrased stub, quick-launch server-list flow with servers.dat import (53813), and the alts/register/logout surface (69672/41612/63293/83586) (`renderer-accounts` branch)
 
 ## Current
 
-- Integration branch carries every reconstructed module: renderer, launcher shell (window surface + marshalling + packaging), launch pipeline, native core (streams/auth/broker), and the full gRPC layer
+- Integration branch carries every reconstructed module: renderer (incl. broker handlers, server-list import, accounts/alts), launcher shell (window surface + marshalling + packaging + OAuth windows + broker consumers), launch pipeline, native core (streams/auth/broker), the cross-package e2e contract suite, and the full gRPC layer; `scripts/verify_integration.py` gates 15 lane branches, and the GitHub Actions `Verify` workflow is green on `integration`
 
 ## Next
 
-1. Renderer flow reconstruction on the renderer side: broker-fed handlers (`check-auth` re-poll, `sanity-error`/`launcher-error` surfaces, `copy-image` ack) per the broker-events catalog (`renderer-flows` lane in progress)
-2. CI pipeline: GitHub Actions matrix (ubuntu + windows) for all package suites, including the native-core `wing-grpc` file:-dependency wrinkle (`ci-pipeline` lane in progress)
-3. Main-process-only IPC semantics (`get-server-list-file`, `get-single-player-*`, `start-on-system-boot`, `settings-update`, `router-navigate`, `backend-auth-state-complete`) need `background.js` mining — statically blocked until the reference asar is re-extracted in a workspace; the channels keep rejecting with explicit errors meanwhile
-4. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
-5. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
+1. Main-process-only IPC semantics (`get-server-list-file`, `get-single-player-*`, `start-on-system-boot`, `settings-update`, `router-navigate`, `backend-auth-state-complete`) need `background.js` mining — statically blocked until the reference asar is re-extracted in a workspace; the channels keep rejecting with explicit errors meanwhile
+2. Capture the runtime-downloaded Java client (requires a Windows runtime or traffic capture)
+3. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
 
 ## Recovered artifacts
 
@@ -48,7 +50,8 @@
 
 ## Build status
 
-- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 67 tests pass (window surface, marshalling, packaging); verified locally.
-- `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 34 tests pass. On Node 24 run plain `node --test` — the `--test <dir>` invocation does not discover the suite there.
-- `reconstructed/grpc`: 61 tests pass (19 services, 47 RPCs, packed-encoding conformance, loader failure path, bytes contract).
+- `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 101 tests pass (OAuth window lifecycle, broker consumer, window surface, marshalling, packaging); verified locally and in CI.
+- `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 115 tests (114 pass, 1 DOM-environment skip). The committed `resources/renderer-app.js` must stay byte-identical to a fresh build from merged src (composition test asserts the surface markers).
+- `reconstructed/grpc`: 61 tests pass (19 services, 47 RPCs, packed-encoding conformance, loader failure path, bytes contract). CI runs on Node 20: the test script uses shell-expanded explicit files, not runner-side globs.
 - `reconstructed/native-core`: 39 tests pass (streams bridge, OAuth driver, broker event surface, protocol host, jar-update machine).
+- `reconstructed/e2e`: 13 tests pass (cross-package catalog-direction contracts against the built dists and renderer ESM sources).
