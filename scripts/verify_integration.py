@@ -32,6 +32,8 @@ LANE_BRANCHES = [
     "renderer-flows-2",
     "ci-pipeline",
     "e2e-wiring",
+    "oauth-broker-main",
+    "renderer-accounts",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).
