@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "recorded_utc": "2026-12-17",
-  "commit": "89bd76f",
-  "source": "scripts/verify_integration.py (full gate, reference corpus present) green at this commit together with the tooling suites executed locally; the launcher additionally ran under a real Electron 30.0.6 runtime (scripts/electron_boot_smoke.py): full wiring sequence verified on every boot and one boot completed the renderer loads and updater cycle (recycled sandbox instances block the Chromium network-service spawn; reported by the smoke script, see documentation/PROGRESS.md round 9); GitHub Actions Verify+Progress runs execute the same suites on integration",
+  "commit": "67be34f",
+  "source": "scripts/verify_integration.py (full gate, reference corpus present) green at this commit together with the tooling suites executed locally; the launcher additionally ran under a real Electron 30.0.6 runtime (scripts/electron_boot_smoke.py): full wiring sequence verified on every boot and one boot completed the renderer loads and updater cycle (recycled sandbox instances block the Chromium network-service spawn; reported by the smoke script, see documentation/PROGRESS.md round 9); the native-launch-surface lane merged (58 native-core tests); GitHub Actions Verify+Progress runs execute the same suites on integration",
   "gate": {
-    "lanes_tracked": 17,
+    "lanes_tracked": 18,
     "result": "GREEN"
   },
   "packages": {
