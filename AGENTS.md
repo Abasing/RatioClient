@@ -771,7 +771,7 @@ Every agent working in this repository must:
 8. Use UTC dates in YYYY-MM-DD form.
 9. Commit AGENTS.md updates alongside the work they belong to.
 
-Make surgical updates. Preserve useful existing instructions. Do not rewrite the document on every turn and do not duplicate the progress dashboards or transient task state here - that belongs in documentation/PROGRESS.md and the generated progress system (tools/progress.py, docs/progress.json).
+Make surgical updates. Preserve useful existing instructions. Do not rewrite the document on every turn and do not duplicate the progress dashboards or transient task state here - that belongs in documentation/PROGRESS.md and the generated progress system (tools/progress.py, docs/progress.json, docs/progress-badge.svg).
 
 The progress system validates this metadata: tools/progress.py parses the dates above, reports days since update/review and the number of commits since the last update, and fails generation when the block is missing.
 
