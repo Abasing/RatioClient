@@ -19,9 +19,13 @@
 //   plus a top-level mcVersion on every event and a done callback that
 //   receives an OBJECT keyed by mcVersion.
 // - 'checkBLJarHashProgress' appears as a primary-switch case label grouped
-//   with the hash states ('Hashing jar {percent}...') but is NOT a 34205
-//   machine key: an observed emission alias, documented here, not part of
-//   the ordered walk.
+//   with the hash states ('Hashing jar {percent}...', main.a563641a.js offset
+//   25309 primary / 18316 background) but is NOT a 34205 machine key: an
+//   observed emission alias, documented here, not part of the ordered walk.
+// - Two further switch-only case labels sit outside the 34205 machine:
+//   'unzipBadlionAssetsReceiveRate' (offsets 22891 primary / 15898 background,
+//   percent group) and 'fetchingUpdateInformation' (offset 20003, background
+//   switch only, no fields). Neither is a machine key and neither is emitted.
 //
 // NOT-RECONSTRUCTED (deliberately absent; do not add without evidence):
 // - patching-server contact, download pipelines, jar/asset file layout and
@@ -37,7 +41,8 @@
 import { LaunchAppFunction } from './registry';
 
 // Raw patcher state in recovered order (module 34205 key order) with its UI
-// phase identifier. `updateDone` maps to the `completed` phase.
+// phase identifier. `updateDone` maps to the `completed` phase. The
+// `patchFiles` phase carries repeated:3 in module 34205 (unencoded detail).
 export interface JarUpdateState {
   readonly name: string;
   readonly phase: string;
@@ -110,20 +115,30 @@ export const JAR_UPDATE_FOUND_EVENT = 'updateFound';
 export const JAR_UPDATE_ASSETS_FOUND_EVENT = 'assetsUpdateFound';
 
 // Completion code protocol: 0 is success. Nonzero codes route to distinct
-// renderer error modals. Statically observed in the primary done-callback
-// switch (main.a563641a.js, module 50188 strings):
-//   -9, -13, -26 -> connection/firewall error
-//   -23           -> Minecraft version not available anymore
+// renderer behaviors; statically verified against the done-callback switch
+// (main.a563641a.js module 65094 P, offsets 27095-27930; string table module
+// 50188 at offset 27932):
+//   -9, -13, -26 -> "Error checking for jar updates. Check your internet
+//                    connection and any firewall software you have installed."
+//   -23           -> Minecraft version not available anymore (code appended)
 //   -25           -> version still in development
-//   -27           -> assets-error dispatch
-//   -29           -> assets update failure (.minecraft/assets/blclient)
+//   -27           -> dispatches the Minecraft-update countdown starter
+//                    (module 69448 Qg, offset 2161955: mcInProgress + auto-
+//                    restart modal) - NOT an assets error
+//   -29           -> assets update failure (.minecraft/assets/blclient), code
+//                    appended
 //   -31           -> beta-access modal
-//   -32           -> offline-mode modal with retry
-//   -33           -> client already open
-//   -34           -> unlabeled error string
+//   -32           -> offline-mode modal with retry callback
+//   -33           -> "This version of Windows is unsupported..." (Windows
+//                    10/11 required) - NOT "client already open"; the
+//                    already-open text (module 50188 `og`) belongs to the
+//                    isClientOpen pre-launch guard (offset 1652067)
+//   -34           -> "Your computer is too old to run Minecraft 1.17+..."
 //   -36           -> silent return
 //   default       -> generic "Error updating jar." with the code appended
-// This reconstruction always completes successfully.
+// The done callback always renders the "Update done."/updateDone phase before
+// switching on the code (offset 27095). This reconstruction always completes
+// successfully.
 export const JAR_UPDATE_SUCCESS_CODE = 0;
 
 // Per-state payload field sets, catalogued from the primary data-callback
@@ -138,7 +153,7 @@ export interface JarUpdatePayloadShape {
   readonly fileName?: boolean;
 }
 
-const STATE_PAYLOAD_SHAPES: Record<string, JarUpdatePayloadShape> = {
+export const STATE_PAYLOAD_SHAPES: Record<string, JarUpdatePayloadShape> = {
   // 'Hashing jar {percent}...' group (checkBLJarHashProgress shares this
   // case but is not a 34205 machine key - see header)
   hashMojangJarHashProgress: { percent: true },
@@ -185,6 +200,11 @@ const STATE_PAYLOAD_SHAPES: Record<string, JarUpdatePayloadShape> = {
   // The updateFound case reads no fields; the fileName payload is a
   // placeholder consistent with the renderer's own fallback constant.
   updateFound: { fileName: true },
+  // Switch-only labels (not 34205 machine keys, never emitted by this host):
+  // the renderer's data-callback switch handles them, so the payloads they
+  // would carry are documented from the case groups.
+  unzipBadlionAssetsReceiveRate: { percent: true },
+  fetchingUpdateInformation: {},
 };
 
 // extra_data.fileName placeholder: the renderer's own fallback constant for a
