@@ -34,6 +34,8 @@ LANE_BRANCHES = [
     "e2e-wiring",
     "oauth-broker-main",
     "renderer-accounts",
+    "native-callbacks",
+    "renderer-presentation",
 ]
 
 # Packages to verify: (relative dir, run tsc before tests).

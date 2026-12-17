@@ -18,6 +18,7 @@ tools/*
 !tools/component_inventory.json
 !tools/verification.json
 !tools/history.json
+!tools/test/
 
 # OS cruft
 Thumbs.db

@@ -27,3 +27,19 @@ Requirements: Python 3.8+, `pip install pefile protobuf`, and (for installer ext
 | `hexctx.py` | Hexdump context around byte-pattern occurrences in a binary (string layout analysis) |
 | `pe_info.py` | PE version-info resource, header, and section summary (requires `pefile`) |
 | `pe_exports.py` | PE export table dump (requires `pefile`) |
+| `verify_integration.py` | Coordinator gate: lane ancestry matrix plus all package suites (tracked by the verify-gate component) |
+
+## Regression tests
+
+The deterministic core of the tooling is pinned by executable regression suites:
+
+```
+python3 -m unittest discover -s scripts/test   # requires `pip install protobuf`
+python3 -m unittest discover -s tools/test     # no dependencies
+```
+
+- `scripts/test/test_recover_protos.py` covers the protobuf wire-format walker, the descriptor candidate scanner, the `.proto` renderer and an extract round-trip through the real protobuf runtime — the code that produced `recovered/proto/`, the contract source for the reconstructed gRPC layer.
+- `scripts/test/test_verify_integration.py` covers the lane gate's ancestry matrix and its package pass/fail parsing.
+- `tools/test/` (documented in `documentation/PROGRESS.md`) covers the progress generator and the suite runner behind the dashboards and the README badge.
+
+Both suites execute on every push (the `tooling` job of the `Verify` workflow). The corpus-gated renderer extraction scripts stay validated by the recovered artifacts they produced.

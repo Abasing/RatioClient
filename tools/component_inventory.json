@@ -59,24 +59,27 @@
       "summary": "Python tooling that produced the recovered evidence: installer/asar extraction, PE metadata and export inspection, proto recovery, renderer module extraction and message/phase table recovery.",
       "recovery": "not-applicable",
       "implementation": "reconstructed",
-      "verification": "unverified",
-      "confidence": "medium",
+      "verification": "tested",
+      "confidence": "high",
       "evidence": [
         "scripts/README.md",
         "scripts/asar_extract.py",
         "scripts/recover_protos.py",
-        "scripts/renderer_extract.py"
+        "scripts/renderer_extract.py",
+        "scripts/test/test_recover_protos.py"
       ],
       "outstanding": [
-        "Tooling has no regression tests; it is validated by the recovered artifacts it produced"
+        "Renderer extraction scripts stay corpus-gated and remain validated by the recovered artifacts they produced; the deterministic core (wire-format parsing, descriptor rendering) is regression-tested by scripts/test/"
       ],
       "paths": [
         "scripts/**"
       ],
       "exclude_paths": [
-        "scripts/verify_integration.py",
-        "scripts/bootstrap_reference.sh"
-      ]
+        "scripts/bootstrap_reference.sh",
+        "scripts/test/test_verify_integration.py",
+        "scripts/verify_integration.py"
+      ],
+      "state_updated_utc": "2026-12-17"
     },
     {
       "id": "recovered-grpc-proto",
@@ -323,13 +326,16 @@
       "confidence": "high",
       "evidence": [
         "scripts/verify_integration.py",
-        "scripts/bootstrap_reference.sh"
+        "scripts/bootstrap_reference.sh",
+        "scripts/test/test_verify_integration.py"
       ],
       "outstanding": [],
       "paths": [
         "scripts/verify_integration.py",
-        "scripts/bootstrap_reference.sh"
-      ]
+        "scripts/bootstrap_reference.sh",
+        "scripts/test/test_verify_integration.py"
+      ],
+      "state_updated_utc": "2026-12-17"
     },
     {
       "id": "ci-verify-workflow",
@@ -364,13 +370,16 @@
         "tools/component_inventory.json",
         "tools/progress.py",
         "docs/progress.html",
-        "docs/history.html"
+        "docs/history.html",
+        "tools/test/test_progress.py",
+        "tools/test/test_run_suites.py"
       ],
       "outstanding": [],
       "paths": [
         "tools/**",
         "docs/**"
-      ]
+      ],
+      "state_updated_utc": "2026-12-17"
     },
     {
       "id": "repo-governance",
