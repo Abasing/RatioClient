@@ -1,14 +1,11 @@
 {
   "schema_version": 1,
   "recorded_utc": "2026-12-17",
-  "commit": "ba28cdf0c6c428e77ea862b5c6cecf377de12d51",
-  "source": "scripts/verify_integration.py (full gate, reference corpus present, renderer dist rebuilt) and GitHub Actions Verify+Progress runs green on integration at this commit",
+  "commit": "28b7a5c",
+  "source": "scripts/verify_integration.py (full gate, reference corpus present, renderer dist rebuilt byte-identical to the committed bundles) green at this commit; GitHub Actions Verify+Progress runs execute the same suites on integration",
   "gate": {
     "lanes_tracked": 15,
-    "result": "GREEN",
-    "ci_run_number": 25,
-    "ci_conclusion": "success",
-    "ci_url": "https://github.com/ZaminMC/WingClient/actions/runs"
+    "result": "GREEN"
   },
   "packages": {
     "reconstructed/grpc": {
@@ -18,19 +15,19 @@
       "command": "npm test"
     },
     "reconstructed/launcher": {
-      "pass": 170,
+      "pass": 203,
       "fail": 0,
       "skipped": 0,
       "command": "npm test"
     },
     "reconstructed/native-core": {
-      "pass": 39,
+      "pass": 47,
       "fail": 0,
       "skipped": 0,
       "command": "npm test"
     },
     "reconstructed/renderer": {
-      "pass": 136,
+      "pass": 147,
       "fail": 0,
       "skipped": 1,
       "command": "npm test"
