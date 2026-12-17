@@ -55,6 +55,12 @@ import {
   handleSetSinglePlayerWorldsJson,
   SinglePlayerDeps,
 } from './single-player';
+import {
+  handleGetServerListFile,
+  handleGetSinglePlayerListFile,
+  ServerListDeps,
+} from './server-list';
+import { parseNbt } from './nbt';
 import { registerStreamsMessageBroker } from './streams';
 import { PRELOAD_CONFIG_DEFAULTS } from './ipc-channels';
 
@@ -821,19 +827,22 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
       mainWindow.webContents.send('router-navigate-received', route);
     }
   });
-  // get-server-list-file (1409): NOT reconstructed — requires the bundle's
-  // nbt dependency (servers.dat parse at 1429). Same for
-  // get-single-player-list-file (1591): level.dat parse (1447-1516). See
-  // README "Rejected surfaces".
-  deps.ipcMain.handle('get-server-list-file', () => {
-    throw new Error(
-      'channel not reconstructed yet: get-server-list-file (requires the bundle nbt dependency, background.js:1429)',
-    );
+  // get-server-list-file (1409-1457) and get-single-player-list-file
+  // (1591-1621): directory/NBT discovery handlers, reconstructed in
+  // src/server-list.ts with the self-contained NBT reader (src/nbt.ts)
+  // standing in for the bundle's prismarine-nbt 2.5.0 dependency
+  // (background.js:15, reference package.json "prismarine-nbt": "2.5.0").
+  const serverListDeps: ServerListDeps = {
+    fs: require('fs') as ServerListDeps['fs'],
+    logger: deps.logger,
+    getMainWindow: () => mainWindow,
+    parseNbt,
+  };
+  deps.ipcMain.handle('get-server-list-file', (_event, channel: unknown) => {
+    handleGetServerListFile(serverListDeps, channel);
   });
-  deps.ipcMain.handle('get-single-player-list-file', () => {
-    throw new Error(
-      'channel not reconstructed yet: get-single-player-list-file (requires the bundle nbt dependency, background.js:1516)',
-    );
+  deps.ipcMain.handle('get-single-player-list-file', (_event, channel: unknown) => {
+    handleGetSinglePlayerListFile(serverListDeps, channel);
   });
   // Quick-launch worlds json (1623-1689): pure fs, reconstructed.
   const singlePlayerDeps: SinglePlayerDeps = {

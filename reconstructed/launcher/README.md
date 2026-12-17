@@ -20,7 +20,7 @@ This is a skeleton, not a completed reconstruction. What it has:
 
 What it does not have yet (every unimplemented IPC channel rejects with an explicit error instead of faking behavior):
 
-- The Microsoft OAuth token exchange and native account-link completion below the OAuth windows (native-core boundary), server list handling, native launch paths.
+- The Microsoft OAuth token exchange and native account-link completion below the OAuth windows (native-core boundary), native launch paths.
 - The native launcher core (`launcher.node` equivalent: Java management, gRPC clients, the launch execution behind LaunchMinecraftWorker/CheckJavaWorker/SetJavaWorker/CloseMinecraftWorker) — the child process reports a load error and the boot flow mirrors the original failure path. Pipeline inputs still requiring Windows runtime observation: the manifest fetch/cache and JVM command-line assembly inside launcher.node, the meaning of the `checkForBackgroundJarUpdates` third argument (literal 4), the `setJavaDir` -4 result code, and the actual `LaunchMinecraftWorker`/`CheckJavaWorker` parameter handling. Argument-level shapes at the renderer→native boundary are now validated (`src/launch-marshalling.ts`); what still needs observation below that boundary is how launcher.node consumes them (per-argument validation inside the native core, callback payload schemas beyond the recovered `type`/`percent`/`bytesPerSec` fields).
 - Installer behavior (packaging): the produced artifact layout, protocol registration through the NSIS config, oneClick/per-machine selection, the uninstall registry key derived from the appId, and code-signing (the recovered publisherName list is the original signature allow-list; the reconstruction does not sign) — all need a Windows installer run against the reference installation.
 - The remaining renderer backend flows (router navigation, settings/backend auth channels) until their main-process or native counterparts are reconstructed.
@@ -74,8 +74,6 @@ Every remaining whitelist member is implemented with its recovered body: `get-ap
 
 | Surface | Evidence | Reason |
 | --- | --- | --- |
-| `get-server-list-file` + `server-list-received/error` | 1409-1457 | Requires the bundle's `nbt` dependency (servers.dat parse, 1429) — outside the no-new-npm-dependencies boundary |
-| `get-single-player-list-file` + `single-player-list-received/error` | 1591-1621, 1518-1590, readLevelFile 1447-1516 | Same `nbt` dependency (level.dat parse) |
 | `webview-mouseup` handler | 1847-1851 | Registered in the bundle but absent from the invoke whitelist (preload.js:45-81) — unreachable from the renderer; same treatment as `microsoft-new-oauth-cancel` (2275-2281) |
 | Asset-cache express server | 1731-1754 | Needs the bundle's `express` + `fileCacheMiddleware`; no IPC surface, runtime-only HTTP behavior |
 | Tray + context menu | 1003-1057 | UI surface outside the main-direction sweep categories (needs Tray/icon assets); documented for a later round |
@@ -115,6 +113,18 @@ Toolchain limitation: the NSIS target cannot be built in this sandbox (no Wine/N
 
 `test/updater.test.js` (14 tests) pins all of the above with fake timers and structural fakes.
 
+## Server-list and single-player discovery (round 4)
+
+The two channels that were previously rejected on the `nbt` dependency are implemented (`src/server-list.ts`), with a self-contained NBT reader (`src/nbt.ts`) standing in for the bundle's prismarine-nbt 2.5.0 (background.js:15, reference package.json "prismarine-nbt": "2.5.0") so no new npm dependency enters the reconstruction. All evidence is `reference/asar/app/background.js` unless noted.
+
+- Reader semantics are derived from the shipped copy (the library ships in `reference/asar/node_modules/prismarine-nbt`): async callback contract that never throws for malformed data, gzip magic detection (0x1f 0x8b) with zlib inflate, the Bedrock 8-byte header skip, format deduction big -> little -> littleVarint with the trailing-bytes EOF check (trailing data fails unless the next byte is 0x0A), and the captured output shapes — root `{type, name, value}`, compound children `{type, value}` keyed by name, list values `{type: elemType, value: [...]}` with bare compound/scalar items and tagged nested-list items, longs as `[hi, lo]` signed pairs (the shipped protodef's SignedBigInt64 JSON form).
+- `get-server-list-file` (1409-1457): every recovered branch with its verbatim string — missing path (1456), missing `servers.dat` (1452), read failure `'Error parsing servers.dat' + err` (1420), empty file (1424), non-compound/missing-`servers` tree (1431), sync-parse throw (1443-1451) — and the whole parsed tree sent as `server-list-received` (1439); the renderer consumes `value.servers.value.value[i].{ip,name}.value` (reconstructed/renderer/src/server-list.js:404-416, bundle main.a563641a.js byte 1964092).
+- `readPngFile` (1466-1480): icon bytes as a base64 data URL, no PNG validation (bundle behavior).
+- `readLevelFile` (1483-1516): resolves `SKIP_FOLDER` on ENOENT (1488-1489), rejects with the recovered wording otherwise; the bundle's missing `return` after the error branch is preserved — the corrupt-payload log still fires after the promise settles — and the falsy-NBT path sends `single-player-list-error` WITHOUT settling the promise, the recovered hang quirk, pinned by test.
+- `processFoldersInDirectory` (1518-1589) + `get-single-player-list-file` (1591-1621): `readdir {withFileTypes: true}`, dotted-folder and file skips, one `{levelInfo, image, index, folderName}` per world as `single-player-list-received` (icon 1564-1574, no-icon 1575-1584), the `'{[]}'` quick-launch clear for empty/missing saves (1529-1540, 1610-1621) and the recovered per-folder/readdir error strings (1585-1589).
+
+`test/server-list.test.js` (12 tests) pins the reader against synthetic wire fixtures and — when the reference workspace is bootstrapped — differential-tests the reader's output deep-equal against the SHIPPED prismarine-nbt parser; the handler tests run against real temp directories. `test/main-surface.test.js` exercises the wired channels.
+
 ## Verify
 
 ```sh
@@ -149,6 +159,8 @@ src/launch-marshalling.ts  launch-app-invoke-method wire-shape validation + resu
 src/broker-consumer.ts    messageBroker registration, parse/forward pipeline, main-direction consumers
 src/oauth-window.ts       Microsoft OAuth window lifecycle + completion senders
 src/window-surface.ts     window-state helpers + auth fan-out primitive
+src/nbt.ts                self-contained NBT reader (prismarine-nbt 2.5.0 parse semantics)
+src/server-list.ts        get-server-list-file + single-player discovery handlers
 test/                  node --test suites over the compiled dist/ modules (explicit file list in package.json)
 resources/             window shells (index.html boot window, app.html, chat.html), boot/updater renderer slice (renderer.js, own code), renderer.css, and the built renderer bundles (renderer-app.js / chat-app.js from reconstructed/renderer)
 ```

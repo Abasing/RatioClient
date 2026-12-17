@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const zlib = require('node:zlib');
 const {
   wireLauncherMain,
 } = require('../dist/main-wiring.js');
@@ -461,18 +462,52 @@ test('single-player worlds json: missing file is created empty, valid files are 
   }
 });
 
-test('the nbt-dependent list channels and the unreachable channels stay unwired', () => {
-  // get-server-list-file (1409) / get-single-player-list-file (1591)
-  // require the bundle's nbt dependency. webview-mouseup (1847) and
+test('the nbt list channels run the recovered discovery flow and unreachable channels stay unwired', async () => {
+  // get-server-list-file (1409) / get-single-player-list-file (1591) run
+  // through src/server-list.ts (round 4): real fs against a temp dir, with
+  // the wired main window receiving the sends. webview-mouseup (1847) and
   // microsoft-new-oauth-cancel (2275) have no preload whitelist entry.
-  const { deps, ipc } = makeDeps();
+  const { deps, ipc, windowsCreated } = makeDeps();
   wireLauncherMain(deps);
+  const main = windowsCreated[1];
+  const listDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wing-surface-sl-'));
+  try {
+    fs.mkdirSync(path.join(listDir, 'saves'));
+    ipc.handlers['get-server-list-file'](fakeEvent(main.webContents.id), listDir);
+    assert.deepEqual(main.sent, [['server-list-error', `Your servers.dat file isn't set correctly or missing.`]]);
 
-  assert.throws(() => ipc.handlers['get-server-list-file'](), /nbt dependency/);
-  assert.throws(() => ipc.handlers['get-single-player-list-file'](), /nbt dependency/);
-  assert.equal(ipc.handlers['webview-mouseup'], undefined);
-  assert.equal(ipc.handlers['microsoft-new-oauth-cancel'], undefined);
-  assert.ok(ipc.handlers['send-streams-request'], 'registered by the streams broker (196)');
+    fs.writeFileSync(
+      path.join(listDir, 'servers.dat'),
+      zlib.gzipSync(
+        // Root compound with an empty servers list of compounds.
+        Buffer.concat([
+          Buffer.from([0x0a, 0x00, 0x00]),
+          Buffer.from([0x09, 0x00, 0x07]),
+          Buffer.from('servers'),
+          Buffer.from([0x0a]),
+          Buffer.from([0x00, 0x00, 0x00, 0x00]),
+          Buffer.from([0x00]),
+        ]),
+      ),
+    );
+    ipc.handlers['get-server-list-file'](fakeEvent(main.webContents.id), listDir);
+    // The NBT parse is asynchronous; wait for the send.
+    for (let i = 0; main.sent.length < 2 && i < 100; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    assert.equal(main.sent[1][0], 'server-list-received');
+    const tree = main.sent[1][1];
+    assert.equal(tree.type, 'compound');
+    assert.deepEqual(tree.value.servers.value.value, []);
+
+    ipc.handlers['get-single-player-list-file'](fakeEvent(main.webContents.id), undefined);
+    assert.deepEqual(main.sent.at(-1), ['single-player-list-error', `Your minecraft path isn't set correctly or missing.`]);
+    assert.equal(ipc.handlers['webview-mouseup'], undefined);
+    assert.equal(ipc.handlers['microsoft-new-oauth-cancel'], undefined);
+    assert.ok(ipc.handlers['send-streams-request'], 'registered by the streams broker (196)');
+  } finally {
+    fs.rmSync(listDir, { recursive: true, force: true });
+  }
 });
 
 test('show-chat-window forwards the view payload to the chat window', () => {

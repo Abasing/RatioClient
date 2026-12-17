@@ -13,10 +13,10 @@
 //   into the same file; missing path sends the same error string.
 //
 // The directory-walking list handler (get-single-player-list-file,
-// 1591-1689 + processFoldersInDirectory 1518-1590) is NOT reconstructed: it
-// parses level.dat through the bundle's nbt dependency
-// (readLevelFile, 1447-1516) which is outside the no-new-dependencies
-// boundary; see launcher README "Rejected surfaces".
+// 1591-1621 + processFoldersInDirectory 1518-1590 + readLevelFile
+// 1483-1516) is reconstructed in src/server-list.ts over the
+// self-contained NBT reader (src/nbt.ts); the constants below are shared
+// with it.
 
 import { join } from 'path';
 
