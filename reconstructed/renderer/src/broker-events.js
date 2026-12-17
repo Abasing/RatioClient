@@ -22,9 +22,11 @@
  *   the user opted in"), ipcBridge.invoke("main-window-show")) and
  *   client_close_mc_quit && (logger.silly("Closing client since MC is done
  *   now and user doesn't like our launcher"),
- *   ipcBridge.invoke("kill-application")). The M.RC/M.hu/M.Vw dispatches are
- *   redux action creators of an unrecovered slice; only the running flag and
- *   the window/quit commands are observable, so only those are implemented.
+ *   ipcBridge.invoke("kill-application")). The M.* dispatches are recovered
+ *   as of round 2 via module 81839: M.hu() = MINECRAFT_START
+ *   {processStatus: RUNNING}, M.Vw() = MINECRAFT_STOP {processStatus: IDLE}
+ *   and M.RC(e) = LAUNCH_CANCELLED {stopLaunch: e}; the controller forwards
+ *   these recovered action objects through the injectable dispatch.
  * - Second registration pair (module 10194, the launcher banner component,
  *   offset 1828289; guard window.electronMode): minecraft_start ->
  *   G() (pause the current banner <video> element), minecraft_stop ->
@@ -72,12 +74,45 @@ export const CLOSE_MC_QUIT_KEY = 'client_close_mc_quit';
 export const PLAY_ANIMATION_KEY = 'launcher_play_animation';
 
 /**
+ * Presence/status state (module 81839): the recovered $4 enum, action types
+ * and the creators used by the 41362 handlers (RC/hu/Vw) and the
+ * quick-launch launch flow (nV). Reducer default:
+ * {processStatus: IDLE, stopLaunch: false, ...}.
+ */
+export const LAUNCHER_STATUS = { IDLE: 'IDLE', PATCHING: 'PATCHING', LAUNCHING: 'LAUNCHING', RUNNING: 'RUNNING' };
+
+export const MINECRAFT_ACTION_TYPES = {
+  patchingStart: 'MINECRAFT_PATCHING_START',
+  patchingFailed: 'MINECRAFT_PATCHING_FAILED',
+  launching: 'MINECRAFT_LAUNCHING',
+  start: 'MINECRAFT_START',
+  stop: 'MINECRAFT_STOP',
+  launchCancelled: 'LAUNCH_CANCELLED',
+  backgroundPatchingStart: 'MINECRAFT_BG_PATCHING_START',
+  backgroundPatchingEnd: 'MINECRAFT_BG_PATCHING_END',
+  backgroundPatchingError: 'MINECRAFT_BG_PATCHING_ERROR',
+  backgroundPatchingSuccess: 'MINECRAFT_BG_PATCHING_SUCCESS',
+  versionBeingPatched: 'MINECRAFT_VERSION_BEING_PATCHED',
+};
+
+export const presenceActions = {
+  // M.RC(e): LAUNCH_CANCELLED {stopLaunch: e}
+  launchCancelled: (stopLaunch) => ({ type: MINECRAFT_ACTION_TYPES.launchCancelled, payload: { stopLaunch } }),
+  // M.hu(): MINECRAFT_START {processStatus: RUNNING}
+  minecraftStart: () => ({ type: MINECRAFT_ACTION_TYPES.start, payload: { processStatus: LAUNCHER_STATUS.RUNNING } }),
+  // M.Vw(): MINECRAFT_STOP {processStatus: IDLE}
+  minecraftStop: () => ({ type: MINECRAFT_ACTION_TYPES.stop, payload: { processStatus: LAUNCHER_STATUS.IDLE } }),
+  // M.nV(): MINECRAFT_LAUNCHING {processStatus: LAUNCHING}
+  launching: () => ({ type: MINECRAFT_ACTION_TYPES.launching, payload: { processStatus: LAUNCHER_STATUS.LAUNCHING } }),
+};
+
+/**
  * Primary minecraft_start/minecraft_stop handler (module 41362). storage is
  * the jsonStorage client (get); logger carries the verbatim silly messages;
- * onStateChange receives {running} (the recovered He(!0)/He(!1) swap; the
- * redux dispatches M.RC/M.hu/M.Vw are unrecovered and not modeled).
+ * dispatch receives the recovered 81839 action objects; onStateChange
+ * receives {running} (the recovered He(!0)/He(!1) swap).
  */
-export const createMinecraftStateController = ({ bridge, storage, logger = { silly: () => {} }, onStateChange = () => {} }) => {
+export const createMinecraftStateController = ({ bridge, storage, logger = { silly: () => {} }, dispatch = () => {}, onStateChange = () => {} }) => {
   let running = false;
   const setRunning = (value) => {
     running = value;
@@ -86,7 +121,9 @@ export const createMinecraftStateController = ({ bridge, storage, logger = { sil
 
   const handleStart = () => {
     setRunning(true);
+    dispatch(presenceActions.launchCancelled(false));
     logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.start);
+    dispatch(presenceActions.minecraftStart());
     if (storage.get(MINIMIZE_MC_RUNNING_KEY)) {
       logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.hide);
       bridge.invoke('main-window-hide');
@@ -95,7 +132,9 @@ export const createMinecraftStateController = ({ bridge, storage, logger = { sil
 
   const handleStop = () => {
     setRunning(false);
+    dispatch(presenceActions.launchCancelled(false));
     logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.stop);
+    dispatch(presenceActions.minecraftStop());
     if (storage.get(MINIMIZE_MC_RUNNING_KEY)) {
       logger.silly(MINECRAFT_EVENT_LOG_MESSAGES.show);
       bridge.invoke('main-window-show');
@@ -259,7 +298,7 @@ export const connectBrokerEvents = (bridge = createBridge(), options = {}) => {
   const { storage, logger, animation, onRestartMachineState } = options;
   if (!storage) throw new Error('connectBrokerEvents requires the jsonStorage client');
 
-  const minecraft = options.minecraft || createMinecraftStateController({ bridge, storage, logger, onStateChange: options.onMinecraftState });
+  const minecraft = options.minecraft || createMinecraftStateController({ bridge, storage, logger, dispatch: options.dispatch, onStateChange: options.onMinecraftState });
   const animationHook = createPlayAnimationHook({ bridge, storage, animation });
   const restart = options.restartMachine || createRestartMachineController({ bridge, storage, onStateChange: onRestartMachineState });
 

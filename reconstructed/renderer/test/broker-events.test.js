@@ -11,6 +11,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BAC_UNINSTALL_INITIATED_KEY,
+  MINECRAFT_ACTION_TYPES,
   MINECRAFT_EVENT_LOG_MESSAGES,
   RESTART_MACHINE_STRINGS,
   connectBrokerEvents,
@@ -222,4 +223,40 @@ test('recovered handler strings and registrations appear verbatim in the bundle'
   }
   assert.ok(bundleText.includes('invoke("kill-application")'));
   assert.ok(bundleText.includes('bac-uninstall-initiated'));
+});
+
+// --- Round 2: recovered 81839 presence actions behind the 41362 dispatches ---
+
+test('minecraft_start dispatches LAUNCH_CANCELLED then MINECRAFT_START in recovered order', () => {
+  const dispatched = [];
+  const controller = createMinecraftStateController({
+    bridge: fakeBridge(),
+    storage: fakeStorage({}),
+    dispatch: (action) => dispatched.push(action),
+  });
+  controller.handleStart();
+  assert.deepEqual(dispatched, [
+    { type: 'LAUNCH_CANCELLED', payload: { stopLaunch: false } },
+    { type: 'MINECRAFT_START', payload: { processStatus: 'RUNNING' } },
+  ]);
+});
+
+test('minecraft_stop dispatches LAUNCH_CANCELLED then MINECRAFT_STOP', () => {
+  const dispatched = [];
+  const controller = createMinecraftStateController({
+    bridge: fakeBridge(),
+    storage: fakeStorage({}),
+    dispatch: (action) => dispatched.push(action),
+  });
+  controller.handleStart();
+  controller.handleStop();
+  assert.deepEqual(dispatched[2], { type: 'LAUNCH_CANCELLED', payload: { stopLaunch: false } });
+  assert.deepEqual(dispatched[3], { type: 'MINECRAFT_STOP', payload: { processStatus: 'IDLE' } });
+});
+
+test('the 81839 enum and action types are verbatim in the bundle', { skip: bundleExists ? false : 'reference workspace not bootstrapped' }, () => {
+  assert.ok(bundleText.includes('IDLE:"IDLE",PATCHING:"PATCHING",LAUNCHING:"LAUNCHING",RUNNING:"RUNNING"'));
+  for (const value of Object.values(MINECRAFT_ACTION_TYPES)) {
+    assert.ok(bundleText.includes(`"${value}"`), `missing action type: ${value}`);
+  }
 });

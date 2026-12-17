@@ -19,7 +19,7 @@ import { createStore, createJsonStorage } from './store.js';
 import { installAdditionalArgsHook, reportAppLoaded } from './boot-gate.js';
 import { mountTitleBar } from './titlebar.js';
 import { createLoginController, mountLoginScreen } from './login-screen.js';
-import { mountPlaySection } from './play-section.js';
+import { mountPlaySection, runLaunchFlow } from './play-section.js';
 import { createJarUpdateController } from './jar-update-controller.js';
 import { mountJarProgressModal } from './jar-progress.js';
 import { createUpdaterPoller, mountUpdaterModal } from './updater-modals.js';
@@ -79,11 +79,31 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   root.appendChild(main);
 
   const play = mountPlaySection(main, { bridge, jarUpdateController, store });
-  // Quick-launch multiplayer slots + servers.dat import (53813). The load
-  // gate needs the core jwt selectors, which are not reconstructed yet, so
-  // the controller mounts and subscribes without calling load() (the
-  // recovered (t || n) && (G(), E(!1)) mount effect).
-  connectServerList(main, { bridge, storage });
+  // Quick-launch multiplayer slots + servers.dat import (53813). Slot clicks
+  // route through the same 63016 orchestrator the play button uses: the
+  // recovered 40703 slot item calls c.A directly with quickLaunchServer =
+  // multiplayer:<ip> / singleplayer:<folder|name>. The load gate needs the
+  // core jwt selectors, which are not reconstructed yet, so the controller
+  // mounts and subscribes without calling load() (the recovered
+  // (t || n) && (G(), E(!1)) mount effect).
+  connectServerList(main, {
+    bridge,
+    storage,
+    uuid: store.getState().uuid,
+    launcher: {
+      launch: ({ uuid: launchUuid, mcVersion, quickLaunchServer }) => {
+        const state = store.getState();
+        return runLaunchFlow({
+          bridge,
+          jarUpdateController,
+          jsonFlags: { betaJar: state.betaJar, testJar: state.testJar, optifine: state.optifine },
+          uuid: launchUuid || state.uuid,
+          mcVersion,
+          quickLaunchServer,
+        });
+      },
+    },
+  });
   // Accounts surface: alt-manager dropdown (69672 getAlts on mount) and the
   // register modal (63293 profile list on mount); logout controller stays
   // unwired (its trigger lives in the unrecovered React presentation).
