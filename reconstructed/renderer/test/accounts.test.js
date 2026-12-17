@@ -20,6 +20,8 @@ import {
   createAltsController,
   createLogoutController,
   createRegisterController,
+  formatCantContactMojangMessage,
+  formatCantParseMessage,
 } from '../src/accounts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -356,4 +358,28 @@ test('recovered strings, gates and call shapes appear verbatim in the bundle', {
   assert.ok(bundleText.includes('invoke("dispatch-auth-change-to-windows",!1)'));
   assert.ok(bundleText.includes('https://www.badlion.net/forgot/password'));
   assert.ok(bundleText.includes('https://support.badlion.net/hc/requests/new'));
+});
+
+// --- Round 2: ERR_CANT_* values (module 32777) and the register trigger ---
+
+test('ERR_CANT_* constants carry the recovered 32777 values', () => {
+  assert.equal(ERR_CANT_PARSE, 'Could not read or parse launcher_profiles.json from your Minecraft directory. If you have not run Minecraft before, please run it before using the Badlion Client or check your settings.');
+  assert.equal(ERR_CANT_CONTACT_MOJANG, "Cannot contact the Mojang Authentication Servers. Check Mojang's support portal to verify that they are offline.");
+  assert.equal(formatCantParseMessage(-1), `${ERR_CANT_PARSE} (-1).`);
+  assert.equal(formatCantContactMojangMessage(-11), `${ERR_CANT_CONTACT_MOJANG} (-11).`);
+});
+
+test('openRegisterModal mirrors the recovered 63293 trigger button', () => {
+  const modals = [];
+  const controller = createRegisterController({ bridge: fakeBridge(), onModal: (name) => modals.push(name) });
+  controller.openRegisterModal();
+  assert.deepEqual(modals, ['mc-auth-modal-register']);
+});
+
+test('the 32777 strings and trigger button appear verbatim in the bundle', { skip: bundleExists ? false : 'reference workspace not bootstrapped' }, () => {
+  assert.ok(bundleText.includes(`"${ERR_CANT_PARSE}"`), 'ERR_CANT_PARSE value not verbatim');
+  assert.ok(bundleText.includes(`"${ERR_CANT_CONTACT_MOJANG}"`), 'ERR_CANT_CONTACT_MOJANG value not verbatim');
+  assert.ok(bundleText.includes('preventDefault(),e(l.modalModule.showModal("mc-auth-modal-register"))'), 'register trigger button not verbatim');
+  assert.ok(bundleText.includes('title:s.A.t("Logout")'), 'user-menu logout item not verbatim');
+  assert.ok(bundleText.includes('dispatch(i.coreModule.logout())'), 'logout menu dispatch not verbatim');
 });

@@ -57,8 +57,9 @@
  *   creating your account, you may need to authenticate with Mojang and try
  *   again."; -11/-107 -> showModal("error") + ERR_CANT_CONTACT_MOJANG
  *   template; -108/-200/default -> mc-auth-modal-register + the recovered
- *   messages. The ERR_CANT_* constant VALUES live in an unrecovered module
- *   (p.A) and are exported as named unrecovered placeholders.
+ *   messages. The ERR_CANT_* constant VALUES were recovered in round 2:
+ *   module 63293's p import resolves to module 32777 (offset 84), whose
+ *   export A carries both strings verbatim.
  * - logout (83586, offset 4672315): dispatch LOGOUT_REQUEST ->
  *   auth.logout() -> LOGOUT_SUCCESS -> window.electronMode &&
  *   launcherApp -> invokeLaunchAppMethod("logout") and, when the window is
@@ -68,6 +69,20 @@
  *   rejection -> LOGOUT_ERROR. The redux dispatches are modeled as
  *   onEvent("LOGOUT_REQUEST"|"LOGOUT_SUCCESS"|"LOGOUT_ERROR"); the auth
  *   gRPC client is injectable (the original calls a.BL.auth.logout()).
+ *   The recovered UI trigger (module 85763, offset 1763228) is the
+ *   user-menu dropdown item {title: t("Logout"), to: "/login"} whose
+ *   onClick dispatches hideDropdown("user-menu") and then
+ *   dispatch(coreModule.logout()) — the 83586 thunk. The user-menu
+ *   presentation itself is part of the unrecovered React tree, so the
+ *   controller below is the recovered behavior and stays unwired until a
+ *   menu consumer exists.
+ * - Register-modal open trigger (recovered, module 63293 offset 2098061):
+ *   the register-entry box inside the legacy auth modal ("No profiles
+ *   found. ...") renders a button with disabled/loading bound to the
+ *   controller's saving state whose onClick runs preventDefault() and
+ *   showModal("mc-auth-modal-register"); exposed as openRegisterModal().
+ *   No other showModal("mc-auth-modal-register") site exists outside
+ *   module 63293 (all eight bundle occurrences are inside it).
  *
  * Catalog note: bridge.js lists logout under module 83586 — verified here
  * (the invoke sits inside module 83586; the surrounding webpack include at
@@ -122,11 +137,16 @@ export const REGISTER_ERROR_LINKS = {
   DEFAULT: 'https://support.badlion.net/hc/requests/new',
 };
 
-// p.A.ERR_CANT_* constant values are not statically recoverable (they live
-// in an unrecovered constants module); the templates below reproduce the
-// recovered `${constant} (${code}).` shape with named placeholders.
-export const ERR_CANT_PARSE = 'ERR_CANT_PARSE [unrecovered constant value]';
-export const ERR_CANT_CONTACT_MOJANG = 'ERR_CANT_CONTACT_MOJANG [unrecovered constant value]';
+/**
+ * Module 32777 export A (offset 84): the recovered ERR_CANT_* values, both
+ * verbatim. ERR_CANT_PARSE mirrors the launcher_profiles.json table and
+ * ERR_CANT_CONTACT_MOJANG the Mojang outage message; the register modal
+ * interpolates them as `${constant} (${code}).`.
+ */
+export const ERR_CANT_PARSE =
+  'Could not read or parse launcher_profiles.json from your Minecraft directory. If you have not run Minecraft before, please run it before using the Badlion Client or check your settings.';
+export const ERR_CANT_CONTACT_MOJANG =
+  "Cannot contact the Mojang Authentication Servers. Check Mojang's support portal to verify that they are offline.";
 export const formatCantParseMessage = (code) => `${ERR_CANT_PARSE} (${code}).`;
 export const formatCantContactMojangMessage = (code) => `${ERR_CANT_CONTACT_MOJANG} (${code}).`;
 
@@ -477,7 +497,13 @@ export const createRegisterController = ({ bridge, validate, register, onModal =
     return validate(value, (code) => handleValidateResponse(code, value, second));
   };
 
-  return { loadAlts, submit, getState };
+  // Recovered trigger (63293 offset 2098061): the register-entry box's
+  // button runs preventDefault() and showModal("mc-auth-modal-register").
+  const openRegisterModal = () => {
+    onModal('mc-auth-modal-register');
+  };
+
+  return { loadAlts, submit, openRegisterModal, getState };
 };
 
 /**
