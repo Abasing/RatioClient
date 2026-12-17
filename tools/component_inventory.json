@@ -363,9 +363,7 @@
         "docs/progress.html",
         "docs/history.html"
       ],
-      "outstanding": [
-        "Badge SVG (docs/progress-badge.svg) needs a confirmed first deployment to Pages"
-      ],
+      "outstanding": [],
       "paths": [
         "tools/**",
         "docs/**"
