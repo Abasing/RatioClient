@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-17",
+  "commit": "976ca2941f40892f4f5c878ca0f3e19404a2b699",
+  "source": "scripts/verify_integration.py (full gate) and GitHub Actions Verify run #25 on integration",
+  "gate": {
+    "lanes_tracked": 15,
+    "result": "GREEN",
+    "ci_run_number": 25,
+    "ci_conclusion": "success",
+    "ci_url": "https://github.com/ZaminMC/WingClient/actions/runs"
+  },
+  "packages": {
+    "reconstructed/grpc": {
+      "pass": 61,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test"
+    },
+    "reconstructed/launcher": {
+      "pass": 101,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test"
+    },
+    "reconstructed/native-core": {
+      "pass": 39,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test"
+    },
+    "reconstructed/renderer": {
+      "pass": 114,
+      "fail": 0,
+      "skipped": 1,
+      "command": "npm test"
+    },
+    "reconstructed/e2e": {
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test"
+    }
+  }
+}

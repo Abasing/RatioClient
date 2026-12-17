@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-17",
+  "notes": [
+    "Component states are evidence-based classifications, never LOC or file-count proxies.",
+    "recovery: how much original material is in hand (not-applicable < unknown < discovered < analyzed < recovered).",
+    "implementation: how much equivalent implementation exists (not-applicable < not-started < stubbed < partial < reconstructed).",
+    "verification: how the behavior was checked (not-applicable, unverified, blocked, static-analysis-only, tested, behavior-verified).",
+    "verified in the strict sense means executed tests or executed runtime comparison; a test that has not been executed is never reported as passing.",
+    "role: engineering components form the reconstruction-progress denominator; reference components carry recovered material; process components carry tooling and governance.",
+    "paths are first-match file attributions used by the coverage check; every tracked file must be claimed by exactly one component."
+  ],
+  "components": [
+    {
+      "id": "reference-artifact",
+      "name": "Original installer reference",
+      "group": "Reference and reconnaissance",
+      "role": "reference",
+      "summary": "Badlion Client Setup 4.5.12.exe retrieved from the V4.5.12 GitHub release, size and SHA-256 recorded, PE metadata and NSIS packaging confirmed. Preserved unmodified as a release asset, not in the source tree.",
+      "recovery": "recovered",
+      "implementation": "not-applicable",
+      "verification": "behavior-verified",
+      "confidence": "high",
+      "evidence": [
+        "reconnaissance/INVENTORY.md",
+        "README.md"
+      ],
+      "outstanding": [],
+      "paths": []
+    },
+    {
+      "id": "reconnaissance-docs",
+      "name": "Reconnaissance findings",
+      "group": "Reference and reconnaissance",
+      "role": "reference",
+      "summary": "Installer inventory, application architecture, network destinations and update-system behavior documented from static analysis. The live update feed was observed serving 4.5.13, confirming the developer warning about the original endpoint.",
+      "recovery": "recovered",
+      "implementation": "not-applicable",
+      "verification": "static-analysis-only",
+      "confidence": "high",
+      "evidence": [
+        "reconnaissance/INVENTORY.md",
+        "reconnaissance/ARCHITECTURE.md",
+        "reconnaissance/NETWORK.md",
+        "reconnaissance/RENDERER.md"
+      ],
+      "outstanding": [
+        "Runtime confirmation of documented behavior on a Windows host (blocked on Windows environment)"
+      ],
+      "paths": [
+        "reconnaissance/**"
+      ]
+    },
+    {
+      "id": "analysis-tooling",
+      "name": "Analysis and recovery tooling",
+      "group": "Process and governance",
+      "role": "process",
+      "summary": "Python tooling that produced the recovered evidence: installer/asar extraction, PE metadata and export inspection, proto recovery, renderer module extraction and message/phase table recovery.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "unverified",
+      "confidence": "medium",
+      "evidence": [
+        "scripts/README.md",
+        "scripts/asar_extract.py",
+        "scripts/recover_protos.py",
+        "scripts/renderer_extract.py"
+      ],
+      "outstanding": [
+        "Tooling has no regression tests; it is validated by the recovered artifacts it produced"
+      ],
+      "paths": [
+        "scripts/**"
+      ],
+      "exclude_paths": [
+        "scripts/verify_integration.py",
+        "scripts/bootstrap_reference.sh"
+      ]
+    },
+    {
+      "id": "recovered-grpc-proto",
+      "name": "Recovered gRPC service definitions",
+      "group": "Reference and reconnaissance",
+      "role": "reference",
+      "summary": "19 Badlion gRPC service definitions recovered into recovered/proto/ and used as the contract source for the reconstructed grpc layer. Wire shapes are pinned by the grpc conformance suite.",
+      "recovery": "recovered",
+      "implementation": "not-applicable",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "recovered/proto/",
+        "reconstructed/grpc/test/wire-conformance.test.ts"
+      ],
+      "outstanding": [],
+      "paths": [
+        "recovered/proto/**"
+      ]
+    },
+    {
+      "id": "recovered-renderer-sources",
+      "name": "Recovered renderer module inventory",
+      "group": "Reference and reconnaissance",
+      "role": "reference",
+      "summary": "Recovered and annotated renderer bundle modules (module map, message catalogs, phase tables) that drive the renderer reconstruction. Provenance documented per module.",
+      "recovery": "recovered",
+      "implementation": "not-applicable",
+      "verification": "static-analysis-only",
+      "confidence": "medium",
+      "evidence": [
+        "recovered/renderer/",
+        "reconnaissance/RENDERER.md"
+      ],
+      "outstanding": [
+        "Module inventory covers the priority set; lower-priority modules are catalogued but not annotated"
+      ],
+      "paths": [
+        "recovered/renderer/**"
+      ]
+    },
+    {
+      "id": "original-ui-assets",
+      "name": "Original UI assets",
+      "group": "Reference and reconnaissance",
+      "role": "reference",
+      "summary": "Original CSS, media and shell assets shipped verbatim from the extracted app.asar into the launcher resources; provenance-checked by the asset reference script.",
+      "recovery": "recovered",
+      "implementation": "not-applicable",
+      "verification": "static-analysis-only",
+      "confidence": "high",
+      "evidence": [
+        "scripts/asset_reference_check.py",
+        "reconstructed/launcher/resources/"
+      ],
+      "outstanding": [],
+      "paths": [
+        "recovered/assets/**",
+        "reconstructed/launcher/resources/static/**",
+        "reconstructed/launcher/resources/renderer.css",
+        "reconstructed/launcher/resources/renderer.js",
+        "reconstructed/launcher/resources/favicon.webp",
+        "reconstructed/launcher/resources/index.html"
+      ]
+    },
+    {
+      "id": "launch-pipeline-inputs",
+      "name": "Launch pipeline inputs",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "Version manifest parsing with build-type visibility rules, the exact 12-argument JVM additional-args assembly, launchClient wire order and status-code decision mapping, and renderer-to-native wire-shape validation for 12 recovered launch methods.",
+      "recovery": "recovered",
+      "implementation": "reconstructed",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "reconstructed/launcher/src/version-manifest.ts",
+        "reconstructed/launcher/src/jvm-args.ts",
+        "reconstructed/launcher/src/launch-pipeline.ts",
+        "reconstructed/launcher/src/launch-marshalling.ts",
+        "reconstructed/launcher/test/version-manifest.test.js",
+        "reconstructed/launcher/test/jvm-args.test.js"
+      ],
+      "outstanding": [
+        "Manifest fetch/cache and JVM command-line assembly inside launcher.node need Windows runtime observation"
+      ],
+      "paths": [
+        "reconstructed/launcher/src/version-manifest.ts",
+        "reconstructed/launcher/src/jvm-args.ts",
+        "reconstructed/launcher/src/launch-pipeline.ts",
+        "reconstructed/launcher/src/launch-marshalling.ts",
+        "reconstructed/launcher/test/version-manifest.test.js",
+        "reconstructed/launcher/test/jvm-args.test.js",
+        "reconstructed/launcher/test/launch-pipeline.test.js",
+        "reconstructed/launcher/test/launch-marshalling.test.js"
+      ]
+    },
+    {
+      "id": "launcher-packaging",
+      "name": "Launcher packaging configuration",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "electron-builder NSIS configuration from the recovered installer facts: appId, productName, asar, badlion:// protocol, verbatim publisherName list, Electron 30.0.6 runtime pin. The original installer layout suggests electron-builder defaults for the unspecified options.",
+      "recovery": "recovered",
+      "implementation": "reconstructed",
+      "verification": "blocked",
+      "confidence": "medium",
+      "evidence": [
+        "reconstructed/launcher/README.md",
+        "reconstructed/launcher/package.json",
+        "reconstructed/launcher/test/packaging.test.js"
+      ],
+      "outstanding": [
+        "Producing an installer and comparing it against the original layout is blocked until a Windows build environment exists"
+      ],
+      "paths": [
+        "reconstructed/launcher/test/packaging.test.js",
+        "reconstructed/launcher/package.json"
+      ]
+    },
+    {
+      "id": "electron-main-preload",
+      "name": "Electron main process and preload",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "Main-process shell: window creation, window-surface and auth-fanout channels, OAuth window lifecycle (settings, center-over-main, will-redirect interception, closed-cancel suppression, cookie cleanup, verbatim authorize URLs), main-direction broker consumers with verbatim forward and exception isolation, copy-image clipboard flow, preload IPC whitelists and streams surface, native-host child RPC, updater controller with inert controlled feed, explicit-rejection policy for unrecovered channels.",
+      "recovery": "recovered",
+      "implementation": "reconstructed",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "reconstructed/launcher/README.md",
+        "reconstructed/launcher/src/main.ts",
+        "reconstructed/launcher/src/oauth-window.ts",
+        "reconstructed/launcher/src/broker-consumer.ts",
+        "reconstructed/launcher/test/"
+      ],
+      "outstanding": [
+        "Full app boot under a real Electron runtime has not been executed in this environment",
+        "Microsoft token exchange below the OAuth windows is the native-core driver boundary (not statically recoverable)"
+      ],
+      "paths": [
+        "reconstructed/launcher/**"
+      ]
+    },
+    {
+      "id": "grpc-layer",
+      "name": "gRPC protocol layer",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "Typed wrappers over all 19 recovered services with canonical proto3 packed-encoding normalization, wire-conformance goldens, registry-wide round-trip suite, bytes runtime-contract pins and loader failure-path coverage.",
+      "recovery": "recovered",
+      "implementation": "reconstructed",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "reconstructed/grpc/README.md",
+        "reconstructed/grpc/test/"
+      ],
+      "outstanding": [
+        "No live-network validation against the real backend; wire behavior is pinned against recovered definitions only"
+      ],
+      "paths": [
+        "reconstructed/grpc/**"
+      ]
+    },
+    {
+      "id": "renderer-app",
+      "name": "Renderer application",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "Broker-fed event handlers (minecraft start/stop, restart-machine modal family), quick-launch server-list flow with servers.dat import, accounts/alts/register/logout surface, login screens with the recovered oauth flow, launch orchestration with jar-progress and phase tables, error and sanity modal families, chat window, catalogs and store; bundles rebuilt as classic-script IIFEs with composition assertions.",
+      "recovery": "recovered",
+      "implementation": "reconstructed",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "reconstructed/renderer/README.md",
+        "reconstructed/renderer/src/",
+        "reconstructed/renderer/test/composition.test.js"
+      ],
+      "outstanding": [
+        "Singleplayer world slots and quick-launch slot launch handlers (adjacent flows, not yet recovered)",
+        "ERR_CANT_* constant values remain named placeholders (unrecovered module)",
+        "Banner animation video elements (module 82998) are the documented presentation gap"
+      ],
+      "paths": [
+        "reconstructed/renderer/**",
+        "reconstructed/launcher/resources/renderer-app.js",
+        "reconstructed/launcher/resources/chat-app.js"
+      ]
+    },
+    {
+      "id": "native-core",
+      "name": "Native launcher core driver",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "Streams bridge over the recovered StreamService codecs, Microsoft OAuth driver with injected-exchanger boundary, broker event surface, protocol host and jar-update machine. The launch execution (LaunchMinecraftWorker/CheckJavaWorker/SetJavaWorker, Java management) inside launcher.node is not reconstructed; the child process reports a load error mirroring the original failure path.",
+      "recovery": "recovered",
+      "implementation": "partial",
+      "verification": "tested",
+      "confidence": "medium",
+      "evidence": [
+        "reconstructed/native-core/src/",
+        "reconstructed/launcher/README.md"
+      ],
+      "outstanding": [
+        "Launch execution and Java management inside launcher.node (needs Windows runtime observation)",
+        "Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; injected-exchanger contract is the documented interface)",
+        "Callback payload schemas beyond the recovered type/percent/bytesPerSec fields"
+      ],
+      "paths": [
+        "reconstructed/native-core/**"
+      ]
+    },
+    {
+      "id": "e2e-contracts",
+      "name": "Cross-package contract suite",
+      "group": "Reconstructed packages",
+      "role": "engineering",
+      "summary": "Offline seam tests asserting catalog-direction agreement across grpc, native-core, launcher and renderer against the built dists and renderer ESM sources.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "reconstructed/e2e/"
+      ],
+      "outstanding": [],
+      "paths": [
+        "reconstructed/e2e/**"
+      ]
+    },
+    {
+      "id": "verify-gate",
+      "name": "Integration verify gate",
+      "group": "Process and governance",
+      "role": "process",
+      "summary": "scripts/verify_integration.py: lane ancestry matrix plus all package suites, the merge gate for every lane into integration.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "behavior-verified",
+      "confidence": "high",
+      "evidence": [
+        "scripts/verify_integration.py",
+        "scripts/bootstrap_reference.sh"
+      ],
+      "outstanding": [],
+      "paths": [
+        "scripts/verify_integration.py",
+        "scripts/bootstrap_reference.sh"
+      ]
+    },
+    {
+      "id": "ci-verify-workflow",
+      "name": "CI verify workflow",
+      "group": "Process and governance",
+      "role": "process",
+      "summary": "Seven-job GitHub Actions workflow (grpc, launcher, native-core, renderer on Node 20 and 24, cross-package e2e, lane ancestry gate) running on every push; green on integration.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "behavior-verified",
+      "confidence": "high",
+      "evidence": [
+        ".github/workflows/verify.yml"
+      ],
+      "outstanding": [],
+      "paths": [
+        ".github/workflows/verify.yml"
+      ]
+    },
+    {
+      "id": "progress-system",
+      "name": "Progress tracking system",
+      "group": "Process and governance",
+      "role": "process",
+      "summary": "Evidence-based component inventory, deterministic progress generator, current and historical dashboards, GitHub Actions automation and Pages deployment. This component tracks itself.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "tested",
+      "confidence": "high",
+      "evidence": [
+        "tools/component_inventory.json",
+        "tools/progress.py",
+        "docs/progress.html",
+        "docs/history.html"
+      ],
+      "outstanding": [
+        "First Pages deployment needs to be confirmed live"
+      ],
+      "paths": [
+        "tools/**",
+        "docs/**"
+      ]
+    },
+    {
+      "id": "repo-governance",
+      "name": "Repository governance and tasking archive",
+      "group": "Process and governance",
+      "role": "process",
+      "summary": "AGENTS.md engineering instructions with UTC maintenance metadata, issue and PR templates, README, and the committed lane tasking prompt archive.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "static-analysis-only",
+      "confidence": "high",
+      "evidence": [
+        "AGENTS.md",
+        "README.md",
+        ".github/ISSUE_TEMPLATE/",
+        "download/"
+      ],
+      "outstanding": [],
+      "paths": [
+        "AGENTS.md",
+        "README.md",
+        ".gitignore",
+        ".github/ISSUE_TEMPLATE/**",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "download/**"
+      ]
+    },
+    {
+      "id": "project-documentation",
+      "name": "Project documentation",
+      "group": "Process and governance",
+      "role": "process",
+      "summary": "Progress tracker, limitations and engineering decisions maintained under documentation/ alongside the package READMEs.",
+      "recovery": "not-applicable",
+      "implementation": "reconstructed",
+      "verification": "static-analysis-only",
+      "confidence": "high",
+      "evidence": [
+        "documentation/PROGRESS.md",
+        "documentation/DECISIONS.md",
+        "documentation/LIMITATIONS.md"
+      ],
+      "outstanding": [],
+      "paths": [
+        "documentation/**"
+      ]
+    }
+  ]
+}
