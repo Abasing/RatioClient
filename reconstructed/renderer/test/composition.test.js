@@ -26,6 +26,8 @@ const APP_ONLY_MARKERS = [
   'createAltsController',
   'createRegisterController',
   'createLogoutController',
+  'createBannerController',
+  'mountBanner',
 ];
 
 const CHAT_ONLY_MARKER = 'bootstrapChatWindow';
@@ -33,7 +35,7 @@ const CHAT_ONLY_MARKER = 'bootstrapChatWindow';
 test('build.js includes the new surfaces in the app bundle list only', () => {
   const chatListMatch = buildScript.match(/chatBundle = header\('Wing renderer - chat window bundle'\) \+ \[([^\]]*)\]/);
   assert.ok(chatListMatch, 'chat bundle list not found in build.js');
-  for (const marker of ['broker-events.js', 'server-list.js', 'accounts.js']) {
+  for (const marker of ['broker-events.js', 'server-list.js', 'accounts.js', 'banner.js']) {
     assert.ok(buildScript.includes(`'${marker}'`), `app bundle list must include ${marker}`);
     assert.ok(!chatListMatch[1].includes(marker), `chat bundle list must not include ${marker}`);
   }

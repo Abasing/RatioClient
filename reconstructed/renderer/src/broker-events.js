@@ -31,9 +31,11 @@
  *   offset 1828289; guard window.electronMode): minecraft_start ->
  *   G() (pause the current banner <video> element), minecraft_stop ->
  *   I && X() where I is jsonStorage.get("launcher_play_animation") and X()
- *   plays it. The video elements are part of the unrecovered React
- *   presentation tree (ui-kit 82998), so the hook takes the play/pause
- *   target as an injectable and defaults to a call recorder.
+ *   plays it. The video elements are constructed by the 10194 banner
+ *   component itself (offsets 1831105 fallback pair, 1833205 carousel map;
+ *   recovered as of round 3 in src/banner.js) — ui-kit 82998 is only the
+ *   kit re-export barrel — so the hook here keeps the play/pause target
+ *   injectable and defaults to a call recorder.
  * - restart_machine (module 98285, offsets 1998919/2000349):
  *   launcherApp.ipcBridge.receive("restart_machine", () =>
  *   dispatch(showModal("restart-machine-modal-update"))); the modal family
