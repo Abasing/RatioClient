@@ -188,9 +188,11 @@ function makeDeps(overrides = {}) {
       getAllDisplays: () => [{ bounds: { x: 0, y: 0, width: 1920, height: 1080 } }],
     },
     session: {
-      cookies: { get: async () => [], remove: async () => {} },
+      defaultSession: {
+        cookies: { get: async () => [], remove: async () => {} },
+        webRequest: { onBeforeSendHeaders: () => {}, onHeadersReceived: () => {} },
+      },
       fromPartition: () => ({ webRequest: { onBeforeSendHeaders: () => {}, onHeadersReceived: () => {} } }),
-      webRequest: { onBeforeSendHeaders: () => {}, onHeadersReceived: () => {} },
     },
     clipboard: { writeImage() {} },
     nativeImage: { createFromPath: () => ({ isEmpty: () => true }) },

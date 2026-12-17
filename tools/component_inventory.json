@@ -218,15 +218,17 @@
         "reconstructed/launcher/resources/icon.ico",
         "reconstructed/launcher/src/server-list.ts",
         "reconstructed/launcher/src/nbt.ts",
-        "reconstructed/launcher/test/"
+        "reconstructed/launcher/test/",
+        "scripts/electron_boot_smoke.py"
       ],
       "outstanding": [
-        "Full app boot under a real Electron runtime has not been executed in this environment",
+        "Boot executed under a real Electron 30.0.6 runtime (Xvfb, scripts/electron_boot_smoke.py): the full recovered wiring sequence, both windows, the chat partition, cookie cleanup and asset cache run on every boot, and one boot completed the renderer loads and the updater cycle end-to-end; the recycled sandbox instance fails Chromium's network-service utility spawn (environment artifact isolated with minimal probes), so full renderer loads are not currently reproducible here",
         "Microsoft token exchange below the OAuth windows is the native-core driver boundary (not statically recoverable)"
       ],
       "paths": [
         "reconstructed/launcher/**"
-      ]
+      ],
+      "state_updated_utc": "2026-12-17"
     },
     {
       "id": "grpc-layer",

@@ -132,8 +132,13 @@ export interface OAuthWindowDeps {
    * through the native core child RPC (src/native-client.ts).
    */
   callNative(name: string, ...args: unknown[]): void;
-  /** session.defaultSession.cookies (background.js:1938). */
-  cookies?: OAuthCookieStore;
+  /**
+   * Lazy access to session.defaultSession.cookies (background.js:1938). The
+   * original reads the session at cleanup call time (1935-1951), and the
+   * default session only exists once the app is ready — never capture it at
+   * controller construction.
+   */
+  getCookies?: () => OAuthCookieStore | undefined;
   logger?: OAuthLogger;
 }
 
@@ -264,14 +269,15 @@ export function createOAuthWindowController(deps: OAuthWindowDeps): OAuthWindowC
   const removeMicrosoftCookie = (cookie: OAuthCookie): void => {
     if (cookie && cookie.domain && cookie.domain.indexOf('live.com') !== -1) {
       const url = buildCookieUrl(cookie);
-      void deps.cookies?.remove(url, cookie.name);
+      void deps.getCookies?.()?.remove(url, cookie.name);
     }
   };
   const removeMicrosoftCookies = (): void => {
-    if (!deps.cookies) {
+    const cookies = deps.getCookies?.();
+    if (!cookies) {
       return;
     }
-    deps.cookies
+    cookies
       .get({})
       .then((list) => {
         list.forEach(removeMicrosoftCookie);

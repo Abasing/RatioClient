@@ -113,7 +113,17 @@ native.on('load', (result: { status: string; error?: string }) => {
     Menu: Menu as unknown as WiringDeps['Menu'],
     protocol: protocol as unknown as WiringDeps['protocol'],
     screen: screen as unknown as WiringDeps['screen'],
-    session: session.defaultSession as unknown as WiringDeps['session'],
+    // The wiring receives the electron.session namespace, spelled exactly
+    // like the original: instances as session.defaultSession (901, 910,
+    // 1935-1940) and the chat partition over session.fromPartition (2346).
+    // The namespace object itself is readable pre-ready; defaultSession is
+    // only dereferenced at those post-ready access points (a pre-ready
+    // defaultSession access crashes the boot with "Session can only be
+    // received when app is ready" — caught by the first real-runtime boot
+    // under Xvfb, where the native host reports its load error immediately).
+    get session() {
+      return session as unknown as WiringDeps['session'];
+    },
     clipboard,
     nativeImage,
     Tray: Tray as unknown as WiringDeps['Tray'],

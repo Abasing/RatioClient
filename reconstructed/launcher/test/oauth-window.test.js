@@ -98,7 +98,9 @@ function buildController({ mainWindow = fakeMainWindow(), cookies } = {}) {
     },
     getMainWindow: () => mainWindow,
     callNative: (name, ...args) => nativeCalls.push([name, ...args]),
-    cookies,
+    // getCookies is lazy in production (the session only exists post-ready);
+    // the fake cookie store is served through the same thunk interface.
+    getCookies: cookies ? () => cookies : undefined,
     logger,
   });
   return { controller, created, nativeCalls, logger, mainWindow };

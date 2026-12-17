@@ -195,9 +195,12 @@ export interface WiringApp {
   commandLine?: { appendSwitch(name: string, value?: string): void };
 }
 
-export interface WiringSession {
+/**
+ * A Session instance in the shape the original actually uses: the webRequest
+ * interception surface (901-910) and the cookies store (1935-1950).
+ */
+export interface WiringSessionInstance {
   cookies: OAuthCookieStore;
-  fromPartition(partition: string): unknown;
   webRequest: {
     onBeforeSendHeaders(
     listener: (details: unknown, callback: (result: unknown) => void) => void,
@@ -207,6 +210,18 @@ export interface WiringSession {
       listener: (details: unknown, callback: (result: unknown) => void) => void,
     ): void;
   };
+}
+
+/**
+ * The electron.session namespace spelling the original uses: instances are
+ * addressed as session.defaultSession (901, 910, 1935-1940) while the chat
+ * window fixes run over session.fromPartition (2346). Passing the namespace
+ * keeps the access points verbatim (the first real-runtime boot caught the
+ * conflation: defaultSession instances have no fromPartition).
+ */
+export interface WiringSessionNamespace {
+  defaultSession: WiringSessionInstance;
+  fromPartition(partition: string): WiringSessionInstance;
 }
 
 export interface WiringLogger extends OAuthLogger {
@@ -246,7 +261,13 @@ export interface WiringDeps {
     ): unknown;
   };
   screen: { getPrimaryDisplay(): { size: { width: number; height: number } }; getAllDisplays(): Array<{ bounds: { x: number; y: number; width: number; height: number } }> } | null;
-  session: WiringSession | null;
+  session: WiringSessionNamespace | null;
+  /**
+   * The session is read lazily by the wiring (the original touches
+   * session.defaultSession only inside initMainWindow, 901-910, and the
+   * cookie cleanup, 1935-1950 — both post-ready). main.ts supplies a getter
+   * so a pre-ready load report never evaluates defaultSession.
+   */
   clipboard: { writeImage(image: unknown): void };
   nativeImage: { createFromPath(path: string): { isEmpty(): boolean } };
   /** electron.Tray; the tray surface is created in showMainWindow (1048). */
@@ -309,7 +330,7 @@ const timers_ = (deps: WiringDeps) =>
  * sticky-session cookie usable by appending SameSite=None; Secure on
  * owlmessenger.badlion.net responses.
  */
-function fixWebsocketCookiesOnSession(session: WiringSession): void {
+function fixWebsocketCookiesOnSession(session: WiringSessionInstance): void {
   session.webRequest.onHeadersReceived(
     { urls: ['https://owlmessenger.badlion.net/*/*'] },
     (details, callback) => {
@@ -474,7 +495,10 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
         deps.logger.error(`native call ${name} failed`, error);
       });
     },
-    cookies: deps.session?.cookies,
+    // The original reads session.defaultSession.cookies at cleanup call time
+    // (1935-1950), not at controller construction; keep that lazy so a
+    // pre-ready load report never evaluates defaultSession.
+    getCookies: () => deps.session?.defaultSession?.cookies,
     logger: deps.logger,
   });
 
@@ -680,7 +704,7 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
       .loadFile(`${deps.dirname}/../resources/app.html`)
       .catch((e: unknown) => deps.logger.info('error loading url for mainWindow', e)); // 897-899
     if (deps.session) {
-      deps.session.webRequest.onBeforeSendHeaders((details: unknown, callback: (result: unknown) => void) => {
+      deps.session.defaultSession.webRequest.onBeforeSendHeaders((details: unknown, callback: (result: unknown) => void) => {
         const headers = details as { requestHeaders?: Record<string, string> };
         callback({
           cancel: false,
@@ -690,7 +714,7 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
           },
         });
       }); // 901-909
-      fixWebsocketCookiesOnSession(deps.session); // 910
+      fixWebsocketCookiesOnSession(deps.session.defaultSession); // 910
     }
     mainWindow.webContents.on('dom-ready', () => {
       deps.logger.silly('main window web contents dom ready');
@@ -737,7 +761,7 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
     if (deps.session) {
       const chatSession = deps.session.fromPartition(SESSION_NAME_CHAT_WINDOW);
       if (chatSession && typeof chatSession === 'object') {
-        fixWebsocketCookiesOnSession(chatSession as WiringSession);
+        fixWebsocketCookiesOnSession(chatSession);
       }
     }
     chatWindow

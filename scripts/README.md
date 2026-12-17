@@ -28,6 +28,17 @@ Requirements: Python 3.8+, `pip install pefile protobuf`, and (for installer ext
 | `pe_info.py` | PE version-info resource, header, and section summary (requires `pefile`) |
 | `pe_exports.py` | PE export table dump (requires `pefile`) |
 | `verify_integration.py` | Coordinator gate: lane ancestry matrix plus all package suites (tracked by the verify-gate component) |
+| `electron_boot_smoke.py` | Real-runtime boot verification: runs the reconstructed launcher under Xvfb with the Electron binary and asserts the recovered boot-sequence markers |
+
+## Real-runtime boot smoke
+
+`python3 scripts/electron_boot_smoke.py` executes the reconstructed Electron main process under Xvfb (no `launcher.node` — the recovered pre-ready load-error path) and asserts the boot markers. It skips cleanly when the Electron binary or Xvfb is absent (the CI shape, where `ELECTRON_SKIP_BINARY_DOWNLOAD=1` keeps the binary out of `node_modules`).
+
+- **Wiring markers** (required): native load-error handling, wiring completion, asset cache startup, main window, cookie cleanup, and the chat window over the real `session.fromPartition` partition.
+- **Renderer markers** (reported, not required): dom-ready lines depend on Chromium's network-service utility process spawning inside the container — verified in one full boot, but blocked on sandbox instances where the utility spawn fails. The script reports both tiers and never fakes either.
+- The script terminates the whole process group: the app under a blocked event loop survives SIGTERM (its quit handlers need the loop), so SIGKILL on the group is the fallback.
+
+Requires: the Electron binary (`npm ci --prefix reconstructed/launcher` without `ELECTRON_SKIP_BINARY_DOWNLOAD`) and `Xvfb` on PATH.
 
 ## Regression tests
 
