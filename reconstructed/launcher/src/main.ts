@@ -126,6 +126,7 @@ native.on('load', (result: { status: string; error?: string }) => {
     platform: process.platform,
     argv: process.argv.slice(1),
     dirname: __dirname,
+    userDataPath: app.getPath('userData'),
   } satisfies WiringDeps;
 
   const wiring: LauncherWiringHandle = wireLauncherMain(deps);

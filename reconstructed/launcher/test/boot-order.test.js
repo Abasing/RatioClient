@@ -4,6 +4,9 @@
 // main-wiring.ts; no electron is loaded.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const {
   wireLauncherMain,
   MAIN_WINDOW_SETTINGS,
@@ -179,7 +182,10 @@ function makeDeps(overrides = {}) {
     ipcMain: ipc,
     Menu: { buildFromTemplate: () => ({}), setApplicationMenu: () => {} },
     protocol: { registerFileProtocol: () => true },
-    screen: { getPrimaryDisplay: () => ({ size: { width: 1920, height: 1080 } }) },
+    screen: {
+      getPrimaryDisplay: () => ({ size: { width: 1920, height: 1080 }, bounds: { x: 0, y: 0, width: 1920, height: 1080 } }),
+      getAllDisplays: () => [{ bounds: { x: 0, y: 0, width: 1920, height: 1080 } }],
+    },
     session: {
       cookies: { get: async () => [], remove: async () => {} },
       fromPartition: () => ({ webRequest: { onBeforeSendHeaders: () => {}, onHeadersReceived: () => {} } }),
@@ -198,6 +204,7 @@ function makeDeps(overrides = {}) {
     platform: 'linux',
     argv: [],
     dirname: '/app/dist',
+    userDataPath: fs.mkdtempSync(path.join(os.tmpdir(), 'wing-winst-')),
     timers: {
       setInterval: (fn, ms) => {
         timers.scheduled.push({ fn, ms });
@@ -276,6 +283,14 @@ test('windows are created updater-first, main hidden, chat hidden with its parti
   });
   assert.deepEqual(chat.settings, {
     ...CHAT_WINDOW_SETTINGS,
+    // The createWindow factory (background.js:44-134) centers the chat
+    // window on first launch: resetToDefaults over the primary display
+    // (100-110) — CHAT_WINDOW_SETTINGS carries width/height, so the
+    // centered x/y are set. The main window settings have no width/height
+    // (585-602), so its resetToDefaults returns {} and Electron default
+    // placement applies.
+    x: (1920 - 1000) / 2,
+    y: (1080 - 720) / 2,
     webPreferences: skeletonPrefs(CHAT_WINDOW_SETTINGS.webPreferences),
   });
   assert.equal(updater.settings.show, false);
@@ -349,7 +364,10 @@ test('the updater window ready state initializes the auto-updater once', () => {
 test('a small primary display shrinks the main window to the minimum size', () => {
   // background.js:1755-1761.
   const { deps, windowsCreated } = makeDeps({
-    screen: { getPrimaryDisplay: () => ({ size: { width: 1280, height: 720 } }) },
+    screen: {
+      getPrimaryDisplay: () => ({ size: { width: 1280, height: 720 }, bounds: { x: 0, y: 0, width: 1280, height: 720 } }),
+      getAllDisplays: () => [{ bounds: { x: 0, y: 0, width: 1280, height: 720 } }],
+    },
   });
   wireLauncherMain(deps);
   const main = windowsCreated[1];

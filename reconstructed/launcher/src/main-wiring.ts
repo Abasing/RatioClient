@@ -61,6 +61,7 @@ import {
   ServerListDeps,
 } from './server-list';
 import { parseNbt } from './nbt';
+import { createWindow, WindowStateDeps } from './window-state';
 import { registerStreamsMessageBroker } from './streams';
 import { PRELOAD_CONFIG_DEFAULTS } from './ipc-channels';
 
@@ -244,7 +245,7 @@ export interface WiringDeps {
       handler: (request: { url: string }, callback: (result: { path?: string }) => void) => void,
     ): unknown;
   };
-  screen: { getPrimaryDisplay(): { size: { width: number; height: number } } } | null;
+  screen: { getPrimaryDisplay(): { size: { width: number; height: number } }; getAllDisplays(): Array<{ bounds: { x: number; y: number; width: number; height: number } }> } | null;
   session: WiringSession | null;
   clipboard: { writeImage(image: unknown): void };
   nativeImage: { createFromPath(path: string): { isEmpty(): boolean } };
@@ -262,6 +263,8 @@ export interface WiringDeps {
   argv: string[];
   /** App directory the badlion:// file protocol serves from (__dirname). */
   dirname: string;
+  /** electron.app.getPath('userData') — window-state files live here (45). */
+  userDataPath: string;
   /** Interval/clear injection so tests never leak real timers. */
   timers?: {
     setInterval(handler: () => void, ms: number): unknown;
@@ -356,6 +359,17 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
   let analyticsTimer: unknown = null;
   // Save the tray (837-838, module scope in the bundle).
   let tray: TrayLike | null = null;
+
+  // Window-state persistence (createWindow, background.js:44-134): the
+  // jetpack calls are replaced by the equivalent fs contract; the bounds
+  // files live in the Electron userData directory (45).
+  const windowStateDeps: WindowStateDeps<WiringWindow> = {
+    fs: require('fs') as WindowStateDeps['fs'],
+    logger: deps.logger,
+    userDataPath: deps.userDataPath,
+    screen: deps.screen as unknown as WindowStateDeps['screen'],
+    BrowserWindow: deps.BrowserWindow,
+  };
 
   // getActiveWindow (842-848): the visible main window wins over the
   // updater window.
@@ -639,9 +653,11 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
     }
   }
 
-  // initMainWindow (884-931).
+  // initMainWindow (884-931). The window is created through the recovered
+  // createWindow factory (background.js:44-134, call site 888) so its
+  // bounds restore from window-state-main.json in the userData directory.
   const initMainWindow = (mainWindowSettings: Record<string, unknown>): void => {
-    mainWindow = new deps.BrowserWindow({
+    mainWindow = createWindow(windowStateDeps, 'main', {
       ...mainWindowSettings,
       webPreferences: {
         ...(mainWindowSettings['webPreferences'] as Record<string, unknown>),
@@ -698,10 +714,11 @@ export function wireLauncherMain(deps: WiringDeps): LauncherWiringHandle {
   };
 
   // createChatWindow (2343-2353): requires the main window, separate
-  // session partition with the websocket-cookie fix.
+  // session partition with the websocket-cookie fix. Created through the
+  // createWindow factory (background.js:44-134, call site 2346).
   function createChatWindow(): void {
     if ((chatWindow && !chatWindow.isDestroyed()) || !mainWindow) return;
-    chatWindow = new deps.BrowserWindow({
+    chatWindow = createWindow(windowStateDeps, 'chat', {
       ...CHAT_WINDOW_SETTINGS,
       webPreferences: {
         ...CHAT_WINDOW_SETTINGS.webPreferences,

@@ -167,7 +167,10 @@ function makeDeps(overrides = {}) {
     ipcMain: ipc,
     Menu: { buildFromTemplate: () => ({}), setApplicationMenu: () => {} },
     protocol: { registerFileProtocol: () => true },
-    screen: { getPrimaryDisplay: () => ({ size: { width: 1920, height: 1080 } }) },
+    screen: {
+      getPrimaryDisplay: () => ({ size: { width: 1920, height: 1080 }, bounds: { x: 0, y: 0, width: 1920, height: 1080 } }),
+      getAllDisplays: () => [{ bounds: { x: 0, y: 0, width: 1920, height: 1080 } }],
+    },
     session: {
       cookies: { get: async () => [], remove: async () => {} },
       fromPartition: () => ({ webRequest: { onBeforeSendHeaders: () => {}, onHeadersReceived: () => {} } }),
@@ -186,6 +189,7 @@ function makeDeps(overrides = {}) {
     platform: 'linux',
     argv: [],
     dirname: '/app/dist',
+    userDataPath: fs.mkdtempSync(path.join(os.tmpdir(), 'wing-winst-')),
     timers: { setInterval: () => 0, clearInterval: () => {} },
     ...overrides,
   };

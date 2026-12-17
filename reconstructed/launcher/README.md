@@ -76,7 +76,6 @@ Every remaining whitelist member is implemented with its recovered body: `get-ap
 | --- | --- | --- |
 | `webview-mouseup` handler | 1847-1851 | Registered in the bundle but absent from the invoke whitelist (preload.js:45-81) — unreachable from the renderer; same treatment as `microsoft-new-oauth-cancel` (2275-2281) |
 | Asset-cache express server | 1731-1754 | Needs the bundle's `express` + `fileCacheMiddleware`; no IPC surface, runtime-only HTTP behavior |
-| Window-state persistence factory | 44-110 | `createWindow` restores/saves `window-state-<name>.json` through jetpack; the skeleton keeps the literal settings |
 | `echo` self-invocations other than `check-auth` | — | None exist in the bundle (verified by the native-core catalog sweep) |
 
 Deliberate stubs kept from earlier rounds: the OAuth token exchange and native account-link completion (native-core boundary), `sendStreamsMessage` application-layer payload handling (native-core streams bridge), and the updater download/install flow behind `electron-updater` (documented in `src/updater.ts`).
@@ -136,6 +135,18 @@ The tray block rejected in the round-2 sweep is implemented in `showMainWindow` 
 
 `test/main-surface.test.js` pins the menu template, item behaviors, the per-platform icon paths and the three destroy sites with a recording Tray fake.
 
+## Window-state persistence (round 6)
+
+The last rejected surface from the round-2 sweep is implemented: the module-scope `createWindow` factory (background.js 44-134) lives in `src/window-state.ts`, replacing fs-jetpack (background.js:11, "fs-jetpack") with the equivalent fs contract (JSON read or undefined on missing/corrupt; atomic write via temp file + rename). Both call sites are wired: `createWindow('main', windowSettings)` (888) through `initMainWindow` and `createWindow('chat', chatWindowSettings)` (2346) through `createChatWindow`.
+
+- Restore (51-78): `window-state-<name>.json` from the Electron userData directory; restored width/height clamped to the recovered minWidth/minHeight; the disabled non-resizable block preserved as a comment.
+- Bounds check (87-98): the truthy x/y/width/height requirement is preserved — a window resting at x=0 or y=0 resets to the centered defaults on the next launch (recovered quirk, pinned by test).
+- Reset (100-121): out-of-display states center on the primary display. The main window settings carry no width/height (585-602), so its `resetToDefaults` returns {} and Electron's default placement applies; the chat window (1000x720) is centered (460/180 on a 1920x1080 display).
+- Save (123-131): on every 'close', skipped position update while minimized/maximized (the file still writes), atomic replace, `failed to save state` log on write failure.
+- deps additions: `userDataPath` (app.getPath('userData')) and `screen.getAllDisplays`.
+
+`test/window-state.test.js` (7 tests) pins restore, clamping, the truthy-bounds quirk, the corrupt-file fallback, atomic save, the minimized/maximized skip and the write-failure log.
+
 ## Verify
 
 ```sh
@@ -172,6 +183,7 @@ src/oauth-window.ts       Microsoft OAuth window lifecycle + completion senders
 src/window-surface.ts     window-state helpers + auth fan-out primitive
 src/nbt.ts                self-contained NBT reader (prismarine-nbt 2.5.0 parse semantics)
 src/server-list.ts        get-server-list-file + single-player discovery handlers
+src/window-state.ts       createWindow factory: per-window bounds persistence (jetpack fs equivalent)
 test/                  node --test suites over the compiled dist/ modules (explicit file list in package.json)
 resources/             window shells (index.html boot window, app.html, chat.html), boot/updater renderer slice (renderer.js, own code), renderer.css, the recovered tray icons (icon.ico, small/), and the built renderer bundles (renderer-app.js / chat-app.js from reconstructed/renderer)
 ```
