@@ -22,7 +22,7 @@ import { createLoginController, mountLoginScreen } from './login-screen.js';
 import { mountPlaySection, runLaunchFlow } from './play-section.js';
 import { createJarUpdateController } from './jar-update-controller.js';
 import { mountJarProgressModal } from './jar-progress.js';
-import { createUpdaterPoller, mountUpdaterModal } from './updater-modals.js';
+import { createUpdaterPoller, mountUpdaterModal, mountMcUpdateModal, createMcUpdaterController } from './updater-modals.js';
 import { connectErrorHandler } from './error-handler.js';
 import { connectLaunchErrors } from './launch-errors.js';
 import { connectSanityErrors } from './sanity-errors.js';
@@ -44,8 +44,12 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   const storage = options.storage || createJsonStorage(bridge);
   await storage.load();
   const store = options.store || createStore(storage.get ? { ...readLaunchFlags(storage) } : {});
+  // Minecraft-updater slice (69448): triggerMcUpdate is dispatched by the
+  // jar-update done callback's recovered -27 case (65094) and runs the
+  // 10-second countdown to launcherApp.restart().
+  const mcUpdater = createMcUpdaterController({ bridge });
   const jarUpdateController =
-    options.jarUpdateController || createJarUpdateController(bridge, storage);
+    options.jarUpdateController || createJarUpdateController(bridge, storage, { onMcUpdate: () => mcUpdater.triggerMcUpdate() });
 
   installAdditionalArgsHook(bridge);
   mountTitleBar(root, bridge);
@@ -121,6 +125,7 @@ export const bootstrapMainWindow = async (root, options = {}) => {
   // unwired (its trigger lives in the unrecovered React presentation).
   connectAccounts(main, { bridge });
   mountJarProgressModal(main, jarUpdateController);
+  mountMcUpdateModal(root, { bridge, controller: mcUpdater });
   await play.refreshVersions();
 
   const poller = createUpdaterPoller({ bridge, onState: render });

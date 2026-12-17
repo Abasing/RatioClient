@@ -41,6 +41,8 @@ export const BACKGROUND_PATCHING_BEHAVIOUR_KEY = 'client_background_patching_beh
 export const JAR_UPDATE_RESULT = {
   SUCCESS: 0,
   SILENT: -36,
+  /** Recovered 65094 case -27: dispatch mcUpdaterSlice.Qg (triggerMcUpdate). */
+  MC_UPDATE_NEEDED: -27,
 };
 
 /** Substitute the {token} placeholders exactly like the i18n provider. */
@@ -51,7 +53,7 @@ export const formatProgressMessage = (template, event, fileName) =>
     .replace(/\{bytesPerSecond\}\{\/bytesPerSecond\}/g, String(event.bytesPerSecond ?? ''))
     .replace(/\{fileName\}\{\/fileName\}/g, String(fileName ?? ''));
 
-export const createJarUpdateController = (bridge = createBridge(), storage = null) => {
+export const createJarUpdateController = (bridge = createBridge(), storage = null, { onMcUpdate = null } = {}) => {
   const progressSubscribers = new Set();
   const resetSubscribers = new Set();
   const errorSubscribers = new Set();
@@ -87,6 +89,12 @@ export const createJarUpdateController = (bridge = createBridge(), storage = nul
       return;
     }
     if (result === JAR_UPDATE_RESULT.SILENT) return;
+    // Recovered 65094 case -27 dispatches mcUpdaterSlice.Qg() and returns —
+    // the Minecraft-update countdown modal takes over from here.
+    if (result === JAR_UPDATE_RESULT.MC_UPDATE_NEEDED) {
+      if (onMcUpdate) onMcUpdate();
+      return;
+    }
     // Unresolved modal families (Qg/ui/Xk/beta-access/offline-mode); the
     // codes match the recovered switch, the texts stay unrecovered.
     for (const subscriber of errorSubscribers) subscriber(result);
