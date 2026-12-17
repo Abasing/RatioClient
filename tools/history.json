@@ -3,6 +3,28 @@
   "snapshots": [
     {
       "date_utc": "2026-12-17",
+      "commit": "57fb7448eec5c4eaacc5643554852f9f4c117982",
+      "inventory_schema_version": 1,
+      "component_total": 18,
+      "engineering_total": 7,
+      "reconstruction_progress": {
+        "numerator": 5,
+        "denominator": 7
+      },
+      "reconstructed_tested": 5,
+      "verified_components": 11,
+      "tests_pass": 337,
+      "tests_fail": 0,
+      "tests_skipped": 14,
+      "lanes_tracked": 15,
+      "gate_result": "GREEN",
+      "outstanding_items": 15,
+      "blocked_components": 1,
+      "agents_last_updated": "2026-12-17",
+      "agents_last_reviewed": "2026-12-17"
+    },
+    {
+      "date_utc": "2026-12-17",
       "commit": "5f238471f1af9a4885d1939d15b3318e50558f51",
       "inventory_schema_version": 1,
       "component_total": 18,
