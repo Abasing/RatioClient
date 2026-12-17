@@ -27,6 +27,7 @@
  */
 import { createBridge } from './bridge.js';
 import { createJarUpdateController } from './jar-update-controller.js';
+import { createVersionSelectController, mountVersionSelect } from './version-select.js';
 
 export const CLIENT_ALREADY_OPEN_ERROR = 'Client is already open.';
 export const BLC_VERSION_NUMBER = 'BLC4';
@@ -155,13 +156,9 @@ export const runLaunchFlow = async ({
 };
 
 /** DOM rendering of the main-screen play section. */
-export const mountPlaySection = (root, { bridge, jarUpdateController, store }) => {
+export const mountPlaySection = (root, { bridge, jarUpdateController, store, storage, isTester = () => false, isInsider = () => false }) => {
   const container = document.createElement('section');
   container.className = 'play-section';
-
-  const versionSelect = document.createElement('select');
-  versionSelect.className = 'version-select';
-  versionSelect.id = 'versionSelect';
 
   const playButton = document.createElement('button');
   playButton.textContent = 'PLAY';
@@ -171,25 +168,38 @@ export const mountPlaySection = (root, { bridge, jarUpdateController, store }) =
   const statusLine = document.createElement('p');
   statusLine.className = 'play-status';
 
+  // Version select (34380) mounted through the recovered controller: the
+  // tester/insider gates default to false until a permission store exists
+  // (module 14563 selectors are an unrecovered surface); the loading state,
+  // legacy labels, latest entry, recently_used_versions pruning and the
+  // mcVersion default are the recovered behavior.
+  const versionController = createVersionSelectController({
+    bridge,
+    storage,
+    isTester,
+    isInsider,
+    logger: typeof window !== 'undefined' && window.launcherApp && window.launcherApp.logger ? window.launcherApp.logger : null,
+  });
+  const versionView = mountVersionSelect(container, versionController);
+  const versionSelect = versionView.control;
+
   const refreshVersions = async () => {
-    const versions = await bridge.invokeLaunchAppMethod('getAvailableVersions');
-    for (const entry of [].concat(versions || [])) {
-      const option = document.createElement('option');
-      option.value = typeof entry === 'string' ? entry : entry.version;
-      option.textContent = typeof entry === 'string' ? entry : entry.version;
-      versionSelect.appendChild(option);
-    }
+    await versionController.loadVersions();
   };
 
   playButton.addEventListener('click', () => {
     playButton.disabled = true;
     const state = store.getState();
+    // The recovered handover version is the slice's resolved selection (k()
+    // persists it through Bn); "latest" never leaks into the handover.
+    const versionState = versionController.getState();
+    const selectedVersion = versionState.version.version || versionSelect.value.replace(/^latest$/, versionState.latestVersion || '');
     runLaunchFlow({
       bridge,
       jarUpdateController,
       jsonFlags: { betaJar: state.betaJar, testJar: state.testJar, optifine: state.optifine },
       uuid: state.uuid,
-      mcVersion: versionSelect.value,
+      mcVersion: selectedVersion,
       onProgress: (message) => {
         statusLine.textContent = message;
       },
@@ -204,8 +214,8 @@ export const mountPlaySection = (root, { bridge, jarUpdateController, store }) =
     });
   });
 
-  container.append(versionSelect, playButton, statusLine);
+  container.append(versionView.wrap, playButton, statusLine);
   root.appendChild(container);
 
-  return { refreshVersions, playButton };
+  return { refreshVersions, playButton, versionController };
 };

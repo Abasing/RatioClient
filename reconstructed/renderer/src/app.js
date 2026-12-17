@@ -90,7 +90,7 @@ export const bootstrapMainWindow = async (root, options = {}) => {
     processStatus: () => (minecraftRunning ? 'RUNNING' : 'IDLE'),
   });
 
-  const play = mountPlaySection(main, { bridge, jarUpdateController, store });
+  const play = mountPlaySection(main, { bridge, jarUpdateController, store, storage });
   // Quick-launch multiplayer slots + servers.dat import (53813). Slot clicks
   // route through the same 63016 orchestrator the play button uses: the
   // recovered 40703 slot item calls c.A directly with quickLaunchServer =
