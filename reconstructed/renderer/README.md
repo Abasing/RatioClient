@@ -101,6 +101,56 @@ Main-direction broker events (`copy-image`,
 consumers in background.js and have no renderer subscription in either
 bundle, so they have no renderer handlers here.
 
+## Module coverage matrix (all 39 recovered modules)
+
+Verdicts verified by comparing each recovered file's exports/case labels
+against the src files, not by file names. Evidence pointers name the src file
+carrying the module and the recovered copy under `recovered/renderer/modules/`.
+State at lane `renderer-screens` start (before this lane's implementation
+commits): **20 reconstructed, 9 partial, 10 deferred**.
+
+| Module | Represented in | What carries it | Verdict |
+| --- | --- | --- | --- |
+| 10194 launcher-banner | `src/banner.js`, `src/broker-events.js` | full banner controller + receive pair + play-animation hook | reconstructed |
+| 11006 launch-container-barrel | `src/banner.js` (mapping), `src/play-section.js` | barrel mapping documented; F5 target naive (refreshVersions without 34380 gates); Nu target (55928) not mounted as a panel; Y9 = banner reconstructed | partial |
+| 13716 mc-auth-modal | `src/auth-status.js`, `src/login-screen.js` | legacy tables v/y, oauth-end mapping, check-auth re-poll, modal DOM | reconstructed |
+| 14563 auth-selectors | (auth state held in controller options) | getJwt/getUuid carried as controller state; permission/role flags and hasBlc2/3/4Access have no store to select from | partial |
+| 15041 error-modal-handler | `src/error-handler.js` | full modal family + `error` receive + submitLogs/restart actions | reconstructed |
+| 17685 titlebar | `src/titlebar.js` | three buttons + chat-window rerouting | reconstructed |
+| 18755 quick-launch-error-tables | `src/server-list.js` | both tables verbatim (s 12 codes, r 4 codes) + `table[code] \|\| code` render | reconstructed |
+| 25073 modal-reducer | — | modal stack (SHOW prepend+dedupe / HIDE remove / CLEAR empty) absent; src uses per-module open flags | deferred |
+| 26463 version-compare | `src/server-list.js` | gn comparator + downgrade warning carried; W5 truncation and Bx color helpers not | partial |
+| 32777 error-message-table | `src/accounts.js` | ERR_CANT_PARSE / ERR_CANT_CONTACT_MOJANG + formatters carried; remaining ~48 codes of export A not | partial |
+| 34205 jar-patcher-phases | `src/jar-phases.js` | generated verbatim from the recovered module | reconstructed |
+| 34380 version-select | `src/play-section.js` (naive) | play-section consumes getAvailableVersions but without the isTester/isInsider gates, legacy labels, latest entry, recently_used_versions cleanup, mcVersion default or the 56492 fallback | deferred |
+| 35943 login-screen | `src/login-screen.js` | OAuth state machine + stream + account-info + setJWT gate | reconstructed |
+| 36916 version-slice-barrel | — | Bn/Kq/Pg (73891) and CA/HF/QL/su/tn (68462) selectors/actions uncited in src | deferred |
+| 36863 minecraft-status-actions | `src/broker-events.js` (81839 set only) | the parallel ClientLauncherState-mapped creator family (minecraftPatchingStarted/Failed/Launching/Started/Stopped) not carried | deferred |
+| 4201 launch-status-dropdown | — | status dropdown (getDropdown + 81839 j9/A$/tU selectors) not mounted | deferred |
+| 44743 game-settings-loader | `src/boot-gate.js`, `src/server-list.js` | full call surface: 7 settings getters + resolveGameSettingsDefaults + 854x480 defaults in the setAdditionalArgs chain; the settings PAGE itself is unrecovered module 89219 (named gap there) | reconstructed |
+| 49051 updater-modal | `src/updater-modals.js` | poller + receives + auto-hide + restart | reconstructed |
+| 52234 chat-window | `src/chat.js` | two-panel layout, divider clamp/persist, set-view receive | reconstructed |
+| 55799 bl-utils-barrel | `src/store.js`, `src/banner.js` | jsonStorage (64294) carried; BL gRPC namespace, RunAsType, currency, browser/OS detection, popupCenter, time utils, camelToUnderscore not | partial |
+| 55928 play-panel | `src/play-section.js` (launch leg), `src/server-list.js` (args chain) | the panel component itself (launch button + memory/args UI + closeClient wiring + presence selectors) not mounted | partial |
+| 57141 home-data-slice | `src/banner.js` | HOME_DATA_DEFAULT_STATE + ZJ enum + cd selector carried; OO gRPC thunk and AQ reducer actions not | partial |
+| 62186 jar-patcher-progress-modal | `src/jar-progress.js` | progress algorithm + modal + cancel | reconstructed |
+| 63016 launch-orchestrator | `src/play-section.js`, `src/server-list.js` | full launch leg + quick-launch handoff | reconstructed |
+| 64294 json-storage | `src/store.js` | persistence channels + chat-window write suppression | reconstructed |
+| 65094 jar-update-controller | `src/jar-update-controller.js`, `src/jar-progress-messages.js` | full controller + result routing + message table | reconstructed |
+| 69448 minecraft-updater-slice | `src/updater-modals.js` (cited), `src/server-list.js` (cited) | countdown/auto-restart semantics absent: no mcSeconds state (initial 10), no 1e3 ms decrement interval, no `minecraft-update-available` modal name, no restart-at-zero | partial |
+| 70402 bug-report | `src/error-handler.js` (submitLogs button only) | the submitLogs navigation helper (appLoaded gate, resultCode 0 -> `/bug-report?link=<url>` encodeURI, else `/bug-report`) not implemented; the /bug-report screen body is an unrecovered React route | deferred |
+| 71039 jar-patcher-modal | — | "Update Available" modal (hideJarPatcherModal checkbox persisting `client_hide_jar_patching` with the e.select() quirk, Cancel Launch -> closeClient (7643), premium video pool 63169/12272/14862/97582) absent | deferred |
+| 75097 cancel-background-patching | `src/jar-update-controller.js` | cancelBackgroundPatching + window filter | reconstructed |
+| 80434 app-entry | `src/app.js`, `src/boot-gate.js`, `src/store.js` | composition, launcherLoadAdditionalArgs hook, appLoaded/appLoadError, store; the React tree itself is out of scope (plain-DOM reconstruction) | reconstructed |
+| 81839 presence-actions | `src/broker-events.js` | $4 enum, action types/creators, selectors, reducer default | reconstructed |
+| 82998 ui-kit-barrel | (documented) | re-export barrel only; component bodies live in unrecovered modules 3671..14020 - no renderer behavior to carry | deferred |
+| 83245 mc-update-modal | `src/updater-modals.js` | modal exists but renders a static countdown prop; not driven by the 69448 mcSeconds slice | partial |
+| 83315 mc-update-thunks | — | recovered file documents it as duplicate of 69448 logic; carried once 69448 is reconstructed | deferred |
+| 92451 banner-arrow | `src/banner.js` | arrow construction + styling | reconstructed |
+| 92593 banner-dot | `src/banner.js` | dot indicator + styling | reconstructed |
+| 98285 restart-machine-modals | `src/broker-events.js` | both variants + confirm/uninstall flows | reconstructed |
+| 10050 modal-actions | — | showModal/hideModal/clearModals (UI_MODAL_SHOW/HIDE/CLEAR) absent | deferred |
+
 ## Broker-fed error flows
 
 The messageBroker forward is the only delivery path for the renderer-direction
