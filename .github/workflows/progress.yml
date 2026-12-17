@@ -1,0 +1,85 @@
+name: Progress
+
+on:
+  push:
+    branches: [integration, main]
+  schedule:
+    # Daily snapshot of the integration branch (UTC).
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: progress
+  cancel-in-progress: false
+
+jobs:
+  progress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Always measure integration: it is the development trunk the dashboards
+      # describe. Full depth so the AGENTS.md freshness check can count
+      # commits since the last content update.
+      - uses: actions/checkout@v4
+        with:
+          ref: integration
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install suite dependencies
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: |
+          npm ci --prefix reconstructed/grpc --no-audit --no-fund
+          npm ci --prefix reconstructed/native-core --no-audit --no-fund
+          npm ci --prefix reconstructed/launcher --no-audit --no-fund
+          npm ci --prefix reconstructed/e2e --no-audit --no-fund
+
+      # Live evidence: execute the suites and capture the counts that the
+      # generator reports. A failing suite fails this job before anything is
+      # published.
+      - name: Execute package suites
+        run: python3 tools/run_suites.py --out test-results.json
+
+      - name: Generate progress data
+        run: |
+          python3 tools/progress.py --test-results test-results.json
+          python3 - <<'EOF'
+          import json, pathlib, sys
+          progress = json.loads(pathlib.Path("docs/progress.json").read_text())
+          history = json.loads(pathlib.Path("docs/history.json").read_text())
+          assert progress["cards"]["tests"]["fail"] == 0, "failing suites must not be published"
+          assert progress["cards"]["coverage"]["unclaimed_files"] == 0, "inventory coverage must be complete"
+          assert history["snapshots"], "history ledger must not be empty"
+          print("validated: progress + history documents are complete")
+          EOF
+
+      - name: Commit the history ledger
+        run: |
+          if git diff --quiet tools/history.json; then
+            echo "History ledger unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "Abasing"
+          git config user.email "zaminpro2.0@gmail.com"
+          git add tools/history.json
+          git commit -m "Record the progress snapshot $(git rev-parse --short HEAD) [skip ci]"
+          git push origin HEAD:integration
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
