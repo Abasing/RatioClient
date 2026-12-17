@@ -436,6 +436,7 @@ const mountTitleBar = (root, bridge = createBridge()) => {
  * navigates through the bug report flow (recovered module 70402, submitLogs).
  */
 
+
 const ERROR_MODAL_STRINGS = {
   error: 'Error',
   warning: 'Warning',
@@ -490,7 +491,19 @@ const showErrorModal = (root, { bridge, kind, title, message, actions, link, noC
         button.addEventListener('click', () => bridge.restart());
       } else if (action === 'submitLogs') {
         button.textContent = ERROR_MODAL_STRINGS.submitBugReport;
-        button.addEventListener('click', () => bridge.invokeLaunchAppMethod('submitLogs'));
+        // Recovered 70402 submitLogs flow: appLoaded gate, the launchApp
+        // "submitLogs" call with the (resultCode, uploadUrl) callback, then
+        // the /bug-report navigation. The /bug-report screen body is an
+        // unrecovered route (named gap); the helper carries the recovered
+        // navigation contract and records the resolved link.
+        button.addEventListener('click', () => {
+          submitLogs({
+            bridge,
+            onNavigate: (link) => {
+              container.dataset.bugReportLink = link;
+            },
+          });
+        });
       } else {
         button.textContent = ERROR_MODAL_STRINGS.understood;
         button.addEventListener('click', () => {
@@ -572,6 +585,8 @@ const BACKGROUND_PATCHING_BEHAVIOUR_KEY = 'client_background_patching_behaviour'
 const JAR_UPDATE_RESULT = {
   SUCCESS: 0,
   SILENT: -36,
+  /** Recovered 65094 case -27: dispatch mcUpdaterSlice.Qg (triggerMcUpdate). */
+  MC_UPDATE_NEEDED: -27,
 };
 
 /** Substitute the {token} placeholders exactly like the i18n provider. */
@@ -582,7 +597,7 @@ const formatProgressMessage = (template, event, fileName) =>
     .replace(/\{bytesPerSecond\}\{\/bytesPerSecond\}/g, String(event.bytesPerSecond ?? ''))
     .replace(/\{fileName\}\{\/fileName\}/g, String(fileName ?? ''));
 
-const createJarUpdateController = (bridge = createBridge(), storage = null) => {
+const createJarUpdateController = (bridge = createBridge(), storage = null, { onMcUpdate = null } = {}) => {
   const progressSubscribers = new Set();
   const resetSubscribers = new Set();
   const errorSubscribers = new Set();
@@ -618,6 +633,12 @@ const createJarUpdateController = (bridge = createBridge(), storage = null) => {
       return;
     }
     if (result === JAR_UPDATE_RESULT.SILENT) return;
+    // Recovered 65094 case -27 dispatches mcUpdaterSlice.Qg() and returns —
+    // the Minecraft-update countdown modal takes over from here.
+    if (result === JAR_UPDATE_RESULT.MC_UPDATE_NEEDED) {
+      if (onMcUpdate) onMcUpdate();
+      return;
+    }
     // Unresolved modal families (Qg/ui/Xk/beta-access/offline-mode); the
     // codes match the recovered switch, the texts stay unrecovered.
     for (const subscriber of errorSubscribers) subscriber(result);
@@ -876,6 +897,7 @@ const mountJarProgressModal = (root, controller, onClose) => {
  */
 
 
+
 const CLIENT_ALREADY_OPEN_ERROR = 'Client is already open.';
 const BLC_VERSION_NUMBER = 'BLC4';
 
@@ -1003,13 +1025,9 @@ const runLaunchFlow = async ({
 };
 
 /** DOM rendering of the main-screen play section. */
-const mountPlaySection = (root, { bridge, jarUpdateController, store }) => {
+const mountPlaySection = (root, { bridge, jarUpdateController, store, storage, isTester = () => false, isInsider = () => false }) => {
   const container = document.createElement('section');
   container.className = 'play-section';
-
-  const versionSelect = document.createElement('select');
-  versionSelect.className = 'version-select';
-  versionSelect.id = 'versionSelect';
 
   const playButton = document.createElement('button');
   playButton.textContent = 'PLAY';
@@ -1019,25 +1037,38 @@ const mountPlaySection = (root, { bridge, jarUpdateController, store }) => {
   const statusLine = document.createElement('p');
   statusLine.className = 'play-status';
 
+  // Version select (34380) mounted through the recovered controller: the
+  // tester/insider gates default to false until a permission store exists
+  // (module 14563 selectors are an unrecovered surface); the loading state,
+  // legacy labels, latest entry, recently_used_versions pruning and the
+  // mcVersion default are the recovered behavior.
+  const versionController = createVersionSelectController({
+    bridge,
+    storage,
+    isTester,
+    isInsider,
+    logger: typeof window !== 'undefined' && window.launcherApp && window.launcherApp.logger ? window.launcherApp.logger : null,
+  });
+  const versionView = mountVersionSelect(container, versionController);
+  const versionSelect = versionView.control;
+
   const refreshVersions = async () => {
-    const versions = await bridge.invokeLaunchAppMethod('getAvailableVersions');
-    for (const entry of [].concat(versions || [])) {
-      const option = document.createElement('option');
-      option.value = typeof entry === 'string' ? entry : entry.version;
-      option.textContent = typeof entry === 'string' ? entry : entry.version;
-      versionSelect.appendChild(option);
-    }
+    await versionController.loadVersions();
   };
 
   playButton.addEventListener('click', () => {
     playButton.disabled = true;
     const state = store.getState();
+    // The recovered handover version is the slice's resolved selection (k()
+    // persists it through Bn); "latest" never leaks into the handover.
+    const versionState = versionController.getState();
+    const selectedVersion = versionState.version.version || versionSelect.value.replace(/^latest$/, versionState.latestVersion || '');
     runLaunchFlow({
       bridge,
       jarUpdateController,
       jsonFlags: { betaJar: state.betaJar, testJar: state.testJar, optifine: state.optifine },
       uuid: state.uuid,
-      mcVersion: versionSelect.value,
+      mcVersion: selectedVersion,
       onProgress: (message) => {
         statusLine.textContent = message;
       },
@@ -1052,10 +1083,10 @@ const mountPlaySection = (root, { bridge, jarUpdateController, store }) => {
     });
   });
 
-  container.append(versionSelect, playButton, statusLine);
+  container.append(versionView.wrap, playButton, statusLine);
   root.appendChild(container);
 
-  return { refreshVersions, playButton };
+  return { refreshVersions, playButton, versionController };
 };
 
 
@@ -1085,11 +1116,153 @@ const mountPlaySection = (root, { bridge, jarUpdateController, store }) => {
  *   during the broker-events reconciliation.
  */
 
+
 const UPDATER_POLL_INTERVAL_MS = 300000;
 const UPDATER_HIDE_TIMEOUT_MS = 60000;
 const UPDATER_MODAL_TITLE = 'Update Available';
 const UPDATER_MODAL_TEXT = 'An update is available for your client!';
 const MC_UPDATE_MODAL_TEXT = 'A new Minecraft or Optifine update is available!';
+
+/**
+ * Minecraft-updater slice, recovered from module 69448
+ * (recovered/renderer/modules/69448-minecraft-updater-slice.js; minified
+ * export keys preserved): selectors S2/gi/hy/b7/WK, actions Qg/Oe/Hf/uP/N9,
+ * reducer Tk. State {mcInProgress: false, mcSeconds: 10, mcUpdatingJar: false,
+ * blUpdatingAssets: false, OPUpdatingAssets: false}. triggerMcUpdate guards on
+ * mcInProgress and starts the countdown; startMcUpdateCountdown shows the
+ * "minecraft-update-available" modal unless it is already the current modal
+ * (the modal-stack head, module 25073 via 35908's modalModule), then ticks a
+ * 1e3 ms interval that decrements mcSeconds and calls launcherApp.restart()
+ * when it reaches zero. The recovered reducer decrement reads through a
+ * decompiler-shadowed binding (`e.mcSeconds` where e is the module param);
+ * the effective bundle behavior is state.mcSeconds - 1 and is implemented as
+ * such here.
+ */
+const MC_UPDATER_ACTION_TYPES = {
+  MC_UPDATE_CHECK_IN_PROGRESS: 'MC_UPDATE_CHECK_IN_PROGRESS',
+  MC_DECREMENT_SECONDS: 'MC_DECREMENT_SECONDS',
+  MC_UPDATING_JAR: 'MC_UPDATING_JAR',
+  BL_UPDATING_ASSETS: 'BL_UPDATING_ASSETS',
+  OPTIFINE_UPDATING: 'OPTIFINE_UPDATING',
+  UPDATE_BL_AFTER_JAR: 'UPDATE_BL_AFTER_JAR',
+};
+
+const MC_UPDATER_MODAL_NAME = 'minecraft-update-available';
+/** Recovered initial mcSeconds. */
+const MC_UPDATE_COUNTDOWN_SECONDS = 10;
+const MC_UPDATE_TICK_MS = 1e3;
+
+const mcUpdaterSelectors = {
+  S2: (state) => state.minecraftUpdater.mcSeconds,
+  gi: (state) => state.minecraftUpdater.mcInProgress,
+  hy: (state) => state.minecraftUpdater.mcUpdatingJar,
+  b7: (state) => state.minecraftUpdater.blUpdatingAssets,
+  WK: (state) => state.minecraftUpdater.OPUpdatingAssets,
+};
+
+const initialMcUpdaterState = () => ({
+  mcInProgress: false,
+  mcSeconds: MC_UPDATE_COUNTDOWN_SECONDS,
+  mcUpdatingJar: false,
+  blUpdatingAssets: false,
+  OPUpdatingAssets: false,
+});
+
+const mcUpdaterReducer = (state = initialMcUpdaterState(), action) => {
+  if (action.type === MC_UPDATER_ACTION_TYPES.MC_DECREMENT_SECONDS) {
+    return { ...state, mcSeconds: state.mcSeconds - 1 };
+  }
+  if (action.type === MC_UPDATER_ACTION_TYPES.MC_UPDATE_CHECK_IN_PROGRESS) {
+    return { ...state, mcInProgress: action.payload.mcInProgress };
+  }
+  if (action.type === MC_UPDATER_ACTION_TYPES.MC_UPDATING_JAR) {
+    return { ...state, mcUpdatingJar: action.payload.mcUpdatingJar };
+  }
+  if (action.type === MC_UPDATER_ACTION_TYPES.BL_UPDATING_ASSETS) {
+    return { ...state, blUpdatingAssets: action.payload.blUpdatingAssets };
+  }
+  if (action.type === MC_UPDATER_ACTION_TYPES.OPTIFINE_UPDATING) {
+    return { ...state, OPUpdatingAssets: action.payload.OPUpdatingAssets };
+  }
+  if (action.type === MC_UPDATER_ACTION_TYPES.UPDATE_BL_AFTER_JAR) {
+    return { ...state, BLUpdatingAfterJar: action.payload.BLUpdatingAfterJar };
+  }
+  return state;
+};
+
+const mcUpdaterActions = (dispatch) => ({
+  Oe: (mcUpdatingJar) => dispatch({ type: MC_UPDATER_ACTION_TYPES.MC_UPDATING_JAR, payload: { mcUpdatingJar } }),
+  Hf: (blUpdatingAssets) => dispatch({ type: MC_UPDATER_ACTION_TYPES.BL_UPDATING_ASSETS, payload: { blUpdatingAssets } }),
+  uP: (OPUpdatingAssets) => dispatch({ type: MC_UPDATER_ACTION_TYPES.OPTIFINE_UPDATING, payload: { OPUpdatingAssets } }),
+  N9: (BLUpdatingAfterJar) => dispatch({ type: MC_UPDATER_ACTION_TYPES.UPDATE_BL_AFTER_JAR, payload: { BLUpdatingAfterJar } }),
+});
+
+/**
+ * triggerMcUpdate (Qg) + startMcUpdateCountdown, with the modal stack wired
+ * through modal-stack.js (the 35908 modalModule equivalent). `getCurrentModal`
+ * mirrors the recovered showModal/hideModal/getCurrentModal destructuring;
+ * the countdown restarts the app through bridge.restart() at zero.
+ */
+const createMcUpdaterController = ({ bridge, onStateChange = () => {}, restart = () => bridge && bridge.restart && bridge.restart() } = {}) => {
+  let state = initialMcUpdaterState();
+  let tickTimer = null;
+  // The modal stack (module 25073) this slice reads the current modal from.
+  const modals = [];
+  const listeners = new Set();
+  const emit = () => listeners.forEach((listener) => listener({ ...state }));
+  const dispatch = (action) => {
+    state = mcUpdaterReducer(state, action);
+    if (action.type === MODAL_ACTION_TYPES.UI_MODAL_SHOW) modals.unshift(action.payload);
+    else if (action.type === MODAL_ACTION_TYPES.UI_MODAL_HIDE) {
+      const index = modals.indexOf(action.payload);
+      if (index !== -1) modals.splice(index, 1);
+    } else if (action.type === MODAL_ACTION_TYPES.UI_MODAL_CLEAR) modals.length = 0;
+    emit();
+  };
+  const getCurrentModal = () => (modals.length > 0 ? modals[0] : null);
+  const showModal = (name) => dispatch({ type: MODAL_ACTION_TYPES.UI_MODAL_SHOW, payload: name });
+
+  // Recovered startMcUpdateCountdown: show unless current, then a 1e3 ms
+  // interval decrementing to a restart at zero.
+  const startMcUpdateCountdown = () => {
+    if (MC_UPDATER_MODAL_NAME !== getCurrentModal()) showModal(MC_UPDATER_MODAL_NAME);
+    tickTimer = setInterval(() => {
+      dispatch({ type: MC_UPDATER_ACTION_TYPES.MC_DECREMENT_SECONDS, payload: {} });
+      if (mcUpdaterSelectors.S2({ minecraftUpdater: state }) === 0) {
+        clearInterval(tickTimer);
+        tickTimer = null;
+        restart();
+      }
+    }, MC_UPDATE_TICK_MS);
+  };
+
+  // Recovered triggerMcUpdate: mcInProgress guard, then set + countdown.
+  const triggerMcUpdate = () => {
+    if (mcUpdaterSelectors.gi({ minecraftUpdater: state })) return;
+    dispatch({ type: MC_UPDATER_ACTION_TYPES.MC_UPDATE_CHECK_IN_PROGRESS, payload: { mcInProgress: true } });
+    startMcUpdateCountdown();
+  };
+
+  return {
+    triggerMcUpdate,
+    actions: mcUpdaterActions(dispatch),
+    getState: () => ({ ...state }),
+    getCurrentModal,
+    showModal,
+    hideModal: (name) => dispatch({ type: MODAL_ACTION_TYPES.UI_MODAL_HIDE, payload: name }),
+    subscribe: (listener) => {
+      listeners.add(listener);
+      listener({ ...state });
+      return () => listeners.delete(listener);
+    },
+    stop: () => {
+      if (tickTimer) {
+        clearInterval(tickTimer);
+        tickTimer = null;
+      }
+    },
+  };
+};
 
 const createUpdaterPoller = ({ bridge, onState }) => {
   let pollTimer = null;
@@ -1166,9 +1339,16 @@ const mountUpdaterModal = (root, poller) => {
   return render;
 };
 
-const mountMcUpdateModal = (root, { bridge, secondsRemaining, visible }) => {
+/**
+ * The minecraft-update-available modal (module 83245) driven live by the
+ * 69448 slice: the countdown line renders mcSeconds each tick and the modal
+ * shows while the slice has the "minecraft-update-available" modal current.
+ * The restart button calls launcherApp.restart() (the recovered 83245
+ * action); the countdown auto-restart is the slice's restart-at-zero.
+ */
+const mountMcUpdateModal = (root, { bridge, controller }) => {
   const container = document.createElement('div');
-  container.className = visible ? 'modal-overlay' : 'modal-overlay hidden';
+  container.className = 'modal-overlay hidden';
   container.id = 'mcUpdateModal';
 
   const panel = document.createElement('div');
@@ -1181,7 +1361,7 @@ const mountMcUpdateModal = (root, { bridge, secondsRemaining, visible }) => {
   text.textContent = MC_UPDATE_MODAL_TEXT;
 
   const countdown = document.createElement('p');
-  countdown.textContent = `Restarting in ${secondsRemaining}s`;
+  countdown.id = 'mcUpdateCountdown';
 
   const restartButton = document.createElement('button');
   restartButton.textContent = 'Restart Now';
@@ -1191,6 +1371,17 @@ const mountMcUpdateModal = (root, { bridge, secondsRemaining, visible }) => {
   panel.append(title, text, countdown, restartButton);
   container.appendChild(panel);
   root.appendChild(container);
+
+  const render = (state) => {
+    countdown.textContent = `Restarting in ${state.mcSeconds}s`;
+    container.classList.toggle('hidden', !controller || controller.getCurrentModal() !== MC_UPDATER_MODAL_NAME);
+  };
+  if (controller) {
+    controller.subscribe(render);
+    render(controller.getState());
+  } else {
+    render({ mcSeconds: MC_UPDATE_COUNTDOWN_SECONDS });
+  }
   return container;
 };
 
@@ -4437,6 +4628,7 @@ const connectBanner = (root, { bridge, storage, onModal, processStatus, publicPa
 
 
 
+
 /** Launch flags read from jsonStorage (63016 call sites: betaJar, testJar, optifine). */
 const readLaunchFlags = (storage) => ({
   betaJar: storage.get('betaJar'),
@@ -4449,8 +4641,12 @@ const bootstrapMainWindow = async (root, options = {}) => {
   const storage = options.storage || createJsonStorage(bridge);
   await storage.load();
   const store = options.store || createStore(storage.get ? { ...readLaunchFlags(storage) } : {});
+  // Minecraft-updater slice (69448): triggerMcUpdate is dispatched by the
+  // jar-update done callback's recovered -27 case (65094) and runs the
+  // 10-second countdown to launcherApp.restart().
+  const mcUpdater = createMcUpdaterController({ bridge });
   const jarUpdateController =
-    options.jarUpdateController || createJarUpdateController(bridge, storage);
+    options.jarUpdateController || createJarUpdateController(bridge, storage, { onMcUpdate: () => mcUpdater.triggerMcUpdate() });
 
   installAdditionalArgsHook(bridge);
   mountTitleBar(root, bridge);
@@ -4495,7 +4691,18 @@ const bootstrapMainWindow = async (root, options = {}) => {
     processStatus: () => (minecraftRunning ? 'RUNNING' : 'IDLE'),
   });
 
-  const play = mountPlaySection(main, { bridge, jarUpdateController, store });
+  const play = mountPlaySection(main, { bridge, jarUpdateController, store, storage });
+
+  // Jar-patcher modal (71039): "Update Available" + the hideJarPatcherModal
+  // checkbox persisting client_hide_jar_patching (with the shipped e.select()
+  // quirk) + Cancel Launch -> closeClient (7643). The patching flag mirrors
+  // the 81839 XW selector through the jar controller's active state.
+  const jarPatcherController = createJarPatcherModalController({
+    bridge,
+    storage,
+    isPatching: () => jarUpdateController.isActive(),
+  });
+  const jarPatcherView = mountJarPatcherModal(root, jarPatcherController, { storage });
   // Quick-launch multiplayer slots + servers.dat import (53813). Slot clicks
   // route through the same 63016 orchestrator the play button uses: the
   // recovered 40703 slot item calls c.A directly with quickLaunchServer =
@@ -4507,6 +4714,10 @@ const bootstrapMainWindow = async (root, options = {}) => {
     bridge,
     storage,
     uuid: store.getState().uuid,
+    onModal: (name) => {
+      // The recovered 40703 status routing opens the jar-patcher modal.
+      if (name === 'jar-patcher') jarPatcherView.setVisible(true);
+    },
     launcher: {
       launch: ({ uuid: launchUuid, mcVersion, quickLaunchServer }) => {
         const state = store.getState();
@@ -4526,7 +4737,10 @@ const bootstrapMainWindow = async (root, options = {}) => {
   // unwired (its trigger lives in the unrecovered React presentation).
   connectAccounts(main, { bridge });
   mountJarProgressModal(main, jarUpdateController);
+  mountMcUpdateModal(root, { bridge, controller: mcUpdater });
   await play.refreshVersions();
+  // The 71039 version row renders the version-slice HF selection.
+  jarPatcherView.setVersion(play.versionController.getState().version.version || '1.8.9');
 
   const poller = createUpdaterPoller({ bridge, onState: render });
   const renderUpdater = mountUpdaterModal(main, poller);

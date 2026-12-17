@@ -30,10 +30,14 @@ src/                   ES-module sources (tests import them directly)
   server-list.js       quick-launch slots, slot launch/remove/edit flows, servers.dat import, world slots (53813, 40703, 86376, 94523, 15174, 18755, 26463)
   accounts.js          alt-manager dropdown/header, register modal + open trigger, logout actions (69672, 41612, 63293, 83586, 32777, 85763)
   banner.js            launcher banner: img/video pairs, play/pause + focus receives, RUNNING persist, media selection (10194, 57141, 92451, 92593)
+  version-select.js    version select + version slice: build-type gates, legacy labels, latest resolution, recently_used_versions pruning, W5/Bx helpers (34380, 36916/73891/68462/56536, 26463, 56492)
+  modal-stack.js       modal stack: UI_MODAL_* actions + stack reducer + getCurrentModal (25073, 10050)
+  jar-patcher-modal.js jar-patcher modal: premium video pool, insider gating, hideJarPatcherModal quirk, Cancel Launch (71039, 7643, 81839 XW)
+  bug-report.js        submitLogs navigation: appLoaded gate, /bug-report?link= routing (70402)
   app.js               main-window composition (app.html entry)
   chat.js              chat window entry (52234: two-panel layout, divider persistence)
 build.js               zero-dependency bundler -> dist/renderer-app.js, dist/chat-app.js
-test/                  node:test suites (148 tests: 147 pass + 1 DOM-environment skip)
+test/                  node:test suites (186 tests: 184 pass + 2 environment skips)
 ```
 
 ## Build and test
@@ -83,6 +87,10 @@ exposes the full `streams.{request,listen}` surface.
 | `src/broker-events.js` | 41362, 10194, 98285, 81839 | `minecraft_start`/`minecraft_stop` primary pair (running swap + `main-window-hide`/`main-window-show` per `client_minimize_mc_running`, `kill-application` per `client_close_mc_quit`, verbatim silly log lines; both bundle registrations wired), the 10194 banner animation pair (`launcher_play_animation`-gated pause/play), `restart_machine` -> the recovered 98285 modal family (`restart-machine-modal-update` / `-uninstall`, `Computer Restart Required`, `Later`/`Restart Now`, confirm -> `invokeLaunchAppMethod("restartMachine", cb)`, uninstall `Later` persists `bac-uninstall-initiated`); the 41362 dispatches model the recovered 81839 presence actions (`LAUNCH_CANCELLED{stopLaunch:false}`, `MINECRAFT_START{processStatus:RUNNING}`, `MINECRAFT_STOP{processStatus:IDLE}`) and the launch flow's `MINECRAFT_LAUNCHING` |
 | `src/server-list.js` | 53813, 40703, 86376, 94523, 15174, 18755, 26463, 44743, 10194 | 10 server slots / 3 world slots / 6e4 ms retry constants, `getItems` -> zero items -> `get-server-list-file` (`client_mc_path` || awaited `getMinecraftDir`) -> nested `payload.value.servers.value.value` import (first 10 via `QuickLaunchService.addItem`), `server-list-error` prefix `Error while loading in multiplayer servers: `, default-seeding fallback via `getDefaultItems` + `LAUNCHER_QUICK_LAUNCH_ADD` analytics shape, slot reorder drop handler; slot launch (40703 K): blcVersion === Q.BLC4 guard, imported-slot edit modal, status routing (`jar-patcher`/`launch-message`/`optifine-installer`), version-list guard (`VERSION_DOES_NOT_EXIST`), `launch-client` modal when non-electron, the 13-arg `setAdditionalArgs` chain (44743 defaults 854x480, verbatim unset coercions), `MINECRAFT_LAUNCHING` dispatch and the 63016 orchestrator handoff with `quickLaunchServer` = `multiplayer:<ip>` / `singleplayer:<folder|name>` + `LAUNCHER_LAUNCH_GAME`; `removeItem` / `updateItemBulk` (failed_items keeps the recovered empty-message quirk) / `updateItem`+`addItem` modal saves (86376: IP locked on edit, 18755 icon-error logging); world slots persist through `set-single-player-worlds-json` (`{newData, minecraftPath}`), first-set ADD event, 26463 comparator downgrade warning; the 15174 error modal maps codes through the 18755 tables (`table[code] || code`); statically `singlePlayerImports` stays `[]` in 53813 (no setter call; zero `get-single-player-*` bundle hits), so the world-discovery producer stays an injected empty list |
 | `src/banner.js` | 10194, 57141, 92451, 92593 | launcher banner (round 3): the img/video pair construction verbatim (muted/loop/draggable, zIndex -1, height 240, objectFit cover, display toggling vs `launcher_play_animation`), the window-focus/minecraft_start/minecraft_stop receive pair (the bundle's second registration, cleaned up on unmount), the RUNNING effect persisting `launcher_play_animation: false`, the toggle gate -> `minecraft-running-modal`, slide direction ltr/rtl with re-sync, `blc3`/`blcVersion` writes, media selection (absolute URLs as-is, relative prefixed `http://localhost:6466/assets/`, fallback assets 16776/5709), ZJ button labels/themes and the 15e3 ms autoplay with wrap-around; overlay icon binaries stay typed constants (42702/90064, inline base64, payloads not reproduced) |
+| `src/version-select.js` | 34380, 36916, 73891, 68462, 56536, 26463, 56492 | version select (11006 F5) + the version slice (round 4): the getAvailableVersions callback flow (JSON.parse `.versions`, SET_AVAIL_VERSIONS dispatch, the `recently_used_versions` pruning that keeps "snapshots" and writes back only on change, the mcVersion containment check defaulting to 56492's "1.8.9"), the option builder (TEST/TEST3 for testers, INSIDER/INSIDER3 for insiders — the same visibility rules the launcher's recovered version-manifest.ts:92-95 documents — PRODUCTION/PRODUCTION3/PRODUCTION4 public, dedupe by value, the legacy regex /^(1.7.10\|1.14.4\|1.15.2\|1.16.4\|1.20.2\|1.20.6\|1.19.2\|1.20)$/ labels, the "latest ({version})" entry), the Bn persistence (jsonStorage mcVersion + latestReleaseSelected before VERSION_CHANGE), the QL loaded-selection flip and the shipped dead Kq branch; plus the 26463 W5 word-truncation and Bx color helpers |
+| `src/modal-stack.js` | 25073, 10050 | modal stack (round 4): UI_MODAL_SHOW prepends and dedupes, UI_MODAL_HIDE removes, UI_MODAL_CLEAR empties (`ModalState = []`), the showModal/hideModal/clearModals creators and the getCurrentModal head consumed by the 69448 countdown guard |
+| `src/jar-patcher-modal.js` | 71039, 7643, 81839 | jar-patcher modal (round 4): the "Update Available" DarkModal with the 708x200 premium banner (random video from cloaks/early_access/free_emotes/mini_me .mp4 assets), the insider gating (`premiumWithText` at left 0px for insider non-plus, `premiumPlusWithText` at 10px otherwise, "Upgrade Now" and the store utm link only for non-insiders), the `hideJarPatcherModal` checkbox initializing from `client_hide_jar_patching` with the shipped e.select() quirk before persisting, "Minecraft Version: <HF>", and Cancel Launch ("Patching..." while the XW patching selector is live) invoking closeClient (7643) |
+| `src/bug-report.js` | 70402, 80434 | submitLogs navigation (round 4): `await appLoaded()` gate, the launchApp "submitLogs" call with the (resultCode, uploadUrl) callback, onCancelled before navigation, `encodeURI("/bug-report?link=<uploadUrl>")` on resultCode 0 vs the bare "/bug-report"; wired into the 15041 error modal's Submit Bug Report button; the /bug-report screen body is an unrecovered route (named gap) |
 | `src/accounts.js` | 69672, 41612, 63293, 83586, 32777, 85763 | `getAlts` parse/`-3` -> `mc-auth-modal`, `removeAlt` (last-active reset, re-activation dispatch, verbatim stale-activeProfile quirk), `saveActiveAlt` set-active shape, register gates (`All fields are required.` / `Email fields do not match.` / `You must agree to the terms.`) + `validateSession`/`registerAccount` code tables (0/-5/-108, -1/-2, -11/-107, -200, INVALID_DATA..ALREADY_REGISTERED with the forgot/support links), example-profile dev fallback (verbatim uuid), `ERR_CANT_PARSE` / `ERR_CANT_CONTACT_MOJANG` recovered verbatim from module 32777 (export A), the register-modal open trigger (63293 offset 2098061: the "No profiles found" box button -> `showModal("mc-auth-modal-register")`; all eight bundle sites live in 63293), logout (83586): `LOGOUT_REQUEST/SUCCESS/ERROR`, native `logout`, `dispatch-auth-change-to-windows(!1)` outside chat windows; the recovered user-menu trigger (85763 offset 1763228: `t("Logout")` item -> hideDropdown + `coreModule.logout()`) stays unwired until a menu consumer exists |
 
 Unresolved (kept as named gaps, not invented): the Qg/ui/Xk modal families
@@ -106,25 +114,26 @@ bundle, so they have no renderer handlers here.
 Verdicts verified by comparing each recovered file's exports/case labels
 against the src files, not by file names. Evidence pointers name the src file
 carrying the module and the recovered copy under `recovered/renderer/modules/`.
-State at lane `renderer-screens` start (before this lane's implementation
-commits): **20 reconstructed, 9 partial, 10 deferred**.
+State after lane `renderer-screens` (the matrix was committed before its
+implementation commits; rows updated in place): **30 reconstructed, 6 partial,
+3 deferred**.
 
 | Module | Represented in | What carries it | Verdict |
 | --- | --- | --- | --- |
 | 10194 launcher-banner | `src/banner.js`, `src/broker-events.js` | full banner controller + receive pair + play-animation hook | reconstructed |
-| 11006 launch-container-barrel | `src/banner.js` (mapping), `src/play-section.js` | barrel mapping documented; F5 target naive (refreshVersions without 34380 gates); Nu target (55928) not mounted as a panel; Y9 = banner reconstructed | partial |
+| 11006 launch-container-barrel | `src/banner.js` (mapping), `src/play-section.js` (F5) | barrel mapping documented; F5 target reconstructed (version-select); Nu target (55928) not mounted as a panel; Y9 = banner reconstructed | partial |
 | 13716 mc-auth-modal | `src/auth-status.js`, `src/login-screen.js` | legacy tables v/y, oauth-end mapping, check-auth re-poll, modal DOM | reconstructed |
 | 14563 auth-selectors | (auth state held in controller options) | getJwt/getUuid carried as controller state; permission/role flags and hasBlc2/3/4Access have no store to select from | partial |
 | 15041 error-modal-handler | `src/error-handler.js` | full modal family + `error` receive + submitLogs/restart actions | reconstructed |
 | 17685 titlebar | `src/titlebar.js` | three buttons + chat-window rerouting | reconstructed |
 | 18755 quick-launch-error-tables | `src/server-list.js` | both tables verbatim (s 12 codes, r 4 codes) + `table[code] \|\| code` render | reconstructed |
-| 25073 modal-reducer | — | modal stack (SHOW prepend+dedupe / HIDE remove / CLEAR empty) absent; src uses per-module open flags | deferred |
-| 26463 version-compare | `src/server-list.js` | gn comparator + downgrade warning carried; W5 truncation and Bx color helpers not | partial |
+| 25073 modal-reducer | `src/modal-stack.js` | modal stack reconstructed: SHOW prepend+dedupe / HIDE remove / CLEAR empty + getCurrentModal (the 69448 head) | reconstructed |
+| 26463 version-compare | `src/server-list.js`, `src/version-select.js` | gn comparator + downgrade warning (server-list) and the W5 truncation + Bx color helpers (version-select) | reconstructed |
 | 32777 error-message-table | `src/accounts.js` | ERR_CANT_PARSE / ERR_CANT_CONTACT_MOJANG + formatters carried; remaining ~48 codes of export A not | partial |
 | 34205 jar-patcher-phases | `src/jar-phases.js` | generated verbatim from the recovered module | reconstructed |
-| 34380 version-select | `src/play-section.js` (naive) | play-section consumes getAvailableVersions but without the isTester/isInsider gates, legacy labels, latest entry, recently_used_versions cleanup, mcVersion default or the 56492 fallback | deferred |
+| 34380 version-select | `src/play-section.js` via `src/version-select.js` | full recovery: the isTester/isInsider gates (cross-checked against the launcher's recovered version-manifest.ts:92-95 rules), legacy labels, latest entry + resolution, recently_used_versions pruning with the snapshots keep, the mcVersion default via 56492, the QL loaded-selection flip and the shipped dead Kq branch documented | reconstructed |
 | 35943 login-screen | `src/login-screen.js` | OAuth state machine + stream + account-info + setJWT gate | reconstructed |
-| 36916 version-slice-barrel | — | Bn/Kq/Pg (73891) and CA/HF/QL/su/tn (68462) selectors/actions uncited in src | deferred |
+| 36916 version-slice-barrel | `src/version-select.js` | Bn/Kq/Pg (73891 thunks, Bn persists mcVersion + latestReleaseSelected) and CA/HF/QL/su/tn (68462 selectors) over the 56536 action-type table; the slice reducer module itself stays unrecovered (state shape inferred from the selectors, documented in the src header) | reconstructed |
 | 36863 minecraft-status-actions | `src/broker-events.js` (81839 set only) | the parallel ClientLauncherState-mapped creator family (minecraftPatchingStarted/Failed/Launching/Started/Stopped) not carried | deferred |
 | 4201 launch-status-dropdown | — | status dropdown (getDropdown + 81839 j9/A$/tU selectors) not mounted | deferred |
 | 44743 game-settings-loader | `src/boot-gate.js`, `src/server-list.js` | full call surface: 7 settings getters + resolveGameSettingsDefaults + 854x480 defaults in the setAdditionalArgs chain; the settings PAGE itself is unrecovered module 89219 (named gap there) | reconstructed |
@@ -137,19 +146,19 @@ commits): **20 reconstructed, 9 partial, 10 deferred**.
 | 63016 launch-orchestrator | `src/play-section.js`, `src/server-list.js` | full launch leg + quick-launch handoff | reconstructed |
 | 64294 json-storage | `src/store.js` | persistence channels + chat-window write suppression | reconstructed |
 | 65094 jar-update-controller | `src/jar-update-controller.js`, `src/jar-progress-messages.js` | full controller + result routing + message table | reconstructed |
-| 69448 minecraft-updater-slice | `src/updater-modals.js` (cited), `src/server-list.js` (cited) | countdown/auto-restart semantics absent: no mcSeconds state (initial 10), no 1e3 ms decrement interval, no `minecraft-update-available` modal name, no restart-at-zero | partial |
-| 70402 bug-report | `src/error-handler.js` (submitLogs button only) | the submitLogs navigation helper (appLoaded gate, resultCode 0 -> `/bug-report?link=<url>` encodeURI, else `/bug-report`) not implemented; the /bug-report screen body is an unrecovered React route | deferred |
-| 71039 jar-patcher-modal | — | "Update Available" modal (hideJarPatcherModal checkbox persisting `client_hide_jar_patching` with the e.select() quirk, Cancel Launch -> closeClient (7643), premium video pool 63169/12272/14862/97582) absent | deferred |
+| 69448 minecraft-updater-slice | `src/updater-modals.js`, `src/jar-update-controller.js` | full slice: initial mcSeconds 10, the 1e3 ms decrement interval, the restart-at-zero through launcherApp.restart(), the "minecraft-update-available" current-modal guard (via the modal stack), the mcInProgress guard, the Oe/Hf/uP/N9 creators and the 65094 case -27 dispatch routed through the controller | reconstructed |
+| 70402 bug-report | `src/bug-report.js`, `src/error-handler.js` | submitLogs reconstructed: appLoaded gate, the launchApp "submitLogs" call with the (resultCode, uploadUrl) callback, encodeURI("/bug-report?link=<url>") on 0 vs the bare path otherwise, onCancelled ordering; the 15041 Submit Bug Report button runs the recovered flow. The /bug-report screen BODY is an unrecovered React route (named gap) | reconstructed |
+| 71039 jar-patcher-modal | `src/jar-patcher-modal.js` | "Update Available" DarkModal reconstructed: the 708x200 premium banner with the four recovered video URLs (63169/12272/14862/97582) and the random pick, the insider gating (banner offset 0px/10px, premiumWithText/premiumPlusWithText, "Upgrade Now" only for non-insiders, the store utm link only for non-insiders), the hideJarPatcherModal checkbox persisting `client_hide_jar_patching` with the shipped e.select() quirk and Cancel Launch -> closeClient (7643) gated on the live 81839 XW patching selector | reconstructed |
 | 75097 cancel-background-patching | `src/jar-update-controller.js` | cancelBackgroundPatching + window filter | reconstructed |
 | 80434 app-entry | `src/app.js`, `src/boot-gate.js`, `src/store.js` | composition, launcherLoadAdditionalArgs hook, appLoaded/appLoadError, store; the React tree itself is out of scope (plain-DOM reconstruction) | reconstructed |
 | 81839 presence-actions | `src/broker-events.js` | $4 enum, action types/creators, selectors, reducer default | reconstructed |
 | 82998 ui-kit-barrel | (documented) | re-export barrel only; component bodies live in unrecovered modules 3671..14020 - no renderer behavior to carry | deferred |
-| 83245 mc-update-modal | `src/updater-modals.js` | modal exists but renders a static countdown prop; not driven by the 69448 mcSeconds slice | partial |
-| 83315 mc-update-thunks | — | recovered file documents it as duplicate of 69448 logic; carried once 69448 is reconstructed | deferred |
+| 83245 mc-update-modal | `src/updater-modals.js` | modal driven live by the 69448 slice: the countdown line renders mcSeconds each tick and visibility follows the current-modal head | reconstructed |
+| 83315 mc-update-thunks | `src/updater-modals.js` | duplicate of the 69448 logic per the recovered file's own annotation; carried by the 69448 reconstruction | reconstructed |
 | 92451 banner-arrow | `src/banner.js` | arrow construction + styling | reconstructed |
 | 92593 banner-dot | `src/banner.js` | dot indicator + styling | reconstructed |
 | 98285 restart-machine-modals | `src/broker-events.js` | both variants + confirm/uninstall flows | reconstructed |
-| 10050 modal-actions | — | showModal/hideModal/clearModals (UI_MODAL_SHOW/HIDE/CLEAR) absent | deferred |
+| 10050 modal-actions | `src/modal-stack.js` | showModal/hideModal/clearModals over the UI_MODAL_* types reconstructed | reconstructed |
 
 ## Broker-fed error flows
 
@@ -243,3 +252,54 @@ animation video elements" gap and corrected its attribution:
   jar-patcher modal 71039, the premium.home slice 57141 and the presence
   slice 81839. All 39 files pass the literal-sequence / number-multiset
   verification (`scripts/renderer_verify.py`).
+
+## Round 4 — deferred screens reconstructed (lane renderer-screens)
+
+Round 4 closed the deferred-module gap named in the coverage matrix above.
+Ten modules moved from deferred/partial to reconstructed, each with pinning
+tests (test/version-select.test.js, test/modal-stack.test.js,
+test/updater-slice.test.js, test/jar-patcher-modal.test.js,
+test/bug-report.test.js — 38 new tests, all guarding verbatim bundle strings
+behind the reference-corpus skip):
+
+- **Version select (34380 + the 36916 slice over 73891/68462/56536)**: the
+  full option pipeline (build-type gates matching the launcher's recovered
+  `version-manifest.ts:92-95` rules, the legacy-version regex, the
+  "latest ({version})" entry and its resolution through Bn, the
+  `recently_used_versions` pruning that keeps "snapshots", the mcVersion
+  containment default to 56492's "1.8.9", the QL loaded-selection flip).
+  The recovered `t.version !== r && Kq(t.version)` dead branch is documented
+  and not reproduced. The slice reducer module stays unrecovered; the state
+  shape is inferred from the 68462 selectors and marked as such in the src
+  header. The play section mounts the recovered controller (the naive
+  `refreshVersions` is gone).
+- **Modal stack (25073 + 10050)**: the array-stack reducer (SHOW
+  prepend+dedupe / HIDE remove / CLEAR empty), the UI_MODAL_* creators and
+  getCurrentModal, with the standalone store mirroring the recovered wiring.
+- **Minecraft-updater slice (69448 + 83245 + the 65094 case -27)**:
+  mcSeconds starts at 10, a 1e3 ms interval decrements it and calls
+  `launcherApp.restart()` at zero, the "minecraft-update-available" modal is
+  shown only when not already current (the modal-stack head), triggerMcUpdate
+  guards on mcInProgress, and the recovered jar-update done callback's
+  `case -27: dispatch(mcUpdaterSlice.Qg())` now routes through the
+  controller. The 83245 modal renders the live countdown instead of a static
+  prop. The recovered reducer decrement reads through a decompiler-shadowed
+  binding (`e.mcSeconds`); the effective bundle behavior
+  (state.mcSeconds - 1) is implemented and the naming artifact documented.
+- **Jar-patcher modal (71039)**: the premium banner (random pick over the
+  four recovered mp4 URLs), the insider gating, the
+  `client_hide_jar_patching` checkbox with the shipped `e.select()` quirk,
+  "Minecraft Version: <HF>" and Cancel Launch -> closeClient gated on the
+  live XW patching selector.
+- **Bug-report navigation (70402)**: the submitLogs flow wired into the
+  15041 error modal's Submit Bug Report button.
+
+Remaining named gaps after round 4 (searched, not found in the recovered
+corpus): the 55928 play-panel component surface and the 4201 status dropdown
+(both launch-leg behavior is carried elsewhere; the panel chrome is
+unrecovered React), the 57141 OO gRPC thunk / AQ reducer actions (need the
+streams gRPC surface), the 14563 permission selectors (no auth store to
+select from), the 55799 utils barrel beyond jsonStorage, the 32777 remaining
+~48 error codes (the register flow consumes two), the 36863
+ClientLauncherState creator family (81839's set is carried) and the 82998
+kit barrel targets (unrecovered component modules 3671..14020).
