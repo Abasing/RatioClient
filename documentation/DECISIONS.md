@@ -53,3 +53,11 @@ The runtime-downloaded Java client was recovered from a Windows 4.5.12 installat
 ## 2026-12-18 — Native modules are not VMProtected
 
 PE section inspection of `launcher.node`, `badlion_js.dll`, `badlion_electron.dll`, and `freetype-jni.dll` shows no `.vmp` section. The shipped `VMProtectSDK32.dll` is an SDK runtime library and is not evidence of protection. The earlier assumption of binary protection is retracted; static Ghidra analysis proceeds directly on the binaries.
+
+## 2026-12-19 — Java decompilation: Vineflower primary, CFR fallback
+
+Vineflower 1.11.1 is the primary decompiler for `.dat`, `.bin`, and jar classes because it gives the most complete control flow and folds most inner/anonymous classes into enclosing sources. Decompiled output and logs stay outside Git. Parse checking with the JDK parser is the acceptance gate: `.dat` output has 28 syntax-error files (keyword identifiers, enum-constant failures, one `<unknown>` type); `.bin` is clean; jar output is clean after replacing Vineflower's `☃` placeholder identifier with `snowman`. CFR 0.152 with `--renameillegalidents true` is the fallback for keyword-identifier and syntax-error classes; 26 of the 28 `.dat` error files become parse-clean, while `net/badlion/a/Yl` and `net/badlion/a/YC` still require repair or bytecode fallback. A full CFR run over the jar classes produced 17 syntax errors in 10 files, so CFR is a fallback rather than a replacement.
+
+## 2026-12-19 — Preserve case-distinct class identity
+
+Windows analysis paths are case-insensitive while the obfuscated client contains 1,659 case-colliding class-name groups (5,575 classes). Extraction uses a collision-safe escaped layout plus a manifest mapping escaped paths to real entry names. Any Java source tree or build layout must preserve exact class names — via case-sensitive paths or archive-based compilation — and must not commit flattened/renamed classes as if they were the original identities.
