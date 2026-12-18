@@ -49,7 +49,7 @@
 
 ## Next
 
-1. Reconstruct the decompiled Java client into a reproducible Java 8 source/build tree: preserve case-sensitive class identity, normalize Vineflower placeholders and keyword identifiers, repair or keep as bytecode the remaining malformed classes (`Yl`, `YC`), map `BLClient.jar` loader/stub classes to the encrypted payload, and continue `launcher.node` analysis (external gRPC channel hosts and remaining backend payloads)
+1. Reconstruct the decompiled Java client into a reproducible Java 8 source/build tree: preserve case-sensitive class identity, normalize Vineflower placeholders and keyword identifiers, repair or keep as bytecode the remaining malformed classes (`Yl`, `YC`), map `BLClient.jar` loader/stub classes to the encrypted payload, and continue `launcher.node` analysis (external gRPC channel hosts and remaining backend payloads). The build structure requirements (source set, case-collision staging, illegal identifier handling, dependency pins) are recorded in [reconnaissance/INVENTORY.md](reconnaissance/INVENTORY.md) §6.
 2. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
 3. Live-network validation of the gRPC layer against the real backend (blocked: external channel endpoints are constructed at runtime and not yet extracted)
 
