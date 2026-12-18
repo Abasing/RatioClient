@@ -1,6 +1,6 @@
 # Discovered network destinations
 
-All entries below are from static analysis of the 4.5.12 binaries. Nothing here has been exercised at runtime yet except where explicitly noted.
+All entries below are from static analysis of the 4.5.12 binaries and inspection of the Windows runtime artifacts. The local JVM-agent → launcher gRPC channel is identified by strings; external backend traffic has not been captured at runtime.
 
 ## Launcher update infrastructure (verified)
 
@@ -43,6 +43,11 @@ releaseDate: '2026-02-27T15:13:58.159Z'
 - The reconstruction should use a controlled metadata endpoint (or disable the updater) so the 4.5.12 baseline is reproducible. The original endpoint stays documented here and in the reconstruction notes.
 - Never let the reconstructed launcher point at the live `client-updates.badlion.net/moonsworth` feed during testing.
 
+## Loopback services
+
+- `127.0.0.1:<BLC_PORT>` — local gRPC endpoint used by the `badlion_js.dll` JVMTI client (`[GRPCWrapper] Connecting locally to: `, `BLC_PORT` environment variable read at init). The channel implements `clientcommunicatorstream.CommunicatorService` (`Communicate`, `SingleCall`; schema in `recovered/proto/clientcommunicatorstream.proto`). Recovered JSON/stream fields in the agent: `sender`, `command`, `blc_version`, `zing`, `zong`; messages are validated as JSON with integer `command` and `sender`, `kys` is handled as a shutdown command (`[GRPCJVMTIClient::ProcessCommunication] Command: kys`), and there is a `GetBLCSettings` call and a `ReportViolationsToServer` path. The agent also carries the `blc_log_retention_time` setting. The gRPC payload encryption/framing is unresolved: the agent contains the cipher string `ecb` and four hex-encoded constants at string addresses `0x35330`, `0x35400`, `0x35480`, `0x35550` that decode to two 32-byte and two 16-byte printable-ASCII values (`S{m4>G;+_SK=wJ~4!VSj"328'f4{2Qr`, `cu*Xh"N@ME\s,_3f`, `3+5GVZ?n@Hp@Hy9Lm#fZ@JA?SVZ?n@_+`, `HHwjP#98r2f!Mm5e`); which values key which direction is not resolved.
+- `local.badlion.net:3000` — alias for the launcher's own express asset server (see table below).
+
 ## Hosts referenced by the launcher UI/renderer (verified strings)
 
 | Host | Purpose | Evidence |
@@ -58,10 +63,11 @@ releaseDate: '2026-02-27T15:13:58.159Z'
 
 ## Backend services (identified, hosts not yet extracted)
 
-`launcher.node` embeds gRPC/protobuf service definitions: `versionservice` (`GetMinecraftClientVersionsRequest`), `mcauth` (`MinecraftAuth`), `MinecraftPatcherService`, `servermapping` (`GetServerInfoRequest/Response`). `badlion_electron.dll` embeds `auth.pb`, `cosmetics.pb`, `crashreporter.pb`, `datapackservice.pb`, `hypixel.pb`, `menuservice.pb`, `modprofiles.pb`, `playertracker.pb`, `clientcommunicatorstream.pb`. The gRPC channel hosts are constructed at runtime and have not been extracted yet — target of the next investigation pass.
+`launcher.node` embeds gRPC/protobuf service definitions: `versionservice` (`GetMinecraftClientVersionsRequest`), `mcauth` (`MinecraftAuth`), `MinecraftPatcherService`, `servermapping` (`GetServerInfoRequest/Response`). `badlion_electron.dll` embeds `auth.pb`, `cosmetics.pb`, `crashreporter.pb`, `datapackservice.pb`, `hypixel.pb`, `menuservice.pb`, `modprofiles.pb`, `playertracker.pb`, `clientcommunicatorstream.pb`. The external gRPC channel hosts are constructed at runtime (obfuscated string literals in `launcher.node`) and remain unresolved; the local agent channel is documented above.
 
 ## Unresolved
 
-- Exact gRPC backend hosts and TLS/auth scheme for the services above.
+- Exact external gRPC backend hosts and TLS/auth scheme for the services above. The only host consumers observed so far are local (`127.0.0.1:<BLC_PORT>`) and the launcher's asset cache.
+- Framing/encryption of the `clientcommunicatorstream` payloads (`bytes command`) exchanged between `badlion_js.dll` and the launcher, including which of the recovered key/IV constants is used per direction.
 - Minecraft version/library/asset source hosts used by `launcher.node` (expected: Mojang piston-meta; not yet verified in strings).
-- Badlion account authentication endpoints (renderer shows `check-auth`, `backend-auth-state-complete` IPC channels; server-side flow not yet mapped).
+- Badlion account authentication endpoints (renderer shows `check-auth`, `backend-auth-state-complete` IPC channels; server-side flow not yet mapped). Live Microsoft token exchange is blocked by an expired account token in the reference workspace; the last login attempt ended in `INVALID_TOKEN`.

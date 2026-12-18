@@ -1,6 +1,6 @@
 # Badlion Client 4.5.12 — Architecture
 
-Verified component relationships from static analysis. Items marked (inferred) are strong conclusions not yet confirmed by runtime observation.
+Verified component relationships from static analysis and inspection of the installed Windows runtime. Items marked (inferred) are strong conclusions not yet confirmed by runtime observation.
 
 ## Process and component map
 
@@ -18,10 +18,10 @@ Badlion Client.exe  (Electron shell)
         └── gRPC stubs: versionservice, mcauth (MinecraftAuth), MinecraftPatcherService, servermapping
 
 Minecraft JVM process (launched by launcher.node)
-├── Java client  net.badlion.client.*  (downloaded at runtime, not bundled)
+├── Java client  net.badlion.client.*  (downloaded at runtime; recovered from the 1.8.9 runtime installation — BLClient.dat/.bin, see INVENTORY §6)
 ├── badlion_electron.dll  (InjectionLib) — JNI bridge net.badlion.client.Wrapper (~50 exported methods)
 ├── freetype-jni.dll — FreeType text rendering for the Java client
-└── badlion_js.dll  (JSec) — JVM TI agent (Agent_OnLoad/OnAttach, ClassFileLoadHook)
+└── badlion_js.dll  (JSec) — JVM TI agent (Agent_OnLoad/OnAttach, ClassFileLoadHook); decrypts BLClient.dat/.bin in memory and serves classes to the JVM
 ```
 
 ## Boot and shutdown flow (verified from bundles)
@@ -44,10 +44,18 @@ See reconnaissance/NETWORK.md for the endpoint, feed format, and verified behavi
 
 ## Native module notes
 
-- All three Badlion DLLs are CMake-built x64 binaries statically linked with gRPC, protobuf, and Chilkat (fingerprint strings), with `GString@badlionclient` as their internal string type.
-- `launcher.node`: no PE exports (N-API registration via `node_api_module_get_api_version_v1`-style registration), hosts the Minecraft launch pipeline and backend gRPC clients.
+- All three Badlion DLLs are CMake-built x64 binaries statically linked with gRPC, protobuf, and Chilkat (fingerprint strings), with `GString@badlionclient` as their internal string type. None contains a `.vmp` section (see INVENTORY §5).
+- `launcher.node`: no PE exports (N-API registration via `node_api_module_get_api_version_v1`-style registration), hosts the Minecraft launch pipeline and backend gRPC clients. The launch surface sets environment variables for the JVM (`DOT_MINECRAFT`, `BLC_JAR_PATH`, `BLC_PORT`, `BLC_3_JAR`, `BLC_4_JAR_MULTICORE`, `OPTIFINE_JAR_PATH`, `BLC_USE_INTERNAL_DEV_PROXY`, plus roots_pem_file, Java path and Badlion JWT values; exact env names for the last three are not yet resolved) and builds the JVM argv (`-cp`, `-ea`, `-da`, `-javaagent`, `-agentpath`, `-agentlib`, `-client`, `-XX:HeapDumpPath`, Minecraft `--username`, `--version`, `--gameDir`, `--assetsDir`, `--assetIndex`, `--uuid`, `--accessToken`, `--userProperties`, `--userType`, `--nativeLauncherVersion`, and `-Xmx` limits).
 - `badlion_electron.dll` (InjectionLib): loaded inside the Minecraft JVM; the Java client calls it through `net.badlion.client.Wrapper` JNI methods covering cosmetics, mod profiles, Hypixel integration, skins, store, streams, resource/datapacks, Mumble voice, Microsoft profile login, analytics, and crash reporting (inferred from export names).
-- `badlion_js.dll` (JSec): JVM TI agent intercepting class loading (`ClassFileLoadHook`); purpose assessed as client integrity protection (inferred).
+- `badlion_js.dll` (JSec): JVM TI agent (`ClassFileLoadHook` at `0x5340`). Reads `BLC_JAR_PATH\BLClient.dat` and `BLClient.bin` (outer AES-256-CBC archives), loads the OptiFine jar from `OPTIFINE_JAR_PATH`, decrypts class entries (inner AES-256-CBC), strips the `.class` suffix (6 chars) and `notch/` prefix, stores classes in an in-memory map, and injects them via `net/badlion/clientcommon/hooks/EncryptionHooks.hookDecryptedLoadClass(String, ByteBuffer)[B`. Multicore mode is toggled by `BLC_4_JAR_MULTICORE`; prefixes `sun/`, `com/sun/`, `java/`, `javax/`, `jdk/` are exempt and `EncryptionHooks`/`GLTweaker` are skipped. The agent also connects to the launcher's gRPC `CommunicatorService` on `127.0.0.1:<BLC_PORT>` (JSON fields `sender`, `command`, `blc_version`; stream keys `zing`/`zong`).
+
+## Runtime Java client loading (verified)
+
+- Runtime artifacts under `%APPDATA%\.minecraft\versions\BLClient\PRODUCTION4\1.8.9\`: `BLClient.jar` (9,198 classes: loader/stub jar), `BLClient.dat` (7,269 entries: 7,227 encrypted classes, 31 PNG, 10 JSON, 1 XML), `BLClient.bin` (168 encrypted classes, OptiFine/secondary overlay) and `BLClient.json` (version descriptor). See INVENTORY §6 for sizes, hashes and class distribution.
+- Decryption: outer archives AES-256-CBC, no padding, key `68A78439A7407AFE4B0EDE8DFC91E44DC56AE6DC9896B03AD1E32E91D6DAB855`, IV `C11DDF4FC4235BF2F8DDB8599F65B12A`; inner class payload AES-256-CBC, no padding, key `6266A675CAFEC5ED35759D5930DAF6A827F25B8822E7599A0598CD707DCA4AEE`, IV `9A5342C07B2BF0D190CD6FACB137E065`. All decrypted classes are Java 8 (major version 52).
+- `badlion_js.dll` init (`0x3cd0`) reads `BLC_JAR_PATH\BLClient.dat` and `BLClient.bin`, loads the OptiFine jar from `OPTIFINE_JAR_PATH`, and logs `[BadlionJVMTI] Done loading files into memory`. Entry processing (`0x4cf0`) removes the trailing `.class` (6 chars, `0xdbf20`) and the `notch/` prefix (`0xdbe00`), then keys the class map at `obj+0xa0` by the stripped `std::string`.
+- `ClassFileLoadHook` (`0x5340`) injects decrypted classes through `net/badlion/clientcommon/hooks/EncryptionHooks.hookDecryptedLoadClass(String, ByteBuffer)[B`; `BLC_4_JAR_MULTICORE` enables the multicore path (`obj+0x181`).
+- The JVMTI agent runs a gRPC client against `127.0.0.1:<BLC_PORT>` using `clientcommunicatorstream.CommunicatorService` (recovered schema in `recovered/proto/clientcommunicatorstream.proto`); JSON envelope fields `sender`, `command`, `blc_version` and stream marker keys `zing`/`zong` are verified strings, while the exact framing/encryption of the `bytes command` payload is unresolved.
 
 ## Renderer surface (initial findings)
 

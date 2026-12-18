@@ -1,6 +1,6 @@
 # Badlion Client 4.5.12 — Component Inventory
 
-Status: verified by static analysis of the release asset. No runtime observation has been performed yet (Windows binaries; sandbox is Linux).
+Status: verified by static analysis of the release asset plus inspection of an installed Windows 4.5.12 tree and the runtime-downloaded Java client (2026-12-18). The launcher and Minecraft launch flow have not been exercised end-to-end yet.
 
 ## 1. Reference artifact
 
@@ -47,7 +47,7 @@ The payload decompresses to the installed application directory: 197 files, ~453
 | `cursors/` | 16 custom cursor images (.cur/.png) | Launcher UI cursors |
 | `locales/` | Chromium .pak locale files | Electron runtime |
 | VM runtime DLLs | `ucrtbase.dll`, api-ms-win-crt-*, `vulkan-1.dll`, `vk_swiftshader.dll`, `d3dcompiler_47.dll`, `libeay32.dll`, `psapi.dll`, `concrt140.dll` | Electron/Chromium runtime |
-| `VMProtectSDK32.dll` | VMProtect SDK marker DLL | Suggests parts of the native stack are protected; see §5 |
+| `VMProtectSDK32.dll` | VMProtect SDK runtime DLL | Shipped runtime component; the four analyzed native modules contain no `.vmp` section (see §5) |
 
 ## 4. Launcher application (app.asar)
 
@@ -70,7 +70,18 @@ Notable code references found in the main bundle: `http://local.badlion.net:3000
 
 ## 5. Native modules (`native-modules/`)
 
-All three are x86-64 PE DLLs built with CMake (`cmake-build-release` PDB paths survive in the binaries) and statically linked with gRPC + protobuf + Chilkat (fingerprint strings: `cknotes.com` release notes, ICP-Brasil certificate policy URLs, WS-Security namespaces).
+The Badlion binaries are x86-64 PE DLLs built with CMake (`cmake-build-release` PDB paths survive in the binaries) and statically linked with gRPC + protobuf + Chilkat (fingerprint strings: `cknotes.com` release notes, ICP-Brasil certificate policy URLs, WS-Security namespaces).
+
+Installed binary hashes (SHA-256):
+
+| File | Size | SHA-256 |
+| --- | --- | --- |
+| `native-modules/launcher.node` | 10,646,128 B | `5114de238e3d310401f085d3025f9845e58c9d96bd1667ae7d22755b69ba67b1` |
+| `native-modules/badlion_js.dll` | 8,776,304 B | `be8fed9e5e6e12ec8afff12b49915c0bf40b7cf10ea3e8b5050dc4fb0764af5e` |
+| `native-modules/badlion_electron.dll` | 17,726,576 B | `c5a70f343b40c9b74859417788cdc643f2b8188eda38e8614c9810eb25cad72c` |
+| `native-modules/freetype-jni.dll` | 760,944 B | `597816e83fed6a08c9aa27119a3a53348e8c9fbd27a3bb7d0c5a7d8e5a4fdcae` |
+
+None of the four binaries contains a `.vmp` section (PE section scan: `.text`, `.rdata`, `.data`, `.pdata`, `_RDATA`, `.rsrc`, `.reloc` only). `VMProtectSDK32.dll` is an SDK runtime library shipped with the launcher; it is not evidence that the native modules are VMProtected. Static analysis and Ghidra decompilation proceed directly on the binaries.
 
 ### launcher.node — launcher core (Node native addon, N-API)
 
@@ -89,8 +100,14 @@ All three are x86-64 PE DLLs built with CMake (`cmake-build-release` PDB paths s
 ### badlion_js.dll — "JSec"
 
 - PDB path: `D:\Badlion\badlionclient\cmake-build-release\badlionclient\JSec\JSec\Release\badlion_js.pdb`.
-- Exports `Agent_OnLoad`, `Agent_OnAttach`, `Agent_OnUnload`, `Callback_VMInit`, `Callback_ClassFileLoadHook` — the **JVM Tool Interface agent** entry points, i.e. this is an instrumentation agent loaded into the Minecraft JVM (`-javaagent`/`-agentpath`).
-- Interpretation: runtime protection/integrity verification of the downloaded Java client classes (`ClassFileLoadHook` intercepts class loading). **Strong hypothesis** (entry points verified; purpose inferred).
+- Exports `Agent_OnLoad`, `Agent_OnAttach`, `Agent_OnUnload`, `Callback_VMInit`, `Callback_ClassFileLoadHook` — the JVM Tool Interface agent entry points (`-javaagent`/`-agentpath`).
+- Verified behavior (Ghidra 12.2.1):
+  - Init flow (`0x3cd0`): environment/log init, gRPC client setup, `BLC_3_JAR` flag at `obj+0x180`, reads `BLC_JAR_PATH\BLClient.dat` and `BLClient.bin` (via `0xda8a0`), loads the OptiFine jar from `OPTIFINE_JAR_PATH` (`0x5be0` into `obj+0xb0`), opens the encrypted dat archive (`0x4cf0` into `obj+0xa0`) and the bin archive when the OptiFine path is non-empty, logs `[BadlionJVMTI] Done loading files into memory`; `BLC_4_JAR_MULTICORE` sets flag `obj+0x181`.
+  - `ClassFileLoadHook` (`0x5340`): multicore path enabled by `obj+0x181`; exempt prefixes `sun/`, `com/sun/`, `java/`, `javax/`, `jdk/`; skips class names `EncryptionHooks` and `GLTweaker`; caches a global ref and the static method `hookDecryptedLoadClass(Ljava/lang/String;Ljava/nio/ByteBuffer;)[B` from `net/badlion/clientcommon/hooks/EncryptionHooks`; post-hook filtering uses `0x6b80` and an `optifine/` check. Log strings use `": "` and `" -> "`.
+  - Archive entry processing (`0x4cf0`): skips empty names, checks the seen-name map at `obj+0x170`, tests the `.class` suffix, removes the trailing 6 characters (`0xdbf20(name, 6)`; the helper's cache trim loop at `0xe85f0` removes `param_2` characters one by one), tests the `notch/` prefix and replaces it with the empty string (`0xdbe00`), reads entry data (`0xdb4e0`) and inserts the stripped class name as a `std::string` into the map at `obj+0xa0`. Helper semantics verified: `0xdbc50` empty check, `0xdba50` suffix test, `0xdbf20` remove-last-n-characters, `0xdb980` prefix test (BOM-aware), `0xdbe00` replace, `0x11e60` GString to `std::string`.
+  - Embedded crypto configuration: `aes`, `cbc`, `base64`, `hex`; outer archive AES-256-CBC key `68A78439A7407AFE4B0EDE8DFC91E44DC56AE6DC9896B03AD1E32E91D6DAB855` / IV `C11DDF4FC4235BF2F8DDB8599F65B12A`; inner class AES-256-CBC key `6266A675CAFEC5ED35759D5930DAF6A827F25B8822E7599A0598CD707DCA4AEE` / IV `9A5342C07B2BF0D190CD6FACB137E065`.
+  - `JVMScanner` searches for `EncryptionHooks`, `GLTweaker`, `net/badlion/client/Wrapper` and `getVersion ()Ljava/lang/String;`.
+  - Local gRPC JVMTI client: connects to `127.0.0.1:<BLC_PORT>` (`[GRPCWrapper] Connecting locally to: `), JSON envelope fields `sender`, `command`, `blc_version`, stream marker keys `zing`/`zong`, request/response JSON validation (`command` and `sender` must be integers), `kys` command handling, `SingleCall` and `GetBLCSettings`. The `ecb` string and four hex constants at `0x35330`, `0x35400`, `0x35480`, `0x35550` decode to two 32-byte and two 16-byte printable-ASCII values; which pair keys which direction and the exact framing remain unresolved.
 
 ### freetype-jni.dll
 
@@ -105,7 +122,30 @@ All three are x86-64 PE DLLs built with CMake (`cmake-build-release` PDB paths s
 | `disruptor-3.4.2.jar` | 83 KB | LMAX Disruptor (event processing) | Verified |
 | `joml-jdk8-1.9.25.jar` | 727 KB | Java OpenGL math library (JDK8 build) | Verified |
 
-These are runtime dependencies for the Java side (client or installer-time utilities). The main Java client itself is **not bundled** — it is downloaded at runtime (see §7 and ARCHITECTURE.md).
+These are runtime dependencies for the Java side (client or installer-time utilities).
+
+### Runtime Java client (recovered from a Windows 4.5.12 installation)
+
+The main Java client is not bundled in the installer — it is downloaded at runtime. It was recovered from `%APPDATA%\.minecraft\versions\BLClient\PRODUCTION4\1.8.9\` (a `1.21.8` directory with jar/dat/json and no bin also exists):
+
+| Artifact | Size | SHA-256 | Contents |
+| --- | --- | --- | --- |
+| `BLClient.jar` | 9,022,700 B | `b050134e963b31b14598f4ffba42d68328d04d0b4019a1fb1b04b974d6b4b777` | 12,326 entries: 9,198 classes (major 50/52), 1,075 PNG, 1,997 JSON, 1 XML |
+| `BLClient.dat` | 21,024,288 B | `e99a72023d1785fa7f01d718f21914d8b7e6e66c8a4135f75f06725d21f181df` | outer AES-256-CBC archive; 7,269 entries (7,227 `.class`, 31 PNG, 10 JSON, 1 XML) |
+| `BLClient.bin` | 934,048 B | `1d4f77b0e23fa6eb1b851452036bf79279a4ed122726dbbf6d3da44f9cac543e` | outer AES-256-CBC archive; 168 classes |
+| `BLClient.json` | 27,114 B | `61400ef495952643b681ac69e020f68e282e30bf17c10e2282f90e4e9cf14bc6` | version descriptor |
+
+Decryption (verified end-to-end; reproduced by scripts kept outside Git with the analysis workspace):
+
+- Outer archive: AES-256-CBC, no padding; key `68A78439A7407AFE4B0EDE8DFC91E44DC56AE6DC9896B03AD1E32E91D6DAB855`, IV `C11DDF4FC4235BF2F8DDB8599F65B12A`. Decrypted outer archives: `BLClient.dat.zip` (SHA-256 `a5fe76faa5d398839de7a2571a6b7033a6dc73bef9e327698875c6df1cf752e1`) and `BLClient.bin.zip` (`14be78f58e894c95b6729453ae3e52c95dbf679aa8ea068d02f5041e0046aed2`).
+- Inner class payload: AES-256-CBC, no padding; key `6266A675CAFEC5ED35759D5930DAF6A827F25B8822E7599A0598CD707DCA4AEE`, IV `9A5342C07B2BF0D190CD6FACB137E065`. Decrypted class archives: `BLClient-1.8.9.decrypted.zip` (SHA-256 `184b4f536661055b297f002a5e7496ddb18e8fbfa5d85a770f002282a555060c`, 7,269 entries, 7,227 classes, all major version 52) and `BLClient-1.8.9-bin.decrypted.zip` (SHA-256 `a6e02d88a8ae45fa2671e37a12db792f83f1bc9ce46c6f668761daa5ba4b6d04`, 168 classes, all major version 52). No bad class magic; all zip CRCs valid.
+
+Class distribution after decryption:
+
+- `BLClient.dat`: 7,227 classes — 5,672 under `net/badlion/a/`, 953 elsewhere under `net/badlion/`, 540 default-package, 37 `net/hypixel/`, 19 `com/mlomb/freetypejni/`, 4 `net/minecraft/`, 2 `org/cef/`.
+- `BLClient.bin`: 168 classes — 150 default-package, 12 `net/optifine/`, 6 `net/badlion/`; 148 class names also occur in the dat archive (OptiFine/secondary overlay role).
+- `BLClient.jar`: 9,198 classes — 6,630 `net/badlion/` (including 5,677 under `net/badlion/a/`), 2,476 default-package, 37 `net/hypixel/`, 34 `net/minecraft/`, 19 `com/mlomb/freetypejni/`, 2 `org/cef/`. All 7,227 dat class names are present in the jar; the jar adds 1,971 classes (mostly default-package and Minecraft classes), consistent with a loader/stub jar where the encrypted dat/bin archives supply the real class bytes.
+- Provenance: recovered original runtime artifacts. They live outside the repository; do not commit the decrypted archives.
 
 ## 7. Update infrastructure (verified)
 
@@ -125,7 +165,7 @@ publisherName:
 
 - The **launcher self-update** uses electron-updater's generic provider pointed at `https://client-updates.badlion.net/moonsworth`, channel `latest` (feeds `<url>/<channel>.yml`, typically `latest.yml`), with standard electron-updater signature verification and the publisher-name allow-list above (ESL Gaming / Moonsworth — the current Badlion owners).
 - No occurrence of `client-updates.badlion.net` or `moonsworth` was found in `app.asar` JavaScript or in the native modules: the launcher self-update endpoint lives only in this config file.
-- The **Minecraft client version / Java client update path** is separate: `launcher.node` requests versions via gRPC (`versionservice`, `mcauth`, `servermapping`), and renderer/main code references `assets.badlion.net/client/launcher_cache/` for asset downloads. Exact hosts for the gRPC channels are constructed at runtime and have not yet been extracted.
+- The **Minecraft client version / Java client update path** is separate: `launcher.node` requests versions via gRPC (`versionservice`, `mcauth`, `servermapping`), and renderer/main code references `assets.badlion.net/client/launcher_cache/` for asset downloads. Exact external gRPC channel hosts are still constructed at runtime and unresolved; the JVM agent's local gRPC endpoint is `127.0.0.1:<BLC_PORT>` (see §5).
 - Detailed protocol analysis continues in `reconnaissance/NETWORK.md`.
 
 ## 8. Technology assessment
@@ -140,11 +180,11 @@ Original launcher source repository (referenced in a leftover comment): `Badlion
 
 ## 9. Reconstruction difficulties (initial assessment)
 
-1. Native core (`launcher.node`, `badlion_electron.dll`, `badlion_js.dll`) is compiled C++ with static gRPC/protobuf and likely binary protection (`VMProtectSDK32.dll` present); source recovery is partial at best. Runtime behavior analysis on Windows will be required.
-2. The Java client (`net.badlion.client.*`) is not in the installer — it must be captured from the update infrastructure or reconstructed from the JNI surface and license manifests.
+1. Native core (`launcher.node`, `badlion_electron.dll`, `badlion_js.dll`) is compiled C++ with static gRPC/protobuf/Chilkat. No `.vmp` section exists in any of the four native modules; static analysis and Ghidra decompilation are viable, though `launcher.node` and `badlion_electron.dll` remain largely undecompiled.
+2. The Java client (`net.badlion.client.*`) is not in the installer but was recovered from the runtime installation as encrypted `BLClient.dat`/`BLClient.bin` (see §6) and decrypted; the 5,672 obfuscated `net/badlion/a/` classes still need decompilation and mapping.
 3. The gRPC protocol schemas are embedded in the binaries; message fields must be recovered from `.pb.cc` string tables.
 4. Renderer bundles are minified (8 MB main bundle) but unobfuscated and source-map-less; deobfuscation is mechanical but voluminous.
-5. Functional verification requires Windows (installer, game launch); the current sandbox is Linux, so Phase Four testing will need Wine or a Windows environment.
+5. Functional verification runs on Windows. The installed 4.5.12 tree and runtime Java client artifacts were observed; the launcher and Minecraft launch flow have not been executed end-to-end yet.
 
 ## 10. Recommended reconstruction order
 
@@ -176,4 +216,4 @@ Conclusion: the installer payload is the complete authoritative source for the a
 
 ## Provenance and tools note
 
-All findings above come from static analysis (7-Zip 25.01 extraction, pefile, asar extraction script, strings). The REA toolkit (github.com/morluto/rea) was evaluated as optional orchestration tooling; it is not required for these steps and the project does not depend on it (see documentation/DECISIONS.md).
+All findings above come from static analysis of the installer payload (7-Zip 25.01 extraction, pefile, asar extraction script, strings), inspection of the installed Windows 4.5.12 runtime tree, and decompilation of the runtime Java client archives (Vineflower/CFR) and `badlion_js.dll` (Ghidra 12.2.1). Reference artifacts and analysis outputs stay outside the repository. The REA toolkit (github.com/morluto/rea) was evaluated as optional orchestration tooling; it is not required for these steps and the project does not depend on it (see documentation/DECISIONS.md).

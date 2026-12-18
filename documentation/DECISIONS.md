@@ -41,3 +41,15 @@ The reconstructed launcher skeleton implements only behavior that was recovered 
 ## 2026-12-15 — package-lock.json is committed
 
 The lockfile makes `npm ci` (and the CI workflow) reproducible from a clean checkout, which is a hard requirement for the build system.
+
+## 2026-12-18 — Working branch: `integration`
+
+`integration` is the integration branch for all reconstructed lanes and the branch pushed to `origin`; `main` remains the default branch. Continue work from `integration`.
+
+## 2026-12-18 — Runtime Java client recovered and kept outside Git
+
+The runtime-downloaded Java client was recovered from a Windows 4.5.12 installation (`BLClient.jar`, `BLClient.dat`, `BLClient.bin`, `BLClient.json`) and decrypted with the recovered AES-256-CBC keys. The decrypted archives, extraction scripts, and decompiler outputs stay outside the repository; the repository records the runtime paths, sizes, SHA-256 hashes, key/IV constants, and class inventories. The classes are classified as recovered original artifacts; the encrypted `.dat`/`.bin` archives are the authoritative runtime payload and `BLClient.jar` supplies loader/stub classes.
+
+## 2026-12-18 — Native modules are not VMProtected
+
+PE section inspection of `launcher.node`, `badlion_js.dll`, `badlion_electron.dll`, and `freetype-jni.dll` shows no `.vmp` section. The shipped `VMProtectSDK32.dll` is an SDK runtime library and is not evidence of protection. The earlier assumption of binary protection is retracted; static Ghidra analysis proceeds directly on the binaries.
