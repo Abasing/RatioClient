@@ -119,8 +119,13 @@ export const JAR_UPDATE_ASSETS_FOUND_EVENT = 'assetsUpdateFound';
 //   -29           -> assets update failure (.minecraft/assets/blclient)
 //   -31           -> beta-access modal
 //   -32           -> offline-mode modal with retry
-//   -33           -> client already open
-//   -34           -> unlabeled error string
+//   -33           -> Windows-unsupported modal (module 50188 `g2`: "This
+//                    version of Windows is unsupported. Badlion Client 4.0
+//                    only works on Windows 10/11...") - the "client already
+//                    open" string (`og`) belongs to the isClientOpen launch
+//                    precondition in module 63016, not this switch
+//   -34           -> old-hardware modal (module 50188 `VK`: "Your computer
+//                    is too old to run Minecraft 1.17+...")
 //   -36           -> silent return
 //   default       -> generic "Error updating jar." with the code appended
 // This reconstruction always completes successfully.
@@ -182,8 +187,10 @@ const STATE_PAYLOAD_SHAPES: Record<string, JarUpdatePayloadShape> = {
   downloadBadlionAssetPatchDownloadPercentComplete: { name: true, percent: true, bytesPerSec: true },
   // fileName (extra_data) only
   verifyJar: { fileName: true },
-  // The updateFound case reads no fields; the fileName payload is a
-  // placeholder consistent with the renderer's own fallback constant.
+  // The updateFound cases read no fields in either renderer switch; whether
+  // the native side includes extra_data on updateFound is not statically
+  // observable, so the fileName payload stays as a labeled placeholder
+  // consistent with the renderer's own fallback constant.
   updateFound: { fileName: true },
 };
 
