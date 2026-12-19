@@ -1,0 +1,15 @@
+package net.badlion.a;
+
+class lK implements At.a {
+   lK(lF var1) {
+      this.DV = var1;
+   }
+
+   @Override
+   public void onClick() {
+      qk var1 = new qk(
+         LC.b("Reset Mods"), LC.b("Are you sure you want to reset all your mods on screen?"), LC.b("Reset"), LC.b("Cancel"), qk.a.DELETE, new lL(this)
+      );
+      db.getInstance().fI().a(var1, true);
+   }
+}

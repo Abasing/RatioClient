@@ -1,0 +1,14 @@
+package net.badlion.a;
+
+import com.google.gson.JsonObject;
+
+@aBN
+public class Nm {
+   private final String type;
+   private final JsonObject data;
+
+   public Nm(String var1, JsonObject var2) {
+      this.type = var1;
+      this.data = var2;
+   }
+}

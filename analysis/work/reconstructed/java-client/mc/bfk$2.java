@@ -1,0 +1,12 @@
+package mc;
+import java.util.concurrent.Callable;
+
+class bfk$2 implements Callable<String> {
+   bfk$2(bfk var1) {
+      this.this$0 = var1;
+   }
+
+   public String a() {
+      return bfk.a(this.this$0).m.getClass().getCanonicalName();
+   }
+}

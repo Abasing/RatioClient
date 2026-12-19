@@ -1,0 +1,533 @@
+{
+ "path": "C:\\Users\\Zamin\\AppData\\Roaming\\.minecraft\\versions\\BLClient\\PRODUCTION4\\1.8.9\\natives\\amd64\\odin.dll",
+ "size": 10774280,
+ "sha256": "8365b0bd06295e98c6ccd6ec2a5b709cf32de17ebc6745a45f7f7b19bf38d031",
+ "machine": "0x8664",
+ "timestamp": 1700086264,
+ "characteristics": "0x2022",
+ "subsystem": 2,
+ "dll": true,
+ "image_base": "0x180000000",
+ "sections": [
+  {
+   "name": ".text",
+   "va": "0x1000",
+   "vsize": 7608041,
+   "rawsize": 7608320,
+   "entropy": 6.339,
+   "flags": "0x60000020"
+  },
+  {
+   "name": ".rdata",
+   "va": "0x743000",
+   "vsize": 2714742,
+   "rawsize": 2715136,
+   "entropy": 5.94,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".data",
+   "va": "0x9da000",
+   "vsize": 136984,
+   "rawsize": 120832,
+   "entropy": 7.238,
+   "flags": "0xc0000040"
+  },
+  {
+   "name": ".pdata",
+   "va": "0x9fc000",
+   "vsize": 265184,
+   "rawsize": 265216,
+   "entropy": 6.519,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".reloc",
+   "va": "0xa3d000",
+   "vsize": 52812,
+   "rawsize": 53248,
+   "entropy": 5.464,
+   "flags": "0x42000040"
+  }
+ ],
+ "imports": {
+  "kernel32.dll": [
+   "RtlVirtualUnwind",
+   "GetQueuedCompletionStatusEx",
+   "PostQueuedCompletionStatus",
+   "SwitchToThread",
+   "HeapReAlloc",
+   "ReleaseSRWLockShared",
+   "AcquireSRWLockShared",
+   "GetCurrentThreadId",
+   "DeleteCriticalSection",
+   "LeaveCriticalSection",
+   "GetLastError",
+   "QueryPerformanceCounter",
+   "CloseHandle",
+   "ReleaseSRWLockExclusive",
+   "AcquireSRWLockExclusive",
+   "HeapAlloc",
+   "GetProcessHeap",
+   "HeapFree",
+   "EnterCriticalSection",
+   "InitializeCriticalSection",
+   "DebugBreak",
+   "GetSystemInfo",
+   "WakeAllConditionVariable",
+   "SleepConditionVariableSRW",
+   "WakeConditionVariable",
+   "SetHandleInformation",
+   "RtlCaptureContext",
+   "GetCurrentDirectoryW",
+   "GetSystemTimeAsFileTime",
+   "QueryPerformanceFrequency",
+   "SetThreadStackGuarantee",
+   "CreateThread",
+   "CreateFileW",
+   "GetFullPathNameW",
+   "FormatMessageW",
+   "GetModuleHandleW",
+   "RtlLookupFunctionEntry",
+   "GetEnvironmentVariableW",
+   "ReleaseMutex",
+   "GetCurrentProcess",
+   "CreateMutexA",
+   "GetCurrentProcessId",
+   "LoadLibraryA",
+   "WaitForSingleObjectEx",
+   "WriteConsoleW",
+   "MultiByteToWideChar",
+   "WaitForSingleObject",
+   "GetConsoleMode",
+   "GetStdHandle",
+   "GetCurrentThread",
+   "UnhandledExceptionFilter",
+   "SetUnhandledExceptionFilter",
+   "TerminateProcess",
+   "SetLastError",
+   "GetFinalPathNameByHandleW",
+   "IsProcessorFeaturePresent",
+   "DisableThreadLibraryCalls",
+   "GetProcAddress",
+   "GetModuleHandleA",
+   "Sleep",
+   "SetFileCompletionNotificationModes",
+   "CreateIoCompletionPort",
+   "InitializeSListHead",
+   "IsDebuggerPresent",
+   "TryAcquireSRWLockExclusive"
+  ],
+  "ws2_32.dll": [
+   "getpeername",
+   "WSAIoctl",
+   "WSAGetLastError",
+   "WSASend",
+   "send",
+   "bind",
+   "getsockname",
+   "WSACleanup",
+   "WSAStartup",
+   "freeaddrinfo",
+   "getaddrinfo",
+   "closesocket",
+   "getsockopt",
+   "connect",
+   "WSASocketW",
+   "shutdown",
+   "setsockopt",
+   "recv",
+   "sendto",
+   "recvfrom",
+   "socket",
+   "ioctlsocket"
+  ],
+  "bcrypt.dll": [
+   "BCryptGenRandom"
+  ],
+  "advapi32.dll": [
+   "RegOpenKeyExW",
+   "RegQueryValueExW",
+   "RegCloseKey",
+   "SystemFunction036"
+  ],
+  "ntdll.dll": [
+   "NtCancelIoFileEx",
+   "NtWriteFile",
+   "NtCreateFile",
+   "RtlNtStatusToDosError",
+   "NtDeviceIoControlFile"
+  ],
+  "MSVCP140.dll": [
+   "?_Xlength_error@std@@YAXPEBD@Z",
+   "?_Xout_of_range@std@@YAXPEBD@Z"
+  ],
+  "VCRUNTIME140.dll": [
+   "__current_exception_context",
+   "__current_exception",
+   "__C_specific_handler",
+   "__std_type_info_destroy_list",
+   "__CxxFrameHandler3",
+   "__std_exception_destroy",
+   "__std_exception_copy",
+   "_purecall",
+   "memcpy",
+   "__std_terminate",
+   "memcmp",
+   "memset",
+   "memchr",
+   "memmove",
+   "_CxxThrowException"
+  ],
+  "VCRUNTIME140_1.dll": [
+   "__CxxFrameHandler4"
+  ],
+  "api-ms-win-crt-heap-l1-1-0.dll": [
+   "free",
+   "realloc",
+   "malloc",
+   "_callnewh",
+   "calloc"
+  ],
+  "api-ms-win-crt-string-l1-1-0.dll": [
+   "strlen"
+  ],
+  "api-ms-win-crt-math-l1-1-0.dll": [
+   "ceilf",
+   "log",
+   "fmaxf",
+   "atanf",
+   "cbrt",
+   "pow",
+   "sinf",
+   "expf",
+   "cosf",
+   "log10",
+   "ceil",
+   "sqrt",
+   "lrint",
+   "sqrtf",
+   "exp",
+   "floorf",
+   "round",
+   "sin",
+   "tanhf",
+   "powf",
+   "floor",
+   "copysignf",
+   "cos",
+   "log10f",
+   "fmaf"
+  ],
+  "api-ms-win-crt-runtime-l1-1-0.dll": [
+   "_invalid_parameter_noinfo_noreturn",
+   "abort",
+   "_initialize_onexit_table",
+   "_execute_onexit_table",
+   "_set_abort_behavior",
+   "_cexit",
+   "_initterm",
+   "_initterm_e",
+   "terminate",
+   "_seh_filter_dll",
+   "_initialize_narrow_environment",
+   "_configure_narrow_argv"
+  ],
+  "api-ms-win-crt-stdio-l1-1-0.dll": [
+   "fflush",
+   "__stdio_common_vfprintf",
+   "__stdio_common_vsprintf",
+   "__acrt_iob_func",
+   "__stdio_common_vsscanf"
+  ],
+  "api-ms-win-crt-time-l1-1-0.dll": [
+   "_ftime64"
+  ]
+ },
+ "exports": [
+  {
+   "ordinal": 1,
+   "name": "odin_access_key_generate",
+   "rva": "0x120aa0"
+  },
+  {
+   "ordinal": 2,
+   "name": "odin_access_key_id",
+   "rva": "0x1223a0"
+  },
+  {
+   "ordinal": 3,
+   "name": "odin_access_key_public_key",
+   "rva": "0x122880"
+  },
+  {
+   "ordinal": 4,
+   "name": "odin_access_key_secret_key",
+   "rva": "0x122d60"
+  },
+  {
+   "ordinal": 5,
+   "name": "odin_audio_data_len",
+   "rva": "0x11e690"
+  },
+  {
+   "ordinal": 6,
+   "name": "odin_audio_mix_streams",
+   "rva": "0x11f2b0"
+  },
+  {
+   "ordinal": 7,
+   "name": "odin_audio_process_reverse",
+   "rva": "0x11f5d0"
+  },
+  {
+   "ordinal": 8,
+   "name": "odin_audio_push_data",
+   "rva": "0x118f90"
+  },
+  {
+   "ordinal": 9,
+   "name": "odin_audio_read_data",
+   "rva": "0x11a9a0"
+  },
+  {
+   "ordinal": 10,
+   "name": "odin_audio_reset",
+   "rva": "0x11e9e0"
+  },
+  {
+   "ordinal": 11,
+   "name": "odin_audio_set_stream_delay",
+   "rva": "0x11fd30"
+  },
+  {
+   "ordinal": 12,
+   "name": "odin_audio_stats",
+   "rva": "0x11ef00"
+  },
+  {
+   "ordinal": 13,
+   "name": "odin_audio_stream_create",
+   "rva": "0x10fdb0"
+  },
+  {
+   "ordinal": 14,
+   "name": "odin_error_format",
+   "rva": "0x123c70"
+  },
+  {
+   "ordinal": 15,
+   "name": "odin_is_error",
+   "rva": "0x124ca0"
+  },
+  {
+   "ordinal": 16,
+   "name": "odin_media_stream_destroy",
+   "rva": "0x10fe60"
+  },
+  {
+   "ordinal": 17,
+   "name": "odin_media_stream_media_id",
+   "rva": "0x110360"
+  },
+  {
+   "ordinal": 18,
+   "name": "odin_media_stream_pause",
+   "rva": "0x110b10"
+  },
+  {
+   "ordinal": 19,
+   "name": "odin_media_stream_peer_id",
+   "rva": "0x1106b0"
+  },
+  {
+   "ordinal": 20,
+   "name": "odin_media_stream_resume",
+   "rva": "0x114d50"
+  },
+  {
+   "ordinal": 21,
+   "name": "odin_media_stream_type",
+   "rva": "0x110a00"
+  },
+  {
+   "ordinal": 22,
+   "name": "odin_resampler_create",
+   "rva": "0x11ff90"
+  },
+  {
+   "ordinal": 23,
+   "name": "odin_resampler_destroy",
+   "rva": "0x1207a0"
+  },
+  {
+   "ordinal": 24,
+   "name": "odin_resampler_process",
+   "rva": "0x120450"
+  },
+  {
+   "ordinal": 25,
+   "name": "odin_room_add_media",
+   "rva": "0x109da0"
+  },
+  {
+   "ordinal": 26,
+   "name": "odin_room_close",
+   "rva": "0xe8560"
+  },
+  {
+   "ordinal": 27,
+   "name": "odin_room_configure_apm",
+   "rva": "0x10f7f0"
+  },
+  {
+   "ordinal": 28,
+   "name": "odin_room_connection_stats",
+   "rva": "0xffd30"
+  },
+  {
+   "ordinal": 29,
+   "name": "odin_room_create",
+   "rva": "0xe4bb0"
+  },
+  {
+   "ordinal": 30,
+   "name": "odin_room_customer",
+   "rva": "0xff5f0"
+  },
+  {
+   "ordinal": 31,
+   "name": "odin_room_destroy",
+   "rva": "0xebff0"
+  },
+  {
+   "ordinal": 32,
+   "name": "odin_room_id",
+   "rva": "0xff070"
+  },
+  {
+   "ordinal": 33,
+   "name": "odin_room_join",
+   "rva": "0xf0b10"
+  },
+  {
+   "ordinal": 34,
+   "name": "odin_room_peer_id",
+   "rva": "0xffb70"
+  },
+  {
+   "ordinal": 35,
+   "name": "odin_room_send_message",
+   "rva": "0x105a70"
+  },
+  {
+   "ordinal": 36,
+   "name": "odin_room_set_event_callback",
+   "rva": "0xec4b0"
+  },
+  {
+   "ordinal": 37,
+   "name": "odin_room_set_position_scale",
+   "rva": "0xeccd0"
+  },
+  {
+   "ordinal": 38,
+   "name": "odin_room_update_peer_user_data",
+   "rva": "0x100260"
+  },
+  {
+   "ordinal": 39,
+   "name": "odin_room_update_position",
+   "rva": "0x1041c0"
+  },
+  {
+   "ordinal": 40,
+   "name": "odin_shutdown",
+   "rva": "0xe4800"
+  },
+  {
+   "ordinal": 41,
+   "name": "odin_startup",
+   "rva": "0xe1c70"
+  },
+  {
+   "ordinal": 42,
+   "name": "odin_startup_ex",
+   "rva": "0xe1c80"
+  },
+  {
+   "ordinal": 43,
+   "name": "odin_token_generator_create",
+   "rva": "0x123240"
+  },
+  {
+   "ordinal": 44,
+   "name": "odin_token_generator_create_token",
+   "rva": "0x123780"
+  },
+  {
+   "ordinal": 45,
+   "name": "odin_token_generator_create_token_ex",
+   "rva": "0x1237b0"
+  },
+  {
+   "ordinal": 46,
+   "name": "odin_token_generator_destroy",
+   "rva": "0x123650"
+  },
+  {
+   "ordinal": 47,
+   "name": "odin_video_stream_create",
+   "rva": "0x10fe50"
+  }
+ ],
+ "version_info": {},
+ "has_vmp_section": false,
+ "imports_vmprotect": false,
+ "imports_chilkat": [],
+ "imports_grpc": [],
+ "hosts": [],
+ "urls": [
+  "https://docs.rs/getrandom#nodejs-es-module-support",
+  "http://ocsp.digicert.com0A",
+  "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C",
+  "http://crl3.digicert.com/DigiCertTrustedRootG4.crl0",
+  "http://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S",
+  "http://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0>",
+  "http://www.digicert.com/CPS0",
+  "http://ocsp.digicert.com0\\",
+  "http://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0",
+  "http://crl3.digicert.com/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crl0",
+  "http://ocsp.digicert.com0X",
+  "http://cacerts.digicert.com/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt0",
+  "http://ocsp.digicert.com0C",
+  "http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E",
+  "http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0"
+ ],
+ "grpc_paths": [],
+ "grpc_headers": [
+  ":authority"
+ ],
+ "env_vars": [],
+ "keywords": [
+  "patcher"
+ ],
+ "utf16_hosts": [],
+ "utf16_urls": [
+  "瑨灴㩳⼯潤獣爮⽳敧牴湡潤⍭潮敤獪攭⵳潭畤敬猭灵潰瑲",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯䄰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲牔獵整剤潯䝴⸴牣ぴ�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥潒瑯㑇挮汲�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥㑇潃敤楓湧湩剧䅓〴㘹䡓㍁㐸〲ㄲ䅃⸱牣ぬ�",
+  "瑨灴⼺振汲⸴楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥㑇潃敤楓湧湩剧䅓〴㘹䡓㍁㐸〲ㄲ䅃⸱牣ぬ�",
+  "瑨灴⼺眯睷搮杩捩牥⹴潣⽭偃こ",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯尰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲牔獵整䝤䌴摯卥杩楮杮卒㑁㤰匶䅈㠳㈴㈰䌱ㅁ挮瑲�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥㑇卒㑁㤰匶䅈㔲吶浩卥慴灭湩䍧⹁牣ぬ",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯堰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲牔獵整䝤刴䅓〴㘹䡓㉁㘵楔敭瑓浡楰杮䅃挮瑲�",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯䌰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲獁畳敲䥤剄潯䍴⹁牣ぴ�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥䅴獳牵摥䑉潒瑯䅃挮汲�"
+ ]
+}

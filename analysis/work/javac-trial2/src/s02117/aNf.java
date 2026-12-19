@@ -1,0 +1,19 @@
+package net.badlion.a;
+
+import java.util.List;
+import java.util.Map;
+
+public class aNf extends aMd {
+   public final aMe<Map<Integer, List<aMf>>> cSd = new aMe<>();
+
+   public aNf(String var1, List<String> var2) {
+      this.c(aMb.a.d(var1, var2));
+      this.bEC();
+      this.bGm();
+   }
+
+   @Override
+   protected void bEC() {
+      this.a("block.", this.cSd, aMp.b(aMp.cQo, aMp.a(aMp.cQw)));
+   }
+}

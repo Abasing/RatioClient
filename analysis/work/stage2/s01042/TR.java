@@ -1,0 +1,7 @@
+package net.badlion.a;
+
+import java.util.List;
+
+public interface TR {
+   boolean b(List<TQ> var1, int var2);
+}

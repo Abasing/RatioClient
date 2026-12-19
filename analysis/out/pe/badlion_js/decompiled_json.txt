@@ -1,0 +1,399 @@
+/* =========================================================================
+ * 0xdd370 -> FUN_1800dd370 @ 1800dd370
+ * ========================================================================= */
+
+undefined8 FUN_1800dd370(longlong param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  longlong lVar3;
+  char cVar4;
+  int iVar5;
+  undefined8 uVar6;
+  
+  iVar5 = FUN_1800dc1e0();
+  lVar1 = param_1 + (longlong)iVar5 * 8;
+  if (*(longlong *)(param_1 + 0x28 + (longlong)iVar5 * 8) != 0) {
+    FUN_1800dba40();
+    lVar2 = *(longlong *)(param_1 + 0x10);
+    lVar3 = *(longlong *)(lVar1 + 0x28);
+    if ((lVar2 != 0) && (*(int *)(lVar2 + 0x380) == -0x66eebb56)) {
+      *(undefined1 *)(lVar2 + 900) = 0;
+      if (*(longlong *)(lVar3 + 0x10) != 0) {
+        cVar4 = FUN_180140940(lVar2);
+        *(char *)(lVar2 + 900) = cVar4;
+        if (cVar4 != '\0') {
+          uVar6 = FUN_1800dc2a0(param_1,*(undefined8 *)(lVar1 + 0x28));
+          return uVar6;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+
+
+/* =========================================================================
+ * 0xdd0b0 -> FUN_1800dd0b0 @ 1800dd0b0
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+ulonglong FUN_1800dd0b0(longlong param_1,undefined8 param_2)
+
+{
+  longlong lVar1;
+  byte bVar2;
+  undefined1 auStack_1a8 [32];
+  undefined1 local_188 [368];
+  ulonglong local_18;
+  
+  local_18 = DAT_180808890 ^ (ulonglong)auStack_1a8;
+  lVar1 = *(longlong *)(param_1 + 0x10);
+  if ((lVar1 == 0) || (*(int *)(lVar1 + 0x380) != -0x66eebb56)) {
+    local_18 = local_18 & 0xffffffffffffff00;
+  }
+  else {
+    *(undefined1 *)(lVar1 + 900) = 0;
+    FUN_18057d900(local_188,0,0x170);
+    FUN_1800fb070(local_188);
+    FUN_180100480(local_188,param_2,*(undefined1 *)(param_1 + 0x20));
+    bVar2 = FUN_180140e80(lVar1,local_188);
+    *(byte *)(lVar1 + 900) = bVar2;
+    FUN_1800fb0d0(local_188);
+    local_18 = (ulonglong)bVar2;
+  }
+  return local_18;
+}
+
+
+
+/* =========================================================================
+ * 0xdd180 -> FUN_1800dd180 @ 1800dd180
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+ulonglong FUN_1800dd180(longlong param_1,undefined8 param_2,undefined4 param_3)
+
+{
+  longlong lVar1;
+  byte bVar2;
+  undefined1 auStack_1b8 [32];
+  undefined1 local_198 [368];
+  ulonglong local_28;
+  
+  local_28 = DAT_180808890 ^ (ulonglong)auStack_1b8;
+  lVar1 = *(longlong *)(param_1 + 0x10);
+  if ((lVar1 == 0) || (*(int *)(lVar1 + 0x380) != -0x66eebb56)) {
+    local_28 = local_28 & 0xffffffffffffff00;
+  }
+  else {
+    *(undefined1 *)(lVar1 + 900) = 0;
+    FUN_18057d900(local_198,0,0x170);
+    FUN_1800fb070(local_198);
+    FUN_180100480(local_198,param_2,*(undefined1 *)(param_1 + 0x20));
+    bVar2 = FUN_180141270(lVar1,local_198,param_3);
+    *(byte *)(lVar1 + 900) = bVar2;
+    FUN_1800fb0d0(local_198);
+    local_28 = (ulonglong)bVar2;
+  }
+  return local_28;
+}
+
+
+
+/* =========================================================================
+ * 0xdd250 -> FUN_1800dd250 @ 1800dd250
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+ulonglong FUN_1800dd250(longlong param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  longlong lVar1;
+  byte bVar2;
+  undefined1 auStack_328 [32];
+  undefined1 local_308 [368];
+  undefined1 local_198 [368];
+  ulonglong local_28;
+  
+  local_28 = DAT_180808890 ^ (ulonglong)auStack_328;
+  lVar1 = *(longlong *)(param_1 + 0x10);
+  if ((lVar1 == 0) || (*(int *)(lVar1 + 0x380) != -0x66eebb56)) {
+    local_28 = local_28 & 0xffffffffffffff00;
+  }
+  else {
+    *(undefined1 *)(lVar1 + 900) = 0;
+    FUN_18057d900(local_198,0,0x170);
+    FUN_1800fb070(local_198);
+    FUN_180100480(local_198,param_2,*(undefined1 *)(param_1 + 0x20));
+    FUN_18057d900(local_308,0,0x170);
+    FUN_1800fb070(local_308);
+    FUN_180100480(local_308,param_3,*(undefined1 *)(param_1 + 0x20));
+    bVar2 = FUN_180141470(lVar1,local_198,local_308);
+    *(byte *)(lVar1 + 900) = bVar2;
+    FUN_1800fb0d0(local_308);
+    FUN_1800fb0d0(local_198);
+    local_28 = (ulonglong)bVar2;
+  }
+  return local_28;
+}
+
+
+
+/* =========================================================================
+ * 0xdd410 -> FUN_1800dd410 @ 1800dd410
+ * ========================================================================= */
+
+void FUN_1800dd410(longlong param_1)
+
+{
+  FUN_180141e20(*(undefined8 *)(param_1 + 0x10));
+  return;
+}
+
+
+
+/* =========================================================================
+ * 0xdcf20 -> FUN_1800dcf20 @ 1800dcf20
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+ulonglong FUN_1800dcf20(longlong param_1,undefined8 param_2)
+
+{
+  longlong lVar1;
+  byte bVar2;
+  undefined1 auStack_1a8 [32];
+  undefined1 local_188 [368];
+  ulonglong local_18;
+  
+  local_18 = DAT_180808890 ^ (ulonglong)auStack_1a8;
+  lVar1 = *(longlong *)(param_1 + 0x10);
+  if ((lVar1 == 0) || (*(int *)(lVar1 + 0x380) != -0x66eebb56)) {
+    local_18 = local_18 & 0xffffffffffffff00;
+  }
+  else {
+    *(undefined1 *)(lVar1 + 900) = 0;
+    FUN_18057d900(local_188,0,0x170);
+    FUN_1800fb070(local_188);
+    FUN_180100480(local_188,param_2,*(undefined1 *)(param_1 + 0x20));
+    bVar2 = FUN_180140a40(lVar1,local_188);
+    *(byte *)(lVar1 + 900) = bVar2;
+    FUN_1800fb0d0(local_188);
+    local_18 = (ulonglong)bVar2;
+  }
+  return local_18;
+}
+
+
+
+/* =========================================================================
+ * 0xdcff0 -> FUN_1800dcff0 @ 1800dcff0
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+undefined4 FUN_1800dcff0(longlong param_1,undefined8 param_2)
+
+{
+  longlong lVar1;
+  undefined4 uVar2;
+  undefined1 auStack_1a8 [32];
+  undefined1 local_188 [368];
+  ulonglong local_18;
+  
+  local_18 = DAT_180808890 ^ (ulonglong)auStack_1a8;
+  lVar1 = *(longlong *)(param_1 + 0x10);
+  if ((lVar1 == 0) || (*(int *)(lVar1 + 0x380) != -0x66eebb56)) {
+    uVar2 = 0xffffffff;
+  }
+  else {
+    FUN_18057d900(local_188,0,0x170);
+    FUN_1800fb070(local_188);
+    FUN_180100480(local_188,param_2,*(undefined1 *)(param_1 + 0x20));
+    uVar2 = FUN_180140d40(lVar1,local_188);
+    FUN_1800fb0d0(local_188);
+  }
+  return uVar2;
+}
+
+
+
+/* =========================================================================
+ * 0x2f4c0 -> FUN_18002f4c0 @ 18002f4c0
+ * ========================================================================= */
+
+undefined8 * FUN_18002f4c0(undefined8 *param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  *param_1 = param_2;
+  param_1[1] = param_3;
+  return param_1;
+}
+
+
+
+/* =========================================================================
+ * 0x2f120 -> FUN_18002f120 @ 18002f120
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+void FUN_18002f120(longlong param_1,longlong param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_88 [32];
+  undefined1 local_68 [4];
+  undefined4 local_64;
+  undefined1 local_60 [56];
+  ulonglong local_28;
+  
+  local_28 = DAT_180808890 ^ (ulonglong)auStack_88;
+  local_64 = 0;
+  if (param_2 == 0) {
+    uVar1 = FUN_180042d50(local_60,3,
+                          "D:\\Badlion\\badlionclient\\cmake-build-release\\badlionclient\\common\\proto-src\\win\\clientcommunicatorstream.pb.h"
+                          ,400);
+    local_64 = 1;
+    uVar1 = FUN_1800430f0(uVar1,"CHECK failed: value != nullptr: ");
+    FUN_180042e60(local_68,uVar1);
+    local_64 = 0;
+    FUN_180042e00(local_60);
+  }
+  uVar1 = FUN_18002f050(param_1);
+  uVar2 = FUN_180006e60(local_60,param_2);
+  FUN_180043760(param_1 + 0x10,0,uVar2,uVar1);
+  thunk_FUN_180007030(local_60);
+  return;
+}
+
+
+
+/* =========================================================================
+ * 0x2f210 -> FUN_18002f210 @ 18002f210
+ * ========================================================================= */
+
+void FUN_18002f210(longlong param_1)
+
+{
+  thunk_FUN_180033ff0(param_1 + 0x10);
+  return;
+}
+
+
+
+/* =========================================================================
+ * 0x2f300 -> FUN_18002f300 @ 18002f300
+ * ========================================================================= */
+
+undefined8 FUN_18002f300(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  FUN_18000d710(param_2,param_1 + 8,param_3,param_4,0);
+  return param_2;
+}
+
+
+
+/* =========================================================================
+ * 0x2f380 -> FUN_18002f380 @ 18002f380
+ * ========================================================================= */
+
+bool FUN_18002f380(int *param_1)
+
+{
+  return *param_1 == 0;
+}
+
+
+
+/* =========================================================================
+ * 0x30ec0 -> FUN_180030ec0 @ 180030ec0
+ * ========================================================================= */
+
+undefined4 * FUN_180030ec0(undefined4 *param_1,undefined4 *param_2)
+
+{
+  *param_1 = *param_2;
+  FUN_180011070(param_1 + 2,param_2 + 2);
+  FUN_180011070(param_1 + 10,param_2 + 10);
+  return param_1;
+}
+
+
+
+/* =========================================================================
+ * 0x412f0 -> FUN_1800412f0 @ 1800412f0
+ * ========================================================================= */
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+undefined4 *
+FUN_1800412f0(longlong param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4,
+             undefined8 param_5)
+
+{
+  undefined4 *puVar1;
+  undefined1 auStack_b8 [32];
+  undefined8 local_98;
+  undefined8 local_90;
+  undefined4 *local_88;
+  undefined1 local_78 [80];
+  ulonglong local_28;
+  
+  local_28 = DAT_180808890 ^ (ulonglong)auStack_b8;
+  local_90 = param_5;
+  local_98 = param_4;
+  local_88 = param_2;
+  puVar1 = (undefined4 *)FUN_180039ae0(local_78,*(undefined8 *)(param_1 + 8),param_1 + 0x40,param_3)
+  ;
+  *param_2 = *puVar1;
+  FUN_18000d710(param_2 + 2,puVar1 + 2);
+  FUN_18000d710(param_2 + 10,puVar1 + 10);
+  FUN_18002f6a0(local_78);
+  return param_2;
+}
+
+
+
+/* =========================================================================
+ * 0x313f0 -> FUN_1800313f0 @ 1800313f0
+ * ========================================================================= */
+
+undefined8
+FUN_1800313f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18003c780(param_1,param_3,param_3,param_4,0);
+  FUN_18000add0(param_2,uVar1);
+  return param_2;
+}
+
+
+
+/* =========================================================================
+ * 0x358d0 -> FUN_1800358d0 @ 1800358d0
+ * ========================================================================= */
+
+undefined8 FUN_1800358d0(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_180007110(param_2);
+  FUN_180036d80(param_1,uVar1);
+  return param_1;
+}
+
+
+

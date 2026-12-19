@@ -1,0 +1,72 @@
+{
+ "odinwrapper.dll": {
+  "size": 1371648,
+  "sha256": "e5ef940df9acb192a44cb72da53b465c16d145d10206ec56250a3f648b41648f",
+  "sections": [
+   [
+    ".text",
+    784773,
+    6.0
+   ],
+   [
+    ".rdata",
+    483126,
+    5.827
+   ],
+   [
+    ".data",
+    84800,
+    3.387
+   ],
+   [
+    ".pdata",
+    32652,
+    5.85
+   ],
+   [
+    ".rsrc",
+    480,
+    4.725
+   ],
+   [
+    ".reloc",
+    2412,
+    5.315
+   ]
+  ],
+  "exports": 13,
+  "imports": {
+   "odin.dll": 23,
+   "KERNEL32.dll": 51,
+   "MSVCP140.dll": 12,
+   "VCRUNTIME140_1.dll": 1,
+   "VCRUNTIME140.dll": 13,
+   "api-ms-win-crt-math-l1-1-0.dll": 2,
+   "api-ms-win-crt-runtime-l1-1-0.dll": 15,
+   "api-ms-win-crt-string-l1-1-0.dll": 11,
+   "api-ms-win-crt-stdio-l1-1-0.dll": 12,
+   "api-ms-win-crt-utility-l1-1-0.dll": 3,
+   "api-ms-win-crt-heap-l1-1-0.dll": 4
+  },
+  "has_vmp_section": false,
+  "imports_vmprotect": false,
+  "hosts": [],
+  "urls": [
+   "http://www.w3.org/2003/05/soap-envelope\"",
+   "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\"",
+   "http://schemas.xmlsoap.org/ws/2004/09/policy\"",
+   "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\"",
+   "http://www.w3.org/2005/08/addressing\"",
+   "http://schemas.xmlsoap.org/ws/2005/02/sc\"",
+   "http://schemas.xmlsoap.org/ws/2005/02/trust\">",
+   "http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue</wsa:Action>",
+   "http://schemas.microsoft.com/Passport/SoapServices/PPCRL\"",
+   "http://schemas.xmlsoap.org/ws/2005/02/trust/Issue</wst:RequestType>",
+   "http://schemas.xmlsoap.org/ws/2005/05/identity/NoProofKey</wst:KeyType>",
+   "http://schemas.microsoft.com/LiveID/SoapServices/v1\"",
+   "http://schemas.xmlsoap.org/ws/2005/02/trust\""
+  ],
+  "grpc_paths": [],
+  "env_vars": []
+ }
+}

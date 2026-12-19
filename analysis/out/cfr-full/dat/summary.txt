@@ -1,0 +1,130 @@
+Summary for D:\Projects\WingClient\analysis\out\client\BLClient-1.8.9.decrypted.zip
+Decompiled with CFR 0.152
+
+
+net.badlion.a.YC
+----------------------------
+
+n(java.io.File )
+  Loose catch block
+i(net.badlion.a.YB )
+  Loose catch block
+
+
+net.badlion.a.aDH
+----------------------------
+
+a(net.badlion.a.aCZ net.badlion.a.Wa net.badlion.a.aCU net.badlion.a.aDL$c )
+  Unable to fully structure code
+
+
+net.badlion.a.aLD
+----------------------------
+
+bFG()
+  Loose catch block
+
+
+net.badlion.a.aQU
+----------------------------
+
+c(net.badlion.a.aRn net.badlion.a.aRh )
+  Unable to fully structure code
+
+
+net.badlion.a.afH
+----------------------------
+
+axT()
+  Loose catch block
+
+
+net.badlion.a.agZ
+----------------------------
+
+aAM()
+  Loose catch block
+aAN()
+  Loose catch block
+
+
+net.badlion.a.ajI
+----------------------------
+
+hj(java.lang.String )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 2 blocks at once
+
+
+net.badlion.a.ajt
+----------------------------
+
+k(java.lang.String[] )
+  Recovered potentially malformed switches.  Disable with '--allowmalformedswitch false'
+  Unable to fully structure code
+
+
+net.badlion.a.akO
+----------------------------
+
+a(net.badlion.a.alw net.badlion.a.alL )
+  Exception : java.lang.UnsupportedOperationException
+
+
+net.badlion.a.arx
+----------------------------
+
+update()
+  Exception : java.lang.UnsupportedOperationException
+
+
+net.badlion.a.dF
+----------------------------
+
+forceReadRetinaToggle()
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 4 blocks at once
+
+
+net.badlion.clientcommon.mods.misc.skyblockaddons.manager.C
+----------------------------
+
+a(java.util.Collection java.util.Map java.util.concurrent.CountDownLatch )
+  Unable to fully structure code
+
+
+net.badlion.clientcommon.mods.misc.skyblockaddons.manager.I
+----------------------------
+
+W(java.util.List<net.badlion.a.amR> )
+  Unable to fully structure code
+
+
+net.badlion.clientcommon.mods.misc.skyblockaddons.mods.b
+----------------------------
+
+axT()
+  Loose catch block
+
+
+net.badlion.clientcommon.type.transformer.AbstractBadlionTransformer
+----------------------------
+
+overwriteClass(java.lang.String byte[] )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 3 blocks at once
+
+
+bmx
+----------------------------
+
+getBlockDefinitionIfExists(jy )
+  Loose catch block
+getModelBlockIfExists(jy )
+  Loose catch block
+
+
+bpz
+----------------------------
+
+a(jy bph )
+  Loose catch block
+
+Classes with case insensitive name clashes seen, and your FS appears to be case insensitive - consider using --caseinsensitivefs true

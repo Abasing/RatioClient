@@ -1,0 +1,340 @@
+{
+ "path": "C:\\Users\\Zamin\\AppData\\Roaming\\.minecraft\\versions\\BLClient\\PRODUCTION4\\1.8.9\\natives\\amd64\\odinwrapper.dll",
+ "size": 1371648,
+ "sha256": "e5ef940df9acb192a44cb72da53b465c16d145d10206ec56250a3f648b41648f",
+ "machine": "0x8664",
+ "timestamp": 1723280376,
+ "characteristics": "0x2022",
+ "subsystem": 2,
+ "dll": true,
+ "image_base": "0x180000000",
+ "sections": [
+  {
+   "name": ".text",
+   "va": "0x1000",
+   "vsize": 784773,
+   "rawsize": 784896,
+   "entropy": 6.0,
+   "flags": "0x60000020"
+  },
+  {
+   "name": ".rdata",
+   "va": "0xc1000",
+   "vsize": 483126,
+   "rawsize": 483328,
+   "entropy": 5.827,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".data",
+   "va": "0x137000",
+   "vsize": 84800,
+   "rawsize": 66560,
+   "entropy": 3.387,
+   "flags": "0xc0000040"
+  },
+  {
+   "name": ".pdata",
+   "va": "0x14c000",
+   "vsize": 32652,
+   "rawsize": 32768,
+   "entropy": 5.85,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".rsrc",
+   "va": "0x154000",
+   "vsize": 480,
+   "rawsize": 512,
+   "entropy": 4.725,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".reloc",
+   "va": "0x155000",
+   "vsize": 2412,
+   "rawsize": 2560,
+   "entropy": 5.315,
+   "flags": "0x42000040"
+  }
+ ],
+ "imports": {
+  "odin.dll": [
+   "odin_room_add_media",
+   "odin_is_error",
+   "odin_audio_push_data",
+   "odin_media_stream_destroy",
+   "odin_room_destroy",
+   "odin_token_generator_create",
+   "odin_token_generator_destroy",
+   "odin_room_close",
+   "odin_room_join",
+   "odin_room_set_event_callback",
+   "odin_media_stream_pause",
+   "odin_room_update_peer_user_data",
+   "odin_token_generator_create_token",
+   "odin_room_configure_apm",
+   "odin_audio_stream_create",
+   "odin_startup_ex",
+   "odin_audio_read_data",
+   "odin_error_format",
+   "odin_audio_process_reverse",
+   "odin_room_create",
+   "odin_shutdown",
+   "odin_media_stream_resume",
+   "odin_room_update_position"
+  ],
+  "KERNEL32.dll": [
+   "RtlCaptureContext",
+   "RtlLookupFunctionEntry",
+   "RtlVirtualUnwind",
+   "UnhandledExceptionFilter",
+   "SetUnhandledExceptionFilter",
+   "GetCurrentProcess",
+   "InitializeSListHead",
+   "IsProcessorFeaturePresent",
+   "IsDebuggerPresent",
+   "GetCurrentProcessId",
+   "DisableThreadLibraryCalls",
+   "TerminateProcess",
+   "ReadFile",
+   "ReleaseSemaphore",
+   "WriteFile",
+   "SetThreadPriority",
+   "WaitForSingleObject",
+   "CreateFileW",
+   "Sleep",
+   "GetFileInformationByHandle",
+   "GetLastError",
+   "CreateFileA",
+   "SetEvent",
+   "LoadLibraryA",
+   "QueryPerformanceFrequency",
+   "CloseHandle",
+   "CreateThread",
+   "ResetEvent",
+   "GetProcAddress",
+   "FreeLibrary",
+   "CreateSemaphoreW",
+   "WideCharToMultiByte",
+   "CreateEventA",
+   "QueryPerformanceCounter",
+   "InitializeCriticalSection",
+   "EnterCriticalSection",
+   "LeaveCriticalSection",
+   "DeleteCriticalSection",
+   "GetCurrentDirectoryA",
+   "GetCurrentDirectoryW",
+   "GetFileAttributesW",
+   "GetFullPathNameW",
+   "SetFileAttributesW",
+   "SetFilePointer",
+   "GetSystemTimeAsFileTime",
+   "GetTickCount",
+   "FormatMessageA",
+   "GetACP",
+   "GetOEMCP",
+   "GetCurrentThreadId",
+   "GetFileSize"
+  ],
+  "MSVCP140.dll": [
+   "?_Xlength_error@std@@YAXPEBD@Z",
+   "?_Syserror_map@std@@YAPEBDH@Z",
+   "_Mtx_destroy_in_situ",
+   "_Mtx_lock",
+   "_Mtx_init_in_situ",
+   "_Cnd_do_broadcast_at_thread_exit",
+   "_Thrd_id",
+   "_Mtx_unlock",
+   "?_Throw_Cpp_error@std@@YAXH@Z",
+   "_Thrd_join",
+   "_Thrd_detach",
+   "?_Throw_C_error@std@@YAXH@Z"
+  ],
+  "VCRUNTIME140_1.dll": [
+   "__CxxFrameHandler4"
+  ],
+  "VCRUNTIME140.dll": [
+   "memmove",
+   "memcpy",
+   "__std_exception_copy",
+   "__std_type_info_destroy_list",
+   "_CxxThrowException",
+   "__std_exception_destroy",
+   "__C_specific_handler",
+   "strchr",
+   "wcsstr",
+   "strstr",
+   "memcmp",
+   "memset",
+   "__std_terminate"
+  ],
+  "api-ms-win-crt-math-l1-1-0.dll": [
+   "exp",
+   "sin"
+  ],
+  "api-ms-win-crt-runtime-l1-1-0.dll": [
+   "_crt_atexit",
+   "terminate",
+   "_beginthreadex",
+   "_execute_onexit_table",
+   "_register_onexit_function",
+   "_initialize_onexit_table",
+   "_initialize_narrow_environment",
+   "_configure_narrow_argv",
+   "_seh_filter_dll",
+   "_initterm",
+   "_initterm_e",
+   "_cexit",
+   "_invalid_parameter_noinfo_noreturn",
+   "_controlfp_s",
+   "_wassert"
+  ],
+  "api-ms-win-crt-string-l1-1-0.dll": [
+   "tolower",
+   "strncmp",
+   "toupper",
+   "_stricmp",
+   "towlower",
+   "towupper",
+   "_wcsicmp",
+   "wcslen",
+   "_strnicmp",
+   "isalnum",
+   "strlen"
+  ],
+  "api-ms-win-crt-stdio-l1-1-0.dll": [
+   "fseek",
+   "fwrite",
+   "fopen_s",
+   "__stdio_common_vsprintf",
+   "fclose",
+   "_fileno",
+   "fflush",
+   "ferror",
+   "fread",
+   "_filelengthi64",
+   "__stdio_common_vfprintf",
+   "_wfopen_s"
+  ],
+  "api-ms-win-crt-utility-l1-1-0.dll": [
+   "_byteswap_ulong",
+   "_byteswap_uint64",
+   "_byteswap_ushort"
+  ],
+  "api-ms-win-crt-heap-l1-1-0.dll": [
+   "malloc",
+   "free",
+   "_callnewh",
+   "realloc"
+  ]
+ },
+ "exports": [
+  {
+   "ordinal": 1,
+   "name": "Java_net_badlion_odin_OdinNative_GenerateToken",
+   "rva": "0x73290"
+  },
+  {
+   "ordinal": 2,
+   "name": "Java_net_badlion_odin_OdinNative_GetAudioDevices",
+   "rva": "0x721b0"
+  },
+  {
+   "ordinal": 3,
+   "name": "Java_net_badlion_odin_OdinNative_GetDebugLockInfo",
+   "rva": "0x73610"
+  },
+  {
+   "ordinal": 4,
+   "name": "Java_net_badlion_odin_OdinNative_JoinRoom",
+   "rva": "0x71800"
+  },
+  {
+   "ordinal": 5,
+   "name": "Java_net_badlion_odin_OdinNative_LeaveRoom",
+   "rva": "0x71e00"
+  },
+  {
+   "ordinal": 6,
+   "name": "Java_net_badlion_odin_OdinNative_SetAudioDevice",
+   "rva": "0x72b40"
+  },
+  {
+   "ordinal": 7,
+   "name": "Java_net_badlion_odin_OdinNative_SetMuted",
+   "rva": "0x72f70"
+  },
+  {
+   "ordinal": 8,
+   "name": "Java_net_badlion_odin_OdinNative_Shutdown",
+   "rva": "0x71080"
+  },
+  {
+   "ordinal": 9,
+   "name": "Java_net_badlion_odin_OdinNative_Startup",
+   "rva": "0x70c50"
+  },
+  {
+   "ordinal": 10,
+   "name": "Java_net_badlion_odin_OdinNative_UpdatePosition",
+   "rva": "0x72040"
+  },
+  {
+   "ordinal": 11,
+   "name": "Java_net_badlion_odin_OdinNative_UpdateProximityData",
+   "rva": "0x73460"
+  },
+  {
+   "ordinal": 12,
+   "name": "Java_net_badlion_odin_OdinNative_UpdateSettings",
+   "rva": "0x73210"
+  },
+  {
+   "ordinal": 13,
+   "name": "Java_net_badlion_odin_OdinNative_UpdateUserExtraData",
+   "rva": "0x73240"
+  }
+ ],
+ "version_info": {},
+ "has_vmp_section": false,
+ "imports_vmprotect": false,
+ "imports_chilkat": [],
+ "imports_grpc": [],
+ "hosts": [],
+ "urls": [
+  "http://www.w3.org/2003/05/soap-envelope\"",
+  "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\"",
+  "http://schemas.xmlsoap.org/ws/2004/09/policy\"",
+  "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\"",
+  "http://www.w3.org/2005/08/addressing\"",
+  "http://schemas.xmlsoap.org/ws/2005/02/sc\"",
+  "http://schemas.xmlsoap.org/ws/2005/02/trust\">",
+  "http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue</wsa:Action>",
+  "http://schemas.microsoft.com/Passport/SoapServices/PPCRL\"",
+  "http://schemas.xmlsoap.org/ws/2005/02/trust/Issue</wst:RequestType>",
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/NoProofKey</wst:KeyType>",
+  "http://schemas.microsoft.com/LiveID/SoapServices/v1\"",
+  "http://schemas.xmlsoap.org/ws/2005/02/trust\""
+ ],
+ "grpc_paths": [],
+ "grpc_headers": [],
+ "env_vars": [],
+ "keywords": [],
+ "utf16_hosts": [],
+ "utf16_urls": [
+  "瑨灴⼺眯睷眮⸳牯⽧〲㌰〯⼵潳灡攭癮汥灯≥",
+  "瑨灴⼺搯捯⹳慯楳⵳灯湥漮杲眯獳㈯〰⼴㄰漯獡獩㈭〰〴ⴱ獷⵳獷敳畣楲祴猭捥硥⵴⸱⸰獸≤",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㐰〯⼹潰楬祣�",
+  "瑨灴⼺搯捯⹳慯楳⵳灯湥漮杲眯獳㈯〰⼴㄰漯獡獩㈭〰〴ⴱ獷⵳獷敳畣楲祴甭楴楬祴ㄭ〮砮摳�",
+  "瑨灴⼺眯睷眮⸳牯⽧〲㔰〯⼸摡牤獥楳杮�",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㔰〯⼲捳�",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㔰〯⼲牴獵≴�",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㔰〯⼲牴獵⽴卒⽔獉畳㱥眯慳䄺瑣潩㹮",
+  "瑨灴⼺猯档浥獡洮捩潲潳瑦挮浯倯獡灳牯⽴潓灡敓癲捩獥倯䍐䱒�",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㔰〯⼲牴獵⽴獉畳㱥眯瑳刺煥敵瑳祔数�",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㔰〯⼵摩湥楴祴丯偯潲景敋㱹眯瑳䬺祥祔数�",
+  "瑨灴⼺猯档浥獡洮捩潲潳瑦挮浯䰯癩䥥⽄潓灡敓癲捩獥瘯∱",
+  "瑨灴⼺猯档浥獡砮汭潳灡漮杲眯⽳〲㔰〯⼲牴獵≴"
+ ]
+}

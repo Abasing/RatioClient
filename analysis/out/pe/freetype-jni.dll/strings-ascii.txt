@@ -1,0 +1,2770 @@
+      
+                          
+                                
+        <requestedExecutionLevel level='asInvoker' uiAccess='false' />
+      </requestedPrivileges>
+      <requestedPrivileges>
+    </security>
+    <security>
+  </trustInfo>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+  YQP
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~
+ !"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+ "@^@h
+ 'L>[
+ < C O [ c
+ A]A\_^[
+ A]A\_^]
+ A^A\_
+ A^A]A\][
+ A^A]A\_^
+ A^A]A\_^][
+ A^A]^
+ A^][
+ A^^]
+ A^_^
+ A_A\_
+ A_A\_^]
+ A_A]A\_^
+ A_A]_^]
+ A_A^A\
+ A_A^A\_^
+ A_A^A]A\]
+ A_A^A]A\^
+ A_A^A]A\_
+ A_A^A]A\_^]
+ A_A^A]_[
+ A_A^A]_]
+ A_A^[
+ A_A^^
+ A_A^_
+ A_A^_^[
+ A_A^_^]
+ A_^]
+ A__^
+ A__^][
+ Base Class Array'
+ Base Class Descriptor at (
+ Class Hierarchy Descriptor'
+ Complete Object Locator'
+ DICu1A
+ FFCH
+ FFCI
+ GVS3
+ H3E H3E
+ Type Descriptor'
+ delete
+ delete[]
+ new[]
+ tDE3
+ tvcH
+ tvct0
+ u!L;
+!!!!!!
+!>6'Y
+!This program cannot be run in DOS mode.
+"("4"<"Da
+"9<x:
+";A(u
+"A;?r
+#\#g#w#
+$2$r$
+%!FontType
+%!PS-Adobe-3.0 Resource-CIDFont
+%!PS-AdobeFont
+%!PS-TruH
+%2%6%:%>%B%F%J%N%R%V0
+%ADOBeginFontDict
+%r%v%z%~%
+&2&6&:&>&B&F&J&N&R&V0
+&r&v&z&~&
+' '$'(','0'4'8'<'@0
+'!$J$N$R$V$Z$^$b$f$j$n0
+'\'`'d'h'l'p't'x'|'
+( ($(((,(0(4(8(<(@0
+(A\_H
+(A^A]A\_
+(A_A\_^
+(A_A^A\^
+(A_A^A]A\^[
+(A_A^^[
+(A_^][
+(D$@H
+(D(~(
+(II)V
+(III)V
+(Z(^(b(f(j(n(r(v(z1
+(null)
+(t$PH
+(uEfD
+(|$PD
+)*)4);
+)>6{1n
+)D$ H
+)D$@;
+)L$0f;
+)P)y)
+)|$PD
+*I*T*e*l*u
+*StO9>T
++!+5-
++>-V-
++B 9B
++D$ ;
++D$4A+
++D$HHc
++D$L+
++D$LHc
++D$PHc
++D$THc
++D$XHc
++D$\Hc
++L$8+
++L$HA
++M<7>
++R+f+
++Z+^+b7
++f)>0'
++h->|
++t$$t$A+
+, ,^,
+, <_wD
+,/<-w
+,6,:,>,B,F,J,N,R,V,Z0
+,C<*w
+,I<%w
+,I<&w:H
+,X< w
+,t,x,|,
+-.-2-6-:->-B-F-J-N-R0
+-invalid distance too far back
+-j'j2j>jU
+-v-z-~-
+-w=Hc
+.".08
+.(.,1
+.00cfg
+.?AVbad_exception@std@@
+.?AVexception@std@@
+.?AVtype_info@@
+.AppleDouble/
+.B.F.J.N.R.V.Z.^2
+.CRT$XCA
+.CRT$XCZ
+.CRT$XIA
+.CRT$XIC
+.CRT$XIZ
+.CRT$XPA
+.CRT$XPX
+.CRT$XPXA
+.CRT$XPZ
+.CRT$XTA
+.CRT$XTZ
+.data
+.data$r
+.data$rs
+.edata
+.f;kD
+.idata$2
+.idata$3
+.idata$4
+.idata$5
+.idata$6
+.notdef
+.null
+.pdata
+.rdata
+.rdata$r
+.rdata$voltmd
+.rdata$zzzdbg
+.resource/
+.rsrc$01
+.rsrc$02
+.rtc$IAA
+.rtc$IZZ
+.rtc$TAA
+.rtc$TZZ
+.text
+.text$mn
+.text$mn$00
+.text$x
+.xJ>Hf
+.xdata
+.xdata$x
+/"/&/*0
+/..namedfork/rsrc
+/./f/
+/1(0&0$0"
+/>58d%
+/B/F/J/N/R/V/Z/^/b0
+/FSType
+/rsrc
+/sfnts
+/z/~/
+0 1 2 3 4 5 6 7 8 9
+0!0%0)0-014
+001.000
+001.001
+001.002
+001.003
+0123456789ABCDEF
+050s0
+0A]A\_^]
+0A^A\_][
+0A^A]A\^[
+0A^A]A\_[
+0A^A][
+0A^][
+0A^^[
+0A^^]
+0A^_^
+0A^_^][
+0A_A]A\_]
+0A_A^A\
+0A_A^A\_^
+0A_A^A\_^][
+0A_A^A]
+0A_A^A]A\]
+0A_A^A]A\^
+0A_A^A]A\_
+0A_A^A]A\_^[
+0A_A^A]A\_^]
+0A_A^A]_^
+0A_A^[
+0A_A^^
+0A_A^_
+0A_A^_^[
+0A_A^_^[I
+0A_A^_^]
+0A__[
+0K0O0S0W0[0_0c0g0k0o0
+0_][H
+0iN>/
+0psgw*t
+0}0i1
+1"1i3
+1#IND
+1#INF
+1#QNAN
+1#SNAN
+1*1V1[0
+10646
+1:1>1B1F1J1N1R0
+1PYTu
+1a1e1
+1pytt
+1pytt"
+1talfD
+2)202<2U2e2
+2/SOE3
+20250724132219Z
+210429000000Z
+220801000000Z
+230821000000Z
+250507000000Z
+250604000000Z
+250724132219Z0+
+250820235959Z0
+2DigiCert SHA256 RSA4096 Timestamp Responder 2025 10
+2FFCH
+2FFCI
+2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0
+2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0 
+2q2z2
+3)323A3O3
+311109235959Z0b1
+360428235959Z0i1
+360903235959Z0c1
+380114235959Z0i1
+3>N;kU
+3>fvw
+3L$0}
+3xz<v
+4:A;p|vHH
+4G4Pe
+4http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0
+4j4r4}4
+5FjiT
+5_5i5p
+5http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+6*6.6[
+6*f(_
+646.1991
+6f;sD
+6fD;u
+6o6v6
+70503
+797k7
+7F7W7c
+7http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E
+7uGas
+8 FDBu
+8 FFCu
+8#u%I
+8->IC
+8.ulI
+80tWD
+8A]A\_^
+8A^_^]
+8A_A\
+8A_A^A]A\_^][
+8A_A^A]_][
+8A_A^A]_^[
+8D$@t
+8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
+8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA10
+8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1
+8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA10
+8L$Lt$
+8[GRO
+8[u1H
+8_^][
+9(Hexu-
+9)~P3
+92FFCu
+97vvH
+98t H
+9@9Y9`9y9
+9B`t|
+9D$ u
+9D+D;8A
+9G`t%
+9\$0uL
+9\$@t
+9\$PuK
+9\$hu
+9_ viA
+9eu!H
+9l$0~JH
+9rcniu
+9t$0u
+9u(vgH
+9{Xt\@8=
+9{Xt\@8=d
+9{Xth@8=
+9|$@t
+9~`tY
+:>:H:`:g:
+:D$!u
+:U|r*C
+:eu.H
+:fylgu
+;%u)A
+;(;1;?;];
+;+sbA
+;.u-I
+;;rmD
+;;s^A
+;C@r3
+;D$4H
+;D$\t
+;D$\u
+;D$\u9H
+;D$\uL
+;D$`}
+;D$du
+;D$h~
+;H9>&X
+;I9}(tiH
+;K@r3
+;L$Pw-H
+;Su"I
+;T$0|
+;T$@r
+;l$0|
+;t$8|
+< t=<
+< w"H
+< w<H
+< wMH
+< wNH
+< wPH
+< wuH
+<#tf<
+<+u0<-M
+<.t*H
+</assembly>
+<0:08
+<<t8<{t-<}
+<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+<U<`<k<y<
+<[t><{t!</
+<[ts<{tRA
+<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>
+<eu(H
+<htl<jt\<lt4<tt$<wt
+<init>
+= GVSutH
+= gpjt&= gnpt
+=FFOwtI=fctttB
+=GNISu
+=bmysu
+=cinut
+=daeht%=dehbt
+=epudu[A
+=eurtt
+=ffitt
+=fpgiu
+=imb;D
+=lbgrt
+=ltuo
+=spgiu
+=xbsi@
+=xtmht
+=xtmvu~f
+>0<0:
+>7>Ba
+>H>T>
+>Mp$d
+>OTTOu
+>\>i>t
+>jtm}S
+? ?(?-
+?.u:H
+?/uRD;|$x}KH
+?/u^D;
+?0RFP
+?7zQ6$
+?:kP<
+?Fu`H
+?QY^&
+?UUUUUU
+?cuHH
+?euHH
+?f`Y4
+?ku"H
+?p1vFU;k
+@ 9\$0u&
+@'@0a
+@.data
+@.reloc
+@.rsrc
+@4D9B4t
+@8<)u
+@8@C@N
+@8j(t
+@8k(t
+@8qYu
+@8q\u
+@8sTu
+@8t$`
+@8{(u
+@8{Tu
+@;\$p
+@>%>b
+@A]A\_^]
+@A^A]_^[
+@A^^[
+@A^_^
+@A_A]A\^]
+@A_A]]
+@A_A^A\
+@A_A^A\_^
+@A_A^A\_^][
+@A_A^A]A\_^]
+@A_A^A]_^][
+@A_A^_^[
+@A_A^_^]
+@A__^][
+@HcA,I
+@SATAVH
+@SAUAVH
+@SAVAWH
+@SUATAUAVH
+@SUAVAWH
+@SUAVH
+@SUVATAUH
+@SUVAVH
+@SUVAWH
+@SUVWATAUAVAWH
+@SUVWATAUAVH
+@SUVWATAVAWH
+@SUVWATAVH
+@SUVWAUAVAWH
+@SUVWAUAWH
+@SUVWAUH
+@SUVWAVAWH
+@SUVWAVH
+@SUVWAWH
+@SUWATAUAVH
+@SUWATAVH
+@SUWAUH
+@SUWH
+@SVATAUAVAWH
+@SVATAUAVH
+@SVATAVAWH
+@SVATAVH
+@SVATAWH
+@SVAUH
+@SVAVAWH
+@SVAVH
+@SVWATAUAVAWH
+@SVWATAUH
+@SVWAUAVAWH
+@SVWAVAWH
+@SVWAVH
+@SVWH
+@SWATAUAVH
+@SWAUAVAWH
+@SWAUAWH
+@SWAWH
+@UATAUAVAWH
+@UATAVAWH
+@UATAWH
+@UAUAVH
+@UAUAWH
+@UAVAWH
+@UAVH
+@UAWH
+@USATAVAWH
+@USVATAUH
+@USVATAVAWH
+@USVAVH
+@USVH
+@USVWATAUAVAWH
+@USVWATAUAVH
+@USVWATAVAWH
+@USVWATH
+@USVWAUAVH
+@USVWAUAWH
+@USVWAVAWH
+@USVWAWH
+@USWATAUAVAWH
+@USWATAVH
+@USWAUAVAWH
+@UVAUAWH
+@UVAVAWH
+@UVAVH
+@UVAWH
+@UVWATAUH
+@UVWATAVAWH
+@UVWATAWH
+@UVWAVH
+@UWATAUAVAWH
+@UWATAUAWH
+@UWAVAW
+@UWAWH
+@VATAUAVH
+@VATAVAWH
+@VAVH
+@VWATAUAVH
+@VWATAUH
+@VWATAWH
+@VWAVH
+@VWAWH
+@WATAUAVH
+@WATH
+@WAVAWH
+@_RDATA
+@`pmoc
+@b;zO]
+@}`}i
+A 9B`u
+A+/E+w
+A+AhE
+A0A9@0~
+A0H;A(r
+A8+AHD
+A8H;A@s
+A8z(u
+A9,A$
+A9<Fu
+A9@\|
+A9Q0}
+A9t$<u
+A:8u'H
+A:8ucI
+A;AAA[
+A;B.}
+A;C/}
+A;E8v#A
+A;Exr
+A;Exse
+A;L$h
+A;M t
+A;m r
+A;v8t
+A<L9B0
+A>pP&
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+AD9A@
+AD9A@r(
+ADD_STYLE_NAME
+AEsmall
+ATAUAVH
+ATAUAWH
+ATAVAWH
+ATAWH
+AUAVAWH
+AUAVH
+AVAWH
+AVAWL
+AVERAGE_WIDTH
+AVG_CAPITAL_WIDTH
+AVG_LOWERCASE_WIDTH
+A\_^[]
+A]A\_]
+A]^[]
+A]_][
+A^A\[
+A^A\_^][
+A^A]A\
+A^A]A\_^[]
+A^_^[
+A^_^[]
+A^_^][
+A_A\[]
+A_A\_[]
+A_A\_^]
+A_A]A\
+A_A]]
+A_A]_^[]
+A_A]_^]
+A_A]_^][
+A_A^A\
+A_A^A\[]
+A_A^A\]
+A_A^A\^[
+A_A^A\^[]
+A_A^A\_^
+A_A^A\_^[]
+A_A^A\_^]
+A_A^A\_^][
+A_A^A]A\]
+A_A^A]A\^]
+A_A^A]A\_
+A_A^A]A\_[]
+A_A^A]A\_]
+A_A^A]A\_^[
+A_A^A]A\_^[]
+A_A^A]A\_^]
+A_A^A]A\_^][
+A_A^A]^
+A_A^A]^]
+A_A^A]_[]
+A_A^A]_^[
+A_A^[
+A_A^]
+A_A^][
+A_A^_
+A_A^_]
+A_A^_^[]
+A_A^_^]
+A_A^_^][
+A__^[]
+Aacute
+Aacutesmall
+Acircumflex
+Acircumflexsmall
+Acutesmall
+Adieresis
+Adieresissmall
+Agrave
+Agravesmall
+AiAtA
+AkF82
+AppPolicyGetProcessTerminationMethod
+April
+AreFileApisANSI
+Aring
+Aringsmall
+Ascender
+Asmall
+Atilde
+Atildesmall
+August
+AxisLabel
+AxisType
+B(H9A(rW
+B(I9A(u
+B0A9A0t
+B<B{B
+BC?>6t9^
+BF>^G
+BFBQB[Bb
+BHE+X
+BITMAP
+BODA3
+BODAf
+Black
+BlendAxisTypes
+BlendDesignMap
+BlendDesignPositions
+BlueFuzz
+BlueScale
+BlueShift
+BlueValues
+Bold Italic
+Brevesmall
+Bsmall
+BuildCharArray
+C 9l$@uYH
+C HcK
+C(+C H
+C(B9D
+C(H9C0
+C(I;C0w
+C(t"I
+C0+F0D
+C09t$X
+C0uJH
+C847u
+C8;C4s
+C<;C4A
+C@+;+
+C@;C8
+CAP_HEIGHT
+CBDAf
+CHARS
+CHARSET_COLLECTIONS
+CHARSET_ENCODING
+CHARSET_REGISTRY
+CHH9C ufM
+CID Type 1
+CIDCount
+CIDFontName
+CIDFontType
+CIDFontVersion
+CIDMapOffset
+CLBCD
+CLBCH
+CLBEH
+COMMENT
+COPYRIGHT
+CQCtC
+CXuPH
+CXuuH
+C`=stibt\=pmoctUA
+C`A9B t1I
+C`stib
+C`stibA
+Cacute
+CapHeight
+Caronsmall
+Ccaron
+Ccedilla
+Ccedillasmall
+Cedillasmall
+CharStrings
+CharWidth
+CharacterSet
+Characters
+Circumflexsmall
+CloseHandle
+CompareStringEx
+CompareStringW
+CorExitProcess
+CreateFileA
+CreateFileMappingA
+CreateFileW
+Csmall
+D!|$xA
+D$ @f
+D$ D;
+D$ E3
+D$ H;
+D$ Hi
+D$ TSOPL
+D$ `fD
+D$ fA
+D$ fH
+D$ tnfs
+D$$A;
+D$$E;
+D$$f;
+D$$fA
+D$$fA;
+D$(+D$ 
+D$(D+
+D$(E3
+D$(H;
+D$(cinu
+D$09t$ u
+D$0;Q
+D$0@8{
+D$0D;
+D$0D;P
+D$0E3
+D$0H9
+D$0H;
+D$0Hc
+D$0HcA
+D$0HcH
+D$0Ic
+D$0L;
+D$0u!H
+D$0u8
+D$8D9d$0
+D$8D;
+D$8E3
+D$8L9
+D$8cinuf
+D$8nmrafD
+D$<fD
+D$@9|$0
+D$@A;
+D$@D9A
+D$@E2
+D$@E3
+D$@H+
+D$@H;
+D$@H;F
+D$@Ic
+D$@L;
+D$@fA;
+D$DA;
+D$DE3
+D$DH;
+D$DfD
+D$HD9uX
+D$HH;D$X
+D$HHc
+D$If+
+D$Jf+
+D$Kf+
+D$L+D$H3
+D$LD;
+D$LE;
+D$Lf+
+D$LfD
+D$P9APt
+D$P;D$H
+D$PA;
+D$PD9uX
+D$PE3
+D$PH+
+D$PI;
+D$`1talf
+D$`9t$0
+D$`;D$d
+D$`BODAfD
+D$`CBDAf
+D$`D9d$4
+D$`E3
+D$`E;
+D$`EBDAfD
+D$`H+
+D$`H;
+D$`cinuH
+D$`fD;
+D$bD;
+D$hD9d$|u
+D$hD9uX
+D$hE3
+D$hH+
+D$pE3
+D$pH=
+D$pI;
+D$xD9uX
+D$xD;
+D$xE3
+D$xH;
+D$xM;
+D&D4a
+D)Q$L
+D+K0A
+D0!...
+D1<A9F
+D81uUL9r
+D8D$L
+D8IYu
+D8[(u
+D8\$L
+D8fVt
+D8p0u-H
+D8q(u
+D8t$ht
+D8uwt
+D8v t L96t
+D8x u
+D8z\u
+D8}?t
+D93v*
+D93vL
+D9A t
+D9B t
+D9D$LD
+D9a8~dH
+D9d$P
+D9d$p
+D9d$pu:H
+D9j u
+D9l$ 
+D9l$`
+D9l$`u.L
+D9l$`uiB
+D9l$h
+D9l$ht
+D9l$hu4
+D9l$pt
+D9o t
+D9s4vUA
+D9s8~WM
+D9sXt7D8%
+D9sXt7D85X
+D9sXtXD85
+D9sXtjD8%
+D9shvBB
+D9t$@vPH
+D9t$`
+D9w8t
+D9z u
+D9|$ ~wH
+D9|$4
+D9|$8
+D9|$h
+D:?u(D
+D;.uZH
+D;D$0
+D;D$4u
+D;D98|
+D;K4r
+D;L$4D
+D;O(|
+D;S8|
+D;\$@suA
+D;d$0
+D;l$ 
+D;shr
+D;w t9
+D;{Hu
+D;|$ |
+D;|$4
+DDhu"E;
+DEFAULT_CHAR
+DESTINATION
+DEVICE_FONT_NAME
+DFGirl-W6-WIN-BF
+DFGothic-EB
+DFGyoSho-Lt
+DFHSGothic-W5
+DFHSMincho-W3
+DFHSMincho-W7
+DFHei
+DFKai-SB
+DFKaiSho-SB
+DFKaiShu
+DFMing
+DWDbDgD
+DWIDTH
+December
+Delaware1
+DeleteCriticalSection
+Delta
+Descender
+DesignVector
+Dieresissmall
+DigiCert Assured ID Root CA0
+DigiCert Inc1
+DigiCert Trusted Root G40
+DigiCert, Inc.1;09
+DigiCert, Inc.1A0?
+Dotaccentsmall
+Ds>-6c
+Dsmall
+E(9t$0
+E+A@I
+E+E\HTH\HfHrH
+E09t$0
+E0D9l$h
+E0HcH
+E0Lc`
+E3EAEL
+E89t$0
+E8q(u
+E9P2}
+E9Q3}
+E9f vjI
+E;L$x
+E;~Xt5
+EBDAfD
+EH*?H
+ENCODING
+ENDCHAR
+ENDFONT
+ENDPROPERTIES
+END_SPACE
+EXD9e
+EXD9mP
+E`pmocA
+Eacute
+Eacutesmall
+Ecircumflex
+Ecircumflexsmall
+Edieresis
+Edieresissmall
+Egrave
+Egravesmall
+EnEyE
+EncodePointer
+Encoding
+EncodingScheme
+EndAxis
+EndCharMetrics
+EndComposites
+EndDirection
+EndFontMetrics
+EndKernData
+EndKernPairs
+EndTrackKern
+EnterCriticalSection
+EscChar
+Esmall
+Ethsmall
+ExitProcess
+ExpansionFactor
+ExpertEncoding
+F H9A(rfH
+F uhE3
+F'F2F>F\Fsa
+F(D9u@u:H
+F0I9E(
+FACE_NAME
+FAMILY_NAME
+FD+F<A
+FDArray
+FDBytes
+FFOwuZ
+FHA+N8A+F<
+FIGURE_WIDTH
+FONTBOUNDINGBOX
+FONTNAME_REGISTRY
+FONT_ASCENT
+FONT_DESCENT
+FOUNDRY
+FREETYPE_PROPERTIES
+FSType
+FULL_NAME
+F` GVSA
+F` GVSI
+F`ltuo
+F`ltuoA
+F`ltuoD
+F`ltuoE3
+F`ltuoM
+F`ltuof
+F`stib
+F`stib@
+F`stibA
+FamilyBlues
+FamilyName
+FamilyOtherBlues
+FdE+F\
+February
+Fff9Fdu
+FindClose
+FindFirstFileExW
+FindNextFileW
+FjfD+
+FlfD+
+FlsAlloc
+FlsFree
+FlsGetValue
+FlsSetValue
+FlushFileBuffers
+FontBBox
+FontDirectory
+FontMatrix
+FontName
+FontType
+ForceBold
+ForceBoldThreshold
+FpD9}
+FreeEnvironmentStringsW
+FreeLibrary
+Friday
+Fsmall
+FullName
+G!G&C
+G+GXGfGkGpGuG{G
+G0HcH
+G7G;G@GEGJM
+G<$E3
+G@HcG8H
+GDBytes
+GPGTB
+G^GbF
+G`ltuoD
+G`ltuoL
+G`stib
+G`stibH
+Gbreve
+GenuD
+GetACP
+GetCPInfo
+GetCommandLineA
+GetCommandLineW
+GetConsoleMode
+GetConsoleOutputCP
+GetCurrentProcess
+GetCurrentProcessId
+GetCurrentThreadId
+GetEnvironmentStringsW
+GetFileSizeEx
+GetFileType
+GetLastError
+GetModuleFileNameW
+GetModuleHandleExW
+GetModuleHandleW
+GetOEMCP
+GetProcAddress
+GetProcessHeap
+GetStartupInfoW
+GetStdHandle
+GetStringTypeW
+GetSystemTimeAsFileTime
+GlD9c8t
+Gravesmall
+Gsmall
+Gxu6H
+H E Z L O C U S
+H!D$ H
+H0I;H(r
+H9>u+A
+H9A(rDH
+H9A(rIH
+H9B t
+H9B upH
+H9C0t
+H9Q(u
+H9ZPueH
+H9\$x
+H9p(u
+H9pPu
+H9qPu
+H9t$pu
+H9xxu
+H;A8u
+H;A@s
+H;A@s,A
+H;D$8s
+H;D$H
+H;D$Pv
+H;D$h
+H;K(r
+H;O(r
+H;O(s+H
+H;Q@rMD
+H;T$Hv
+H;XXs
+H;t$x
+H;xXu5
+H;|$p
+H;|$puy
+HA^A]A\^
+HA^A]A\_^[
+HA^^][
+HA_A\_]
+HA_A]^[
+HA_A]^]
+HA_A^A]A\_^][
+HA__][
+HH:mm:ss
+Hc)HcI
+HcA,Lc
+HcA8H
+HcC H
+HcCpD
+HcCpH
+HcD$ H
+HcD$4E3
+HcD$8L
+HcD$<H
+HcD$lM
+HcEPE
+HcE_H
+HcG H
+HcGpH
+HcK H
+HcK,L
+HcK0H
+HcO H
+HcS f
+HcT$03
+HcT$4H
+Hc}`I
+HeapAlloc
+HeapFree
+HeapReAlloc
+HeapSize
+Hsmall
+HuaTianKaiTi?
+HuaTianSongTi?
+Hungarumlautsmall
+I&I,I:IJ
+I+4$H
+I+F H
+I+F8H
+I+V H
+I9V u
+I9xPu
+I;@@t
+I;E r
+I;] r
+ISOLatin1Encoding
+ITALIC_ANGLE
+IaIrI
+Iacute
+Iacutesmall
+Ic@8L
+IcT$<E
+IcT$<I
+Icircumflex
+Icircumflexsmall
+Icv8A
+Idieresis
+Idieresissmall
+Idotaccent
+Igrave
+Igravesmall
+InitializeCriticalSectionAndSpinCount
+InitializeCriticalSectionEx
+InitializeSListHead
+InterlockedFlushSList
+IsBaseFont
+IsCIDFont
+IsDebuggerPresent
+IsFixedPitch
+IsFixedV
+IsProcessorFeaturePresent
+IsValidCodePage
+Ismall
+Italic
+ItalicAngle
+J1J7JU
+J>@G_
+January
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1buffer
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1num_1grays
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1palette_1mode
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1pitch
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1pixel_1mode
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1rows
+Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1width
+Java_com_mlomb_freetypejni_FreeType_FT_1Done_1Face
+Java_com_mlomb_freetypejni_FreeType_FT_1Done_1FreeType
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1CheckTrueTypePatents
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1Kerning
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1ascender
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1descender
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1face_1flags
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1face_1index
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1family_1name
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1glyph
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1heigth
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1max_1advance_1height
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1max_1advance_1width
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1num_1faces
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1num_1glyphs
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1size
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1style_1flags
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1style_1name
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1underline_1position
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1underline_1thickness
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1units_1per_1EM
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Rotate
+Java_com_mlomb_freetypejni_FreeType_FT_1Face_1SetUnpatentedHinting
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Char_1Index
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Charmap_1Index
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1FSType_1Flags
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1First_1Char
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Glyph_1Name
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Name_1Index
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Next_1Char
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Postscript_1Name
+Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Track_1Kerning
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1advance
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1bitmap
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1bitmap_1left
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1bitmap_1top
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1format
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1linearHoriAdvance
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1linearVertAdvance
+Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1metrics
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1height
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1horiAdvance
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1horiBearingX
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1horiBearingY
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1vertAdvance
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1vertBearingX
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1vertBearingY
+Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1width
+Java_com_mlomb_freetypejni_FreeType_FT_1HAS_1KERNING
+Java_com_mlomb_freetypejni_FreeType_FT_1Init_1FreeType
+Java_com_mlomb_freetypejni_FreeType_FT_1Library_1Version
+Java_com_mlomb_freetypejni_FreeType_FT_1Load_1Char
+Java_com_mlomb_freetypejni_FreeType_FT_1Load_1Glyph
+Java_com_mlomb_freetypejni_FreeType_FT_1New_1Memory_1Face
+Java_com_mlomb_freetypejni_FreeType_FT_1Reference_1Face
+Java_com_mlomb_freetypejni_FreeType_FT_1Render_1Glyph
+Java_com_mlomb_freetypejni_FreeType_FT_1Request_1Size
+Java_com_mlomb_freetypejni_FreeType_FT_1Select_1Charmap
+Java_com_mlomb_freetypejni_FreeType_FT_1Select_1Size
+Java_com_mlomb_freetypejni_FreeType_FT_1Set_1Char_1Size
+Java_com_mlomb_freetypejni_FreeType_FT_1Set_1Charmap
+Java_com_mlomb_freetypejni_FreeType_FT_1Set_1Pixel_1Sizes
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Get_1metrics
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1ascender
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1descender
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1height
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1max_1advance
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1x_1ppem
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1x_1scale
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1y_1ppem
+Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1y_1scale
+Java_com_mlomb_freetypejni_Utils_deleteBuffer
+Java_com_mlomb_freetypejni_Utils_fillBuffer
+Java_com_mlomb_freetypejni_Utils_newBuffer
+Jsmall
+JvKsK}l
+K L9c uM
+K SUVWATAVAWH
+K&>.yC
+K&K8KFKQ
+K(t"I
+K(t&I
+K0HcQ
+KERNEL32.dll
+KUMUX
+KdrJL
+Ksmall
+K~Je#>!
+L!|$(L!
+L$ A+
+L$ A;
+L$ E3
+L$ I;
+L$ L;
+L$ Lc@
+L$ SUVWAWH
+L$ SUVWH
+L$ SUWAWH
+L$ SVWAUAVAWH
+L$ USVWATAUAVH
+L$ USVWATH
+L$ UVWATAUAVAWH
+L$ UVWAUAWH
+L$ UVWAVAWH
+L$ VWAVH
+L$ WAVAWH
+L$ WH
+L$ fff
+L$ |+L;
+L$$E+
+L$&8\$&t,8Y
+L$(;L$x
+L$(E3
+L$(H3
+L$,fD
+L$0A;
+L$0E3
+L$0H+
+L$0H3
+L$0H;
+L$0I;
+L$49K
+L$4E3
+L$4fD
+L$8A;
+L$8H3
+L$8Ic
+L$8t4
+L$@;|
+L$@A+
+L$@A9MP
+L$@A;
+L$@D+
+L$@E)}P
+L$@E+
+L$@E3
+L$@H3
+L$HH3
+L$Hu>H
+L$LH;u
+L$PH9J(u
+L$PH;
+L$PI9HX
+L$XH3
+L$`@2
+L$`H3
+L$hE3
+L$hH#
+L$hL+
+L$pA;
+L$pE3
+L$pH3
+L$xD+
+L$xE3
+L$xH3
+L'LZa
+L+D$(L+
+L+d$0+
+L0L:LA
+L96u$A
+L96uJE
+L97uGD8u
+L9I0uqH
+L9`Pt
+L9f u4
+L9k u*
+L9s0teL
+L;H r
+LAPCA
+LCMapStringEx
+LCMapStringW
+LDhD+
+LFHfA
+LFdfA
+LFxfA
+LanguageGroup
+LcA<D
+LcA<E3
+LcCPI
+LcCTL
+LcD$8I
+LcD$PH
+LcH HcC
+Lc]xE3
+Lc_ A
+Lc|$0E
+Lc|$8A
+Lc|$h
+LeaveCriticalSection
+Light
+Lj[;>
+LoadLibraryExW
+LocaleNameToLCID
+LrMDM
+Lslash
+Lslashsmall
+Lsmall
+Lunar Client1
+M H1E
+M HcE
+M9A uyA
+M;B0u
+M;e r
+MAX_SPACE
+MGD;}
+MHfE+
+MHza9yf
+MIN_SPACE
+MJM|a
+MM/dd/yy
+MP;H(s
+MP;H8s
+MRM\Mc
+M\$4F
+Macronsmall
+MapViewOfFile
+MappingScheme
+March
+Medium
+MetricsSets
+Mhttp://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S
+Mhttp://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0>
+MinFeature
+Ming(for ISO10646)
+MingLi43
+MingLiU
+MingMedium
+Monday
+Moonsworth, LLC0
+Moonsworth, LLC1
+Msmall
+Mt$hD;
+MultiByteToWideChar
+M|$DD
+N HcF
+N;NHNQNkN
+N<A;S
+N@H9K8
+NAN(IND)
+NAN(SNAN)
+NORM_SPACE
+NOTICE
+N`+NXH
+NhHck H
+Nhttp://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0 
+Notice
+November
+Nsmall
+Ntilde
+Ntildesmall
+O(fA;
+O,@8t$`t
+O5OFO\OgO
+OEsmall
+OTTOt
+OTTOt$L
+OTTOt2
+Oacute
+Oacutesmall
+Oblique
+Ocircumflex
+Ocircumflexsmall
+October
+Odieresis
+Odieresissmall
+Ogoneksmall
+Ograve
+Ogravesmall
+OlfE;
+Omega
+OpOti
+OpticalSize
+Ordering
+Oslash
+Oslashsmall
+Osmall
+OtherBlues
+Otilde
+Otildesmall
+P(P;P`
+PA]A\^][
+PA]_^][
+PA^A]A\_^
+PA^_[
+PA^_^
+PA_A^A]A\^][
+PA_A^A]A\_^]
+PA_A^A]_^][
+PA_A^_][
+PIXEL_SIZE
+PMingLiU
+POINT_SIZE
+PaintType
+Phttp://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0
+PmXh]=b
+Private
+Psmall
+Q HcI
+Q(tzH
+Q)Q7QWQ
+QL+D$8H
+QUAD_WIDTH
+Qhttp://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_
+Qkkbal
+Qsmall
+QueryPerformanceCounter
+R%R<RqS
+RAVMH
+RAW_ASCENT
+RAW_AVERAGE_WIDTH
+RAW_AVG_CAPITAL_WIDTH
+RAW_AVG_LOWERCASE_WIDTH
+RAW_CAP_HEIGHT
+RAW_DESCENT
+RAW_END_SPACE
+RAW_FIGURE_WIDTH
+RAW_MAX_SPACE
+RAW_MIN_SPACE
+RAW_NORM_SPACE
+RAW_PIXELSIZE
+RAW_PIXEL_SIZE
+RAW_POINTSIZE
+RAW_POINT_SIZE
+RAW_QUAD_WIDTH
+RAW_SMALL_CAP_SIZE
+RAW_STRIKEOUT_ASCENT
+RAW_STRIKEOUT_DESCENT
+RAW_SUBSCRIPT_SIZE
+RAW_SUBSCRIPT_X
+RAW_SUBSCRIPT_Y
+RAW_SUPERSCRIPT_SIZE
+RAW_SUPERSCRIPT_X
+RAW_SUPERSCRIPT_Y
+RAW_UNDERLINE_POSITION
+RAW_UNDERLINE_THICKNESS
+RAW_X_HEIGHT
+RELATIVE_SETWIDTH
+RELATIVE_WEIGHT
+RESOLUTION
+RESOLUTION_X
+RESOLUTION_Y
+RFRQR\Rf
+RLOCL
+RaiseException
+ReadFile
+Registry
+Regular
+Ringsmall
+Roman
+Rsmall
+RtlCaptureContext
+RtlLookupFunctionEntry
+RtlPcToFileHeader
+RtlUnwind
+RtlUnwindEx
+RtlVirtualUnwind
+S%S?a
+S(HcS0
+S4A;C
+S8H9+
+S8L9;
+S@D9k
+SA|X=G
+SDBytes
+SETWIDTH_NAME
+SLANT
+SLSnSzS
+SMALL_CAP_SIZE
+SPACING
+STARTCHAR
+STARTFONT
+STARTPROPERTIES
+STRIKEOUT_ASCENT
+STRIKEOUT_DESCENT
+SUATH
+SUBSCRIPT_SIZE
+SUBSCRIPT_X
+SUBSCRIPT_Y
+SUPERSCRIPT_SIZE
+SUPERSCRIPT_X
+SUPERSCRIPT_Y
+SUVATAUAVAWH
+SUVATAUAWH
+SUVATH
+SUVWATAUAVAWH
+SUVWATAVAWH
+SUVWAUAVAWH
+SUVWAUAVH
+SUVWAVH
+SUWATAWH
+SUWAUAVAWH
+SUWAVAWH
+SVAUAWH
+SVWATAUAVAWH
+SVWATAUAVH
+SVWAUAVH
+SVWAVAWH
+SVWAVH
+SWATAUAVH
+SWAUAVAWH
+SWAVH
+SWIDTH
+Saturday
+Scaron
+Scaronsmall
+Scedilla
+Semibold
+September
+SetEnvironmentVariableW
+SetFilePointerEx
+SetLastError
+SetStdHandle
+SetUnhandledExceptionFilter
+Slant
+Ssmall
+StandardEncoding
+StartAxis
+StartCharMetrics
+StartComposites
+StartData
+StartDirection
+StartFontMetrics
+StartKernData
+StartKernPairs
+StartKernPairs0
+StartKernPairs1
+StartTrackKern
+StdHW
+StdVW
+StemSnapH
+StemSnapV
+StrokeWidth
+SubrCount
+SubrMapOffset
+Subrs
+Sunday
+Supplement
+T H E Z O C Q S
+T#T.Tk
+T$ ;U
+T$ Hc
+T$ f9D$(
+T$ f;
+T$$E3
+T$$E;
+T$(=P
+T$(E3
+T$0A;
+T$0E+
+T$0E3
+T$0H+
+T$0H;
+T$4E3
+T$8D;
+T$8E3
+T$<A;
+T$@A;
+T$H;T$8
+T$PE3
+T$pD;
+T$xE2
+T08A;
+TDBCH
+TDBEH
+TETNTc
+TLCPE3
+TN<f+TF<f;
+TUUUU
+Tcommaaccent
+TerminateProcess
+Thorn
+Thornsmall
+Thursday
+Tildesmall
+TlsAlloc
+TlsFree
+TlsGetValue
+TlsSetValue
+TrackKern
+TrueType
+Tsmall
+Tuesday
+Type 1
+Type 42
+UATAUAVAWH
+UAVAWH
+UEUeUt
+UIDBase
+UNDERLINE_POSITION
+UNDERLINE_THICKNESS
+UPfD;
+USATAWH
+USVAUH
+USVWATAUAVAWH
+USVWAUAVH
+USVWAVAWH
+USVWAVH
+USWATAWI
+UUUUUU
+UVATAUAVAWH
+UVATAUAWH
+UVAUAVAWH
+UVAUH
+UVAVH
+UVAWH
+UVAWI
+UVWATAUAVAWH
+UVWAVAWH
+UWATAUH
+UWATAWH
+UWAVAWH
+UWAVH
+Uacute
+Uacutesmall
+Ucircumflex
+Ucircumflexsmall
+Udieresis
+Udieresissmall
+Ugrave
+Ugravesmall
+UnderlinePosition
+UnderlineThickness
+UnhandledExceptionFilter
+UniqueID
+Unknown exception
+UnmapViewOfFile
+Usmall
+V$VYW
+V,V7VB
+V6E>`"(5
+VATAUAVAWH
+VAUAVAWH
+VAUAVH
+VAVAWH
+VL;_@
+VVector
+VWATAUAVH
+VWATAUAWH
+VWATAVAW
+VWATAVAWH
+VWAVH
+VWAWH
+V`A+VXE
+Version
+VgVrV
+Vr.>T
+Vsmall
+W$W>WBWSW
+WATAUAVAWH
+WAVAWH
+WEIGHT
+WEIGHT_NAME
+W]5O\wN
+Wednesday
+Weight
+WeightVector
+WideCharToMultiByte
+Width
+Wilmington1
+Windows FNT
+WriteConsoleW
+WriteFile
+Wsmall
+X D8e
+X0V0T
+XA^A\^[
+XA^A]A\_][
+XA^A]_^][
+XA^_^[
+XA_A\^[
+XA_A^A]A\_^[]
+XA_A^A]A\_^][
+XA_A^^]
+XA_A^_^[]
+XCXVXac
+XHeight
+X_HEIGHT
+Xsmall
+Y!Q!t!
+Y(t+H
+Y0I;Y@r+A
+YL;_@
+YLYVh
+Y]Ym[u[
+Yacute
+Yacutesmall
+Ydieresis
+Ydieresissmall
+YeYii
+Ysmall
+ZDZUZ]Zj
+Zcaron
+Zcaronsmall
+Zsmall
+[#[/[:[[[c[n
+[?O?T?Y?e
+[K]taM?
+[aOni*{
+\!\(\A\\\~\
+\$ ATAVAWH
+\$ AVH
+\$ AVf
+\$ D;
+\$ E3
+\$ UH
+\$ UVWATAUAVAWH
+\$ UVWATAUH
+\$ UVWATAWH
+\$ UVWAUAWH
+\$ UWAUAVAWH
+\$ VH
+\$ VWAUAVAWH
+\$ VWAVL
+\$ WATAVH
+\$ WH
+\$(A^
+\$(A_A^A\]
+\$0D;
+\$0E;
+\$0H;
+\$0Hc
+\$0fD
+\$4E9
+\$4Ic
+\$8A^_^
+\$8E3
+\$8I;
+\$@A9
+\$@H;
+\$@H;F
+\$@L9Q u
+\$@L;}
+\$HA;
+\$HE3
+\$HM9~
+\$PA;
+\$PD;
+\$PH;
+\$Pt8
+\$XE3
+\$hE3
+\$hMc
+\$lD8
+\$p9Q
+\$pE3
+\$xI+
+\$xI;
+\$xL;
+\$|LcT$HL
+\uQI;
+]!])a
+]J<0"0i3
+]L+6H
+]Lu1A
+^<V7w
+^=ATEMuWA
+^L^S^\^r
+^xfD9
+_A`:`
+_MULE_BASELINE_OFFSET
+_MULE_RELATIVE_COMPOSE
+_RDATA
+_W_a_x_
+_XFREE86_GLYPH_RANGES
+__based(
+__cdecl
+__clrcall
+__eabi
+__fastcall
+__pascal
+__ptr64
+__restrict
+__stdcall
+__swift_1
+__swift_2
+__thiscall
+__unaligned
+__vectorcall
+_`8\$Pt'M
+`*`0a
+`.rdata
+`A\][
+`A\_^[]
+`A]A\_^]
+`A]^]
+`A^A\_[]
+`A^A]A\_[
+`A^A]]
+`A^_^
+`A^_^][
+`A_A^A\_^][
+`A_A^A]A\_^]
+`A_A^]
+`B`M`X
+`RTTI
+`anonymous namespace'
+`copy constructor closure'
+`default constructor closure'
+`dynamic atexit destructor for '
+`dynamic initializer for '
+`eh vector constructor iterator'
+`eh vector copy constructor iterator'
+`eh vector destructor iterator'
+`eh vector vbase constructor iterator'
+`eh vector vbase copy constructor iterator'
+`local static guard'
+`local static thread guard'
+`local vftable constructor closure'
+`local vftable'
+`managed vector constructor iterator'
+`managed vector copy constructor iterator'
+`managed vector destructor iterator'
+`omni callsig'
+`placement delete closure'
+`placement delete[] closure'
+`scalar deleting destructor'
+`stibE
+`string'
+`typeof'
+`udt returning'
+`vbase destructor'
+`vbtable'
+`vcall'
+`vector constructor iterator'
+`vector copy constructor iterator'
+`vector deleting destructor'
+`vector destructor iterator'
+`vector vbase constructor iterator'
+`vector vbase copy constructor iterator'
+`vftable'
+`virtual displacement map'
+`xiA;
+a'aCaYb"b8b
+a:m1&
+aacute
+abcdefghijklmnopqrstuvwxyz
+acircumflex
+acolH
+acute
+adieresis
+adobe
+agrave
+alcht!
+ampersand
+ampersandsmall
+apple
+approxequal
+aring
+asciicircum
+asciitilde
+asterisk
+asuperior
+atilde
+autofitter
+bBbMb
+backslash
+bad exception
+bp(=>?g
+braceleft
+braceright
+bracketleft
+bracketright
+breve
+brokenbar
+bsuperior
+bullet
+c [1>H'
+c(>\,
+c7cPc
+cZcccqc
+cacute
+caron
+ccaron
+ccedilla
+cedilla
+centinferior
+centoldstyle
+centsuperior
+cff-load
+cinuA
+cinuH
+cinuI
+cinut
+cinuu
+circumflex
+closefile
+colbH
+colon
+colonmonetary
+com/mlomb/freetypejni/GlyphSlot$Advance
+com/mlomb/freetypejni/Kerning
+com/mlomb/freetypejni/LibraryVersion
+comma
+commainferior
+commasuperior
+copyright
+csahu
+csavt$
+csdht
+csdhu
+csdvt$
+currency
+d$ E3
+d$0E3
+d$0Hcx8H
+d$8L+
+d$@E2
+d$@fA9
+d$DE2
+d$HE3
+d$HH;
+d$IfD
+d$XH;
+d$`E3
+d$hE3
+d$hIi
+d$hL+
+d$pD;
+d$pE3
+d$pu-I
+d$xE3
+d6d?a
+dA+Q`x%A
+d]dbdpdyd
+daehE3
+daehI
+dagger
+daggerdbl
+darkening-parameters
+dcroat
+dddd, MMMM dd, yyyy
+default-script
+degree
+dehbE3
+dhdl3
+dieresis
+divide
+dollar
+dollarinferior
+dollaroldstyle
+dollarsuperior
+dotaccent
+dotlessi
+dsuperior
+e e%e.e=eM
+e fA;
+e+000
+e0A_A^A]A\]
+eHA_A^A]A\_^[]
+eLK(w
+eP9}8
+eTypeFonH+
+eZe}e
+eacute
+ebegeq
+ecircumflex
+edieresis
+eexec
+egrave
+eight
+eightinferior
+eightoldstyle
+eightsuperior
+ellipsis
+emanD
+emdash
+endash
+equal
+esuperior
+eurtt*
+eurtu
+exclam
+exclamdown
+exclamdownsmall
+exclamsmall
+f i j k d b h
+f!f=fEfwf
+f9(|=u
+f9)u4H9j
+f9FZr
+f9s4u
+f;;s@H
+f;CDr
+fA;9s7f
+fA;l$
+fB9<I}1L
+fD91uTL9r
+fD94H}aD
+fD98u
+fD9f`
+fD9t$b
+fD9|Dhu
+fD9|Dhu 
+fD9|Dhu1
+fD9|DhuA
+fD9|DhuO
+fD;SD
+fD;mH
+fallback-script
+fcttt:
+fffff
+ffffff
+fffffff
+figuredash
+fiveeighths
+fiveinferior
+fiveoldstyle
+fivesuperior
+flip_sign
+flip_y
+florin
+focvt
+font-format
+fourinferior
+fouroldstyle
+foursuperior
+fraction
+franc
+freetype-jni.dll
+fylgH
+g4D+o0D+g4E
+g5g>gK
+gZgnhKhWhci
+g]a^+^B^
+gbreve
+germandbls
+gfffA
+gfffE
+gfffffffH
+glyph-dict
+glyph-to-script-map
+grave
+greater
+greaterequal
+guillemotleft
+guillemotright
+guilsinglleft
+guilsinglright
+hA\^][
+hA^A]A\_^[
+hA^A]_^[]
+hA^^[]
+hA_A]A\^][
+hA_A^A]A\_^][
+hA_A^_^[]
+header crc mismatch
+height
+hinting-engine
+horiResolution
+htdwu
+http://ocsp.digicert.com0A
+http://ocsp.digicert.com0C
+http://ocsp.digicert.com0\
+http://ocsp.digicert.com0]
+http://www.digicert.com/CPS0
+hungarumlaut
+hyphen
+hypheninferior
+hyphensuperior
+i(i4i:iP
+iX8lk1(
+iacute
+icircumflex
+idieresis
+igrave
+incorrect data check
+incorrect header check
+incorrect length check
+increase-x-height
+infinity
+integral
+interpreter-version
+invalid bit length repeat
+invalid block type
+invalid code -- missing end-of-block
+invalid code lengths set
+invalid distance code
+invalid distances set
+invalid literal/length code
+invalid literal/lengths set
+invalid stored block lengths
+invalid window size
+isFixedPitch
+isuperior
+iu+-,
+j[ros
+jj@0HK4
+k k.k;m
+k(t2H
+k(t<H
+k0i0$
+kE>fvw
+kL@8o(u
+kZkjk
+k`@8l$Pt
+k`@8l$Pt'H
+kerning
+known
+kxD9vh
+kxuFH
+l$ ATAVAWH
+l$ AV
+l$ A_A^
+l$ Ico
+l$ VAVAWH
+l$ VAVE3
+l$ VH
+l$ VWATAVAWH
+l$ VWAUAVAWH
+l$ VWAVH
+l$ VWAWH
+l$ WA
+l$ WAVAWH
+l$ WH
+l$$D;
+l$(A^
+l$(ff
+l$(u8H
+l$,H9V u
+l$0Hcj
+l$0tB
+l$8H;
+l$<E3
+l$@E3
+l$HI;
+l$PE3
+l$PL;
+l$`9F
+l$`D+
+l$`L+
+l$dA;
+l$pD8^
+l$pE3
+lElblrl
+latiH
+latiL
+lenBuildCharArray
+lenIV
+lessequal
+log10
+logicalnot
+lozenge
+lslash
+lsuperior
+ltuou
+m0k0$
+m<! m
+mRmom}m
+macron
+metrics-variations
+mgpfH
+mgpft
+minus
+msuperior
+multi-masters
+multiply
+mwtMH
+n r x z o e s c
+n03>Pu
+nan(ind)
+nan(snan)
+nineinferior
+nineoldstyle
+ninesuperior
+no-stem-darkening
+nonbreakingspace
+nonmarkingreturn
+notequal
+nrchw;t1
+nsuperior
+ntelA
+ntilde
+numbersign
+o O 0
+o(L+o D
+o84s[
+oEoOoZoaozo
+oT$ f
+oacute
+obwQ4
+ocircumflex
+odieresis
+ogonek
+ograve
+onedotenleader
+oneeighth
+onefitted
+onehalf
+oneinferior
+oneoldstyle
+onequarter
+onesuperior
+onethird
+operator
+operator "" 
+operator co_await
+operator<=>
+ordfeminine
+ordmasculine
+oslash
+osuperior
+ot$ H
+ot-svg
+otilde
+overlaps
+oypfD
+oypst.
+o|$0fD
+p q g j y
+p#p7pP
+p%w+q4
+p*W4H
+p0R^G'
+p;Y>u
+pA]A\^[]
+pA]^[
+pA^A]A\_^[]
+pA_A\]
+pA_A\_][
+pA_A^A\_^[]
+pA_A^A\_^][
+pA_A^A]A\_^[
+pA_A^A]_[
+pA_A^]
+pA_A^_^]
+paragraph
+parenleft
+parenleftinferior
+parenleftsuperior
+parenright
+parenrightinferior
+parenrightsuperior
+partialdiff
+password
+percent
+period
+periodcentered
+periodinferior
+periodsuperior
+perpH
+perthousand
+pfr-metrics
+pglhf
+pglvt
+plusminus
+postscript-cmaps
+postscript-font-name
+postscript-info
+product
+properties
+psagE3
+psaux
+pshinter
+psnames
+q0H9*t
+q4qIqQ
+qYqaqnq
+question
+questiondown
+questiondownsmall
+questionsmall
+quotedbl
+quotedblbase
+quotedblleft
+quotedblright
+quoteleft
+quoteright
+quotesinglbase
+quotesingle
+r&fR{a|
+r*r4r;
+r+<>u|2
+r/fff
+rJfA;
+radical
+random-seed
+raster1
+ravaH
+ravcI
+ravfH
+ravfI
+ravgI
+registered
+resource.frk/
+restrict(
+rsuperior
+rupiah
+s AWH
+s WATAUAVAWH
+s WAVAWH
+s"I9VP
+s(H9{ v*H
+s-fff
+s1s:sHsX
+s4D+v4
+s6fff
+s>fff
+sMH9;u?H
+sPD9sLv0
+sVL9W
+sWD8#tNA
+s`D83tWM
+s`D8t$`t
+s`D9s8v)H
+scaron
+scedilla
+sdD83t[M
+sdnut4
+section
+semicolon
+seven
+seveneighths
+seveninferior
+sevenoldstyle
+sevensuperior
+sfnt-table
+sfnts
+shD9sXv?f
+sixinferior
+sixoldstyle
+sixsuperior
+slash
+smooth
+space
+spread
+srcht$
+srcvwNtD
+ssuperior
+sterling
+summation
+svDE3
+svg-hooks
+sxbst1
+sxpswKtA
+t <Nt
+t D8"t
+t D8h
+t D8u
+t$ < u
+t$ ATAUAVAWIc
+t$ AVH
+t$ AWH
+t$ AWL
+t$ E2
+t$ E3
+t$ H;
+t$ Hc
+t$ WATAUAVAWH
+t$ WATAWH
+t$ WAVAWH
+t$ WH
+t$$D;vh
+t$$HcFpA
+t$(A_
+t$(E3
+t$09B`t>
+t$0@8t$<
+t$0E2
+t$0E3
+t$0Hc
+t$0fA
+t$4A;
+t$8E3
+t$8H+
+t$@A_A^A]A\
+t$@E3
+t$@L;
+t$HE3
+t$HH;
+t$PE3
+t$XA+
+t$XI;
+t$XIc
+t$Xff
+t$`D9t$d
+t$`E+
+t$`E2
+t$`E3
+t$`L#
+t$hD8
+t$hE3
+t$hMc
+t$xD;
+t$xt*3
+t%@8x
+t&A88t
+t'A;G
+t'HcQ83
+t(+S8D+
+t(fff
+t)@8x
+t-9t$ t.
+t-Lck
+t/@8p
+t/D85
+t/H;|$0r
+t/fff
+t/tOtet
+t1cid
+t1fff
+t2%aD
+t49A,u/
+t4H9A u.H;
+t5D9A4t
+t69_Xt18
+t6D9s$t#D
+t7HcP
+t:< t6<
+t:D85
+t=fE9
+t?Hc{(
+tA;V(sD
+tBD;O
+tDE;u$t>H
+tDI;] t
+tEI;_ t
+tI9t$ tKE2
+tNfE9
+tO;>v
+tOLcD$@L
+tPH9s0tJL
+tQfff
+tRLcY
+tSHcC(E3
+tUH95
+tV< tR<
+t[HcQ8H
+tadbH
+tcommaaccent
+tdE8,$u^E
+thgwu
+thorn
+thpcu
+three
+threeeighths
+threeinferior
+threeoldstyle
+threequarters
+threequartersemdash
+threesuperior
+tiD9sXtcD8%
+tilde
+tnlsu
+too many length or distance symbols
+tqfff
+trademark
+truetype
+truetype-engine
+tsopH
+tsuperior
+tt-cmaps
+tt-glyf
+ttIcF
+tvfff
+twodotenleader
+twoinferior
+twooldstyle
+twosuperior
+twothirds
+type1
+type42
+u HcA<H
+u v x z o e s c
+u$D8r(t
+u%@8j(t
+u&D9w
+u)D9A
+u,;S`|';Sd
+u,uEu
+u3HcH<H
+u4I9}(
+u<9D$Ht
+uCfD9H
+uCfD9`
+uED8r(t
+uQfE;
+uacute
+ucHcW
+ucircumflex
+udieresis
+ugL;_@rk
+ugrave
+ujfD;
+uluzu
+underscore
+unknown compression method
+unknown header flags set
+uzKs@>
+u}L;_@
+v2!L.2
+v8D+6+
+v8vUb
+v=Y]Bv
+v@D8s(t
+vAD8s(t
+version
+vertResolution
+vnvyv
+w*fD9P
+w,f9p
+w7fA9|
+w=L;_@
+wDwNwYw`wy
+w\fff
+w`Hh~
+wc3oFj
+width
+winfonts
+wn>Jj
+www.digicert.com1!0
+www.digicert.com1$0"
+w}fff
+x ATAVAWH
+x AVH
+x UAVAWH
+x8ltuou
+x>xoxyx~
+xA_A]_[
+xA_A^
+xA_A^A]A\_^[]
+xIxRx[xe
+xWI96tRI
+xibsH
+xmdhH
+xtmhA
+xtmht
+xtmvuB
+xx(u&D:
+xx(ug
+y ltuot
+y'y6y?yMa
+y0H9*t
+y0u=H
+yZygy
+y\PD>!
+yacute
+ydieresis
+yhfD;
+yx#u-H
+yx(u9
+z<zRz_zvz
+zcaron
+zeroinferior
+zerooldstyle
+zerosuperior
+zspou
+zx(u(
+zx(u4I
+zx(u8
+{ AUAVAWH
+{ AVH
+{4A+v0A+~4
+{8D+;+
+{U{c{
+{` GVStuD
+{`ltuo
+{`pmoct
+{`stibt7I
+|!H;|$0rMA
+|$ .u(D
+|$ ATAUAVAW3
+|$ ATAUAVAWD
+|$ ATAUAVAWL
+|$ ATAVAWH
+|$ AV
+|$ AVAWE
+|$ AVAWH
+|$ AVD
+|$ AVH
+|$ AVHc
+|$ A^
+|$ D!
+|$ E3
+|$ H+
+|$ H9
+|$ H;
+|$ M+
+|$ UATAUAVAWH
+|$ UAVAWH
+|$ ff
+|$$D;
+|$(A^
+|$(E3
+|$(H;
+|$09t$ 
+|$0A_A^
+|$0E3
+|$0E9fDv
+|$0Hc@
+|$8;3
+|$8E3
+|$<fA+
+|$@-D
+|$@A_A^A]A\
+|$@u;
+|$DE3
+|$Dff
+|$HE3
+|$HL;
+|$PE3
+|$`@2
+|$`D8kV
+|$`fE
+|$`tfH
+|$hI;
+|$p@8
+|=|K|^|n|
+|Lu?c
+|b=})>
+|dN":5
+|jfD;
+}%}.}I
+}8 GVSu
+}V}|~
+}XfD;
+~ $s%r
+~-~E~W~
+~@D9L$HfA
+~L$ +
+~L$0D
+~`ltuo
+~`pmocu
+~c~{~
+~efff
+~qj#k"
+~x(u8D

@@ -1,0 +1,11 @@
+import java.util.concurrent.Callable;
+
+class bdb$2 implements Callable<String> {
+   bdb$2(bdb var1) {
+      this.this$0 = var1;
+   }
+
+   public String a() {
+      return bdb.b(this.this$0).size() + " total; " + bdb.b(this.this$0).toString();
+   }
+}

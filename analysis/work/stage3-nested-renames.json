@@ -1,0 +1,185 @@
+[
+  {
+    "binary": "net/badlion/a/aGx$a$a",
+    "chain": [
+      "aGx",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s01762/aGx.java",
+    "ref_files": {
+      "s01762/aGx.java": 2
+    },
+    "ref_count": 2
+  },
+  {
+    "binary": "net/badlion/a/aIL$a$a",
+    "chain": [
+      "aIL",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s01830/aIL.java",
+    "ref_files": {
+      "s01830/aIL.java": 1
+    },
+    "ref_count": 1
+  },
+  {
+    "binary": "net/badlion/a/aJf$a$a",
+    "chain": [
+      "aJf",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s01903/aJf.java",
+    "ref_files": {
+      "s01903/aJf.java": 5
+    },
+    "ref_count": 5
+  },
+  {
+    "binary": "net/badlion/a/aKv$a$a",
+    "chain": [
+      "aKv",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s01972/aKv.java",
+    "ref_files": {
+      "s01972/aKv.java": 1,
+      "s01499/aBz.java": 2,
+      "s05316/I.java": 1
+    },
+    "ref_count": 4
+  },
+  {
+    "binary": "net/badlion/a/amy$a$a",
+    "chain": [
+      "amy",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s03012/amy.java",
+    "ref_files": {
+      "s03012/amy.java": 2
+    },
+    "ref_count": 2
+  },
+  {
+    "binary": "net/badlion/clientcommon/cef/WinTrustChecker$a$a",
+    "chain": [
+      "WinTrustChecker",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s05047/WinTrustChecker.java",
+    "ref_files": {
+      "s05047/WinTrustChecker.java": 2
+    },
+    "ref_count": 2
+  },
+  {
+    "binary": "net/badlion/clientcommon/cef/a$a",
+    "chain": [
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s05048/a.java",
+    "ref_files": {
+      "s05048/a.java": 4
+    },
+    "ref_count": 4
+  },
+  {
+    "binary": "net/badlion/clientcommon/manager/survey/a$a",
+    "chain": [
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s05131/a.java",
+    "ref_files": {
+      "s05131/a.java": 1,
+      "s04468/pW.java": 2
+    },
+    "ref_count": 3
+  },
+  {
+    "binary": "net/badlion/clientcommon/mods/misc/skyblockaddons/manager/b$b",
+    "chain": [
+      "b",
+      "b"
+    ],
+    "old_inner": "b",
+    "new_inner": "bR",
+    "source_file": "s05156/b.java",
+    "ref_files": {
+      "s05156/b.java": 11,
+      "s03054/ann.java": 1,
+      "s05149/I.java": 4,
+      "s05157/c.java": 3
+    },
+    "ref_count": 19
+  },
+  {
+    "binary": "net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/c$c",
+    "chain": [
+      "c",
+      "c"
+    ],
+    "old_inner": "c",
+    "new_inner": "cR",
+    "source_file": "s05164/c.java",
+    "ref_files": {
+      "s05164/c.java": 8
+    },
+    "ref_count": 8
+  },
+  {
+    "binary": "net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$c$a$a",
+    "chain": [
+      "o",
+      "c",
+      "a",
+      "a"
+    ],
+    "old_inner": "a",
+    "new_inner": "aR",
+    "source_file": "s05185/o.java",
+    "ref_files": {
+      "s05185/o.java": 7
+    },
+    "ref_count": 7
+  },
+  {
+    "binary": "net/badlion/clientcommon/util/b$b",
+    "chain": [
+      "b",
+      "b"
+    ],
+    "old_inner": "b",
+    "new_inner": "bR",
+    "source_file": "s05679/b.java",
+    "ref_files": {
+      "s05679/b.java": 10,
+      "s03014/an.java": 1
+    },
+    "ref_count": 11
+  }
+]

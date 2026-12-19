@@ -1,0 +1,32 @@
+Summary for D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\mc-real.jar
+Decompiled with CFR 0.152
+
+
+bpz
+----------------------------
+
+a(jy bph )
+  Loose catch block
+
+
+lt
+----------------------------
+
+b()
+  Loose catch block
+c()
+  Loose catch block
+
+
+nj
+----------------------------
+
+run()
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Tried to end blocks [1[TRYBLOCK]], but top level block is 10[WHILELOOP]
+
+
+um
+----------------------------
+
+a(wn aui )
+  Unable to fully structure code

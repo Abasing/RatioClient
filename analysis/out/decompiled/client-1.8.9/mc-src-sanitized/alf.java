@@ -1,0 +1,78 @@
+public class alf extends akw implements km {
+   public float a;
+   public float f;
+   public int g;
+   private int h;
+
+   @Override
+   public void c() {
+      if (++this.h % 20 * 4 == 0) {
+         this.b.c(this.c, afi.bQ, 1, this.g);
+      }
+
+      this.f = this.a;
+      int snowman = this.c.n();
+      int snowmanx = this.c.o();
+      int snowmanxx = this.c.p();
+      float snowmanxxx = 0.1F;
+      if (this.g > 0 && this.a == 0.0F) {
+         double snowmanxxxx = snowman + 0.5;
+         double snowmanxxxxx = snowmanxx + 0.5;
+         this.b.a(snowmanxxxx, snowmanx + 0.5, snowmanxxxxx, "random.chestopen", 0.5F, this.b.s.nextFloat() * 0.1F + 0.9F);
+      }
+
+      if (this.g == 0 && this.a > 0.0F || this.g > 0 && this.a < 1.0F) {
+         float snowmanxxxx = this.a;
+         if (this.g > 0) {
+            this.a += snowmanxxx;
+         } else {
+            this.a -= snowmanxxx;
+         }
+
+         if (this.a > 1.0F) {
+            this.a = 1.0F;
+         }
+
+         float snowmanxxxxx = 0.5F;
+         if (this.a < snowmanxxxxx && snowmanxxxx >= snowmanxxxxx) {
+            double snowmanxxxxxx = snowman + 0.5;
+            double snowmanxxxxxxx = snowmanxx + 0.5;
+            this.b.a(snowmanxxxxxx, snowmanx + 0.5, snowmanxxxxxxx, "random.chestclosed", 0.5F, this.b.s.nextFloat() * 0.1F + 0.9F);
+         }
+
+         if (this.a < 0.0F) {
+            this.a = 0.0F;
+         }
+      }
+   }
+
+   @Override
+   public boolean c(int var1, int var2) {
+      if (snowman == 1) {
+         this.g = snowman;
+         return true;
+      } else {
+         return super.c(snowman, snowman);
+      }
+   }
+
+   @Override
+   public void y() {
+      this.E();
+      super.y();
+   }
+
+   public void b() {
+      this.g++;
+      this.b.c(this.c, afi.bQ, 1, this.g);
+   }
+
+   public void d() {
+      this.g--;
+      this.b.c(this.c, afi.bQ, 1, this.g);
+   }
+
+   public boolean a(wn var1) {
+      return this.b.s(this.c) != this ? false : !(snowman.e(this.c.n() + 0.5, this.c.o() + 0.5, this.c.p() + 0.5) > 64.0);
+   }
+}

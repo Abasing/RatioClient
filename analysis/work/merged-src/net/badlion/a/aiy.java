@@ -1,0 +1,9 @@
+package net.badlion.a;
+
+import java.util.Map;
+
+@aBN
+public class aiy {
+   public boolean success;
+   public Map<String, Double> data;
+}

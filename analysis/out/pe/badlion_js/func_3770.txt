@@ -1,0 +1,30 @@
+=== 0x3770-0x37ec (124 B) ===
+003770: push     rbx
+003772: sub      rsp, 0x20
+003776: mov      ecx, dword ptr [rip + 0x822158]
+00377c: mov      rax, qword ptr gs:[0x58]
+003785: mov      edx, 0xe0
+00378a: mov      rax, qword ptr [rax + rcx*8]
+00378e: mov      ecx, dword ptr [rdx + rax]
+003791: cmp      dword ptr [rip + 0x823571], ecx
+003797: jle      0x1800037df
+003799: lea      rcx, [rip + 0x823568]
+0037a0: call     0x18057abf8  ; FUNC 0x57abf8 (103B)
+0037a5: cmp      dword ptr [rip + 0x82355c], -1
+0037ac: jne      0x1800037df
+0037ae: lea      rbx, [rip + 0x8233cb]
+0037b5: mov      rcx, rbx
+0037b8: call     0x180003ab0  ; FUNC 0x3ab0 (537B)
+0037bd: lea      rcx, [rip + 0x5cb53c]
+0037c4: call     0x18057b0ac  ; FUNC 0x57b0ac (23B)
+0037c9: nop      
+0037ca: lea      rcx, [rip + 0x823537]
+0037d1: call     0x18057ab98  ; FUNC 0x57ab98 (96B)
+0037d6: mov      rax, rbx
+0037d9: add      rsp, 0x20
+0037dd: pop      rbx
+0037de: ret      
+0037df: lea      rax, [rip + 0x82339a]
+0037e6: add      rsp, 0x20
+0037ea: pop      rbx
+0037eb: ret      

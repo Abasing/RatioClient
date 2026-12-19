@@ -1,0 +1,9 @@
+package net.badlion.a;
+
+import net.badlion.clientcommon.event.Event;
+
+public class fg extends Event {
+   public fg() {
+      super(net.badlion.clientcommon.event.a.HIGHLIGHT_RENDER);
+   }
+}

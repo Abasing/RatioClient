@@ -244,7 +244,7 @@ Do not pretend decompiled source is identical to the original source.
 
 Compiler-generated structures, comments, formatting, and original variable names may be unrecoverable.
 
-Decompilation outputs and analysis scripts stay outside the repository. Treat a JDK parse check as the syntax gate before using decompiled sources: normalize compiler placeholder identifiers (Vineflower `☃`), resolve Java-keyword identifiers with CFR (`--renameillegalidents true`) or explicit repairs, and preserve case-distinct class names through a manifest or case-sensitive archive layout on Windows.
+The full workspace is committed to the repository, except the `.zwork/` harness logs. Treat a JDK parse check as the syntax gate before using decompiled sources: normalize compiler placeholder identifiers (Vineflower `☃`), resolve Java-keyword identifiers with CFR (`--renameillegalidents true`) or explicit repairs, and preserve case-distinct class names through a manifest or case-sensitive archive layout on Windows.
 
 Native reconstruction
 

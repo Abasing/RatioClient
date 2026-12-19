@@ -1,0 +1,12 @@
+package net.badlion.a;
+
+class wS implements At.a {
+   wS(wQ var1) {
+      this.RF = var1;
+   }
+
+   @Override
+   public void onClick() {
+      wQ.b(this.RF).execute(new wT(this));
+   }
+}

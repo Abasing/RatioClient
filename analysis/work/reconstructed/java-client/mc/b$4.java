@@ -1,0 +1,12 @@
+package mc;
+import java.util.concurrent.Callable;
+
+class b$4 implements Callable<String> {
+   b$4(b var1) {
+      this.this$0 = var1;
+   }
+
+   public String a() {
+      return System.getProperty("java.vm.name") + " (" + System.getProperty("java.vm.info") + "), " + System.getProperty("java.vm.vendor");
+   }
+}

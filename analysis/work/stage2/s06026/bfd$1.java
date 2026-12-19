@@ -1,0 +1,13 @@
+import com.google.common.primitives.Floats;
+import java.util.Comparator;
+
+class bfd$1 implements Comparator<Integer> {
+   bfd$1(bfd var1, float[] var2) {
+      this.this$0 = var1;
+      this.val$afloat = var2;
+   }
+
+   public int a(Integer var1, Integer var2) {
+      return Floats.compare(this.val$afloat[var2], this.val$afloat[var1]);
+   }
+}

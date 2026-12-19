@@ -1,0 +1,11 @@
+import java.util.concurrent.Callable;
+
+class b$2 implements Callable<String> {
+   b$2(b var1) {
+      this.this$0 = var1;
+   }
+
+   public String a() {
+      return System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ") version " + System.getProperty("os.version");
+   }
+}

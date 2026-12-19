@@ -1,0 +1,604 @@
+{
+ "path": "D:\\Badlion\\Launcher\\Badlion Client\\native-modules\\freetype-jni.dll",
+ "size": 760944,
+ "sha256": "597816e83fed6a08c9aa27119a3a53348e8c9fbd27a3bb7d0c5a7d8e5a4fdcae",
+ "machine": "0x8664",
+ "timestamp": 1753363322,
+ "characteristics": "0x2022",
+ "subsystem": 3,
+ "dll": true,
+ "image_base": "0x180000000",
+ "sections": [
+  {
+   "name": ".text",
+   "va": "0x1000",
+   "vsize": 518624,
+   "rawsize": 518656,
+   "entropy": 6.483,
+   "flags": "0x60000020"
+  },
+  {
+   "name": ".rdata",
+   "va": "0x80000",
+   "vsize": 193848,
+   "rawsize": 194048,
+   "entropy": 6.006,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".data",
+   "va": "0xb0000",
+   "vsize": 7232,
+   "rawsize": 3072,
+   "entropy": 1.924,
+   "flags": "0xc0000040"
+  },
+  {
+   "name": ".pdata",
+   "va": "0xb2000",
+   "vsize": 27780,
+   "rawsize": 28160,
+   "entropy": 5.818,
+   "flags": "0x40000040"
+  },
+  {
+   "name": "_RDATA",
+   "va": "0xb9000",
+   "vsize": 244,
+   "rawsize": 512,
+   "entropy": 2.459,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".rsrc",
+   "va": "0xba000",
+   "vsize": 480,
+   "rawsize": 512,
+   "entropy": 4.725,
+   "flags": "0x40000040"
+  },
+  {
+   "name": ".reloc",
+   "va": "0xbb000",
+   "vsize": 4380,
+   "rawsize": 4608,
+   "entropy": 5.353,
+   "flags": "0x42000040"
+  }
+ ],
+ "imports": {
+  "KERNEL32.dll": [
+   "CreateFileA",
+   "GetFileSizeEx",
+   "ReadFile",
+   "CloseHandle",
+   "HeapAlloc",
+   "HeapReAlloc",
+   "HeapFree",
+   "GetProcessHeap",
+   "MapViewOfFile",
+   "UnmapViewOfFile",
+   "CreateFileMappingA",
+   "CreateFileW",
+   "RtlCaptureContext",
+   "RtlLookupFunctionEntry",
+   "RtlVirtualUnwind",
+   "UnhandledExceptionFilter",
+   "SetUnhandledExceptionFilter",
+   "GetCurrentProcess",
+   "TerminateProcess",
+   "IsProcessorFeaturePresent",
+   "QueryPerformanceCounter",
+   "GetCurrentProcessId",
+   "GetCurrentThreadId",
+   "GetSystemTimeAsFileTime",
+   "InitializeSListHead",
+   "IsDebuggerPresent",
+   "GetStartupInfoW",
+   "GetModuleHandleW",
+   "RtlUnwindEx",
+   "InterlockedFlushSList",
+   "RtlUnwind",
+   "GetLastError",
+   "SetLastError",
+   "EnterCriticalSection",
+   "LeaveCriticalSection",
+   "DeleteCriticalSection",
+   "InitializeCriticalSectionAndSpinCount",
+   "TlsAlloc",
+   "TlsGetValue",
+   "TlsSetValue",
+   "TlsFree",
+   "FreeLibrary",
+   "GetProcAddress",
+   "LoadLibraryExW",
+   "EncodePointer",
+   "RaiseException",
+   "RtlPcToFileHeader",
+   "ExitProcess",
+   "GetModuleHandleExW",
+   "GetModuleFileNameW",
+   "GetStdHandle",
+   "GetFileType",
+   "FindClose",
+   "FindFirstFileExW",
+   "FindNextFileW",
+   "IsValidCodePage",
+   "GetACP",
+   "GetOEMCP",
+   "GetCPInfo",
+   "GetCommandLineA",
+   "GetCommandLineW",
+   "MultiByteToWideChar",
+   "WideCharToMultiByte",
+   "GetEnvironmentStringsW",
+   "FreeEnvironmentStringsW",
+   "SetEnvironmentVariableW",
+   "FlsAlloc",
+   "FlsGetValue",
+   "FlsSetValue",
+   "FlsFree",
+   "CompareStringW",
+   "LCMapStringW",
+   "GetStringTypeW",
+   "SetFilePointerEx",
+   "SetStdHandle",
+   "HeapSize",
+   "FlushFileBuffers",
+   "WriteFile",
+   "GetConsoleOutputCP",
+   "GetConsoleMode",
+   "WriteConsoleW"
+  ]
+ },
+ "exports": [
+  {
+   "ordinal": 1,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1buffer",
+   "rva": "0x1030"
+  },
+  {
+   "ordinal": 2,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1num_1grays",
+   "rva": "0x1060"
+  },
+  {
+   "ordinal": 3,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1palette_1mode",
+   "rva": "0x1070"
+  },
+  {
+   "ordinal": 4,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1pitch",
+   "rva": "0x1080"
+  },
+  {
+   "ordinal": 5,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1pixel_1mode",
+   "rva": "0x1090"
+  },
+  {
+   "ordinal": 6,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1rows",
+   "rva": "0x10a0"
+  },
+  {
+   "ordinal": 7,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Bitmap_1Get_1width",
+   "rva": "0x10b0"
+  },
+  {
+   "ordinal": 8,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Done_1Face",
+   "rva": "0x10c0"
+  },
+  {
+   "ordinal": 9,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Done_1FreeType",
+   "rva": "0x10d0"
+  },
+  {
+   "ordinal": 10,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1CheckTrueTypePatents",
+   "rva": "0x10e0"
+  },
+  {
+   "ordinal": 11,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1Kerning",
+   "rva": "0x10f0"
+  },
+  {
+   "ordinal": 12,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1ascender",
+   "rva": "0x11a0"
+  },
+  {
+   "ordinal": 13,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1descender",
+   "rva": "0x11b0"
+  },
+  {
+   "ordinal": 14,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1face_1flags",
+   "rva": "0x11c0"
+  },
+  {
+   "ordinal": 15,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1face_1index",
+   "rva": "0x10b0"
+  },
+  {
+   "ordinal": 16,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1family_1name",
+   "rva": "0x11d0"
+  },
+  {
+   "ordinal": 17,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1glyph",
+   "rva": "0x11e0"
+  },
+  {
+   "ordinal": 18,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1heigth",
+   "rva": "0x11f0"
+  },
+  {
+   "ordinal": 19,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1max_1advance_1height",
+   "rva": "0x1200"
+  },
+  {
+   "ordinal": 20,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1max_1advance_1width",
+   "rva": "0x1210"
+  },
+  {
+   "ordinal": 21,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1num_1faces",
+   "rva": "0x10a0"
+  },
+  {
+   "ordinal": 22,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1num_1glyphs",
+   "rva": "0x1220"
+  },
+  {
+   "ordinal": 23,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1size",
+   "rva": "0x1230"
+  },
+  {
+   "ordinal": 24,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1style_1flags",
+   "rva": "0x1240"
+  },
+  {
+   "ordinal": 25,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1style_1name",
+   "rva": "0x1250"
+  },
+  {
+   "ordinal": 26,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1underline_1position",
+   "rva": "0x1260"
+  },
+  {
+   "ordinal": 27,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1underline_1thickness",
+   "rva": "0x1270"
+  },
+  {
+   "ordinal": 28,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Get_1units_1per_1EM",
+   "rva": "0x1280"
+  },
+  {
+   "ordinal": 29,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1Rotate",
+   "rva": "0x1290"
+  },
+  {
+   "ordinal": 30,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Face_1SetUnpatentedHinting",
+   "rva": "0x12f0"
+  },
+  {
+   "ordinal": 31,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Char_1Index",
+   "rva": "0x1300"
+  },
+  {
+   "ordinal": 32,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Charmap_1Index",
+   "rva": "0x1310"
+  },
+  {
+   "ordinal": 33,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1FSType_1Flags",
+   "rva": "0x1320"
+  },
+  {
+   "ordinal": 34,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1First_1Char",
+   "rva": "0x1330"
+  },
+  {
+   "ordinal": 35,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Glyph_1Name",
+   "rva": "0x13c0"
+  },
+  {
+   "ordinal": 36,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Name_1Index",
+   "rva": "0x1430"
+  },
+  {
+   "ordinal": 37,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Next_1Char",
+   "rva": "0x14a0"
+  },
+  {
+   "ordinal": 38,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Postscript_1Name",
+   "rva": "0x14c0"
+  },
+  {
+   "ordinal": 39,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Get_1Track_1Kerning",
+   "rva": "0x14f0"
+  },
+  {
+   "ordinal": 40,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1advance",
+   "rva": "0x1520"
+  },
+  {
+   "ordinal": 41,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1bitmap",
+   "rva": "0x15a0"
+  },
+  {
+   "ordinal": 42,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1bitmap_1left",
+   "rva": "0x15b0"
+  },
+  {
+   "ordinal": 43,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1bitmap_1top",
+   "rva": "0x15c0"
+  },
+  {
+   "ordinal": 44,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1format",
+   "rva": "0x15d0"
+  },
+  {
+   "ordinal": 45,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1linearHoriAdvance",
+   "rva": "0x15e0"
+  },
+  {
+   "ordinal": 46,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1linearVertAdvance",
+   "rva": "0x15f0"
+  },
+  {
+   "ordinal": 47,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1GlyphSlot_1Get_1metrics",
+   "rva": "0x1600"
+  },
+  {
+   "ordinal": 48,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1height",
+   "rva": "0x10b0"
+  },
+  {
+   "ordinal": 49,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1horiAdvance",
+   "rva": "0x1220"
+  },
+  {
+   "ordinal": 50,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1horiBearingX",
+   "rva": "0x1080"
+  },
+  {
+   "ordinal": 51,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1horiBearingY",
+   "rva": "0x1610"
+  },
+  {
+   "ordinal": 52,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1vertAdvance",
+   "rva": "0x1620"
+  },
+  {
+   "ordinal": 53,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1vertBearingX",
+   "rva": "0x1630"
+  },
+  {
+   "ordinal": 54,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1vertBearingY",
+   "rva": "0x1640"
+  },
+  {
+   "ordinal": 55,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Glyph_1Metrics_1Get_1width",
+   "rva": "0x10a0"
+  },
+  {
+   "ordinal": 56,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1HAS_1KERNING",
+   "rva": "0x1650"
+  },
+  {
+   "ordinal": 57,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Init_1FreeType",
+   "rva": "0x1660"
+  },
+  {
+   "ordinal": 58,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Library_1Version",
+   "rva": "0x1690"
+  },
+  {
+   "ordinal": 59,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Load_1Char",
+   "rva": "0x1720"
+  },
+  {
+   "ordinal": 60,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Load_1Glyph",
+   "rva": "0x1740"
+  },
+  {
+   "ordinal": 61,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1New_1Memory_1Face",
+   "rva": "0x1750"
+  },
+  {
+   "ordinal": 62,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Reference_1Face",
+   "rva": "0x17c0"
+  },
+  {
+   "ordinal": 63,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Render_1Glyph",
+   "rva": "0x17d0"
+  },
+  {
+   "ordinal": 64,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Request_1Size",
+   "rva": "0x17e0"
+  },
+  {
+   "ordinal": 65,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Select_1Charmap",
+   "rva": "0x1940"
+  },
+  {
+   "ordinal": 66,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Select_1Size",
+   "rva": "0x1950"
+  },
+  {
+   "ordinal": 67,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Set_1Char_1Size",
+   "rva": "0x1960"
+  },
+  {
+   "ordinal": 68,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Set_1Charmap",
+   "rva": "0x1980"
+  },
+  {
+   "ordinal": 69,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Set_1Pixel_1Sizes",
+   "rva": "0x1990"
+  },
+  {
+   "ordinal": 70,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Get_1metrics",
+   "rva": "0x19b0"
+  },
+  {
+   "ordinal": 71,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1ascender",
+   "rva": "0x1610"
+  },
+  {
+   "ordinal": 72,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1descender",
+   "rva": "0x1220"
+  },
+  {
+   "ordinal": 73,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1height",
+   "rva": "0x1630"
+  },
+  {
+   "ordinal": 74,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1max_1advance",
+   "rva": "0x1640"
+  },
+  {
+   "ordinal": 75,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1x_1ppem",
+   "rva": "0x19c0"
+  },
+  {
+   "ordinal": 76,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1x_1scale",
+   "rva": "0x10b0"
+  },
+  {
+   "ordinal": 77,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1y_1ppem",
+   "rva": "0x19d0"
+  },
+  {
+   "ordinal": 78,
+   "name": "Java_com_mlomb_freetypejni_FreeType_FT_1Size_1Metrics_1Get_1y_1scale",
+   "rva": "0x1080"
+  },
+  {
+   "ordinal": 79,
+   "name": "Java_com_mlomb_freetypejni_Utils_deleteBuffer",
+   "rva": "0x19e0"
+  },
+  {
+   "ordinal": 80,
+   "name": "Java_com_mlomb_freetypejni_Utils_fillBuffer",
+   "rva": "0x1a10"
+  },
+  {
+   "ordinal": 81,
+   "name": "Java_com_mlomb_freetypejni_Utils_newBuffer",
+   "rva": "0x1aa0"
+  }
+ ],
+ "version_info": {},
+ "has_vmp_section": false,
+ "imports_vmprotect": false,
+ "imports_chilkat": [],
+ "imports_grpc": [],
+ "hosts": [],
+ "urls": [
+  "http://ocsp.digicert.com0A",
+  "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C",
+  "http://crl3.digicert.com/DigiCertTrustedRootG4.crl0",
+  "http://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S",
+  "http://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0>",
+  "http://www.digicert.com/CPS0",
+  "http://ocsp.digicert.com0\\",
+  "http://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0",
+  "http://ocsp.digicert.com0]",
+  "http://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_",
+  "http://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0",
+  "http://ocsp.digicert.com0C",
+  "http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E",
+  "http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0"
+ ],
+ "grpc_paths": [],
+ "grpc_headers": [],
+ "env_vars": [],
+ "keywords": [],
+ "utf16_hosts": [],
+ "utf16_urls": [
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯䄰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲牔獵整剤潯䝴⸴牣ぴ�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥潒瑯㑇挮汲�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥㑇潃敤楓湧湩剧䅓〴㘹䡓㍁㐸〲ㄲ䅃⸱牣ぬ�",
+  "瑨灴⼺振汲⸴楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥㑇潃敤楓湧湩剧䅓〴㘹䡓㍁㐸〲ㄲ䅃⸱牣ぬ�",
+  "瑨灴⼺眯睷搮杩捩牥⹴潣⽭偃こ",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯尰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲牔獵整䝤䌴摯卥杩楮杮卒㑁㤰匶䅈㠳㈴㈰䌱ㅁ挮瑲�",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯崰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲牔獵整䝤吴浩卥慴灭湩剧䅓〴㘹䡓㉁㘵〲㔲䅃⸱牣ぴ�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥呴畲瑳摥㑇楔敭瑓浡楰杮卒㑁㤰匶䅈㔲㈶㈰䌵ㅁ挮汲�",
+  "瑨灴⼺漯獣⹰楤楧散瑲挮浯䌰",
+  "瑨灴⼺振捡牥獴搮杩捩牥⹴潣⽭楄楧敃瑲獁畳敲䥤剄潯䍴⹁牣ぴ�",
+  "瑨灴⼺振汲⸳楤楧散瑲挮浯䐯杩䍩牥䅴獳牵摥䑉潒瑯䅃挮汲�"
+ ]
+}

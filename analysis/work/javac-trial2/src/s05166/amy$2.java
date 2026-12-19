@@ -1,0 +1,12 @@
+import java.util.concurrent.Callable;
+
+class amy$2 implements Callable<String> {
+   amy$2(amy var1, cj var2) {
+      this.this$0 = var1;
+      this.val$pos = var2;
+   }
+
+   public String a() {
+      return c.a(this.val$pos);
+   }
+}

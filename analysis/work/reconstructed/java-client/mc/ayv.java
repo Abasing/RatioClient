@@ -1,0 +1,32 @@
+package mc;
+import net.badlion.a.db;
+import net.badlion.clientcommon.util.cz;
+
+public class ayv extends ayl {
+   private static final jy v = new jy("textures/gui/container/dispenser.png");
+   private final wm w;
+   public og u;
+
+   public ayv(wm var1, og var2) {
+      super(new xr(var1, var2));
+      this.w = var1;
+      this.u = var2;
+   }
+
+   @Override
+   protected void b(int var1, int var2) {
+      String var3 = this.u.f_().c();
+      this.q.a(var3, this.f / 2 - this.q.a(var3) / 2, 6, 4210752);
+      this.q.a(this.w.f_().c(), 8, this.g - 96 + 2, 4210752);
+   }
+
+   @Override
+   protected void a(float var1, int var2, int var3) {
+      db.getInstance().getWrapper().getActiveModProfile().getPackTweaks().arj();
+      this.j.P().a(v);
+      int var4 = (this.l - this.f) / 2;
+      int var5 = (this.m - this.g) / 2;
+      this.b(var4, var5, 0, 0, this.f, this.g);
+      cz.m(var4, var5, this.f, this.g, this.l, this.m);
+   }
+}

@@ -1,0 +1,15 @@
+public class adl {
+   private static int[] a = new int[65536];
+
+   public static void a(int[] var0) {
+      a = snowman;
+   }
+
+   public static int a(double var0, double var2) {
+      snowman *= snowman;
+      int snowman = (int)((1.0 - snowman) * 255.0);
+      int snowmanx = (int)((1.0 - snowman) * 255.0);
+      int snowmanxx = snowmanx << 8 | snowman;
+      return snowmanxx > a.length ? -65281 : a[snowmanxx];
+   }
+}

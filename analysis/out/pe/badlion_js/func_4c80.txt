@@ -1,0 +1,27 @@
+=== 0x4c80-0x4ce1 (97 B) ===
+004c80: mov      rax, rsp
+004c83: mov      qword ptr [rax + 0x18], r8
+004c87: mov      qword ptr [rax + 0x10], rdx
+004c8b: push     rbx
+004c8c: sub      rsp, 0x20
+004c90: mov      rbx, rcx
+004c93: mov      qword ptr [rax + 8], rcx
+004c97: lea      r9, [rax + 0x18]
+004c9b: lea      r8, [rax + 0x10]
+004c9f: lea      rdx, [rax + 8]
+004ca3: lea      rcx, [rax + 0x20]
+004ca7: call     0x180008c70  ; FUNC 0x8c70 (149B)
+004cac: nop      
+004cad: mov      rdx, rax
+004cb0: lea      rcx, [rbx + 0x98]
+004cb7: call     0x180008d10  ; FUNC 0x8d10 (47B)
+004cbc: nop      
+004cbd: lea      rcx, [rsp + 0x48]
+004cc2: call     0x180006a70  ; ->0x6a70
+004cc7: lea      rcx, [rbx + 0x98]
+004cce: call     0x180006a60  ; ->0x6a60
+004cd3: mov      rcx, rax
+004cd6: call     0x180010270  ; FUNC 0x10270 (852B)
+004cdb: add      rsp, 0x20
+004cdf: pop      rbx
+004ce0: ret      

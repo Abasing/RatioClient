@@ -1,0 +1,9 @@
+package net.badlion.a;
+
+import java.util.Comparator;
+
+final class da implements Comparator<Integer> {
+   public int compare(Integer var1, Integer var2) {
+      return Integer.compare(var1, var2);
+   }
+}

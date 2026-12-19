@@ -1,0 +1,166 @@
+import adp.a;
+import com.mojang.authlib.GameProfile;
+import java.io.File;
+import net.badlion.a.R;
+import net.badlion.a.aCZ;
+import net.badlion.a.aaV;
+import net.badlion.clientcommon.hooks.f;
+import net.optifine.player.CapeUtils;
+import net.optifine.player.PlayerConfigurations;
+
+public abstract class bet extends wn {
+   private bdc a;
+   private jy locationOfCape = null;
+   private long reloadCapeTimeMs = 0L;
+   private boolean elytraOfCape = false;
+   private String nameClear = null;
+   private static final jy TEXTURE_ELYTRA = new jy("textures/entity/elytra.png");
+   public aCZ cosmeticRenderData;
+   private boolean isSpectator;
+   private int lastSpectatorTick = -1;
+
+   public bet(adm var1, GameProfile var2) {
+      super(var1, var2);
+      this.nameClear = var2.getName();
+      if (this.nameClear != null && !this.nameClear.isEmpty()) {
+         this.nameClear = nx.a(this.nameClear);
+      }
+
+      CapeUtils.downloadCape(this);
+      PlayerConfigurations.getPlayerConfiguration(this);
+   }
+
+   public boolean v() {
+      if (this.lastSpectatorTick != -1 && f.KS() == this.lastSpectatorTick) {
+         return this.isSpectator;
+      } else {
+         bdc var1 = ave.A().u().a(this.cd().getId());
+         this.isSpectator = var1 != null && var1.b() == adp.a.e;
+         this.lastSpectatorTick = f.KS();
+         return this.isSpectator;
+      }
+   }
+
+   public boolean a() {
+      return this.b() != null;
+   }
+
+   public bdc b() {
+      if (this.a == null) {
+         this.a = ave.A().u().a(this.aK());
+      }
+
+      return this.a;
+   }
+
+   public boolean g() {
+      bdc var1 = this.b();
+      return var1 != null && var1.e();
+   }
+
+   public jy i() {
+      return R.getPlayerSkin(this.b(), this.aK());
+   }
+
+   public jy k() {
+      if (!Config.isShowCapes()) {
+         return null;
+      } else {
+         if (this.reloadCapeTimeMs != 0L && System.currentTimeMillis() > this.reloadCapeTimeMs) {
+            CapeUtils.reloadCape(this);
+            this.reloadCapeTimeMs = 0L;
+         }
+
+         return this.locationOfCape != null ? this.locationOfCape : R.getPlayerLocationCape(this.b(), this.aK());
+      }
+   }
+
+   public static bma a(jy var0, String var1) {
+      bmj var2 = ave.A().P();
+      Object var3 = var2.b(var0);
+      if (var3 == null) {
+         var3 = new bma((File)null, String.format("http://skins.minecraft.net/MinecraftSkins/%s.png", nx.a(var1)), bmz.a(b(var1)), new bfs());
+         var2.a(var0, (bmk)var3);
+      }
+
+      return (bma)var3;
+   }
+
+   public static jy c(String var0) {
+      return new jy("skins/" + nx.a(var0));
+   }
+
+   public String l() {
+      return R.getPlayerSkinType(this.b(), this.aK());
+   }
+
+   public float o() {
+      float var1 = 1.0F;
+      if (this.bA.b) {
+         var1 *= 1.1F;
+      }
+
+      qc var2 = this.a(vy.d);
+      var1 = (float)(var1 * ((var2.e() / this.bA.b() + 1.0) / 2.0));
+      if (this.bA.b() == 0.0F || Float.isNaN(var1) || Float.isInfinite(var1)) {
+         var1 = 1.0F;
+      }
+
+      boolean var3 = false;
+      if (this.bS() && this.bQ().b() == zy.f) {
+         int var4 = this.bT();
+         float var5 = var4 / 20.0F;
+         if (var5 > 1.0F) {
+            var5 = 1.0F;
+         } else {
+            var5 *= var5;
+         }
+
+         var1 *= 1.0F - var5 * 0.15F;
+         var3 = true;
+      }
+
+      return aaV.getFOVModifier(var1, var3);
+   }
+
+   public String getNameClear() {
+      return this.nameClear;
+   }
+
+   public jy getLocationOfCape() {
+      return this.locationOfCape;
+   }
+
+   public void setLocationOfCape(jy var1) {
+      this.locationOfCape = var1;
+   }
+
+   public boolean hasElytraCape() {
+      jy var1 = this.k();
+      if (var1 == null) {
+         return false;
+      } else {
+         return var1 == this.locationOfCape ? this.elytraOfCape : true;
+      }
+   }
+
+   public void setElytraOfCape(boolean var1) {
+      this.elytraOfCape = var1;
+   }
+
+   public boolean isElytraOfCape() {
+      return this.elytraOfCape;
+   }
+
+   public long getReloadCapeTimeMs() {
+      return this.reloadCapeTimeMs;
+   }
+
+   public void setReloadCapeTimeMs(long var1) {
+      this.reloadCapeTimeMs = var1;
+   }
+
+   public aui d(float var1) {
+      return this.f(this.z, this.y);
+   }
+}

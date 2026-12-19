@@ -1,0 +1,400 @@
+/* =========================================================================
+ * 0x3370 -> FUN_180003370 @ 180003370
+ * ========================================================================= */
+
+undefined8 FUN_180003370(undefined8 param_1)
+
+{
+  return param_1;
+}
+
+
+
+/* =========================================================================
+ * 0x1ab70 -> FUN_18001ab70 @ 18001ab70
+ * ========================================================================= */
+
+ulonglong * FUN_18001ab70(ulonglong *param_1)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  ulonglong uVar16;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  ulonglong uVar20;
+  ulonglong uVar21;
+  ulonglong uVar22;
+  ulonglong uVar23;
+  ulonglong uVar24;
+  ulonglong uVar25;
+  ulonglong uVar26;
+  ulonglong uVar27;
+  ulonglong uVar28;
+  ulonglong uVar29;
+  ulonglong uVar30;
+  ulonglong uVar31;
+  ulonglong uVar32;
+  ulonglong uVar33;
+  ulonglong uVar34;
+  ulonglong uVar35;
+  ulonglong uVar36;
+  ulonglong uVar37;
+  ulonglong uVar38;
+  ulonglong uVar39;
+  ulonglong uVar40;
+  ulonglong uVar41;
+  ulonglong uVar42;
+  ulonglong uVar43;
+  ulonglong uVar44;
+  ulonglong uVar45;
+  ulonglong uVar46;
+  ulonglong uVar47;
+  ulonglong uVar48;
+  ulonglong uVar49;
+  ulonglong uVar50;
+  ulonglong uVar51;
+  ulonglong uVar52;
+  ulonglong uVar53;
+  ulonglong uVar54;
+  ulonglong uVar55;
+  ulonglong uVar56;
+  ulonglong uVar57;
+  ulonglong uVar58;
+  ulonglong uVar59;
+  ulonglong uVar60;
+  ulonglong uVar61;
+  ulonglong uVar62;
+  ulonglong uVar63;
+  ulonglong uVar64;
+  ulonglong uVar65;
+  ulonglong uVar66;
+  ulonglong uVar67;
+  ulonglong uVar68;
+  ulonglong uVar69;
+  ulonglong uVar70;
+  ulonglong uVar71;
+  ulonglong uVar72;
+  ulonglong uVar73;
+  ulonglong uVar74;
+  ulonglong uVar75;
+  ulonglong uVar76;
+  ulonglong uVar77;
+  ulonglong uVar78;
+  ulonglong uVar79;
+  ulonglong uVar80;
+  ulonglong uVar81;
+  ulonglong uVar82;
+  ulonglong uVar83;
+  ulonglong uVar84;
+  ulonglong uVar85;
+  ulonglong uVar86;
+  ulonglong uVar87;
+  ulonglong uVar88;
+  ulonglong uVar89;
+  ulonglong uVar90;
+  ulonglong uVar91;
+  ulonglong uVar92;
+  ulonglong uVar93;
+  ulonglong uVar94;
+  ulonglong uVar95;
+  ulonglong uVar96;
+  
+  uVar1 = FUN_180003370(0x2ed6638d4310cc65);
+  uVar2 = FUN_180003370(0x1fb507a4dd53674a);
+  uVar3 = FUN_180003370(0xbf242b75b077207);
+  uVar4 = FUN_180003370(0x99ccb8cee4841c9c);
+  uVar5 = FUN_180003370(0xf244a771f7e5db09);
+  uVar6 = FUN_180003370(0x2d4d44c8813b3dce);
+  uVar7 = FUN_180003370(0xdc061b2b64f3bf4b);
+  uVar8 = FUN_180003370(0x44d6cee2cddb2950);
+  uVar9 = FUN_180003370(0xa96a1725ff9094ad);
+  uVar10 = FUN_180003370(0xc91a7b9cfc15a6d2);
+  uVar11 = FUN_180003370(0xc4f2366fd904924f);
+  uVar12 = FUN_180003370(0xd4142206f5d79064);
+  uVar13 = FUN_180003370(0xb08af0a99b8bd291);
+  uVar14 = FUN_180003370(0x9173e7a0f00396f6);
+  uVar15 = FUN_180003370(0xe604d7831f22c113);
+  uVar16 = FUN_180003370(0xe0555dda295a1078);
+  uVar17 = FUN_180003370(0xf879fdbd0a0f3e75);
+  uVar18 = FUN_180003370(0xe958a1d4f44d29da);
+  uVar19 = FUN_180003370(0xe9351c67ded94197);
+  uVar20 = FUN_180003370(0x701ccbfeab464a2c);
+  uVar21 = FUN_180003370(0xa5c8b92131dce019);
+  uVar22 = FUN_180003370(0x367bd0785a402f5e);
+  uVar23 = FUN_180003370(0x8e4cf85b4b12dfdb);
+  uVar24 = FUN_180003370(0x21cc2992cee58ee0);
+  uVar25 = FUN_180003370(0x7623eed5d32be0bd);
+  uVar26 = FUN_180003370(0xa65d554c46e4fd62);
+  uVar27 = FUN_180003370(0xa1e7911fa2fc76df);
+  uVar28 = FUN_180003370(0x77d895b6b77a18f4);
+  uVar29 = FUN_180003370(0x640f0259a13e1ea1);
+  uVar30 = FUN_180003370(0x975ea6505f223386);
+  uVar31 = FUN_180003370(0x230217334aaeeda3);
+  uVar32 = FUN_180003370(0x8557060a90ee3988);
+  uVar33 = FUN_180003370(0x49167ced1b16ad85);
+  uVar34 = FUN_180003370(0xf149f9046c9021ea);
+  uVar35 = FUN_180003370(0x9cb92e175d020927);
+  uVar36 = FUN_180003370(0x23a0ddae2aac463c);
+  uVar37 = FUN_180003370(0xd1c34651211ce229);
+  uVar38 = FUN_180003370(0xaf91c6a851668bee);
+  uVar39 = FUN_180003370(0x8161db8b2a0fb86b);
+  uVar40 = FUN_180003370(0xdd6947428909cbf0);
+  uVar41 = FUN_180003370(0x29a800853b351fcd);
+  uVar42 = FUN_180003370(0x953c2fc9fc84372);
+  uVar43 = FUN_180003370(0xdee4d0cf483a9f6f);
+  uVar44 = FUN_180003370(0x2b5ca766bf32fd84);
+  uVar45 = FUN_180003370(0x5bc4d689608285b1);
+  uVar46 = FUN_180003370(0x5fc50c009d044616);
+  uVar47 = FUN_180003370(0x28ecd5e357a73f33);
+  uVar48 = FUN_180003370(0x379de33abfd70518);
+  uVar49 = FUN_180003370(0xac0cea9dc7ccc915);
+  uVar50 = FUN_180003370(0x1b3dedb4af0c967a);
+  uVar51 = FUN_180003370(0x40ac0fc7869b78b7);
+  uVar52 = FUN_180003370(0x17033fde79c91b4c);
+  uVar53 = FUN_180003370(0x9a29ac0134507739);
+  uVar54 = FUN_180003370(0xd53249583d4e967e);
+  uVar55 = FUN_180003370(0xa7025e3b4247dafb);
+  uVar56 = FUN_180003370(0x8fb024722eadb780);
+  uVar57 = FUN_180003370(0x69d5b356d308e5d);
+  uVar58 = FUN_180003370(0xbb9aa02cc6b56a02);
+  uVar59 = FUN_180003370(0x957f1fff608085ff);
+  uVar60 = FUN_180003370(0xa3dc162768b894);
+  uVar61 = FUN_180003370(0xb26c2d399e1ea5c1);
+  uVar62 = FUN_180003370(0x93552430ddb41626);
+  uVar63 = FUN_180003370(0x7f942c93029157c3);
+  uVar64 = FUN_180003370(0x5542c0ea8204ffa8);
+  uVar65 = FUN_180003370(0x8106a04d4a6a76a5);
+  uVar66 = FUN_180003370(0x71e54464e4ad118a);
+  uVar67 = FUN_180003370(0x5e227f7762611c47);
+  uVar68 = FUN_180003370(0xebfcf58eebddc6dc);
+  uVar69 = FUN_180003370(0x4474e431ff3f8549);
+  uVar70 = FUN_180003370(0x7f7d81888894e80e);
+  uVar71 = FUN_180003370(0x2e3657eb6c4d698b);
+  uVar72 = FUN_180003370(0x97070ba2d534d390);
+  uVar73 = FUN_180003370(0xfb9a53e506ea3eed);
+  uVar74 = FUN_180003370(0x1b4ab85c036f5112);
+  uVar75 = FUN_180003370(0x1722732fe05e3c8f);
+  uVar76 = FUN_180003370(0x26445ec6fd313aa4);
+  uVar77 = FUN_180003370(0x2bb2d69a2e57cd1);
+  uVar78 = FUN_180003370(0xe3a42460f75d4136);
+  uVar79 = FUN_180003370(0x38351443267c6b53);
+  uVar80 = FUN_180003370(0x32859a9a30b3bab8);
+  uVar81 = FUN_180003370(0x4aaa3a7d1168e8b5);
+  uVar82 = FUN_180003370(0x3b88de94fba6d41a);
+  uVar83 = FUN_180003370(0x3b655927e632ebd7);
+  uVar84 = FUN_180003370(0xc24d08beb29ff46c);
+  uVar85 = FUN_180003370(0xf7f8f5e139368a59);
+  uVar86 = FUN_180003370(0x88ac0d386199d99e);
+  uVar87 = FUN_180003370(0xe07d351b526c8a1b);
+  uVar88 = FUN_180003370(0x73fc6652d63f3920);
+  uVar89 = FUN_180003370(0xc8542b95da858afd);
+  uVar90 = FUN_180003370(0xf88d920c4e3ea7a2);
+  uVar91 = FUN_180003370(0xf417cddfaa56211f);
+  uVar92 = FUN_180003370(0xca08d276bed3c334);
+  uVar93 = FUN_180003370(0xb63f3f19a897c8e1);
+  uVar94 = FUN_180003370(0xe98ee310667bddc6);
+  uVar95 = FUN_180003370(0x753253f3520897e3);
+  uVar96 = FUN_180003370(0xd78742ca9847e3c8);
+  *param_1 = uVar1 ^ *param_1;
+  param_1[1] = uVar2 ^ param_1[1];
+  param_1[2] = uVar3 ^ param_1[2];
+  param_1[3] = uVar4 ^ param_1[3];
+  param_1[4] = uVar5 ^ param_1[4];
+  param_1[5] = uVar6 ^ param_1[5];
+  param_1[6] = uVar7 ^ param_1[6];
+  param_1[7] = uVar8 ^ param_1[7];
+  param_1[8] = uVar9 ^ param_1[8];
+  param_1[9] = uVar10 ^ param_1[9];
+  param_1[10] = uVar11 ^ param_1[10];
+  param_1[0xb] = uVar12 ^ param_1[0xb];
+  param_1[0xc] = uVar13 ^ param_1[0xc];
+  param_1[0xd] = uVar14 ^ param_1[0xd];
+  param_1[0xe] = uVar15 ^ param_1[0xe];
+  param_1[0xf] = uVar16 ^ param_1[0xf];
+  param_1[0x10] = uVar17 ^ param_1[0x10];
+  param_1[0x11] = uVar18 ^ param_1[0x11];
+  param_1[0x12] = uVar19 ^ param_1[0x12];
+  param_1[0x13] = uVar20 ^ param_1[0x13];
+  param_1[0x14] = uVar21 ^ param_1[0x14];
+  param_1[0x15] = uVar22 ^ param_1[0x15];
+  param_1[0x16] = uVar23 ^ param_1[0x16];
+  param_1[0x17] = uVar24 ^ param_1[0x17];
+  param_1[0x18] = uVar25 ^ param_1[0x18];
+  param_1[0x19] = uVar26 ^ param_1[0x19];
+  param_1[0x1a] = uVar27 ^ param_1[0x1a];
+  param_1[0x1b] = uVar28 ^ param_1[0x1b];
+  param_1[0x1c] = uVar29 ^ param_1[0x1c];
+  param_1[0x1d] = uVar30 ^ param_1[0x1d];
+  param_1[0x1e] = uVar31 ^ param_1[0x1e];
+  param_1[0x1f] = uVar32 ^ param_1[0x1f];
+  param_1[0x20] = uVar33 ^ param_1[0x20];
+  param_1[0x21] = uVar34 ^ param_1[0x21];
+  param_1[0x22] = uVar35 ^ param_1[0x22];
+  param_1[0x23] = uVar36 ^ param_1[0x23];
+  param_1[0x24] = uVar37 ^ param_1[0x24];
+  param_1[0x25] = uVar38 ^ param_1[0x25];
+  param_1[0x26] = uVar39 ^ param_1[0x26];
+  param_1[0x27] = uVar40 ^ param_1[0x27];
+  param_1[0x28] = uVar41 ^ param_1[0x28];
+  param_1[0x29] = uVar42 ^ param_1[0x29];
+  param_1[0x2a] = uVar43 ^ param_1[0x2a];
+  param_1[0x2b] = uVar44 ^ param_1[0x2b];
+  param_1[0x2c] = uVar45 ^ param_1[0x2c];
+  param_1[0x2d] = uVar46 ^ param_1[0x2d];
+  param_1[0x2e] = uVar47 ^ param_1[0x2e];
+  param_1[0x2f] = uVar48 ^ param_1[0x2f];
+  param_1[0x30] = uVar49 ^ param_1[0x30];
+  param_1[0x31] = uVar50 ^ param_1[0x31];
+  param_1[0x32] = uVar51 ^ param_1[0x32];
+  param_1[0x33] = uVar52 ^ param_1[0x33];
+  param_1[0x34] = uVar53 ^ param_1[0x34];
+  param_1[0x35] = uVar54 ^ param_1[0x35];
+  param_1[0x36] = uVar55 ^ param_1[0x36];
+  param_1[0x37] = uVar56 ^ param_1[0x37];
+  param_1[0x38] = uVar57 ^ param_1[0x38];
+  param_1[0x39] = uVar58 ^ param_1[0x39];
+  param_1[0x3a] = uVar59 ^ param_1[0x3a];
+  param_1[0x3b] = uVar60 ^ param_1[0x3b];
+  param_1[0x3c] = uVar61 ^ param_1[0x3c];
+  param_1[0x3d] = uVar62 ^ param_1[0x3d];
+  param_1[0x3e] = uVar63 ^ param_1[0x3e];
+  param_1[0x3f] = uVar64 ^ param_1[0x3f];
+  param_1[0x40] = uVar65 ^ param_1[0x40];
+  param_1[0x41] = uVar66 ^ param_1[0x41];
+  param_1[0x42] = uVar67 ^ param_1[0x42];
+  param_1[0x43] = uVar68 ^ param_1[0x43];
+  param_1[0x44] = uVar69 ^ param_1[0x44];
+  param_1[0x45] = uVar70 ^ param_1[0x45];
+  param_1[0x46] = uVar71 ^ param_1[0x46];
+  param_1[0x47] = uVar72 ^ param_1[0x47];
+  param_1[0x48] = uVar73 ^ param_1[0x48];
+  param_1[0x49] = uVar74 ^ param_1[0x49];
+  param_1[0x4a] = uVar75 ^ param_1[0x4a];
+  param_1[0x4b] = uVar76 ^ param_1[0x4b];
+  param_1[0x4c] = uVar77 ^ param_1[0x4c];
+  param_1[0x4d] = uVar78 ^ param_1[0x4d];
+  param_1[0x4e] = uVar79 ^ param_1[0x4e];
+  param_1[0x4f] = uVar80 ^ param_1[0x4f];
+  param_1[0x50] = uVar81 ^ param_1[0x50];
+  param_1[0x51] = uVar82 ^ param_1[0x51];
+  param_1[0x52] = uVar83 ^ param_1[0x52];
+  param_1[0x53] = uVar84 ^ param_1[0x53];
+  param_1[0x54] = uVar85 ^ param_1[0x54];
+  param_1[0x55] = uVar86 ^ param_1[0x55];
+  param_1[0x56] = uVar87 ^ param_1[0x56];
+  param_1[0x57] = uVar88 ^ param_1[0x57];
+  param_1[0x58] = uVar89 ^ param_1[0x58];
+  param_1[0x59] = uVar90 ^ param_1[0x59];
+  param_1[0x5a] = uVar91 ^ param_1[0x5a];
+  param_1[0x5b] = uVar92 ^ param_1[0x5b];
+  param_1[0x5c] = uVar93 ^ param_1[0x5c];
+  param_1[0x5d] = uVar94 ^ param_1[0x5d];
+  param_1[0x5e] = uVar95 ^ param_1[0x5e];
+  param_1[0x5f] = uVar96 ^ param_1[0x5f];
+  return param_1;
+}
+
+
+
+/* =========================================================================
+ * 0x6140 -> FUN_180006140 @ 180006140
+ * ========================================================================= */
+
+ulonglong * FUN_180006140(ulonglong *param_1)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  
+  uVar1 = FUN_180003370(0x2ed6638d4310cc65);
+  uVar2 = FUN_180003370(0x1fb507a4dd53674a);
+  uVar3 = FUN_180003370(0xbf242b75b077207);
+  uVar4 = FUN_180003370(0x99ccb8cee4841c9c);
+  uVar5 = FUN_180003370(0xf244a771f7e5db09);
+  uVar6 = FUN_180003370(0x2d4d44c8813b3dce);
+  uVar7 = FUN_180003370(0xdc061b2b64f3bf4b);
+  uVar8 = FUN_180003370(0x44d6cee2cddb2950);
+  uVar9 = FUN_180003370(0xa96a1725ff9094ad);
+  uVar10 = FUN_180003370(0xc91a7b9cfc15a6d2);
+  *param_1 = uVar1 ^ *param_1;
+  param_1[1] = uVar2 ^ param_1[1];
+  param_1[2] = uVar3 ^ param_1[2];
+  param_1[3] = uVar4 ^ param_1[3];
+  param_1[4] = uVar5 ^ param_1[4];
+  param_1[5] = uVar6 ^ param_1[5];
+  param_1[6] = uVar7 ^ param_1[6];
+  param_1[7] = uVar8 ^ param_1[7];
+  param_1[8] = uVar9 ^ param_1[8];
+  param_1[9] = uVar10 ^ param_1[9];
+  return param_1;
+}
+
+
+
+/* =========================================================================
+ * 0x6360 -> FUN_180006360 @ 180006360
+ * ========================================================================= */
+
+ulonglong * FUN_180006360(ulonglong *param_1)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  
+  uVar1 = FUN_180003370(0x2ed6638d4310cc65);
+  uVar2 = FUN_180003370(0x1fb507a4dd53674a);
+  uVar3 = FUN_180003370(0xbf242b75b077207);
+  uVar4 = FUN_180003370(0x99ccb8cee4841c9c);
+  uVar5 = FUN_180003370(0xf244a771f7e5db09);
+  uVar6 = FUN_180003370(0x2d4d44c8813b3dce);
+  *param_1 = uVar1 ^ *param_1;
+  param_1[1] = uVar2 ^ param_1[1];
+  param_1[2] = uVar3 ^ param_1[2];
+  param_1[3] = uVar4 ^ param_1[3];
+  param_1[4] = uVar5 ^ param_1[4];
+  param_1[5] = uVar6 ^ param_1[5];
+  return param_1;
+}
+
+
+
+/* =========================================================================
+ * 0x3270 -> FUN_180003260 @ 180003260
+ * ========================================================================= */
+
+undefined8 FUN_180003260(undefined8 param_1)
+
+{
+  FUN_1800074b0();
+  return param_1;
+}
+
+
+

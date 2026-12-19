@@ -1,0 +1,11 @@
+import com.google.common.base.Predicate;
+
+class pr$1 implements Predicate<pk> {
+   pr$1(pr var1) {
+      this.this$0 = var1;
+   }
+
+   public boolean a(pk var1) {
+      return var1.ae();
+   }
+}

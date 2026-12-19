@@ -1,0 +1,14 @@
+class bho$3 implements Runnable {
+   bho$3(bho var1, adf var2, bfd var3, bht var4, bhq var5) {
+      this.this$0 = var1;
+      this.val$player = var2;
+      this.val$p_178503_2_ = var3;
+      this.val$chunkRenderer = var4;
+      this.val$compiledChunkIn = var5;
+   }
+
+   @Override
+   public void run() {
+      this.this$0.a(this.val$player, this.val$p_178503_2_, this.val$chunkRenderer, this.val$compiledChunkIn);
+   }
+}

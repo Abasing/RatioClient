@@ -1,0 +1,16 @@
+=== 0x4c20-0x4c53 (51 B) ===
+004c20: push     rbx
+004c22: sub      rsp, 0x30
+004c26: cmp      r9d, 0x30110000
+004c2d: mov      qword ptr [rcx + 8], r8
+004c31: mov      rbx, rdx
+004c34: mov      qword ptr [rcx], rdx
+004c37: setg     al
+004c3a: mov      byte ptr [rcx + 0x10], al
+004c3d: call     0x180004ac0  ; FUNC 0x4ac0 (344B)
+004c42: mov      rdx, rax
+004c45: mov      rcx, rbx
+004c48: call     0x180003590  ; ->0x3590
+004c4d: add      rsp, 0x30
+004c51: pop      rbx
+004c52: ret      

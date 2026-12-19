@@ -1,0 +1,11 @@
+import java.util.concurrent.Callable;
+
+class ave$18 implements Callable<String> {
+   ave$18(ave var1) {
+      this.this$0 = var1;
+   }
+
+   public String a() {
+      return this.this$0.t.u ? "Yes" : "No";
+   }
+}

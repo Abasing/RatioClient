@@ -1,0 +1,301 @@
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bgu.java:27: error: illegal start of expression
+         <unknown> var5;
+                   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: error: <identifier> expected
+               db.kG.do(true);
+                     ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: error: not a statement
+               db.kG.do(true);
+                    ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: error: not a statement
+               db.kG.do(true);
+                       ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: error: <identifier> expected
+               db.kG.do(false);
+                     ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: error: not a statement
+               db.kG.do(false);
+                    ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: error: not a statement
+               db.kG.do(false);
+                       ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:24: error: illegal start of expression
+      this.petName = if(var1);
+                     ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:24: error: not a statement
+      this.petName = if(var1);
+                       ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:30: error: <identifier> expected
+   private static String if(String var0) {
+                        ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:30: error: illegal start of type
+   private static String if(String var0) {
+                           ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:30: error: ';' expected
+   private static String if(String var0) {
+                                  ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:30: error: <identifier> expected
+   private static String if(String var0) {
+                                       ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:4: error: ')' expected
+   awR(String var3) {
+             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:4: error: ',', '}', or ';' expected
+   awR(String var3) {
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:4: error: '}' expected
+   awR(String var3) {
+                   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:8: error: class, interface, or enum expected
+   public boolean shouldUseLayer(awP var1, int var2) {
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:10: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:4: error: ')' expected
+   awS(String var3) {
+             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:4: error: ',', '}', or ';' expected
+   awS(String var3) {
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:4: error: '}' expected
+   awS(String var3) {
+                   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:8: error: class, interface, or enum expected
+   public boolean shouldUseLayer(awP var1, int var2) {
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:10: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:4: error: ')' expected
+   awT(String var3) {
+             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:4: error: ',', '}', or ';' expected
+   awT(String var3) {
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:4: error: '}' expected
+   awT(String var3) {
+                   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:8: error: class, interface, or enum expected
+   public boolean shouldUseLayer(awP var1, int var2) {
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:10: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:50: error: <identifier> expected
+   public aag do() {
+             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:50: error: illegal start of type
+   public aag do() {
+                ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:50: error: <identifier> expected
+   public aag do() {
+                 ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:50: error: ';' expected
+   public aag do() {
+                  ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:51: error: illegal start of type
+      return new AntiXray();
+      ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:51: error: <identifier> expected
+      return new AntiXray();
+            ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:51: error: ';' expected
+      return new AntiXray();
+                ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:51: error: illegal start of type
+      return new AntiXray();
+                         ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:51: error: <identifier> expected
+      return new AntiXray();
+                          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:55: error: class, interface, or enum expected
+   public Supplier<atV> dp() {
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:57: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: <identifier> expected
+   public void do(int var1) {
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: '(' expected
+   public void do(int var1) {
+               ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: illegal start of type
+   public void do(int var1) {
+                 ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: <identifier> expected
+   public void do(int var1) {
+                  ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: ';' expected
+   public void do(int var1) {
+                     ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: illegal start of type
+   public void do(int var1) {
+                          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: <identifier> expected
+   public void do(int var1) {
+                           ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: error: ';' expected
+   public void do(int var1) {
+                             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:39: error: illegal start of type
+      this.cWa.a.f = var1;
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:39: error: ';' expected
+      this.cWa.a.f = var1;
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:39: error: <identifier> expected
+      this.cWa.a.f = var1;
+                  ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:43: error: class, interface, or enum expected
+   public int afI() {
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:45: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:48: error: class, interface, or enum expected
+   public void close() {
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:50: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: error: <identifier> expected
+      this.if = var2;
+           ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: error: not a statement
+      this.if = var2;
+          ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: error: illegal start of expression
+      this.if = var2;
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: error: <identifier> expected
+         this.if.c(ave.A().Q());
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: error: not a statement
+         this.if.c(ave.A().Q());
+             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: error: illegal start of expression
+         this.if.c(ave.A().Q());
+                ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: error: ';' expected
+         this.if.c(ave.A().Q());
+                  ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: error: ';' expected
+         this.if.c(ave.A().Q());
+                              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: error: <identifier> expected
+         this.if.M(bml.a.b());
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: error: not a statement
+         this.if.M(bml.a.b());
+             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: error: illegal start of expression
+         this.if.M(bml.a.b());
+                ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: error: ';' expected
+         this.if.M(bml.a.b());
+                  ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: error: ';' expected
+         this.if.M(bml.a.b());
+                            ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:19: error: <identifier> expected
+         cC.a(this.ih).put(this.ig, this.if);
+                                         ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:19: error: ';' expected
+         cC.a(this.ih).put(this.ig, this.if);
+                                           ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:24: error: <identifier> expected
+         cv var4 = this.if;
+                        ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:9: error: illegal start of type
+   private final do mods;
+                 ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:9: error: ';' expected
+   private final do mods;
+                   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:14: error: illegal start of type
+   public dl(dp var1, dr var2, do var3, dq var4) {
+                               ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:14: error: ')' expected
+   public dl(dp var1, dr var2, do var3, dq var4) {
+                                 ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:14: error: ';' expected
+   public dl(dp var1, dr var2, do var3, dq var4) {
+                                      ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:14: error: ';' expected
+   public dl(dp var1, dr var2, do var3, dq var4) {
+                                               ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: error: <identifier> expected
+      do var4 = new do();
+                   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: error: '(' or '[' expected
+      do var4 = new do();
+                    ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: error: ';' expected
+      do var4 = new do();
+                      ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: error: while expected
+      do var4 = new do();
+                       ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: error: '(' expected
+      do var4 = new do();
+                        ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:71: error: ')' expected
+      dq var5 = new dq();
+        ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:71: error: illegal start of expression
+      dq var5 = new dq();
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:71: error: ';' expected
+      dq var5 = new dq();
+               ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:9: error: <identifier> expected
+public class do {
+            ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:10: error: illegal start of expression
+   private static final Set<String> IGNORED_MODS = new HashSet<>();
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:10: error: illegal start of expression
+   private static final Set<String> IGNORED_MODS = new HashSet<>();
+           ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:10: error: ';' expected
+   private static final Set<String> IGNORED_MODS = new HashSet<>();
+                 ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:11: error: illegal start of expression
+   private Map<String, Boolean> mods = new HashMap<>();
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:13: error: illegal start of expression
+   public do() {
+   ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:13: error: -> expected
+   public do() {
+              ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:13: error: not a statement
+   public do() {
+            ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:19: error: ';' expected
+   }
+    ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:21: error: '(' expected
+   static {
+         ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:22: error: ')' expected
+      IGNORED_MODS.add("Notifications");
+                                       ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\d^E.java:672: error: <identifier> expected
+   public MutableBoolean if() {
+                        ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\d^E.java:672: error: illegal start of type
+   public MutableBoolean if() {
+                           ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\d^E.java:672: error: <identifier> expected
+   public MutableBoolean if() {
+                            ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\d^E.java:672: error: ';' expected
+   public MutableBoolean if() {
+                             ^
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\d^E.java:673: error: illegal start of type
+      return this.seenStorePremiumSurvey;
+      ^
+100 errors

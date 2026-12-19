@@ -1,0 +1,13 @@
+package net.badlion.a;
+
+class wb implements At.a {
+   wb(vY var1) {
+      this.QJ = var1;
+   }
+
+   @Override
+   public void onClick() {
+      qp var1 = new qp(vY.a(this.QJ), LC.b("Enter File Name"), "", LC.b("Cancel"), LC.b("Confirm"), null, new wc(this));
+      db.getInstance().fI().a(var1, true);
+   }
+}

@@ -1,0 +1,13 @@
+package net.badlion.a;
+
+class Rm implements Ui<Integer> {
+   Rm(QX var1, azX var2, QX.a var3) {
+      this.aIh = var1;
+      this.aHF = var2;
+      this.aIg = var3;
+   }
+
+   public void j(Integer var1) {
+      this.aHF.k(QX.a.access$000(this.aIg), var1);
+   }
+}

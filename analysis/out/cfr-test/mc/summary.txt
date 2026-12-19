@@ -1,0 +1,2 @@
+Summary for D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\mc-real.jar
+Decompiled with CFR 0.152

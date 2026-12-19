@@ -1,0 +1,96 @@
+id => "BLClient"
+type => "release"
+mainClass => "net.minecraft.client.main.Main"
+assets => "1.8"
+assetIndex => {"id": "1.8", "sha1": "f6ad102bcaa53b1a58358f16e376d548d44933ec", "size": 78494, "totalSize": 114885064, "url": "https://launchermeta.mojang.com/v1/packages/f6ad102bcaa53b1a58358f16e376d548d44933ec/1.8.json"}
+minimumLauncherVersion => 14
+releaseTime => "2015-12-03T09:24:39+00:00"
+time => "2015-12-03T09:24:39+00:00"
+downloads => {"client": {"sha1": "3870888a6c3d349d3771a3e9d16c9bf5e076b908", "size": 8461484, "url": "https://launcher.mojang.com/v1/objects/3870888a6c3d349d3771a3e9d16c9bf5e076b908/client.jar"}, "server": {"sha1": "b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd", "size": 8320755, "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar"}, "windows_server": {"sha1": "5143618265b8a2d1d28bcadf206b7327738c2670", "size": 8714995, "url": "https://launcher.mojang.com/v1/objects/5143618265b8a2d1d28bcadf206b7327738c2670/windows_server.exe"}}
+logging => {"client": {"argument": "-Dlog4j.configurationFile=${path}", "file": {"id": "client-1.7.xml", "sha1": "6605d632a2399010c0085d3e4da58974d62ccdfe", "size": 871, "url": "https://launcher.mojang.com/v1/objects/6605d632a2399010c0085d3e4da58974d62ccdfe/client-1.7.xml"}, "type": "log4j2-xml"}}
+minecraftArguments => --username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type}
+libraries_count=50 custom=14
+  LIB net.badlion:odinwrapper:0.1.2 | https://assets.badlion.net/libs/net/badlion/odinwrapper/0.1.2/odinwrapper-0.1.2.jar | None
+  LIB me.friwi:jcefmaven:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcefmaven/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcefmaven-jcef-3583e1f%2Bcef-127.3. | None
+  LIB me.friwi:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcef-api/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-api-jcef-3583e1f%2Bcef-127.3.1% | me/friwi/jcef-api/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-api-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar
+  LIB me.friwi:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcef-api/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-api-jcef-3583e1f%2Bcef-127.3.1% | me/friwi/jcef-api/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-api-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100-signed.jar
+  LIB me.friwi:jcef-natives-linux-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcef-natives-linux-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-linux-a | me/friwi/jcef-natives-linux-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-linux-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar
+  LIB me.friwi:jcef-natives-windows-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcef-natives-windows-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-windo | me/friwi/jcef-natives-windows-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-windows-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100-signed.jar
+  LIB me.friwi:jcef-natives-macosx-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcef-natives-macosx-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-macosx | me/friwi/jcef-natives-macosx-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-macosx-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar
+  LIB me.friwi:jcef-natives-macosx-arm64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100 | https://assets.badlion.net/libs/me/friwi/jcef-natives-macosx-arm64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-macosx | me/friwi/jcef-natives-macosx-arm64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-macosx-arm64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar
+  LIB com.github.ben-manes.caffeine:caffeine:2.8.8 | https://assets.badlion.net/libs/com/github/ben-manes/caffeine/caffeine/2.8.8/caffeine-2.8.8.jar | None
+  LIB org.joml:joml-jdk8:1.9.25 | https://assets.badlion.net/libs/org/joml/joml-jdk8/1.9.25/joml-jdk8-1.9.25.jar | None
+  LIB net.jpountz.lz4:lz4-java:1.7.1 | https://assets.badlion.net/libs/net/jpountz/lz4/lz4-java/1.7.1/lz4-java-1.7.1.jar | None
+  LIB org.apache.logging.log4j:log4j-api:2.17.1 | https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar | org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar
+  LIB org.apache.logging.log4j:log4j-core:2.17.1 | https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar | org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar
+  LIB org.lwjgl.lwjgl:lwjgl:2.9.4-nightly-20230316 | https://assets.badlion.net/libs/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20230316/lwjgl-2.9.4-nightly-20230316.jar | org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20230316/lwjgl-2.9.4-nightly-20230316.jar
+--- entries ---
+12326
+--- classes ---
+9198
+--- blob_entropy ---
+5.755
+--- badlion_packages ---
+[["net/badlion/a", 5677], ["net/badlion/clientcommon", 936], ["net/badlion/client", 17]]
+--- other_top_packages ---
+[["net", 71], ["com", 19], ["org", 2]]
+--- class_major_versions ---
+[[52, 6691], [50, 2507]]
+--- meta_inf ---
+[]
+--- extensions ---
+[[".class", 9198], [".json", 1997], [".png", 1075], [".fsh", 26], [".mcmeta", 15], [".vsh", 9], [".txt", 3], [".bin", 1], [".lang", 1], [".xml", 1]]
+--- hosts ---
+[]
+--- version_strings_top ---
+[["1.8.9", 12], ["224.0.2", 2], ["0.0.0", 1]]
+--- badlion_strings ---
+[]
+--- urls ---
+http://bugs.mojang.com/browse/MC
+http://skins.minecraft.net/MinecraftSkins/%s.png
+http://snoop.minecraft.net/
+http://www.apple.com/osx/
+http://www.minecraft.net/store?source=demo
+https://account.mojang.com/me/settings
+https://account.mojang.com/migrate
+https://api.twitch.tv/kraken?oauth_token=
+https://help.mojang.com/customer/portal/articles/1374877-configuring-soundflower-for-streaming-on-apple-computers
+https://help.mojang.com/customer/portal/articles/325948?ref=game
+--- client_class_strings keys ---
+net/badlion/client/Wrapper.class, net/badlion/client/a.class, net/badlion/client/b.class, net/badlion/client/c.class, net/badlion/client/mods/misc/AntiXray.class, net/badlion/client/mods/misc/BlockOverlay.class, net/badlion/client/mods/misc/EnchantGlint.class, net/badlion/client/mods/misc/Perspective.class, net/badlion/client/mods/misc/a.class, net/badlion/client/mods/misc/b.class, net/badlion/client/mods/render/ClearWater.class, net/badlion/client/mods/render/Hitboxes.class
+[net/badlion/client/Wrapper.class] []
+[net/badlion/client/a.class] []
+[net/badlion/client/b.class] []
+[net/badlion/client/c.class] []
+[net/badlion/client/mods/misc/AntiXray.class] []
+[net/badlion/client/mods/misc/BlockOverlay.class] []
+[net/badlion/client/mods/misc/EnchantGlint.class] []
+[net/badlion/client/mods/misc/Perspective.class] []
+[net/badlion/client/mods/misc/a.class] []
+[net/badlion/client/mods/misc/b.class] []
+[net/badlion/client/mods/render/ClearWater.class] []
+[net/badlion/client/mods/render/Hitboxes.class] []
+--- dat/bin ---
+{
+ "BLClient.dat": {
+  "magic": "a13384e4474268b696e3a89a3d2bc2d0",
+  "entropy": 8.0,
+  "size": 21024288,
+  "zip_headers": 0,
+  "has_badlion_ascii": false,
+  "has_class_magic": 0,
+  "is_zip": false,
+  "zip_error": "BadZipFile('File is not a zip file')"
+ },
+ "BLClient.bin": {
+  "magic": "d034ccde353b8bd76fd0afb3d8311e38",
+  "entropy": 8.0,
+  "size": 934048,
+  "zip_headers": 0,
+  "has_badlion_ascii": false,
+  "has_class_magic": 0,
+  "is_zip": false,
+  "zip_error": "BadZipFile('File is not a zip file')"
+ }
+}

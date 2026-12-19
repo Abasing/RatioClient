@@ -1,0 +1,5 @@
+dominate the obfuscated core inheritance graph.
+
+## 7. Update infrastructure (verified)
+
+`resources/app-update.yml` (ele

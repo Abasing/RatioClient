@@ -1,0 +1,6 @@
+5114de238e3d310401f085d3025f9845e58c9d96bd1667ae7d22755b69ba67b1      10646128  D:\Badlion\Launcher\Badlion Client\native-modules\launcher.node
+be8fed9e5e6e12ec8afff12b49915c0bf40b7cf10ea3e8b5050dc4fb0764af5e       8776304  D:\Badlion\Launcher\Badlion Client\native-modules\badlion_js.dll
+c5a70f343b40c9b74859417788cdc643f2b8188eda38e8614c9810eb25cad72c      17726576  D:\Badlion\Launcher\Badlion Client\native-modules\badlion_electron.dll
+597816e83fed6a08c9aa27119a3a53348e8c9fbd27a3bb7d0c5a7d8e5a4fdcae        760944  D:\Badlion\Launcher\Badlion Client\native-modules\freetype-jni.dll
+MISSING D:\Badlion\Launcher\Badlion Client\native-modules\odin.dll
+MISSING D:\Badlion\Launcher\Badlion Client\native-modules\odinwrapper.dll

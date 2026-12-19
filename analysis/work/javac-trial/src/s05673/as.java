@@ -1,0 +1,31 @@
+package net.badlion.clientcommon.util;
+
+import com.google.gson.TypeAdapter;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import com.google.gson.stream.JsonWriter;
+import java.util.Map;
+
+class as extends TypeAdapter<T> {
+   as(ar var1, Map var2) {
+      this.cFb = var1;
+      this.cFa = var2;
+   }
+
+   public void write(JsonWriter var1, Object var2) {
+      if (var2 == null) {
+         var1.nullValue();
+      } else {
+         var1.value(ar.a(this.cFb, var2));
+      }
+   }
+
+   public T read(JsonReader var1) {
+      if (var1.peek() == JsonToken.NULL) {
+         var1.nextNull();
+         return null;
+      } else {
+         return (T)this.cFa.get(var1.nextString());
+      }
+   }
+}

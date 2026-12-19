@@ -1,0 +1,13 @@
+package net.badlion.a;
+
+import com.google.common.base.Function;
+
+class sP implements Function<Hp<?>, Boolean> {
+   sP(sA var1) {
+      this.NK = var1;
+   }
+
+   public Boolean a(Hp<?> var1) {
+      return sA.a(this.NK) == var1;
+   }
+}

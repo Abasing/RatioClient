@@ -1,0 +1,11 @@
+package net.badlion.a;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.RUNTIME)
+public @interface aBX {
+   String bpW();
+
+   String bpX() default "";
+}

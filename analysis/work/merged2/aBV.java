@@ -1,0 +1,13 @@
+package net.badlion.a;
+
+import org.apache.commons.lang3.mutable.MutableBoolean;
+
+class abv implements net.badlion.clientcommon.util.cx<MutableBoolean> {
+   abv(abq var1) {
+      this.aUT = var1;
+   }
+
+   public void g(MutableBoolean var1) {
+      this.aUT.reloadTextures();
+   }
+}

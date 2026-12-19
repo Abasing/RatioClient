@@ -1,0 +1,14 @@
+package net.badlion.clientcommon.mods.render;
+import mc.*;
+
+import com.google.common.base.Function;
+
+class cf implements Function<bY.a, String> {
+   cf(bY var1) {
+      this.cdv = var1;
+   }
+
+   public String b(bY.a var1) {
+      return var1.getDisplay();
+   }
+}

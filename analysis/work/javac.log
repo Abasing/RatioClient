@@ -1,0 +1,301 @@
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\an^N.java:24: error: illegal start of expression
+      this.petName = if(var1);
+                     ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\an^N.java:24: error: not a statement
+      this.petName = if(var1);
+                       ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\an^N.java:30: error: <identifier> expected
+   private static String if(String var0) {
+                        ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\an^N.java:30: error: illegal start of type
+   private static String if(String var0) {
+                           ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\an^N.java:30: error: ';' expected
+   private static String if(String var0) {
+                                  ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\an^N.java:30: error: <identifier> expected
+   private static String if(String var0) {
+                                       ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^R.java:4: error: ')' expected
+   awR(String var3) {
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^R.java:4: error: ',', '}', or ';' expected
+   awR(String var3) {
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^R.java:4: error: '}' expected
+   awR(String var3) {
+                   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^R.java:8: error: class, interface, or enum expected
+   public boolean shouldUseLayer(awP var1, int var2) {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^R.java:10: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^S.java:4: error: ')' expected
+   awS(String var3) {
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^S.java:4: error: ',', '}', or ';' expected
+   awS(String var3) {
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^S.java:4: error: '}' expected
+   awS(String var3) {
+                   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^S.java:8: error: class, interface, or enum expected
+   public boolean shouldUseLayer(awP var1, int var2) {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^S.java:10: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^T.java:4: error: ')' expected
+   awT(String var3) {
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^T.java:4: error: ',', '}', or ';' expected
+   awT(String var3) {
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^T.java:4: error: '}' expected
+   awT(String var3) {
+                   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^T.java:8: error: class, interface, or enum expected
+   public boolean shouldUseLayer(awP var1, int var2) {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\aw^T.java:10: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:50: error: <identifier> expected
+   public aag do() {
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:50: error: illegal start of type
+   public aag do() {
+                ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:50: error: <identifier> expected
+   public aag do() {
+                 ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:50: error: ';' expected
+   public aag do() {
+                  ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:51: error: illegal start of type
+      return new AntiXray();
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:51: error: <identifier> expected
+      return new AntiXray();
+            ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:51: error: ';' expected
+      return new AntiXray();
+                ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:51: error: illegal start of type
+      return new AntiXray();
+                         ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:51: error: <identifier> expected
+      return new AntiXray();
+                          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:55: error: class, interface, or enum expected
+   public Supplier<atV> dp() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^K.java:57: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: <identifier> expected
+   public void do(int var1) {
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: '(' expected
+   public void do(int var1) {
+               ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: illegal start of type
+   public void do(int var1) {
+                 ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: <identifier> expected
+   public void do(int var1) {
+                  ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: ';' expected
+   public void do(int var1) {
+                     ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: illegal start of type
+   public void do(int var1) {
+                          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: <identifier> expected
+   public void do(int var1) {
+                           ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:38: error: ';' expected
+   public void do(int var1) {
+                             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:39: error: illegal start of type
+      this.cWa.a.f = var1;
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:39: error: ';' expected
+      this.cWa.a.f = var1;
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:39: error: <identifier> expected
+      this.cWa.a.f = var1;
+                  ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:43: error: class, interface, or enum expected
+   public int afI() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:45: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:48: error: class, interface, or enum expected
+   public void close() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\a^P^R.java:50: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:8: error: <identifier> expected
+      this.if = var2;
+           ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:8: error: not a statement
+      this.if = var2;
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:8: error: illegal start of expression
+      this.if = var2;
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:15: error: <identifier> expected
+         this.if.c(ave.A().Q());
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:15: error: not a statement
+         this.if.c(ave.A().Q());
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:15: error: illegal start of expression
+         this.if.c(ave.A().Q());
+                ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:15: error: ';' expected
+         this.if.c(ave.A().Q());
+                  ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:15: error: ';' expected
+         this.if.c(ave.A().Q());
+                              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:18: error: <identifier> expected
+         this.if.M(bml.a.b());
+              ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:18: error: not a statement
+         this.if.M(bml.a.b());
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:18: error: illegal start of expression
+         this.if.M(bml.a.b());
+                ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:18: error: ';' expected
+         this.if.M(bml.a.b());
+                  ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:18: error: ';' expected
+         this.if.M(bml.a.b());
+                            ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:19: error: <identifier> expected
+         cC.a(this.ih).put(this.ig, this.if);
+                                         ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:19: error: ';' expected
+         cC.a(this.ih).put(this.ig, this.if);
+                                           ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\c^D.java:24: error: <identifier> expected
+         cv var4 = this.if;
+                        ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:672: error: <identifier> expected
+   public MutableBoolean if() {
+                        ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:672: error: illegal start of type
+   public MutableBoolean if() {
+                           ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:672: error: <identifier> expected
+   public MutableBoolean if() {
+                            ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:672: error: ';' expected
+   public MutableBoolean if() {
+                             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:673: error: illegal start of type
+      return this.seenStorePremiumSurvey;
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:673: error: as of release 8, 'this' is allowed as the parameter name for the receiver type only, which has to be the first parameter
+      return this.seenStorePremiumSurvey;
+             ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:673: error: ';' expected
+      return this.seenStorePremiumSurvey;
+                 ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:673: error: <identifier> expected
+      return this.seenStorePremiumSurvey;
+                                        ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:676: error: class, interface, or enum expected
+   public static dE ig() {
+                 ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:678: error: class, interface, or enum expected
+      if (!var0.exists()) {
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:680: error: class, interface, or enum expected
+      } else {
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:682: error: <identifier> expected
+            return (dE)db.iQ.fromJson(var1, dE.class);
+                                                    ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:683: error: class, interface, or enum expected
+         } catch (Exception var15) {
+           ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:685: error: class, interface, or enum expected
+         }
+         ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:689: error: class, interface, or enum expected
+   public void ih() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:691: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:693: error: class, interface, or enum expected
+   public void ii() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:695: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:697: error: class, interface, or enum expected
+   public void ij() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:699: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:703: error: class, interface, or enum expected
+      int var2 = var1.get(2);
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:704: error: class, interface, or enum expected
+      if (this.a(this.lastViewedEmoteMenu, var1, var2)) {
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:706: error: class, interface, or enum expected
+      }
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:710: error: class, interface, or enum expected
+      }
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:714: error: class, interface, or enum expected
+      }
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:720: error: class, interface, or enum expected
+         int var4 = var2.get(2);
+         ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:721: error: class, interface, or enum expected
+         return var3 != var4;
+         ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:722: error: class, interface, or enum expected
+      } else {
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:724: error: class, interface, or enum expected
+      }
+      ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:727: error: class, interface, or enum expected
+   public Long il() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:729: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:731: error: class, interface, or enum expected
+   public Long im() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:733: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:735: error: class, interface, or enum expected
+   public Long in() {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:737: error: class, interface, or enum expected
+   }
+   ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:739: error: class, interface, or enum expected
+   public boolean R(String var1) {
+          ^
+D:\Projects\WingClient\analysis\work\merged-src\net\badlion\a\d^E.java:741: error: class, interface, or enum expected
+   }
+   ^
+100 errors

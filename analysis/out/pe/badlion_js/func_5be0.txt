@@ -1,0 +1,329 @@
+=== 0x5be0-0x612a (1354 B) ===
+005be0: mov      qword ptr [rsp + 0x18], rbx
+005be5: push     rbp
+005be6: push     rsi
+005be7: push     rdi
+005be8: push     r14
+005bea: push     r15
+005bec: lea      rbp, [rsp - 0x230]
+005bf4: sub      rsp, 0x330
+005bfb: mov      rax, qword ptr [rip + 0x802c8e]
+005c02: xor      rax, rsp
+005c05: mov      qword ptr [rbp + 0x220], rax
+005c0c: mov      rbx, rdx
+005c0f: mov      r14, rcx
+005c12: lea      rcx, [rbp - 0x40]
+005c16: call     0x1800d9f90  ; FUNC 0xd9f90 (51B)
+005c1b: nop      
+005c1c: mov      rcx, rbx
+005c1f: call     0x180011e50  ; ->0x11e50
+005c24: mov      rdx, rax
+005c27: lea      rcx, [rbp - 0x40]
+005c2b: call     0x1800da180  ; FUNC 0xda180 (275B)
+005c30: test     al, al
+005c32: jne      0x180005cc3
+005c38: lea      rax, [rbp + 0x80]
+005c3f: mov      qword ptr [rsp + 0x58], rax
+005c44: lea      rcx, [rbp + 0x180]
+005c4b: call     0x180009ab0  ; FUNC 0x9ab0 (204B)
+005c50: mov      rcx, rax
+005c53: call     0x180006140  ; FUNC 0x6140 (293B)
+005c58: mov      rdx, rax
+005c5b: lea      rcx, [rbp + 0x50]
+005c5f: call     0x180006e60  ; FUNC 0x6e60 (59B)
+005c64: nop      
+005c65: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+005c6a: mov      rbx, rax
+005c6d: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+005c72: lea      r9, [rbp - 0x40]
+005c76: lea      r8, [rbp + 0x50]
+005c7a: lea      rdx, [rsp + 0x60]
+005c7f: call     0x180016bb0  ; FUNC 0x16bb0 (108B)
+005c84: nop      
+005c85: lea      rdx, [rbp + 0x80]
+005c8c: mov      rcx, rax
+005c8f: call     0x180011db0  ; FUNC 0x11db0 (68B)
+005c94: nop      
+005c95: mov      byte ptr [rsp + 0x20], 1
+005c9a: mov      r9b, 1
+005c9d: mov      r8d, 0x10
+005ca3: mov      rdx, rax
+005ca6: mov      rcx, rbx
+005ca9: call     0x180015f50  ; FUNC 0x15f50 (170B)
+005cae: nop      
+005caf: lea      rcx, [rsp + 0x60]
+005cb4: call     0x1800033b0  ; FUNC 0x33b0 (18B)
+005cb9: nop      
+005cba: lea      rcx, [rbp + 0x50]
+005cbe: jmp      0x1800060f5
+005cc3: lea      rcx, [rbp + 0x70]
+005cc7: call     0x180008d40  ; FUNC 0x8d40 (52B)
+005ccc: mov      rcx, rax
+005ccf: call     0x1800064d0  ; FUNC 0x64d0 (69B)
+005cd4: mov      rdx, rax
+005cd7: lea      rcx, [rbp + 0x120]
+005cde: call     0x180006e60  ; FUNC 0x6e60 (59B)
+005ce3: nop      
+005ce4: lea      rcx, [rbp + 0x70]
+005ce8: call     0x180008d80  ; FUNC 0x8d80 (52B)
+005ced: mov      rcx, rax
+005cf0: call     0x1800064d0  ; FUNC 0x64d0 (69B)
+005cf5: mov      rdx, rax
+005cf8: lea      rcx, [rbp + 0xa0]
+005cff: call     0x180006e60  ; FUNC 0x6e60 (59B)
+005d04: nop      
+005d05: lea      rcx, [rbp - 0x40]
+005d09: call     0x1800da2a0  ; ->0xda2a0
+005d0e: mov      r15d, eax
+005d11: xor      esi, esi
+005d13: test     eax, eax
+005d15: jle      0x180006031
+005d1b: nop      dword ptr [rax + rax]
+005d20: mov      edx, esi
+005d22: lea      rcx, [rbp - 0x40]
+005d26: call     0x1800da0a0  ; FUNC 0xda0a0 (138B)
+005d2b: mov      rdi, rax
+005d2e: test     rax, rax
+005d31: jne      0x180005d9f
+005d33: lea      rax, [rbp + 0x50]
+005d37: mov      qword ptr [rsp + 0x58], rax
+005d3c: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+005d41: mov      rbx, rax
+005d44: mov      edx, esi
+005d46: lea      rcx, [rbp + 0x140]
+005d4d: call     0x180003230  ; FUNC 0x3230 (45B)
+005d52: mov      r8, rax
+005d55: lea      rcx, [rbp + 0x1d0]
+005d5c: call     0x180009b80  ; FUNC 0x9b80 (166B)
+005d61: mov      rcx, rax
+005d64: call     0x180006270  ; FUNC 0x6270 (237B)
+005d69: mov      rdx, rax
+005d6c: lea      rcx, [rbp + 0x50]
+005d70: call     0x1800076b0  ; FUNC 0x76b0 (73B)
+005d75: nop      
+005d76: mov      byte ptr [rsp + 0x20], dil
+005d7b: mov      r9b, 1
+005d7e: lea      r8d, [rdi + 0x10]
+005d82: mov      rdx, rax
+005d85: mov      rcx, rbx
+005d88: call     0x180015f50  ; FUNC 0x15f50 (170B)
+005d8d: nop      
+005d8e: lea      rcx, [rbp + 0x140]
+005d95: call     0x180006e00  ; ->0x6e00
+005d9a: jmp      0x180006026
+005d9f: lea      rcx, [rsp + 0x30]
+005da4: call     0x180011bd0  ; FUNC 0x11bd0 (49B)
+005da9: nop      
+005daa: lea      rdx, [rsp + 0x30]
+005daf: mov      rcx, rdi
+005db2: call     0x1800db650  ; ->0xdb650
+005db7: lea      rcx, [rsp + 0x30]
+005dbc: call     0x1800dbc50  ; ->0xdbc50
+005dc1: test     al, al
+005dc3: je       0x180005e32
+005dc5: lea      rax, [rbp + 0x50]
+005dc9: mov      qword ptr [rbp - 0x78], rax
+005dcd: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+005dd2: mov      rbx, rax
+005dd5: mov      edx, esi
+005dd7: lea      rcx, [rbp + 0x160]
+005dde: call     0x180003230  ; FUNC 0x3230 (45B)
+005de3: mov      r8, rax
+005de6: lea      rcx, [rbp + 0x1d0]
+005ded: call     0x180009c30  ; FUNC 0x9c30 (166B)
+005df2: mov      rcx, rax
+005df5: call     0x180006270  ; FUNC 0x6270 (237B)
+005dfa: mov      rdx, rax
+005dfd: lea      rcx, [rbp + 0x50]
+005e01: call     0x1800076b0  ; FUNC 0x76b0 (73B)
+005e06: nop      
+005e07: mov      byte ptr [rsp + 0x20], 0
+005e0c: mov      r9b, 1
+005e0f: mov      r8d, 0x10
+005e15: mov      rdx, rax
+005e18: mov      rcx, rbx
+005e1b: call     0x180015f50  ; FUNC 0x15f50 (170B)
+005e20: nop      
+005e21: lea      rcx, [rbp + 0x160]
+005e28: call     0x180006e00  ; ->0x6e00
+005e2d: jmp      0x18000601c
+005e32: lea      rcx, [rbp + 0x120]
+005e39: call     0x180006bb0  ; ->0x6bb0
+005e3e: mov      rdx, rax
+005e41: lea      rcx, [rsp + 0x30]
+005e46: call     0x1800dba50  ; FUNC 0xdba50 (207B)
+005e4b: test     al, al
+005e4d: je       0x18000601c
+005e53: lea      rcx, [rbp + 0xa0]
+005e5a: call     0x180006bb0  ; ->0x6bb0
+005e5f: mov      rdx, rax
+005e62: lea      rcx, [rsp + 0x30]
+005e67: call     0x1800db980  ; ->0xdb980
+005e6c: test     al, al
+005e6e: je       0x180005fdc
+005e74: lea      rcx, [rbp + 0xa0]
+005e7b: call     0x180006bb0  ; ->0x6bb0
+005e80: mov      rdx, rax
+005e83: lea      r8, [rip + 0x72a781]
+005e8a: lea      rcx, [rsp + 0x30]
+005e8f: call     0x1800dbe00  ; FUNC 0xdbe00 (266B)
+005e94: lea      rdx, [rbp + 0xc0]
+005e9b: lea      rcx, [rsp + 0x30]
+005ea0: call     0x180011e60  ; FUNC 0x11e60 (56B)
+005ea5: nop      
+005ea6: mov      r8, rax
+005ea9: lea      rdx, [rbp + 0x50]
+005ead: lea      rcx, [r14 + 0x170]
+005eb4: call     0x180009ce0  ; FUNC 0x9ce0 (85B)
+005eb9: nop      
+005eba: lea      rcx, [rbp + 0xc0]
+005ec1: call     0x180006e00  ; ->0x6e00
+005ec6: mov      edx, 6
+005ecb: lea      rcx, [rsp + 0x30]
+005ed0: call     0x1800dbf20  ; ->0xdbf20
+005ed5: lea      rcx, [rsp + 0x60]
+005eda: call     0x1800d9e10  ; FUNC 0xd9e10 (93B)
+005edf: nop      
+005ee0: lea      rdx, [rsp + 0x60]
+005ee5: mov      rcx, rdi
+005ee8: call     0x1800db4e0  ; FUNC 0xdb4e0 (216B)
+005eed: test     al, al
+005eef: je       0x180005f45
+005ef1: lea      rdx, [rbp + 0xe0]
+005ef8: lea      rcx, [rsp + 0x30]
+005efd: call     0x180011e60  ; FUNC 0x11e60 (56B)
+005f02: nop      
+005f03: lea      r8, [rsp + 0x60]
+005f08: mov      rdx, rax
+005f0b: lea      rcx, [rbp + 0x180]
+005f12: call     0x180008e90  ; FUNC 0x8e90 (76B)
+005f17: nop      
+005f18: mov      r8, rax
+005f1b: lea      rdx, [rbp + 0x50]
+005f1f: lea      rcx, [r14 + 0xb0]
+005f26: call     0x180008ee0  ; FUNC 0x8ee0 (40B)
+005f2b: nop      
+005f2c: lea      rcx, [rbp + 0x180]
+005f33: call     0x180005310  ; FUNC 0x5310 (36B)
+005f38: nop      
+005f39: lea      rcx, [rbp + 0xe0]
+005f40: jmp      0x180005fca
+005f45: lea      rax, [rbp + 0x50]
+005f49: mov      qword ptr [rbp + 0x70], rax
+005f4d: lea      rcx, [rbp + 0x1d0]
+005f54: call     0x180009d40  ; FUNC 0x9d40 (204B)
+005f59: mov      rcx, rax
+005f5c: call     0x180006140  ; FUNC 0x6140 (293B)
+005f61: mov      rdx, rax
+005f64: lea      rcx, [rbp + 0x80]
+005f6b: call     0x180006e60  ; FUNC 0x6e60 (59B)
+005f70: nop      
+005f71: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+005f76: mov      rbx, rax
+005f79: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+005f7e: mov      r9, rdi
+005f81: lea      r8, [rbp + 0x80]
+005f88: lea      rdx, [rbp - 0x70]
+005f8c: call     0x180016bb0  ; FUNC 0x16bb0 (108B)
+005f91: nop      
+005f92: lea      rdx, [rbp + 0x50]
+005f96: mov      rcx, rax
+005f99: call     0x180011db0  ; FUNC 0x11db0 (68B)
+005f9e: nop      
+005f9f: mov      byte ptr [rsp + 0x20], 1
+005fa4: mov      r9b, 1
+005fa7: mov      r8d, 0x10
+005fad: mov      rdx, rax
+005fb0: mov      rcx, rbx
+005fb3: call     0x180015f50  ; FUNC 0x15f50 (170B)
+005fb8: nop      
+005fb9: lea      rcx, [rbp - 0x70]
+005fbd: call     0x1800033b0  ; FUNC 0x33b0 (18B)
+005fc2: nop      
+005fc3: lea      rcx, [rbp + 0x80]
+005fca: call     0x180006e00  ; ->0x6e00
+005fcf: nop      
+005fd0: lea      rcx, [rsp + 0x60]
+005fd5: call     0x1800d9e70  ; FUNC 0xd9e70 (86B)
+005fda: jmp      0x18000600e
+005fdc: lea      rdx, [rbp + 0x100]
+005fe3: lea      rcx, [rsp + 0x30]
+005fe8: call     0x180011e60  ; FUNC 0x11e60 (56B)
+005fed: nop      
+005fee: mov      r8, rax
+005ff1: lea      rdx, [rbp + 0x50]
+005ff5: lea      rcx, [r14 + 0x170]
+005ffc: call     0x180009ce0  ; FUNC 0x9ce0 (85B)
+006001: nop      
+006002: lea      rcx, [rbp + 0x100]
+006009: call     0x180006e00  ; ->0x6e00
+00600e: mov      rax, qword ptr [rdi]
+006011: mov      edx, 1
+006016: mov      rcx, rdi
+006019: call     qword ptr [rax]
+00601b: nop      
+00601c: lea      rcx, [rsp + 0x30]
+006021: call     0x1800033b0  ; FUNC 0x33b0 (18B)
+006026: inc      esi
+006028: cmp      esi, r15d
+00602b: jl       0x180005d20
+006031: lea      rax, [rbp + 0x100]
+006038: mov      qword ptr [rbp + 0x70], rax
+00603c: call     0x1800033d0  ; FUNC 0x33d0 (124B)
+006041: mov      rdi, rax
+006044: lea      rcx, [rbp + 0x50]
+006048: call     0x180009ee0  ; FUNC 0x9ee0 (52B)
+00604d: mov      rcx, rax
+006050: call     0x1800064d0  ; FUNC 0x64d0 (69B)
+006055: mov      rbx, rax
+006058: lea      rcx, [r14 + 0x170]
+00605f: call     0x180006950  ; FUNC 0x6950 (18B)
+006064: mov      rdx, rax
+006067: lea      rcx, [rbp + 0xc0]
+00606e: call     0x180003290  ; FUNC 0x3290 (45B)
+006073: mov      r8, rax
+006076: lea      rcx, [rbp + 0x180]
+00607d: call     0x180009e10  ; FUNC 0x9e10 (204B)
+006082: mov      rcx, rax
+006085: call     0x180006140  ; FUNC 0x6140 (293B)
+00608a: mov      rdx, rax
+00608d: lea      rcx, [rbp + 0xe0]
+006094: call     0x1800076b0  ; FUNC 0x76b0 (73B)
+006099: nop      
+00609a: mov      r8, rbx
+00609d: mov      rdx, rax
+0060a0: lea      rcx, [rbp + 0x100]
+0060a7: call     0x180009a20  ; FUNC 0x9a20 (73B)
+0060ac: nop      
+0060ad: mov      byte ptr [rsp + 0x20], 0
+0060b2: mov      r9b, 1
+0060b5: mov      r8d, 0x10
+0060bb: mov      rdx, rax
+0060be: mov      rcx, rdi
+0060c1: call     0x180015f50  ; FUNC 0x15f50 (170B)
+0060c6: nop      
+0060c7: lea      rcx, [rbp + 0xe0]
+0060ce: call     0x180006e00  ; ->0x6e00
+0060d3: nop      
+0060d4: lea      rcx, [rbp + 0xc0]
+0060db: call     0x180006e00  ; ->0x6e00
+0060e0: nop      
+0060e1: lea      rcx, [rbp + 0xa0]
+0060e8: call     0x180006e00  ; ->0x6e00
+0060ed: nop      
+0060ee: lea      rcx, [rbp + 0x120]
+0060f5: call     0x180006e00  ; ->0x6e00
+0060fa: nop      
+0060fb: lea      rcx, [rbp - 0x40]
+0060ff: call     0x1800d9fd0  ; FUNC 0xd9fd0 (54B)
+006104: mov      rcx, qword ptr [rbp + 0x220]
+00610b: xor      rcx, rsp
+00610e: call     0x18057aa50  ; FUNC 0x57aa50 (30B)
+006113: mov      rbx, qword ptr [rsp + 0x370]
+00611b: add      rsp, 0x330
+006122: pop      r15
+006124: pop      r14
+006126: pop      rdi
+006127: pop      rsi
+006128: pop      rbp
+006129: ret      

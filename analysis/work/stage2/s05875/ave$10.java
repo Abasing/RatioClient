@@ -1,0 +1,48 @@
+import va.a;
+
+// $VF: synthetic class
+class ave$10 {
+   static {
+      try {
+         $SwitchMap$net$minecraft$entity$item$EntityMinecart$EnumMinecartType[a.c.ordinal()] = 1;
+      } catch (NoSuchFieldError var8) {
+      }
+
+      try {
+         $SwitchMap$net$minecraft$entity$item$EntityMinecart$EnumMinecartType[a.b.ordinal()] = 2;
+      } catch (NoSuchFieldError var7) {
+      }
+
+      try {
+         $SwitchMap$net$minecraft$entity$item$EntityMinecart$EnumMinecartType[a.d.ordinal()] = 3;
+      } catch (NoSuchFieldError var6) {
+      }
+
+      try {
+         $SwitchMap$net$minecraft$entity$item$EntityMinecart$EnumMinecartType[a.f.ordinal()] = 4;
+      } catch (NoSuchFieldError var5) {
+      }
+
+      try {
+         $SwitchMap$net$minecraft$entity$item$EntityMinecart$EnumMinecartType[a.g.ordinal()] = 5;
+      } catch (NoSuchFieldError var4) {
+      }
+
+      $SwitchMap$net$minecraft$util$MovingObjectPosition$MovingObjectType = new int[auh.a.values().length];
+
+      try {
+         $SwitchMap$net$minecraft$util$MovingObjectPosition$MovingObjectType[auh.a.c.ordinal()] = 1;
+      } catch (NoSuchFieldError var3) {
+      }
+
+      try {
+         $SwitchMap$net$minecraft$util$MovingObjectPosition$MovingObjectType[auh.a.b.ordinal()] = 2;
+      } catch (NoSuchFieldError var2) {
+      }
+
+      try {
+         $SwitchMap$net$minecraft$util$MovingObjectPosition$MovingObjectType[auh.a.a.ordinal()] = 3;
+      } catch (NoSuchFieldError var1) {
+      }
+   }
+}

@@ -1,0 +1,723 @@
+{
+ "1.8.9": {
+  "version": "1.8.9",
+  "files": {
+   "BLClient.jar": {
+    "size": 9022700,
+    "sha256": "b050134e963b31b14598f4ffba42d68328d04d0b4019a1fb1b04b974d6b4b777"
+   },
+   "BLClient.dat": {
+    "size": 21024288,
+    "sha256": "e99a72023d1785fa7f01d718f21914d8b7e6e66c8a4135f75f06725d21f181df"
+   },
+   "BLClient.bin": {
+    "size": 934048,
+    "sha256": "1d4f77b0e23fa6eb1b851452036bf79279a4ed122726dbbf6d3da44f9cac543e"
+   },
+   "BLClient.json": {
+    "size": 27114,
+    "sha256": "61400ef495952643b681ac69e020f68e282e30bf17c10e2282f90e4e9cf14bc6"
+   }
+  },
+  "json": {
+   "keys": [
+    "assetIndex",
+    "assets",
+    "downloads",
+    "id",
+    "libraries",
+    "logging",
+    "mainClass",
+    "minecraftArguments",
+    "minimumLauncherVersion",
+    "releaseTime",
+    "time",
+    "type"
+   ],
+   "id": "BLClient",
+   "type": "release",
+   "mainClass": "net.minecraft.client.main.Main",
+   "assets": "1.8",
+   "assetIndex": {
+    "id": "1.8",
+    "sha1": "f6ad102bcaa53b1a58358f16e376d548d44933ec",
+    "size": 78494,
+    "totalSize": 114885064,
+    "url": "https://launchermeta.mojang.com/v1/packages/f6ad102bcaa53b1a58358f16e376d548d44933ec/1.8.json"
+   },
+   "minimumLauncherVersion": 14,
+   "releaseTime": "2015-12-03T09:24:39+00:00",
+   "time": "2015-12-03T09:24:39+00:00",
+   "downloads": {
+    "client": {
+     "sha1": "3870888a6c3d349d3771a3e9d16c9bf5e076b908",
+     "size": 8461484,
+     "url": "https://launcher.mojang.com/v1/objects/3870888a6c3d349d3771a3e9d16c9bf5e076b908/client.jar"
+    },
+    "server": {
+     "sha1": "b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd",
+     "size": 8320755,
+     "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar"
+    },
+    "windows_server": {
+     "sha1": "5143618265b8a2d1d28bcadf206b7327738c2670",
+     "size": 8714995,
+     "url": "https://launcher.mojang.com/v1/objects/5143618265b8a2d1d28bcadf206b7327738c2670/windows_server.exe"
+    }
+   },
+   "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type}",
+   "logging": {
+    "client": {
+     "argument": "-Dlog4j.configurationFile=${path}",
+     "file": {
+      "id": "client-1.7.xml",
+      "sha1": "6605d632a2399010c0085d3e4da58974d62ccdfe",
+      "size": 871,
+      "url": "https://launcher.mojang.com/v1/objects/6605d632a2399010c0085d3e4da58974d62ccdfe/client-1.7.xml"
+     },
+     "type": "log4j2-xml"
+    }
+   },
+   "libraries_count": 50,
+   "custom_libraries": [
+    {
+     "name": "net.badlion:odinwrapper:0.1.2",
+     "url": "https://assets.badlion.net/libs/net/badlion/odinwrapper/0.1.2/odinwrapper-0.1.2.jar",
+     "path": null,
+     "sha1": "2e9ac3411f739ee1eaaa571319bd5ed59962dd7e"
+    },
+    {
+     "name": "me.friwi:jcefmaven:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcefmaven/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcefmaven-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": null,
+     "sha1": "379f368a292a2fe3fea1b63c51bd1a66ebd0ad6d"
+    },
+    {
+     "name": "me.friwi:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-api/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-api-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-api/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-api-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "99bf1e2490f0ac30e37c3aae4273e6757fc8c850"
+    },
+    {
+     "name": "me.friwi:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-api/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-api-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100-signed.jar",
+     "path": "me/friwi/jcef-api/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-api-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100-signed.jar",
+     "sha1": "23c51fc4666c06a71b57143f16c3ae7206e9c1f9"
+    },
+    {
+     "name": "me.friwi:jcef-natives-linux-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-linux-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-linux-amd64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-natives-linux-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-linux-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "cf9276ccca32166d28c2e7e1874fc9abf8acde37"
+    },
+    {
+     "name": "me.friwi:jcef-natives-windows-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-windows-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-windows-amd64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100-signed.jar",
+     "path": "me/friwi/jcef-natives-windows-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-windows-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100-signed.jar",
+     "sha1": "07e35c6d1ed076d37078d6358498339a00dbc8b0"
+    },
+    {
+     "name": "me.friwi:jcef-natives-macosx-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-macosx-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-macosx-amd64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-natives-macosx-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-macosx-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "af3a31d009bfb2149b1b1e2cb2a70ff495b1a652"
+    },
+    {
+     "name": "me.friwi:jcef-natives-macosx-arm64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-macosx-arm64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-macosx-arm64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-natives-macosx-arm64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-macosx-arm64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "38b7515cafb28b1e5e48928361eb569357d6ea61"
+    },
+    {
+     "name": "com.github.ben-manes.caffeine:caffeine:2.8.8",
+     "url": "https://assets.badlion.net/libs/com/github/ben-manes/caffeine/caffeine/2.8.8/caffeine-2.8.8.jar",
+     "path": null,
+     "sha1": "298bb2108157513a39a1a52a686a1fe8b57cc973"
+    },
+    {
+     "name": "org.joml:joml-jdk8:1.9.25",
+     "url": "https://assets.badlion.net/libs/org/joml/joml-jdk8/1.9.25/joml-jdk8-1.9.25.jar",
+     "path": null,
+     "sha1": "7bb2cd964c5e7b129a52e1f47edfdd557a7ec3da"
+    },
+    {
+     "name": "net.jpountz.lz4:lz4-java:1.7.1",
+     "url": "https://assets.badlion.net/libs/net/jpountz/lz4/lz4-java/1.7.1/lz4-java-1.7.1.jar",
+     "path": null,
+     "sha1": "c4d931ef8ad2c9c35d65b231a33e61428472d0da"
+    },
+    {
+     "name": "org.apache.logging.log4j:log4j-api:2.17.1",
+     "url": "https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar",
+     "path": "org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar",
+     "sha1": "d771af8e336e372fb5399c99edabe0919aeaf5b2"
+    },
+    {
+     "name": "org.apache.logging.log4j:log4j-core:2.17.1",
+     "url": "https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar",
+     "path": "org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar",
+     "sha1": "779f60f3844dadc3ef597976fcb1e5127b1f343d"
+    },
+    {
+     "name": "org.lwjgl.lwjgl:lwjgl:2.9.4-nightly-20230316",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20230316/lwjgl-2.9.4-nightly-20230316.jar",
+     "path": "org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20230316/lwjgl-2.9.4-nightly-20230316.jar",
+     "sha1": "3cd52d40b27ca88b0eb0605e4edd259088dae17d"
+    }
+   ]
+  },
+  "jar": {
+   "entries": 12326,
+   "classes": 9198,
+   "badlion_packages": [
+    [
+     "net/badlion/a",
+     5677
+    ],
+    [
+     "net/badlion/clientcommon",
+     936
+    ],
+    [
+     "net/badlion/client",
+     17
+    ]
+   ],
+   "other_top_packages": [
+    [
+     "net",
+     71
+    ],
+    [
+     "com",
+     19
+    ],
+    [
+     "org",
+     2
+    ]
+   ],
+   "class_major_versions": [
+    [
+     52,
+     6691
+    ],
+    [
+     50,
+     2507
+    ]
+   ],
+   "meta_inf": [],
+   "extensions": [
+    [
+     ".class",
+     9198
+    ],
+    [
+     ".json",
+     1997
+    ],
+    [
+     ".png",
+     1075
+    ],
+    [
+     ".fsh",
+     26
+    ],
+    [
+     ".mcmeta",
+     15
+    ],
+    [
+     ".vsh",
+     9
+    ],
+    [
+     ".txt",
+     3
+    ],
+    [
+     ".bin",
+     1
+    ],
+    [
+     ".lang",
+     1
+    ],
+    [
+     ".xml",
+     1
+    ]
+   ],
+   "client_class_strings": {
+    "net/badlion/client/Wrapper.class": [],
+    "net/badlion/client/a.class": [],
+    "net/badlion/client/b.class": [],
+    "net/badlion/client/c.class": [],
+    "net/badlion/client/mods/misc/AntiXray.class": [],
+    "net/badlion/client/mods/misc/BlockOverlay.class": [],
+    "net/badlion/client/mods/misc/EnchantGlint.class": [],
+    "net/badlion/client/mods/misc/Perspective.class": [],
+    "net/badlion/client/mods/misc/a.class": [],
+    "net/badlion/client/mods/misc/b.class": [],
+    "net/badlion/client/mods/render/ClearWater.class": [],
+    "net/badlion/client/mods/render/Hitboxes.class": []
+   },
+   "hosts": [],
+   "urls": [
+    "http://bugs.mojang.com/browse/MC",
+    "http://skins.minecraft.net/MinecraftSkins/%s.png",
+    "http://snoop.minecraft.net/",
+    "http://www.apple.com/osx/",
+    "http://www.minecraft.net/store?source=demo",
+    "https://account.mojang.com/me/settings",
+    "https://account.mojang.com/migrate",
+    "https://api.twitch.tv/kraken?oauth_token=",
+    "https://help.mojang.com/customer/portal/articles/1374877-configuring-soundflower-for-streaming-on-apple-computers",
+    "https://help.mojang.com/customer/portal/articles/325948?ref=game"
+   ],
+   "version_strings_top": [
+    [
+     "1.8.9",
+     12
+    ],
+    [
+     "224.0.2",
+     2
+    ],
+    [
+     "0.0.0",
+     1
+    ]
+   ],
+   "badlion_strings": [],
+   "blob_entropy": 5.755
+  },
+  "BLClient.dat": {
+   "magic": "a13384e4474268b696e3a89a3d2bc2d0",
+   "entropy": 8.0,
+   "size": 21024288,
+   "zip_headers": 0,
+   "has_badlion_ascii": false,
+   "has_class_magic": 0,
+   "is_zip": false,
+   "zip_error": "BadZipFile('File is not a zip file')"
+  },
+  "BLClient.bin": {
+   "magic": "d034ccde353b8bd76fd0afb3d8311e38",
+   "entropy": 8.0,
+   "size": 934048,
+   "zip_headers": 0,
+   "has_badlion_ascii": false,
+   "has_class_magic": 0,
+   "is_zip": false,
+   "zip_error": "BadZipFile('File is not a zip file')"
+  }
+ },
+ "1.21.8": {
+  "version": "1.21.8",
+  "files": {
+   "BLClient.jar": {
+    "size": 29157374,
+    "sha256": "9e5ef19c6e75895d90142eb9fb333da189f5b2c031b50f8fe52dfbf1b45b5ae0"
+   },
+   "BLClient.dat": {
+    "size": 25680512,
+    "sha256": "89a177e44395b2d3093a72ecd27d96805eb2d38aecd8b75c4915429949bbd4d9"
+   },
+   "BLClient.json": {
+    "size": 52571,
+    "sha256": "4f5bb67ec3dcad643d4db7a9d1831e334c2247d5d8250cbb51e2f7cf88e6168c"
+   }
+  },
+  "json": {
+   "keys": [
+    "arguments",
+    "assetIndex",
+    "assets",
+    "complianceLevel",
+    "downloads",
+    "id",
+    "javaVersion",
+    "libraries",
+    "logging",
+    "mainClass",
+    "minimumLauncherVersion",
+    "releaseTime",
+    "time",
+    "type"
+   ],
+   "id": "BLClient",
+   "type": "release",
+   "mainClass": "net.minecraft.client.main.Main",
+   "assets": "26",
+   "assetIndex": {
+    "id": "26",
+    "sha1": "7eb8873392fc365779dbfea6e2c28fca30a6c6cd",
+    "size": 490976,
+    "totalSize": 432035882,
+    "url": "https://piston-meta.mojang.com/v1/packages/7eb8873392fc365779dbfea6e2c28fca30a6c6cd/26.json"
+   },
+   "minimumLauncherVersion": 21,
+   "releaseTime": "2025-07-17T12:04:02+00:00",
+   "time": "2025-07-17T12:04:02+00:00",
+   "downloads": {
+    "client": {
+     "sha1": "a19d9badbea944a4369fd0059e53bf7286597576",
+     "size": 29525242,
+     "url": "https://piston-data.mojang.com/v1/objects/a19d9badbea944a4369fd0059e53bf7286597576/client.jar"
+    },
+    "client_mappings": {
+     "sha1": "bdeb624c3aefba11d9d40f34bc96176350b549b6",
+     "size": 10989738,
+     "url": "https://piston-data.mojang.com/v1/objects/bdeb624c3aefba11d9d40f34bc96176350b549b6/client.txt"
+    },
+    "server": {
+     "sha1": "6bce4ef400e4efaa63a13d5e6f6b500be969ef81",
+     "size": 57555044,
+     "url": "https://piston-data.mojang.com/v1/objects/6bce4ef400e4efaa63a13d5e6f6b500be969ef81/server.jar"
+    },
+    "server_mappings": {
+     "sha1": "eb1e1eb47cb740012fc82eacc394859463684132",
+     "size": 8186232,
+     "url": "https://piston-data.mojang.com/v1/objects/eb1e1eb47cb740012fc82eacc394859463684132/server.txt"
+    }
+   },
+   "minecraftArguments": null,
+   "logging": {
+    "client": {
+     "argument": "-Dlog4j.configurationFile=${path}",
+     "file": {
+      "id": "client-1.21.2.xml",
+      "sha1": "39384bd14c0606d812afec88d8aff595b2587dd9",
+      "size": 1073,
+      "url": "https://piston-data.mojang.com/v1/objects/39384bd14c0606d812afec88d8aff595b2587dd9/client-1.21.2.xml"
+     },
+     "type": "log4j2-xml"
+    }
+   },
+   "libraries_count": 135,
+   "custom_libraries": [
+    {
+     "name": "net.badlion:odinwrapper:0.1.0",
+     "url": "https://assets.badlion.net/libs/net/badlion/odinwrapper/0.1.0/odinwrapper-0.1.0.jar",
+     "path": null,
+     "sha1": "2e9ac3411f739ee1eaaa571319bd5ed59962dd7e"
+    },
+    {
+     "name": "me.friwi:jcefmaven:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcefmaven/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcefmaven-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": null,
+     "sha1": "379f368a292a2fe3fea1b63c51bd1a66ebd0ad6d"
+    },
+    {
+     "name": "me.friwi:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-api/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-api-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-api/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-api-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "99bf1e2490f0ac30e37c3aae4273e6757fc8c850"
+    },
+    {
+     "name": "org.jitsi:ice4j:3.2-7-g4f13296",
+     "url": "https://assets.badlion.net/libs/org/jitsi/ice4j/3.2-7-g4f13296/ice4j-3.2-7-g4f13296-relocated.jar",
+     "path": "org/jitsi/ice4j/3.2-7-g4f13296/ice4j-3.2-7-g4f13296-relocated.jar",
+     "sha1": "197a1a3e85c6a191199835cab51bf197f1b14b7f"
+    },
+    {
+     "name": "me.friwi:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-api/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-api-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100-signed.jar",
+     "path": "me/friwi/jcef-api/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-api-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100-signed.jar",
+     "sha1": "23c51fc4666c06a71b57143f16c3ae7206e9c1f9"
+    },
+    {
+     "name": "me.friwi:jcef-natives-linux-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-linux-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-linux-amd64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-natives-linux-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-linux-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "cf9276ccca32166d28c2e7e1874fc9abf8acde37"
+    },
+    {
+     "name": "me.friwi:jcef-natives-windows-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-windows-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-windows-amd64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100-signed.jar",
+     "path": "me/friwi/jcef-natives-windows-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-windows-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100-signed.jar",
+     "sha1": "07e35c6d1ed076d37078d6358498339a00dbc8b0"
+    },
+    {
+     "name": "me.friwi:jcef-natives-macosx-amd64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-macosx-amd64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-macosx-amd64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-natives-macosx-amd64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-macosx-amd64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "af3a31d009bfb2149b1b1e2cb2a70ff495b1a652"
+    },
+    {
+     "name": "me.friwi:jcef-natives-macosx-arm64:jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100",
+     "url": "https://assets.badlion.net/libs/me/friwi/jcef-natives-macosx-arm64/jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100/jcef-natives-macosx-arm64-jcef-3583e1f%2Bcef-127.3.1%2Bg6cbb30e%2Bchromium-127.0.6533.100.jar",
+     "path": "me/friwi/jcef-natives-macosx-arm64/jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100/jcef-natives-macosx-arm64-jcef-3583e1f+cef-127.3.1+g6cbb30e+chromium-127.0.6533.100.jar",
+     "sha1": "38b7515cafb28b1e5e48928361eb569357d6ea61"
+    },
+    {
+     "name": "com.github.ben-manes.caffeine:caffeine:2.8.8",
+     "url": "https://assets.badlion.net/libs/com/github/ben-manes/caffeine/caffeine/2.8.8/caffeine-2.8.8.jar",
+     "path": null,
+     "sha1": "298bb2108157513a39a1a52a686a1fe8b57cc973"
+    },
+    {
+     "name": "org.ow2.asm:asm:9.6",
+     "url": "https://assets.badlion.net/libs/org/ow2/asm/asm/9.6/asm-9.6.jar",
+     "path": null,
+     "sha1": "aa205cf0a06dbd8e04ece91c0b37c3f5d567546a"
+    },
+    {
+     "name": "org.ow2.asm:asm-tree:9.6",
+     "url": "https://assets.badlion.net/libs/org/ow2/asm/asm-tree/9.6/asm-tree-9.6.jar",
+     "path": null,
+     "sha1": "c0cdda9d211e965d2a4448aa3fd86110f2f8c2de"
+    },
+    {
+     "name": "net.badlion:logging:1.0.0",
+     "url": "https://assets.badlion.net/libs/net/badlion/logging/1.0.0/logging-1.0.0.jar",
+     "path": "net/badlion/logging/1.0.0/logging-1.0.0.jar",
+     "sha1": "3fd23447856352cbd940270ded05ee1b41c1a336"
+    },
+    {
+     "name": "org.xerial:sqlite-jdbc:3.46.1.0",
+     "url": "https://assets.badlion.net/libs/org/xerial/sqlite-jdbc/3.46.1.0/sqlite-jdbc-3.46.1.0.jar",
+     "path": "org/xerial/sqlite-jdbc/3.46.1.0/sqlite-jdbc-3.46.1.0.jar",
+     "sha1": "97ca06712e2afa8c0e551245da72280fca5474cf"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-freetype:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3-natives-linux-arm64.jar",
+     "sha1": "498965aac06c4a0d42df1fbef6bacd05bde7f974"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-glfw:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3-natives-linux-arm64.jar",
+     "sha1": "492a0f11f85b85899a6568f07511160c1b87cd38"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-jemalloc:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3-natives-linux-arm64.jar",
+     "sha1": "eff8b86798191192fe2cba2dc2776109f30c239d"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-openal:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3-natives-linux-arm64.jar",
+     "sha1": "ad8f302118a65bb8d615f8a2a680db58fb8f835e"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-opengl:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3-natives-linux-arm64.jar",
+     "sha1": "2096f6b94b2d68745d858fbfe53aacf5f0c8074c"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-stb:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3-natives-linux-arm64.jar",
+     "sha1": "ddc177afc2be1ee8d93684b11363b80589a13fe1"
+    },
+    {
+     "name": "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3-natives-linux-arm64.jar",
+     "sha1": "2823a8c955c758d0954d282888075019ef99cec7"
+    },
+    {
+     "name": "org.lwjgl:lwjgl:3.3.3:natives-linux-arm64",
+     "url": "https://assets.badlion.net/libs/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-linux-arm64.jar",
+     "path": "org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-linux-arm64.jar",
+     "sha1": "f35d8b6ffe1ac1e3a5eb1d4e33de80f044ad5fd8"
+    }
+   ]
+  },
+  "jar": {
+   "entries": 33277,
+   "classes": 16212,
+   "badlion_packages": [
+    [
+     "net/badlion/a",
+     5644
+    ],
+    [
+     "net/badlion/clientcommon",
+     936
+    ],
+    [
+     "net/badlion/client",
+     58
+    ],
+    [
+     "net/badlion/worldhosting",
+     11
+    ]
+   ],
+   "other_top_packages": [
+    [
+     "com",
+     73
+    ],
+    [
+     "net",
+     68
+    ],
+    [
+     "org",
+     21
+    ]
+   ],
+   "class_major_versions": [
+    [
+     65,
+     9485
+    ],
+    [
+     52,
+     6727
+    ]
+   ],
+   "meta_inf": [],
+   "extensions": [
+    [
+     ".class",
+     16212
+    ],
+    [
+     ".json",
+     12234
+    ],
+    [
+     ".png",
+     3393
+    ],
+    [
+     ".nbt",
+     1202
+    ],
+    [
+     ".mcmeta",
+     117
+    ],
+    [
+     ".fsh",
+     55
+    ],
+    [
+     ".vsh",
+     51
+    ],
+    [
+     ".glsl",
+     6
+    ],
+    [
+     ".txt",
+     3
+    ],
+    [
+     "",
+     2
+    ],
+    [
+     ".jfc",
+     1
+    ],
+    [
+     ".xml",
+     1
+    ]
+   ],
+   "client_class_strings": {
+    "net/badlion/client/Wrapper.class": [],
+    "net/badlion/client/a.class": [],
+    "net/badlion/client/b.class": [],
+    "net/badlion/client/mods/misc/AntiXray.class": [],
+    "net/badlion/client/mods/misc/BlockOverlay.class": [],
+    "net/badlion/client/mods/misc/EnchantGlint$a.class": [
+     "`pemj>"
+    ],
+    "net/badlion/client/mods/misc/EnchantGlint.class": [],
+    "net/badlion/client/mods/misc/Perspective.class": [],
+    "net/badlion/client/mods/misc/a.class": [],
+    "net/badlion/client/mods/render/ClearWater.class": [],
+    "net/badlion/client/mods/render/Hitboxes.class": [],
+    "net/badlion/client/mods/render/ItemPhysic.class": []
+   },
+   "hosts": [],
+   "urls": [
+    "http://go.microsoft.com/fwlink/?LinkId=521839",
+    "https://aka.ms/BuyJavaRealms",
+    "https://aka.ms/BuyMinecraftJava",
+    "https://aka.ms/ExtendJavaRealms",
+    "https://aka.ms/ExtendJavaRealms?subscriptionId=",
+    "https://aka.ms/JavaAccountSettings",
+    "https://aka.ms/Minecraft-Support",
+    "https://aka.ms/MinecraftEULA",
+    "https://aka.ms/MinecraftGDPR",
+    "https://aka.ms/MinecraftJavaAccessibility",
+    "https://aka.ms/MinecraftJavaAttribution",
+    "https://aka.ms/MinecraftJavaLicenses",
+    "https://aka.ms/MinecraftRealmsContentCreator",
+    "https://aka.ms/MinecraftRealmsTerms",
+    "https://aka.ms/MinecraftSymLinks",
+    "https://aka.ms/aboutjavareporting",
+    "https://aka.ms/javablocking",
+    "https://aka.ms/javafeedback?ref=game",
+    "https://aka.ms/mcjavamoderation",
+    "https://aka.ms/snapshotbugs?ref=game",
+    "https://aka.ms/snapshotfeedback?ref=game",
+    "https://aka.ms/startjavarealmstrial",
+    "https://bugs.mojang.com/browse/MCPE-28723",
+    "https://login.microsoftonline.com/%s/"
+   ],
+   "version_strings_top": [
+    [
+     "1.21.8",
+     3
+    ],
+    [
+     "0.0.0",
+     3
+    ],
+    [
+     "224.0.2",
+     2
+    ],
+    [
+     "127.0.0",
+     1
+    ],
+    [
+     "25.0.0",
+     1
+    ],
+    [
+     "25.0.1",
+     1
+    ],
+    [
+     "25.0.2",
+     1
+    ],
+    [
+     "1.6.4",
+     1
+    ]
+   ],
+   "badlion_strings": [],
+   "blob_entropy": 5.766
+  },
+  "BLClient.dat": {
+   "magic": "a574258cc87a8fb1bda80e205b107b5f",
+   "entropy": 8.0,
+   "size": 25680512,
+   "zip_headers": 0,
+   "has_badlion_ascii": false,
+   "has_class_magic": 0,
+   "is_zip": false,
+   "zip_error": "BadZipFile('File is not a zip file')"
+  }
+ }
+}

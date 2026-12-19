@@ -1,0 +1,554 @@
+[
+{
+"entry": "b$8.java",
+"extracted": "b$8.java"
+},
+{
+"entry": "b$9.java",
+"extracted": "b$9.java"
+},
+{
+"entry": "net/badlion/a/W.java",
+"extracted": "net/badlion/a/W.java"
+},
+{
+"entry": "net/badlion/a/aRv.java",
+"extracted": "net/badlion/a/aRv.java"
+},
+{
+"entry": "net/badlion/a/aRw.java",
+"extracted": "net/badlion/a/aRw.java"
+},
+{
+"entry": "net/badlion/a/aRx.java",
+"extracted": "net/badlion/a/aRx.java"
+},
+{
+"entry": "net/badlion/a/aRy.java",
+"extracted": "net/badlion/a/aRy.java"
+},
+{
+"entry": "net/badlion/a/aRz.java",
+"extracted": "net/badlion/a/aRz.java"
+},
+{
+"entry": "Config.java",
+"extracted": "Config.java"
+},
+{
+"entry": "avh$1.java",
+"extracted": "avh$1.java"
+},
+{
+"entry": "avh$2.java",
+"extracted": "avh$2.java"
+},
+{
+"entry": "avh.java",
+"extracted": "avh.java"
+},
+{
+"entry": "avi.java",
+"extracted": "avi.java"
+},
+{
+"entry": "avj.java",
+"extracted": "avj.java"
+},
+{
+"entry": "avn.java",
+"extracted": "avn.java"
+},
+{
+"entry": "avo.java",
+"extracted": "avo.java"
+},
+{
+"entry": "avv$1.java",
+"extracted": "avv$1.java"
+},
+{
+"entry": "avv.java",
+"extracted": "avv.java"
+},
+{
+"entry": "awi.java",
+"extracted": "awi.java"
+},
+{
+"entry": "axr.java",
+"extracted": "axr.java"
+},
+{
+"entry": "axs.java",
+"extracted": "axs.java"
+},
+{
+"entry": "b$1.java",
+"extracted": "b$1.java"
+},
+{
+"entry": "b$2.java",
+"extracted": "b$2.java"
+},
+{
+"entry": "b$3.java",
+"extracted": "b$3.java"
+},
+{
+"entry": "b$4.java",
+"extracted": "b$4.java"
+},
+{
+"entry": "b$5.java",
+"extracted": "b$5.java"
+},
+{
+"entry": "b$6.java",
+"extracted": "b$6.java"
+},
+{
+"entry": "b$7.java",
+"extracted": "b$7.java"
+},
+{
+"entry": "b.java",
+"extracted": "b.java"
+},
+{
+"entry": "bbr.java",
+"extracted": "bbr.java"
+},
+{
+"entry": "bbs.java",
+"extracted": "bbs.java"
+},
+{
+"entry": "bcr.java",
+"extracted": "bcr.java"
+},
+{
+"entry": "bct.java",
+"extracted": "bct.java"
+},
+{
+"entry": "bdb$1.java",
+"extracted": "bdb$1.java"
+},
+{
+"entry": "bdb$2.java",
+"extracted": "bdb$2.java"
+},
+{
+"entry": "bdb$3.java",
+"extracted": "bdb$3.java"
+},
+{
+"entry": "bdb$4.java",
+"extracted": "bdb$4.java"
+},
+{
+"entry": "bdb.java",
+"extracted": "bdb.java"
+},
+{
+"entry": "bec$1.java",
+"extracted": "bec$1.java"
+},
+{
+"entry": "bec$2.java",
+"extracted": "bec$2.java"
+},
+{
+"entry": "bec$3.java",
+"extracted": "bec$3.java"
+},
+{
+"entry": "bec$4.java",
+"extracted": "bec$4.java"
+},
+{
+"entry": "bec.java",
+"extracted": "bec.java"
+},
+{
+"entry": "bet.java",
+"extracted": "bet.java"
+},
+{
+"entry": "bfd$1.java",
+"extracted": "bfd$1.java"
+},
+{
+"entry": "bfd$2.java",
+"extracted": "bfd$2.java"
+},
+{
+"entry": "bfd.java",
+"extracted": "bfd.java"
+},
+{
+"entry": "bfh.java",
+"extracted": "bfh.java"
+},
+{
+"entry": "bfk$1.java",
+"extracted": "bfk$1.java"
+},
+{
+"entry": "bfk$2.java",
+"extracted": "bfk$2.java"
+},
+{
+"entry": "bfk$3.java",
+"extracted": "bfk$3.java"
+},
+{
+"entry": "bfk$4.java",
+"extracted": "bfk$4.java"
+},
+{
+"entry": "bfk.java",
+"extracted": "bfk.java"
+},
+{
+"entry": "bfl$1.java",
+"extracted": "bfl$1.java"
+},
+{
+"entry": "bfl.java",
+"extracted": "bfl.java"
+},
+{
+"entry": "bfn$1.java",
+"extracted": "bfn$1.java"
+},
+{
+"entry": "bfn.java",
+"extracted": "bfn.java"
+},
+{
+"entry": "bfr$1.java",
+"extracted": "bfr$1.java"
+},
+{
+"entry": "bfr$2.java",
+"extracted": "bfr$2.java"
+},
+{
+"entry": "bfr.java",
+"extracted": "bfr.java"
+},
+{
+"entry": "bfs.java",
+"extracted": "bfs.java"
+},
+{
+"entry": "bft.java",
+"extracted": "bft.java"
+},
+{
+"entry": "bfx.java",
+"extracted": "bfx.java"
+},
+{
+"entry": "bfy.java",
+"extracted": "bfy.java"
+},
+{
+"entry": "bga.java",
+"extracted": "bga.java"
+},
+{
+"entry": "bge.java",
+"extracted": "bge.java"
+},
+{
+"entry": "bgf$1.java",
+"extracted": "bgf$1.java"
+},
+{
+"entry": "bgf.java",
+"extracted": "bgf.java"
+},
+{
+"entry": "bgg.java",
+"extracted": "bgg.java"
+},
+{
+"entry": "bgo$1.java",
+"extracted": "bgo$1.java"
+},
+{
+"entry": "bgo.java",
+"extracted": "bgo.java"
+},
+{
+"entry": "bhc.java",
+"extracted": "bhc.java"
+},
+{
+"entry": "bhj.java",
+"extracted": "bhj.java"
+},
+{
+"entry": "bhl.java",
+"extracted": "bhl.java"
+},
+{
+"entry": "bho$1.java",
+"extracted": "bho$1.java"
+},
+{
+"entry": "bho$2.java",
+"extracted": "bho$2.java"
+},
+{
+"entry": "bho$3.java",
+"extracted": "bho$3.java"
+},
+{
+"entry": "bho.java",
+"extracted": "bho.java"
+},
+{
+"entry": "bht.java",
+"extracted": "bht.java"
+},
+{
+"entry": "biu.java",
+"extracted": "biu.java"
+},
+{
+"entry": "biv.java",
+"extracted": "biv.java"
+},
+{
+"entry": "biw.java",
+"extracted": "biw.java"
+},
+{
+"entry": "bjg.java",
+"extracted": "bjg.java"
+},
+{
+"entry": "bjh$1.java",
+"extracted": "bjh$1.java"
+},
+{
+"entry": "bjh$2.java",
+"extracted": "bjh$2.java"
+},
+{
+"entry": "bjh$3.java",
+"extracted": "bjh$3.java"
+},
+{
+"entry": "bjh$4.java",
+"extracted": "bjh$4.java"
+},
+{
+"entry": "bjh$5.java",
+"extracted": "bjh$5.java"
+},
+{
+"entry": "bjh$6.java",
+"extracted": "bjh$6.java"
+},
+{
+"entry": "bjh$7.java",
+"extracted": "bjh$7.java"
+},
+{
+"entry": "bjh$8.java",
+"extracted": "bjh$8.java"
+},
+{
+"entry": "bjh$9.java",
+"extracted": "bjh$9.java"
+},
+{
+"entry": "bjh.java",
+"extracted": "bjh.java"
+},
+{
+"entry": "bjl$1.java",
+"extracted": "bjl$1.java"
+},
+{
+"entry": "bjl.java",
+"extracted": "bjl.java"
+},
+{
+"entry": "bkn$1.java",
+"extracted": "bkn$1.java"
+},
+{
+"entry": "bkn.java",
+"extracted": "bkn.java"
+},
+{
+"entry": "bkp.java",
+"extracted": "bkp.java"
+},
+{
+"entry": "bly.java",
+"extracted": "bly.java"
+},
+{
+"entry": "bma.java",
+"extracted": "bma.java"
+},
+{
+"entry": "bme.java",
+"extracted": "bme.java"
+},
+{
+"entry": "bmf.java",
+"extracted": "bmf.java"
+},
+{
+"entry": "bmh$1.java",
+"extracted": "bmh$1.java"
+},
+{
+"entry": "bmh$2.java",
+"extracted": "bmh$2.java"
+},
+{
+"entry": "bmh$3.java",
+"extracted": "bmh$3.java"
+},
+{
+"entry": "bmh.java",
+"extracted": "bmh.java"
+},
+{
+"entry": "bmi$1.java",
+"extracted": "bmi$1.java"
+},
+{
+"entry": "bmi.java",
+"extracted": "bmi.java"
+},
+{
+"entry": "bmj$1.java",
+"extracted": "bmj$1.java"
+},
+{
+"entry": "bmj.java",
+"extracted": "bmj.java"
+},
+{
+"entry": "bml.java",
+"extracted": "bml.java"
+},
+{
+"entry": "bms.java",
+"extracted": "bms.java"
+},
+{
+"entry": "bmt.java",
+"extracted": "bmt.java"
+},
+{
+"entry": "bmx.java",
+"extracted": "bmx.java"
+},
+{
+"entry": "bna.java",
+"extracted": "bna.java"
+},
+{
+"entry": "bnm$1.java",
+"extracted": "bnm$1.java"
+},
+{
+"entry": "bnm$2.java",
+"extracted": "bnm$2.java"
+},
+{
+"entry": "bnm$3.java",
+"extracted": "bnm$3.java"
+},
+{
+"entry": "bnm.java",
+"extracted": "bnm.java"
+},
+{
+"entry": "bot$1.java",
+"extracted": "bot$1.java"
+},
+{
+"entry": "bot$2.java",
+"extracted": "bot$2.java"
+},
+{
+"entry": "bot.java",
+"extracted": "bot.java"
+},
+{
+"entry": "ne$1.java",
+"extracted": "ne$1.java"
+},
+{
+"entry": "ne.java",
+"extracted": "ne.java"
+},
+{
+"entry": "net/optifine/ConnectedTextures$1.java",
+"extracted": "net/optifine/ConnectedTextures$1.java"
+},
+{
+"entry": "net/optifine/ConnectedTextures.java",
+"extracted": "net/optifine/ConnectedTextures.java"
+},
+{
+"entry": "net/optifine/CustomItems$1.java",
+"extracted": "net/optifine/CustomItems$1.java"
+},
+{
+"entry": "net/optifine/CustomItems.java",
+"extracted": "net/optifine/CustomItems.java"
+},
+{
+"entry": "net/optifine/RandomEntities.java",
+"extracted": "net/optifine/RandomEntities.java"
+},
+{
+"entry": "net/optifine/gui/GuiOtherSettingsOF.java",
+"extracted": "net/optifine/gui/GuiOtherSettingsOF.java"
+},
+{
+"entry": "net/optifine/http/HttpPipelineReceiver.java",
+"extracted": "net/optifine/http/HttpPipelineReceiver.java"
+},
+{
+"entry": "net/optifine/http/HttpPipelineSender.java",
+"extracted": "net/optifine/http/HttpPipelineSender.java"
+},
+{
+"entry": "net/optifine/player/CapeUtils.java",
+"extracted": "net/optifine/player/CapeUtils.java"
+},
+{
+"entry": "net/optifine/player/PlayerConfigurations.java",
+"extracted": "net/optifine/player/PlayerConfigurations.java"
+},
+{
+"entry": "net/optifine/player/PlayerItemsLayer.java",
+"extracted": "net/optifine/player/PlayerItemsLayer.java"
+},
+{
+"entry": "net/optifine/render/VboRegion.java",
+"extracted": "net/optifine/render/VboRegion.java"
+},
+{
+"entry": "nt.java",
+"extracted": "nt.java"
+},
+{
+"entry": "pz.java",
+"extracted": "pz.java"
+}
+]

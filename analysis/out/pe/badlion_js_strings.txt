@@ -1,0 +1,247 @@
+# master key qwords: 96 (decryptor 0x1ab70)
+0x0075c0: 4.5.9
+0x007720: Unknown
+0x007760: aes
+0x0077a0: cbc
+0x0077e0: base64
+0x007820: 6266A675CAFEC5ED35759D5930DAF6A827F25B8822E7599A0598CD707DCA4AEE
+0x0078f0: hex
+0x007930: 9A5342C07B2BF0D190CD6FACB137E065
+0x0079b0: [CryptAllocator::DecryptClass] Failed to read decrypt data:
+
+0x007a80: 68A78439A7407AFE4B0EDE8DFC91E44DC56AE6DC9896B03AD1E32E91D6DAB855
+0x007b50: C11DDF4FC4235BF2F8DDB8599F65B12A
+0x007c50: DOT_MINECRAFT
+0x007c90: \
+0x007cd0: .minecraft
+0x007d10: logs
+0x007d50: blclient
+0x007d90: js
+0x007dd0: An error occurred when trying to initialize the mcinject log files.
+
+If you have any of the Program Files folders open or actively looking at a file, please close them and restart the client to ensure logging works properly.
+0x008050: Unable to initialize logging
+0x008130: [BadlionJVMTI] GRPC Wrapper initialized
+0x0081b0: BLC_PORT
+0x0081f0: [BadlionJVMTI] GRPC PORT SET 
+0x008250: [BadlionJVMTI] GRPC Wrapper location added
+0x0083a0: [BadlionJVMTI] GRPC client initialized
+0x008420: [BadlionJVMTI] GRPC client setup
+0x0084a0: BLC_3_JAR
+0x0084e0: BLC_JAR_PATH
+0x008520: [BadlionJVMTI] Bad things are happening...missing BLC_JAR_PATH
+0x0085d0: BLClient.dat
+0x008610: BLClient.bin
+0x008650: [BadlionJVMTI] Loading Optifine Jar
+0x0086d0: OPTIFINE_JAR_PATH
+0x008730: [BadlionJVMTI] Loaded Optifine Jar
+0x0087b0: [BadlionJVMTI] Loaded Badlion
+0x008810: [BadlionJVMTI] Failed to read badlion zip:
+
+0x008890: [BadlionJVMTI] Loaded Optifine
+0x0088f0: [BadlionJVMTI] Failed to read optifine zip:
+
+0x008970: [BadlionJVMTI] Done loading files into memory
+0x0089f0: BLC_4_JAR_MULTICORE
+0x008a50: SHOULD NEVER REACH HERE
+0x008ab0: java/lang/Thread
+0x008b10: jni->FindClass("java/lang/Thread") failure
+0x008b90: <init>
+0x008bd0: ()V
+0x008c10: jni->GetMethodID failure
+0x008d40: .class
+0x008d80: notch/
+0x008dc0: [BadlionJVMTI::OpenEncryptedArchive] Failed to read decrypt data:
+
+0x008f10: [BadlionJVMTI::OpenEncryptedArchive] Failed to get inflate entry
+
+0x008fe0: [BadlionJVMTI::OpenEncryptedArchive] Failed to get file name from entry
+
+0x0090b0: [BadlionJVMTI::OpenEncryptedArchive] Failed to read entry:
+
+0x009160: [BadlionJVMTI::OpenEncryptedArchive] Failed to open Badlion Zip:
+
+0x009230: [BadlionJVMTI::LoadClass] Failed to create class 
+0x0092e0: [BadlionJVMTI::LoadClass] Failed to create optifine class 
+0x009390: net/badlion/clientcommon/hooks/EncryptionHooks
+0x009420: net/badlion/clientcommon/redirect/GLTweaker
+0x0094a0: [BadlionJVMTI::LoadClass] Failed to find EncryptionHooks
+0x009550: [BadlionJVMTI::LoadClass] Loaded EncryptionHooks
+0x009600: hookDecryptedLoadClass
+0x009660: (Ljava/lang/String;Ljava/nio/ByteBuffer;)[B
+0x0096e0: [BadlionJVMTI::LoadClass] Failed to find hookDecryptedLoadClass
+0x009790: [BadlionJVMTI::LoadClass] Loaded hookDecryptedLoadClass
+0x009840: [BadlionJVMTI::LoadClass] Tweaking class 
+0x0098c0: [BadlionJVMTI::LoadClass] Failed to create multicore class 
+0x009970: [BadlionJVMTI::LoadClass] Finished tweaking class 
+0x009ab0: [BadlionJVMTI::LoadOptifineClasses] Failed to load Optifine jar
+
+0x009b80: [BadlionJVMTI::LoadOptifineClasses] Failed to load index: 
+0x009c30: [BadlionJVMTI::LoadOptifineClasses] Skipping empty file index: 
+0x009d40: [BadlionJVMTI::LoadOptifineClasses] Failed to get inflate entry
+
+0x009e10: [BadlionJVMTI::LoadOptifineClasses] Done loading optifine jar, found 
+0x009ee0:  classes
+0x00d950: [InitThread] Start of func
+0x00d9b0: [InitThread] Spawning thread to start the JVMTI server
+0x00da90: [InitThread] Suicide was true. Killing MC
+0x00dd30: [InitDLL] Creating instance
+0x00dd90: [InitDLL] Instance created
+0x00ddf0: [InitDLL] CreateThread finished calling
+0x00f220: [JVMSec::Agent_OnLoad] Called!
+0x00f280: [JVMSec::Agent_OnLoad] Unable to get the JVMTI environment: 
+0x00f330: [JVMSec::Agent_OnLoad] Successfully got the JVMTI!
+0x00f3e0: Can't add capabilities.
+0x00f440: [JVMSec::Agent_OnLoad] Added capabilities.
+0x00f4c0: Can't set callbacks.
+0x00f520: Can't set notification mode for vm_init.
+0x00f5a0: Can't set notification mode for classfileload.
+0x00f620: [JVMSec::Agent_OnLoad] Done!
+0x00f680: [JVMSec::OnUnload] Called!
+0x00f6e0: [JVMSec::OnAttach] Called!
+0x00f740: [JVMSec::VMInit] Called.
+0x00f7a0: Unable to grab the VM's version.
+0x00f820: [JVMSec::VMInit] VM's version is: 
+0x00f8a0: [JVMSec::VMInit] Initializing BadlionJVMTI VMInit
+0x00f950: [JVMSec::VMInit] Initialized BadlionJVMTI VMInit
+0x00faf0: [JVMSec::ClassFileLoadHook] Incorrect phase.
+0x010640: [JVMScanner::Start] Finding class: EncryptionHooks
+0x0106f0: [JVMScanner::Start] Finding class: GLTweaker
+0x010770: [JVMScanner::Start] Finding class: wrapper
+0x0107f0: net/badlion/client/Wrapper
+0x010850: [JVMScanner::Start] Getting methodid: getVersion
+0x010900: getVersion
+0x010940: ()Ljava/lang/String;
+0x0109a0: [JVMScanner::Start] Found version 
+0x010b90: ESLGAM.CB8052023_LZsHJZCP2R4n
+0x010bf0: Failed to tame the beast. Error:
+ 
+0x010c70: Initialization Error
+0x011180: 127.0.0.1:
+0x0111c0: [GRPCWrapper] Connecting locally to: 
+0x011240: [GRPCWrapper] Channel was null for local location
+0x0112f0: [GRPCWrapper::GetGRPCServer] Error getting location 
+0x01f730: [LOGGERERROR | ASYNC] Unable to log to the file.
+0x01f7e0: [LOGGERERROR | SYNC] Unable to log to the file.
+0x01f860: [DEBUG2] 
+0x01f8a0: [DEBUG3] 
+0x01f8e0: 
+
+0x01f920: Couldn't Log. Return Value: 
+0x01f980: [Log] Failed to convert builder
+0x01f9e0:  | GLE: [
+0x01fa20: ] - 
+0x01fa60: [
+0x01faa0: ]
+0x01fae0: 	[
+0x01fb20: .
+0x01fb60: 	[DEBUG2] 
+0x01fba0: 	[DEBUG3] 
+0x01fbe0: 	[OK] 
+0x01fc20: 	[ERROR] 
+0x01fc60: 	[LOG] 
+0x01fca0: [ArchiveOldLogFiles] Failed to gzip file
+0x01fd20: %
+0x01fd80: Unable to import public key RSA Chillkat
+0x01fe00: Unable to import private key RSA Chillkat
+0x01fe80: hmac
+0x01fec0: hex
+0x01ff00: SHA-1
+0x022a50: 3G^z^kFMOD3wm4013gWn$cFU$uaZMkObzd1svDG264QzCqc8bSPCSj$GZAsNRb!A
+0x023000: Unable to locate the program files directory. Logs won't be recorded. Error:
+
+0x0230d0: Log Initialization Error
+0x023130: Unable to create the log directory. Logs won't be recorded. Error:
+ 
+0x023200: launcher
+0x023240: mcinject
+0x023280: Error
+0x0232c0:  version: 
+0x023300: Log file already opened for some reason...why is this happening? Report this to a Badlion staff member please.
+0x023420: -
+0x023460: .log
+0x0234a0: |
+0x0234e0: Unable to open the log file to be written. Logs won't be recorded. Error: 
+0x023640: *.log
+0x023680: .gz
+0x029be0: %
+0x029c60: 0123456789!@#$%^&*_;:()~ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+0x029d30: S
+0x029e50: S
+0x029e90: [GetAppdataPath] Failed to open process
+0x029f10: [GetAppdataPath] Failed to open process token
+0x029f90: [GetRunningDirectory] Couldn't find get the directory from exe
+
+0x02a040: [GetRunningDirectory] Failed new way, trying old way.
+0x02a0f0: [GetRunningDirectory] Failed to find ourself.
+0x02a170: [GetRunningDirectory] Failed to access ourself.
+0x02a1f0: [GetRunningDirectory] Failed to get current PID
+0x02a270: [GetRunningDirectory] Couldn't find current running directory
+
+0x02a3e0: [DeleteOldFiles] Processing old files with delete time 
+0x02a490: [DeleteOldFiles] Unknown date...skipping 
+0x02a510: seconds
+0x02a550: [DeleteOldFiles] Deleted 
+0x02a5b0: [DeleteOldFiles] Failed to delete 
+0x02a680: [GetEnvVar] Failed to retrieve 
+0x034d80: [GRPCJVMTIClient::Setup] Starting client up
+0x034e60: [GRPCJVMTIClient::Setup] Client is now listening
+0x034f10: blc_log_retention_time
+0x034f70: Unknown
+0x034fc0: sender
+0x035000: [GRPCJVMTIClient::ReportViolationsToServer] Failed to set sender
+
+0x0350d0: command
+0x035110: [GRPCJVMTIClient::ReportViolationsToServer] Failed to set command
+
+0x0351e0: blc_version
+0x035220: [GRPCJVMTIClient::ReportViolationsToServer] Failed to set blc_version
+
+0x0352f0: ecb
+0x035330: 537B6D343E473B2B5F534B3D774A7E342156536A5C223332382766347B325172
+0x035400: 63752A5868224E404D455C732C5F3366
+0x035480: 332B3547565A3F6E404870404879394C6D23665A404A413F53565A3F6E405F2B
+0x035550: 4848776A50233938723266214D6D3565
+0x0355d0: [GRPCJVMTIClient::ProcessCommunication] Start of func
+0x035680: zing
+0x0356c0: [GRPCJVMTIClient::ProcessCommunication] Request's message set
+0x035770: [GRPCJVMTIClient::ProcessCommunication] Write() returned 
+0x035820: [GRPCJVMTIClient::ProcessCommunication] WritesDone() returned: 
+0x035900: zong
+0x035940: [GRPCJVMTIClient::ProcessCommunication] Zing Zong Started.
+0x0359f0: [GRPCJVMTIClient::ProcessCommunication] Failed to decrypt with last error
+
+0x035ac0: [GRPCJVMTIClient::ProcessCommunication] Failed to load json
+
+0x035b70: [GC|C::Communicate] error 0
+0x035bd0: [GRPCJVMTIClient::ProcessCommunication] JSON is empty.
+0x035c80: [GC|C::Communicate] error 1
+0x035ce0: [GRPCJVMTIClient::ProcessCommunication] Command is either empty or not an integer
+0x035de0: [GC|C::Communicate] error 2
+0x035e40: [GRPCJVMTIClient::ProcessCommunication] Sender is either empty or not an integer
+0x035f40: [GC|C::Communicate] error 3
+0x035fa0: [GRPCJVMTIClient::ProcessCommunication] This message didn't come from a server. Got: 
+0x0360a0: [GRPCJVMTIClient::ProcessCommunication] Received from server:
+---------------
+
+0x036170: 
+---------------
+0x0361d0: [GRPCJVMTIClient::ProcessCommunication] Command: kys
+0x036280: [GRPCJVMTIClient::ProcessCommunication] Joining writer.
+0x036330: [GRPCJVMTIClient::ProcessCommunication] Finishing stream
+0x0363e0: [GC|C::ProcessCommunication] GRPC Failed: 
+0x036460:  - 
+0x0364a0: [GC|C:::ProcessCommunication] End of func
+0x036520: [GRPCJVMTIClient::SingleCall] nullptr
+0x0365a0: [GRPCJVMTIClient::SingleCall] Sending to server:
+---------------
+
+0x036670: [GRPCJVMTIClient::SingleCall] Failed to encrypt response
+
+0x0367b0: GC|C::SC] GRPC Failed: 
+0x036810: [GRPCJVMTIClient::GetBLCSettings] Failed to set sender
+
+0x0368c0: [GRPCJVMTIClient::GetBLCSettings] Failed to set command
+
+0x036970: [GRPCJVMTIClient::GetBLCSettings] Failed to encrypt response
+

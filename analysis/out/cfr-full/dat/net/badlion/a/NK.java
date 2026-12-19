@@ -1,0 +1,65 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.badlion.a;
+
+import java.util.Collection;
+import net.badlion.a.Fo;
+import net.badlion.a.Yv;
+import net.badlion.a.ayS;
+import net.badlion.a.mR;
+import net.badlion.a.nc;
+import net.badlion.a.nm;
+import net.badlion.a.ns;
+import net.badlion.a.zu;
+
+public class nk
+extends ns {
+    private final ayS section;
+
+    public nk(ayS ayS2) {
+        this.section = ayS2;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return this.section.getName();
+    }
+
+    @Override
+    public Collection<Yv> sx() {
+        return this.section.getFilters();
+    }
+
+    @Override
+    public String getDescription() {
+        return this.section.getDescription();
+    }
+
+    @Override
+    public boolean isFavorite() {
+        return this.section.isFavorite();
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return false;
+    }
+
+    public nm c(nc nc2) {
+        return new nm(nc2, this.section);
+    }
+
+    public Fo c(mR mR2) {
+        return new Fo(this.section);
+    }
+
+    public /* synthetic */ zu b(mR mR2) {
+        return this.c(mR2);
+    }
+
+    public /* synthetic */ zu b(nc nc2) {
+        return this.c(nc2);
+    }
+}
+

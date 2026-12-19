@@ -1,0 +1,101 @@
+﻿D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bgu.java:27: illegal start of expression
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:181: while expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:182: ')' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:183: while expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\bln.java:184: ')' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:24: illegal start of expression
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:30: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\an^N.java:30: ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:4: ')' or ',' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:4: ',', '}', or ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:4: enum constant expected here
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^R.java:7: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:4: ')' or ',' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:4: ',', '}', or ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:4: enum constant expected here
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^S.java:7: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:4: ')' or ',' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:4: ',', '}', or ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:4: enum constant expected here
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\aw^T.java:7: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^K.java:50: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: '(' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\a^P^R.java:38: ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: '(' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: illegal start of expression
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:8: ')' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:15: '(' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:18: '(' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:19: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:19: '(' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:24: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\c^D.java:24: '(' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:9: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:9: while expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:10: illegal start of expression
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dl.java:14: illegal start of type
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: '(' or '[' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: -> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:70: while expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\dn.java:71: ')' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:9: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:13: -> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:13: not a statement
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:19: ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\do.java:21: illegal start of expression
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\d^E.java:672: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:162: <identifier> expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:162: '(' or '[' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:162: illegal start of expression
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:163: ';' expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:165: illegal start of type
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:167: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:168: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:174: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:180: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:197: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:211: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:215: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:219: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:220: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:231: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:240: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:248: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:249: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:251: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:254: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:255: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:256: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:259: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:260: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:263: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:266: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:271: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:272: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:275: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:278: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:279: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:281: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:282: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:283: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:284: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:285: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:286: statements not expected outside of methods and initializers
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:287: class, interface, enum, or record expected
+D:\Projects\WingClient\analysis\out\decompiled\client-1.8.9\dat-src\net\badlion\a\h^X.java:290: class, interface, enum, or record expected
+files=8015 syntax_errors=100 other_diagnostics=0

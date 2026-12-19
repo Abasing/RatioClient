@@ -1,0 +1,181 @@
+0x72f314: 1#INF
+0x72f31c: 1#QNAN
+0x72f324: 1#SNAN
+0x72f32c: 1#IND
+0x72f4a0: UUUUUU
+0x72f4d0: UUUUUU
+0x72f551: TUUUU
+0x72f574: #Ib?
+0x72fddf: =imb;D
+0x72fde7: =W>6
+0x72fecf: >[^j
+0x72fed7: >Kb|
+0x72ff16: +>De
+0x72ff89: 11Y@
+0x72ff8e: />58d%
+0x72ffa4: MJ$>
+0x72ffbf: >cQ6
+0x72ffc6: !>6'Y
+0x72ffd7: >jtm}S
+0x73000f: >77:
+0x73002e: )>6{1n
+0x73003c: Vr.>T
+0x73004c: +f)>0'
+0x73009b: Lj[;>
+0x7300be: 3>fvw
+0x7300cc: ;H9>&X
+0x7300f2: *StO9>T
+0x73011e: .>Tu
+0x730124: .(!>
+0x73013c: n03>Pu
+0x7301bd: S9>H
+0x730204: x.&>
+0x730212: K~Je#>!
+0x730224: -/!>
+0x730236: (>aI
+0x73023f: =cQ6
+0x73024b: +M<7>
+0x73025e: *>f[
+0x73026c: o ->
+0x73028c: l(>>
+0x730295: c(>\,
+0x7302a4: ET5>
+0x7302ae: ;>9l
+0x7302c4: mG4>
+0x7302eb: bp(=>?g
+0x7302fc: 36,>
+0x73034d: 37>k
+0x73037c: ~X3>
+0x73038e: 6>J`
+0x730396: ?>!T
+0x7303ac: BC?>6t9^
+0x7303cd: 8'>0
+0x7303f1: '._M
+0x7303ff: =4<,
+0x730405: BF>^G
+0x730415: K&>.yC
+0x730424:  'L>[
+0x73042c: .xJ>Hf
+0x730433: y\PD>!
+0x730442: |b=})>
+0x730453: c [1>H'
+0x730464: dL?>
+0x730492: uzKs@>
+0x7304ae: 3>N;kU
+0x7304dd: kE>fvw
+0x7304f5: eF>t
+0x730506: L>ev
+0x73051e: A>pP&
+0x730524: V6E>`"(5
+0x73056d: ,=>B
+0x730576: ">}t
+0x73059c: 0iN>/
+0x7305ac: +h->|
+0x7305be: @>%>b
+0x7305c7: >Unknown exception
+0x7305e0: bad array new length
+0x7305f8: string too long
+0x730610: map/set too long
+0x730624: sun/
+0x730630: com/sun/
+0x73063c: java/
+0x730644: javax/
+0x73064c: jdk/
+0x730658: optifine/
+0x730664:  -> 
+0x730670: invalid string position
+0x730688: grpc-status-details-bin
+0x7306a0: grpc-status-details-bin
+0x7306b8: grpc-status-details-bin
+0x7306d0: grpc-status-details-bin
+0x7306e8: grpc-status-details-bin
+0x730720: grpc-status-details-bin
+0x730740: iostream
+0x730750: bad cast
+0x730760: bad locale name
+0x730778: ios_base::badbit set
+0x730790: ios_base::failbit set
+0x7307a8: ios_base::eofbit set
+0x7307c0: something went wrong when trying to change locale...ignore it
+0x730800: iostream stream error
+0x730818: [JVMSec::CheckJVMTIError] 
+0x730838:  -  Error: 
+0x730848: [JVMSec::CheckJVMTIError] Unknown Error.
+0x730878: Failed to tame the beast
+0x730894: true
+0x73089c: utf-8
+0x7308a8: grpc.keepalive_time_ms
+0x7308c0: grpc.keepalive_timeout_ms
+0x7308e0: grpc.keepalive_permit_without_calls
+0x730908: grpc.http2.max_pings_without_data
+0x730930: grpc.http2.bdp_probe
+0x730950: vector too long
+0x730968: upper
+0x730988: generic
+0x730990: false
+0x73099c: base64
+0x7309b0: [PublicEncryptUtf8] Failed to convert to utf8 for encrypting string
+0x7309f8: [PublicEncryptUtf8] Failed to encrypt
+0x730a20: [Logger] Shut down writer 
+0x730a40: [notice] unable to create logs folder:
+0x730a70: [notice] 
+0x730a80: [build] .node is 64-bit.
+0x730aa0: [build] The current build flags:
+0x730ac8:  Unicode 
+0x730ad8:  Debug2_Secure 
+0x730ae8:  TestSigning 
+0x730afc: ----------------------------
+0x730b20: *.log.gz
+0x730b40: invalid vector subscript
+0x730b68: deque<T> too long
+0x730ce4: path
+0x730d00: [GetStringRegistryKey] This application isn't running as Admin, unable to open/set a registry key in HKLM
+0x730d70: [GetStringRegistryKey] Couldn't query the registry key. error: 
+0x730db0: [GetStringRegistryKey] Couldn't open the registry key. error: 
+0x730df0: [GetWindowsUser] Failed to get session id from process
+0x730e28: [GetWindowsUser] Failed to get username from session id
+0x730e60: [OpenProcessByName] Did not start right...
+0x730e90: [OpenProcessByName] Failed to query limited information
+0x730ec8: [OpenProcessByName] Failed to query information
+0x730f00: [OpenProcessByName] Failed to get token information buffer size
+0x730f40: [OpenProcessByName] Failed to get process token
+0x730f70: [OpenProcessByName] Failed to get account username
+0x730fa8: [OpenProcessByName] Failed to get token information
+0x7310a0: 0123456789-+Ee
+0x7310b8: 0123456789ABCDEFabcdef-+XxPp
+0x7310e8: 0123456789ABCDEFabcdef-+Xx
+0x731108: [SetDeleteTimeInSeconds] Received 
+0x731130: D:\Badlion\badlionclient\cmake-build-release\badlionclient\common\proto-src\win\clientcommunicatorstream.pb.h
+0x7311a0: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/client_interceptor.h
+0x731200: CHECK failed: value != nullptr: 
+0x731228: pos < interceptors_.size()
+0x731250: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/grpc_library.h
+0x7312b0: g_glip && "gRPC library not initialized. See " "grpc::internal::GrpcLibraryInitializer."
+0x731310: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/completion_queue.h
+0x731368: ignored == tag
+0x731380: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/interceptor_common.h
+0x7313e0: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/server_interceptor.h
+0x731440: !reverse_ && ops_ != nullptr && call_->client_rpc_info() != nullptr
+0x731488: call_->server_rpc_info() != nullptr
+0x7314b0: orig_send_message_ != nullptr
+0x7314d0: !ran_hijacking_interceptor_
+0x7314f0: hooks_[static_cast<size_t>( experimental::InterceptionHookPoints::PRE_SEND_MESSAGE)]
+0x731548: serializer_(*orig_send_message_).ok()
+0x731570: ops_
+0x731580: hooks_[static_cast<size_t>( experimental::InterceptionHookPoints::PRE_RECV_MESSAGE)]
+0x7315d8: callback_
+0x7315f0: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/call_op_set.h
+0x731648: debug_error_string_ == nullptr
+0x731668: Couldn't initialize byte buffer reader
+0x731690: backup_count_ <= INT_MAX
+0x7316b0: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/proto_buffer_reader.h
+0x731710: count <= static_cast<int>(GRPC_SLICE_LENGTH(*slice_))
+0x731748: GRPC_SLICE_LENGTH(*slice_) <= INT_MAX
+0x731770: [GRPCJVMTIClient::GetBLCSettings] nullptr
+0x7317a0: [GRPCJVMTIClient::GetBLCSettings] Recieved 
+0x7317d0: GC|C::GBLCS] GRPC Failed: 
+0x7317f0: [GRPCJVMTIClient::GetBLCSettings] nullptr 2
+0x731820: g_core_codegen_interface->grpc_call_start_batch( call_.call(), nullptr, 0, core_cq_tag(), nullptr) == GRPC_CALL_OK
+0x7318a0: D:\Badlion\badlionclient\thirdparty\grpc\include\grpcpp/impl/codegen/sync_stream.h
+0x7318f8: cq_.Pluck(&ops)
+0x731908: No payload

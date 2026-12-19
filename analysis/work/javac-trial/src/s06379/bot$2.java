@@ -1,0 +1,15 @@
+import java.util.Set;
+
+class bot$2 implements bmb {
+   bot$2(bot var1, Set var2) {
+      this.this$0 = var1;
+      this.val$set = var2;
+   }
+
+   public void a(bmh var1) {
+      for (jy var3 : this.val$set) {
+         bmi var4 = var1.a(var3);
+         bot.a(this.this$0).put(var3, var4);
+      }
+   }
+}

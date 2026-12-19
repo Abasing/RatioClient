@@ -1,0 +1,1652 @@
+===== DAT classes=7227 =====
+ 5672 net/badlion/a
+  936 net/badlion/clientcommon
+   30 net/hypixel/modapi
+   19 com/mlomb/freetypejni
+   17 net/badlion/client
+    7 net/hypixel/data
+    4 net/minecraft/client
+    2 org/cef/browser
+    1 aab
+    1 abv
+    1 abw
+    1 add
+    1 add$a
+    1 adm
+    1 adm$1
+    1 adm$2
+    1 adm$3
+    1 adm$4
+    1 aea
+    1 aea$1
+    1 aea$2
+    1 aea$3
+    1 aea$a
+    1 afb
+    1 afh
+    1 afh$1
+    1 afh$2
+    1 afh$3
+    1 afh$4
+    1 afh$a
+    1 afh$b
+    1 afz
+    1 agn
+    1 ahc
+    1 ahv
+    1 aid
+    1 aip
+    1 aip$a
+    1 ajd
+    1 ajd$a
+    1 akd
+    1 akw
+    1 akw$1
+    1 akw$2
+    1 akw$3
+    1 aln
+    1 aln$1
+    1 aln$2
+    1 ama
+    1 ama$1
+    1 ama$2
+    1 ama$a
+    1 amy
+    1 amy$1
+    1 amy$2
+    1 amy$3
+    1 amy$a
+    1 aug
+    1 aui
+    1 aul
+    1 aum
+    1 aum$1
+    1 auo
+    1 auz
+    1 ava
+    1 avb
+    1 ave
+    1 ave$1
+    1 ave$10
+    1 ave$11
+    1 ave$12
+    1 ave$13
+    1 ave$14
+    1 ave$15
+    1 ave$16
+    1 ave$17
+    1 ave$18
+    1 ave$2
+    1 ave$3
+    1 ave$4
+    1 ave$5
+    1 ave$6
+    1 ave$7
+    1 ave$8
+    1 ave$9
+    1 avf
+    1 avh
+    1 avh$1
+    1 avh$2
+    1 avh$a
+    1 avi
+    1 avj
+    1 avm
+    1 avm$a
+    1 avn
+    1 avo
+    1 avp
+    1 avq
+    1 avq$1
+    1 avq$a
+    1 avr
+    1 avs
+    1 avt
+    1 avu
+    1 avv
+    1 avv$1
+    1 avw
+    1 avz
+    1 awf
+    1 awf$a
+    1 awh
+    1 awh$1
+    1 awh$a
+    1 awi
+    1 awv
+    1 awz
+    1 awz$1
+    1 axa
+    1 axa$a
+    1 axd
+    1 axd$1
+    1 axe
+    1 axg
+    1 axh
+    1 axi
+    1 axi$1
+    1 axk
+    1 axl
+    1 axl$a
+    1 axn
+    1 axn$1
+    1 axp
+    1 axr
+    1 axs
+    1 axu
+    1 axv
+    1 axv$a
+    1 ayb
+    1 ayd
+    1 ayf
+    1 ayf$a
+    1 ayf$a$1
+    1 ayf$b
+    1 ayf$c
+    1 ayf$c$1
+    1 ayf$d
+    1 ayf$e
+    1 ayi
+    1 ayi$1
+    1 ayi$a
+    1 ayi$b
+    1 ayj
+    1 ayl
+    1 aym
+    1 ayn
+    1 ayn$a
+    1 ayn$b
+    1 ayn$c
+    1 ayn$d
+    1 ayo
+    1 ayo$a
+    1 ayp
+    1 ayr
+    1 ays
+    1 ayu
+    1 ayu$a
+    1 ayu$b
+    1 ayv
+    1 ayw
+    1 ayy
+    1 ayz
+    1 aza
+    1 azb
+    1 azc
+    1 azd
+    1 azd$a
+    1 aze
+    1 azh
+    1 azj
+    1 azk
+    1 azk$1
+    1 azl
+    1 azo
+    1 azp
+    1 azp$1
+    1 b
+    1 b$1
+    1 b$2
+    1 b$3
+    1 b$4
+    1 b$5
+    1 b$6
+    1 b$7
+    1 b$8
+    1 b$9
+    1 bbd
+    1 bbj
+    1 bbo
+    1 bbr
+    1 bbs
+    1 bcc
+    1 bcr
+    1 bct
+    1 bcx
+    1 bcx$1
+    1 bcy
+    1 bcy$1
+    1 bcy$2
+    1 bcy$3
+    1 bcy$3$1
+    1 bcy$3$1$1
+    1 bcy$4
+    1 bcz
+    1 bda
+    1 bdb
+    1 bdb$1
+    1 bdb$2
+    1 bdb$3
+    1 bdb$4
+    1 bdc
+    1 bdc$1
+    1 bdc$2
+    1 bdd
+    1 bde
+    1 bde$a
+    1 bdf
+    1 bdg
+    1 bdg$1
+    1 bdg$2
+    1 bdg$2$1
+    1 bds
+    1 bds$a
+    1 beb
+    1 bec
+    1 bec$1
+    1 bec$2
+    1 bec$3
+    1 bec$4
+    1 beo
+    1 beo$a
+    1 bep
+    1 bet
+    1 bev
+    1 bew
+    1 bex
+    1 bfc
+    1 bfd
+    1 bfd$1
+    1 bfd$2
+    1 bfd$a
+    1 bfg
+    1 bfh
+    1 bfi
+    1 bfk
+    1 bfk$1
+    1 bfk$2
+    1 bfk$3
+    1 bfk$4
+    1 bfl
+    1 bfl$1
+    1 bfl$a
+    1 bfl$b
+    1 bfl$c
+    1 bfl$d
+    1 bfl$e
+    1 bfl$f
+    1 bfl$g
+    1 bfl$h
+    1 bfl$i
+    1 bfl$j
+    1 bfl$k
+    1 bfl$l
+    1 bfl$m
+    1 bfl$n
+    1 bfl$o
+    1 bfl$p
+    1 bfl$q
+    1 bfl$r
+    1 bfn
+    1 bfn$1
+    1 bfr
+    1 bfr$1
+    1 bfr$2
+    1 bfr$a
+    1 bfs
+    1 bft
+    1 bfw
+    1 bfx
+    1 bfy
+    1 bga
+    1 bgd
+    1 bge
+    1 bgf
+    1 bgf$1
+    1 bgf$a
+    1 bgf$b
+    1 bgf$c
+    1 bgf$d
+    1 bgl
+    1 bgl$1
+    1 bgl$a
+    1 bgl$b
+    1 bgl$c
+    1 bgm
+    1 bgm$a
+    1 bgm$b
+    1 bgm$c
+    1 bgm$c$a
+    1 bgm$d
+    1 bgo
+    1 bgo$1
+    1 bgp
+    1 bgp$1
+    1 bgp$a
+    1 bgp$b
+    1 bgu
+    1 bgv
+    1 bgw
+    1 bgx
+    1 bgx$1
+    1 bgx$a
+    1 bhc
+    1 bhe
+    1 bhg
+    1 bhh
+    1 bhj
+    1 bhl
+    1 bhn
+    1 bhn$a
+    1 bhn$b
+    1 bho
+    1 bho$1
+    1 bho$2
+    1 bho$3
+    1 bht
+    1 bib
+    1 big
+    1 big$1
+    1 bih
+    1 bis
+    1 biu
+    1 biv
+    1 biw
+    1 biz
+    1 bjf
+    1 bjg
+    1 bjh
+    1 bjh$1
+    1 bjh$2
+    1 bjh$3
+    1 bjh$4
+    1 bjh$5
+    1 bjh$6
+    1 bjh$7
+    1 bjh$8
+    1 bjh$9
+    1 bjl
+    1 bjl$1
+    1 bjx
+    1 bjx$1
+    1 bkc
+    1 bkm
+    1 bkm$1
+    1 bkn
+    1 bkn$1
+    1 bko
+    1 bkp
+    1 bks
+    1 bky
+    1 bln
+    1 blq
+    1 blr
+    1 bly
+    1 blz
+    1 bma
+    1 bme
+    1 bmf
+    1 bmf$a
+    1 bmf$b
+    1 bmh
+    1 bmh$1
+    1 bmh$2
+    1 bmh$3
+    1 bmi
+    1 bmi$1
+    1 bmj
+    1 bmj$1
+    1 bml
+    1 bmt
+    1 bmx
+    1 bna
+    1 bnb
+    1 bnb$a
+    1 bnc
+    1 bnd
+    1 bng
+    1 bnh
+    1 bni
+    1 bnk
+    1 bnm
+    1 bnm$1
+    1 bnm$2
+    1 bnm$3
+    1 bnm$a
+    1 bnn
+    1 bnn$1
+    1 bno
+    1 bnp
+    1 bnp$1
+    1 bnp$2
+    1 bnp$3
+    1 bnp$3$1
+    1 bnp$a
+    1 bns
+    1 bnt
+    1 bot
+    1 bot$1
+    1 bot$2
+    1 bou
+    1 bov
+    1 bpx
+    1 bpx$1
+    1 bpx$1$1
+    1 bpx$2
+    1 bpx$2$1
+    1 bpx$a
+    1 bpz
+    1 bpz$1
+    1 bpz$2
+    1 bpz$3
+    1 bqa
+    1 bqs
+    1 cm
+    1 cm$1
+    1 cm$a
+    1 cm$b
+    1 cm$b$a
+    1 cq
+    1 cq$1
+    1 cq$a
+    1 cq$b
+    1 cq$c
+    1 dn
+    1 dn$1
+    1 dn$2
+    1 dx
+    1 dy
+    1 ef
+    1 ei
+    1 ek
+    1 ek$1
+    1 ek$2
+    1 ek$3
+    1 ek$4
+    1 ek$5
+    1 ek$6
+    1 ek$a
+    1 en
+    1 eo
+    1 eq
+    1 eu
+    1 eu$a
+    1 ex
+    1 ey
+    1 fa
+    1 fb
+    1 fn
+    1 fp
+    1 fz
+    1 fz$a
+    1 gu
+    1 gz
+    1 gz$1
+    1 gz$a
+    1 gz$b
+    1 hr
+    1 ie
+    1 jg
+    1 le
+    1 le$1
+    1 le$a
+    1 ll
+    1 ll$1
+    1 ll$2
+    1 ll$3
+    1 ll$4
+    1 ll$5
+    1 ll$6
+    1 ll$7
+    1 lt
+    1 lt$1
+    1 lt$2
+    1 lt$a
+    1 lt$b
+    1 lx
+    1 lx$1
+    1 ne
+    1 ne$1
+    1 no
+    1 nt
+    1 nt$a
+    1 pk
+    1 pk$1
+    1 pk$2
+    1 pk$3
+    1 pk$4
+    1 pr
+    1 pr$1
+    1 pz
+    1 pz$a
+    1 ur
+    1 uz
+    1 vo
+    1 vo$1
+    1 vo$a
+    1 vo$b
+    1 vo$c
+    1 wn
+    1 wn$1
+    1 wn$a
+    1 wn$b
+    1 wq
+    1 xc
+    1 xi
+    1 xo
+    1 yg
+    1 yv
+    1 zq
+    1 zw
+    1 zw$1
+    1 zw$10
+    1 zw$11
+    1 zw$12
+    1 zw$13
+    1 zw$14
+    1 zw$15
+    1 zw$16
+    1 zw$17
+    1 zw$2
+    1 zw$3
+    1 zw$4
+    1 zw$5
+    1 zw$6
+    1 zw$7
+    1 zw$8
+    1 zw$9
+    1 zw$a
+    1 zx
+--- named packages deeper counts (non net/badlion/a) ---
+   19 com/mlomb/freetypejni
+    4 net/badlion/client
+    6 net/badlion/client/mods/misc
+    5 net/badlion/client/mods/render
+    1 net/badlion/client/tweaker/BadlionTransformer
+    1 net/badlion/client/tweaker/BadlionTweaker
+    1 net/badlion/clientcommon/cef/JSCallback
+    1 net/badlion/clientcommon/cef/Param
+    1 net/badlion/clientcommon/cef/WinTrustChecker
+    1 net/badlion/clientcommon/cef/WinTrustChecker$a
+    1 net/badlion/clientcommon/cef/WinTrustChecker$a$a
+    1 net/badlion/clientcommon/cef/WinTrustChecker$b
+    1 net/badlion/clientcommon/cef/WinTrustChecker$b$a
+    1 net/badlion/clientcommon/cef/WinTrustChecker$c
+    1 net/badlion/clientcommon/cef/WinTrustChecker$d
+    1 net/badlion/clientcommon/cef/WinTrustChecker$e
+    1 net/badlion/clientcommon/cef/WinTrustChecker$f
+    1 net/badlion/clientcommon/cef/WinTrustChecker$g
+    1 net/badlion/clientcommon/cef/WinTrustChecker$h
+    1 net/badlion/clientcommon/cef/WinTrustChecker$h$a
+    1 net/badlion/clientcommon/cef/WinTrustChecker$h$b
+    1 net/badlion/clientcommon/cef/a
+    1 net/badlion/clientcommon/cef/a$a
+    1 net/badlion/clientcommon/cef/b
+    1 net/badlion/clientcommon/cef/c
+    1 net/badlion/clientcommon/cef/d
+    1 net/badlion/clientcommon/cef/e
+    1 net/badlion/clientcommon/cef/f
+    1 net/badlion/clientcommon/cef/g
+    1 net/badlion/clientcommon/cef/h
+    1 net/badlion/clientcommon/cef/i
+    1 net/badlion/clientcommon/cef/j
+    1 net/badlion/clientcommon/cef/k
+    1 net/badlion/clientcommon/cef/l
+    1 net/badlion/clientcommon/cef/m
+    1 net/badlion/clientcommon/cef/n
+    1 net/badlion/clientcommon/cef/o
+   39 net/badlion/clientcommon/emotes/emotes
+    1 net/badlion/clientcommon/event/Event
+    1 net/badlion/clientcommon/event/a
+    1 net/badlion/clientcommon/hooks/EncryptionHooks
+    1 net/badlion/clientcommon/hooks/a
+    1 net/badlion/clientcommon/hooks/b
+    1 net/badlion/clientcommon/hooks/c
+    1 net/badlion/clientcommon/hooks/d
+    1 net/badlion/clientcommon/hooks/e
+    1 net/badlion/clientcommon/hooks/f
+    1 net/badlion/clientcommon/hooks/g
+    1 net/badlion/clientcommon/hooks/h
+    1 net/badlion/clientcommon/hooks/i
+    1 net/badlion/clientcommon/hooks/j
+    1 net/badlion/clientcommon/hooks/k
+    1 net/badlion/clientcommon/hooks/k$a
+    1 net/badlion/clientcommon/hooks/k$b
+    1 net/badlion/clientcommon/hooks/l
+    1 net/badlion/clientcommon/hooks/m
+    1 net/badlion/clientcommon/hooks/n
+    1 net/badlion/clientcommon/hooks/o
+    1 net/badlion/clientcommon/main/Launch
+   12 net/badlion/clientcommon/manager/buffer
+    7 net/badlion/clientcommon/manager/survey
+    7 net/badlion/clientcommon/mods/importer
+  252 net/badlion/clientcommon/mods/misc
+  285 net/badlion/clientcommon/mods/render
+    1 net/badlion/clientcommon/redirect/GLTweaker
+    1 net/badlion/clientcommon/redirect/a
+    1 net/badlion/clientcommon/redirect/b
+    1 net/badlion/clientcommon/redirect/b$a
+    1 net/badlion/clientcommon/redirect/c
+    1 net/badlion/clientcommon/redirect/d
+    1 net/badlion/clientcommon/redirect/e
+    6 net/badlion/clientcommon/type/chat
+   30 net/badlion/clientcommon/type/cosmetics
+   11 net/badlion/clientcommon/type/transformer
+    1 net/badlion/clientcommon/util/A
+    1 net/badlion/clientcommon/util/AWTUtils
+    1 net/badlion/clientcommon/util/B
+    1 net/badlion/clientcommon/util/C
+    1 net/badlion/clientcommon/util/D
+    1 net/badlion/clientcommon/util/E
+    1 net/badlion/clientcommon/util/F
+    1 net/badlion/clientcommon/util/G
+    1 net/badlion/clientcommon/util/H
+    1 net/badlion/clientcommon/util/I
+    1 net/badlion/clientcommon/util/Internals
+    1 net/badlion/clientcommon/util/J
+    1 net/badlion/clientcommon/util/K
+    1 net/badlion/clientcommon/util/L
+    1 net/badlion/clientcommon/util/M
+    1 net/badlion/clientcommon/util/N
+    1 net/badlion/clientcommon/util/O
+    1 net/badlion/clientcommon/util/P
+    1 net/badlion/clientcommon/util/Pair
+    1 net/badlion/clientcommon/util/Q
+    1 net/badlion/clientcommon/util/R
+    1 net/badlion/clientcommon/util/S
+    1 net/badlion/clientcommon/util/T
+    1 net/badlion/clientcommon/util/U
+    1 net/badlion/clientcommon/util/V
+    1 net/badlion/clientcommon/util/V$a
+    1 net/badlion/clientcommon/util/W
+    1 net/badlion/clientcommon/util/X
+    1 net/badlion/clientcommon/util/X$a
+    1 net/badlion/clientcommon/util/Y
+    1 net/badlion/clientcommon/util/Z
+    1 net/badlion/clientcommon/util/Z$a
+    1 net/badlion/clientcommon/util/a
+    1 net/badlion/clientcommon/util/aA
+    1 net/badlion/clientcommon/util/aA$a
+    1 net/badlion/clientcommon/util/aB
+    1 net/badlion/clientcommon/util/aC
+    1 net/badlion/clientcommon/util/aC$a
+    1 net/badlion/clientcommon/util/aC$b
+    1 net/badlion/clientcommon/util/aD
+    1 net/badlion/clientcommon/util/aE
+    1 net/badlion/clientcommon/util/aF
+    1 net/badlion/clientcommon/util/aF$a
+    1 net/badlion/clientcommon/util/aF$b
+    1 net/badlion/clientcommon/util/aG
+    1 net/badlion/clientcommon/util/aH
+    1 net/badlion/clientcommon/util/aI
+    1 net/badlion/clientcommon/util/aJ
+    1 net/badlion/clientcommon/util/aK
+    1 net/badlion/clientcommon/util/aL
+    1 net/badlion/clientcommon/util/aM
+    1 net/badlion/clientcommon/util/aN
+    1 net/badlion/clientcommon/util/aO
+    1 net/badlion/clientcommon/util/aP
+    1 net/badlion/clientcommon/util/aQ
+    1 net/badlion/clientcommon/util/aR
+    1 net/badlion/clientcommon/util/aS
+    1 net/badlion/clientcommon/util/aT
+    1 net/badlion/clientcommon/util/aU
+    1 net/badlion/clientcommon/util/aV
+    1 net/badlion/clientcommon/util/aW
+    1 net/badlion/clientcommon/util/aX
+    1 net/badlion/clientcommon/util/aY
+    1 net/badlion/clientcommon/util/aZ
+    1 net/badlion/clientcommon/util/aa
+    1 net/badlion/clientcommon/util/ab
+    1 net/badlion/clientcommon/util/ac
+    1 net/badlion/clientcommon/util/ad
+    1 net/badlion/clientcommon/util/ae
+    1 net/badlion/clientcommon/util/af
+    1 net/badlion/clientcommon/util/ag
+    1 net/badlion/clientcommon/util/ag$a
+    1 net/badlion/clientcommon/util/ag$b
+    1 net/badlion/clientcommon/util/ag$c
+    1 net/badlion/clientcommon/util/ag$d
+    1 net/badlion/clientcommon/util/ah
+    1 net/badlion/clientcommon/util/ai
+    1 net/badlion/clientcommon/util/aj
+    1 net/badlion/clientcommon/util/ak
+    1 net/badlion/clientcommon/util/al
+    1 net/badlion/clientcommon/util/am
+    1 net/badlion/clientcommon/util/an
+    1 net/badlion/clientcommon/util/ao
+    1 net/badlion/clientcommon/util/ap
+    1 net/badlion/clientcommon/util/aq
+    1 net/badlion/clientcommon/util/ar
+    1 net/badlion/clientcommon/util/as
+    1 net/badlion/clientcommon/util/at
+    1 net/badlion/clientcommon/util/au
+    1 net/badlion/clientcommon/util/av
+    1 net/badlion/clientcommon/util/aw
+    1 net/badlion/clientcommon/util/ax
+    1 net/badlion/clientcommon/util/ay
+    1 net/badlion/clientcommon/util/az
+    1 net/badlion/clientcommon/util/b
+    1 net/badlion/clientcommon/util/b$a
+    1 net/badlion/clientcommon/util/b$b
+    1 net/badlion/clientcommon/util/b$c
+    1 net/badlion/clientcommon/util/bA
+    1 net/badlion/clientcommon/util/bB
+    1 net/badlion/clientcommon/util/bC
+    1 net/badlion/clientcommon/util/bC$a
+    1 net/badlion/clientcommon/util/bD
+    1 net/badlion/clientcommon/util/bE
+    1 net/badlion/clientcommon/util/bF
+    1 net/badlion/clientcommon/util/bG
+    1 net/badlion/clientcommon/util/bH
+    1 net/badlion/clientcommon/util/bI
+    1 net/badlion/clientcommon/util/bJ
+    1 net/badlion/clientcommon/util/bK
+    1 net/badlion/clientcommon/util/bL
+    1 net/badlion/clientcommon/util/bM
+    1 net/badlion/clientcommon/util/bN
+    1 net/badlion/clientcommon/util/bO
+    1 net/badlion/clientcommon/util/bP
+    1 net/badlion/clientcommon/util/bQ
+    1 net/badlion/clientcommon/util/bR
+    1 net/badlion/clientcommon/util/bS
+    1 net/badlion/clientcommon/util/bT
+    1 net/badlion/clientcommon/util/bU
+    1 net/badlion/clientcommon/util/bV
+    1 net/badlion/clientcommon/util/bV$a
+    1 net/badlion/clientcommon/util/bV$b
+    1 net/badlion/clientcommon/util/bW
+    1 net/badlion/clientcommon/util/bX
+    1 net/badlion/clientcommon/util/bY
+    1 net/badlion/clientcommon/util/bZ
+    1 net/badlion/clientcommon/util/bZ$a
+    1 net/badlion/clientcommon/util/ba
+    1 net/badlion/clientcommon/util/bb
+    1 net/badlion/clientcommon/util/bc
+    1 net/badlion/clientcommon/util/bd
+    1 net/badlion/clientcommon/util/be
+    1 net/badlion/clientcommon/util/bf
+    1 net/badlion/clientcommon/util/bg
+    1 net/badlion/clientcommon/util/bg$a
+    1 net/badlion/clientcommon/util/bh
+    1 net/badlion/clientcommon/util/bi
+    1 net/badlion/clientcommon/util/bj
+    1 net/badlion/clientcommon/util/bk
+    1 net/badlion/clientcommon/util/bk$a
+    1 net/badlion/clientcommon/util/bk$b
+    1 net/badlion/clientcommon/util/bl
+    1 net/badlion/clientcommon/util/bm
+    1 net/badlion/clientcommon/util/bm$a
+    1 net/badlion/clientcommon/util/bm$b
+    1 net/badlion/clientcommon/util/bm$c
+    1 net/badlion/clientcommon/util/bn
+    1 net/badlion/clientcommon/util/bo
+    1 net/badlion/clientcommon/util/bp
+    1 net/badlion/clientcommon/util/bp$a
+    1 net/badlion/clientcommon/util/bq
+    1 net/badlion/clientcommon/util/br
+    1 net/badlion/clientcommon/util/bs
+    1 net/badlion/clientcommon/util/bt
+    1 net/badlion/clientcommon/util/bu
+    1 net/badlion/clientcommon/util/bv
+    1 net/badlion/clientcommon/util/bw
+    1 net/badlion/clientcommon/util/bx
+    1 net/badlion/clientcommon/util/by
+    1 net/badlion/clientcommon/util/bz
+    1 net/badlion/clientcommon/util/c
+    1 net/badlion/clientcommon/util/cA
+    1 net/badlion/clientcommon/util/cB
+    1 net/badlion/clientcommon/util/cB$a
+    1 net/badlion/clientcommon/util/cC
+    1 net/badlion/clientcommon/util/cD
+    1 net/badlion/clientcommon/util/cE
+    1 net/badlion/clientcommon/util/ca
+    1 net/badlion/clientcommon/util/cb
+    1 net/badlion/clientcommon/util/cc
+    1 net/badlion/clientcommon/util/cc$a
+    1 net/badlion/clientcommon/util/cd
+    1 net/badlion/clientcommon/util/ce
+    1 net/badlion/clientcommon/util/cf
+    1 net/badlion/clientcommon/util/cg
+    1 net/badlion/clientcommon/util/ch
+    1 net/badlion/clientcommon/util/ci
+    1 net/badlion/clientcommon/util/cj
+    1 net/badlion/clientcommon/util/ck
+    1 net/badlion/clientcommon/util/cl
+    1 net/badlion/clientcommon/util/cm
+    1 net/badlion/clientcommon/util/cn
+    1 net/badlion/clientcommon/util/co
+    1 net/badlion/clientcommon/util/cp
+    1 net/badlion/clientcommon/util/cq
+    1 net/badlion/clientcommon/util/cr
+    1 net/badlion/clientcommon/util/cs
+    1 net/badlion/clientcommon/util/ct
+    1 net/badlion/clientcommon/util/cu
+    1 net/badlion/clientcommon/util/cv
+    1 net/badlion/clientcommon/util/cw
+    1 net/badlion/clientcommon/util/cx
+    1 net/badlion/clientcommon/util/cy
+    1 net/badlion/clientcommon/util/cz
+    1 net/badlion/clientcommon/util/d
+    1 net/badlion/clientcommon/util/e
+    1 net/badlion/clientcommon/util/f
+    1 net/badlion/clientcommon/util/g
+    1 net/badlion/clientcommon/util/h
+    1 net/badlion/clientcommon/util/h$a
+    1 net/badlion/clientcommon/util/i
+    1 net/badlion/clientcommon/util/j
+    1 net/badlion/clientcommon/util/j$a
+    1 net/badlion/clientcommon/util/j$b
+    1 net/badlion/clientcommon/util/j$c
+    1 net/badlion/clientcommon/util/j$d
+    1 net/badlion/clientcommon/util/k
+    1 net/badlion/clientcommon/util/l
+    1 net/badlion/clientcommon/util/m
+    1 net/badlion/clientcommon/util/n
+    1 net/badlion/clientcommon/util/o
+    1 net/badlion/clientcommon/util/p
+    1 net/badlion/clientcommon/util/p$a
+    1 net/badlion/clientcommon/util/q
+    1 net/badlion/clientcommon/util/r
+    1 net/badlion/clientcommon/util/s
+    1 net/badlion/clientcommon/util/t
+    1 net/badlion/clientcommon/util/t$a
+    1 net/badlion/clientcommon/util/t$b
+    1 net/badlion/clientcommon/util/u
+    1 net/badlion/clientcommon/util/v
+    1 net/badlion/clientcommon/util/v$a
+    1 net/badlion/clientcommon/util/v$b
+    1 net/badlion/clientcommon/util/w
+    1 net/badlion/clientcommon/util/x
+    1 net/badlion/clientcommon/util/y
+    1 net/badlion/clientcommon/util/z
+    1 net/hypixel/data/rank/MonthlyPackageRank
+    1 net/hypixel/data/rank/PackageRank
+    1 net/hypixel/data/rank/PlayerRank
+    1 net/hypixel/data/region/Environment
+    1 net/hypixel/data/type/GameType
+    1 net/hypixel/data/type/LobbyType
+    1 net/hypixel/data/type/ServerType
+    2 net/hypixel/modapi
+    1 net/hypixel/modapi/error/BuiltinErrorReason
+    1 net/hypixel/modapi/error/ErrorReason
+    1 net/hypixel/modapi/error/ModAPIException
+    1 net/hypixel/modapi/error/UnknownErrorReason
+    1 net/hypixel/modapi/handler/ClientboundPacketHandler
+    1 net/hypixel/modapi/handler/ErrorHandler
+    1 net/hypixel/modapi/handler/RegisteredHandler
+    1 net/hypixel/modapi/packet/ClientboundHypixelPacket
+    1 net/hypixel/modapi/packet/EventPacket
+    1 net/hypixel/modapi/packet/HypixelPacket
+    1 net/hypixel/modapi/packet/PacketRegistry
+    1 net/hypixel/modapi/packet/PacketRegistry$Registration
+    1 net/hypixel/modapi/packet/PacketRegistry$RegistrationBuilder
+   14 net/hypixel/modapi/packet/impl
+    1 net/hypixel/modapi/serializer/PacketSerializer
+    1 net/minecraft/client/main/Main
+    1 net/minecraft/client/main/Main$1
+    1 net/minecraft/client/main/Main$2
+    1 net/minecraft/client/model/ModelBed
+    2 org/cef/browser
+--- net/badlion/client files ---
+  net/badlion/client/Wrapper
+  net/badlion/client/a
+  net/badlion/client/b
+  net/badlion/client/c
+  net/badlion/client/mods/misc/AntiXray
+  net/badlion/client/mods/misc/BlockOverlay
+  net/badlion/client/mods/misc/EnchantGlint
+  net/badlion/client/mods/misc/Perspective
+  net/badlion/client/mods/misc/a
+  net/badlion/client/mods/misc/b
+  net/badlion/client/mods/render/ClearWater
+  net/badlion/client/mods/render/Hitboxes
+  net/badlion/client/mods/render/ItemPhysic
+  net/badlion/client/mods/render/Particles
+  net/badlion/client/mods/render/schematica/SchematicaImpl
+  net/badlion/client/tweaker/BadlionTransformer
+  net/badlion/client/tweaker/BadlionTweaker
+--- clientcommon/hooks/main/redirect/event/manager files ---
+  net/badlion/clientcommon/event/Event
+  net/badlion/clientcommon/event/a
+  net/badlion/clientcommon/hooks/EncryptionHooks
+  net/badlion/clientcommon/hooks/a
+  net/badlion/clientcommon/hooks/b
+  net/badlion/clientcommon/hooks/c
+  net/badlion/clientcommon/hooks/d
+  net/badlion/clientcommon/hooks/e
+  net/badlion/clientcommon/hooks/f
+  net/badlion/clientcommon/hooks/g
+  net/badlion/clientcommon/hooks/h
+  net/badlion/clientcommon/hooks/i
+  net/badlion/clientcommon/hooks/j
+  net/badlion/clientcommon/hooks/k
+  net/badlion/clientcommon/hooks/k$a
+  net/badlion/clientcommon/hooks/k$b
+  net/badlion/clientcommon/hooks/l
+  net/badlion/clientcommon/hooks/m
+  net/badlion/clientcommon/hooks/n
+  net/badlion/clientcommon/hooks/o
+  net/badlion/clientcommon/main/Launch
+  net/badlion/clientcommon/manager/buffer/AsyncGLThread
+  net/badlion/clientcommon/manager/buffer/a
+  net/badlion/clientcommon/manager/buffer/b
+  net/badlion/clientcommon/manager/buffer/c
+  net/badlion/clientcommon/manager/buffer/d
+  net/badlion/clientcommon/manager/buffer/e
+  net/badlion/clientcommon/manager/buffer/f
+  net/badlion/clientcommon/manager/buffer/f$a
+  net/badlion/clientcommon/manager/buffer/f$b
+  net/badlion/clientcommon/manager/buffer/g
+  net/badlion/clientcommon/manager/buffer/g$a
+  net/badlion/clientcommon/manager/buffer/h
+  net/badlion/clientcommon/manager/survey/Tutorial
+  net/badlion/clientcommon/manager/survey/Tutorial$Step
+  net/badlion/clientcommon/manager/survey/Tutorial$Step$a
+  net/badlion/clientcommon/manager/survey/a
+  net/badlion/clientcommon/manager/survey/a$a
+  net/badlion/clientcommon/manager/survey/b
+  net/badlion/clientcommon/manager/survey/c
+  net/badlion/clientcommon/redirect/GLTweaker
+  net/badlion/clientcommon/redirect/a
+  net/badlion/clientcommon/redirect/b
+  net/badlion/clientcommon/redirect/b$a
+  net/badlion/clientcommon/redirect/c
+  net/badlion/clientcommon/redirect/d
+  net/badlion/clientcommon/redirect/e
+--- clientcommon/mods files ---
+  net/badlion/clientcommon/mods/importer/MappingFile
+  net/badlion/clientcommon/mods/importer/MappingFile$BoxMapping
+  net/badlion/clientcommon/mods/importer/MappingFile$ModMapping
+  net/badlion/clientcommon/mods/importer/MappingFile$ModName
+  net/badlion/clientcommon/mods/importer/a
+  net/badlion/clientcommon/mods/importer/b
+  net/badlion/clientcommon/mods/importer/c
+  net/badlion/clientcommon/mods/misc/replay/effects/impl/Saturation
+  net/badlion/clientcommon/mods/misc/replay/effects/impl/Shake
+  net/badlion/clientcommon/mods/misc/replay/effects/impl/Zoom
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/A
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/B
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/C
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/C$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/C$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/C$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/C$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/D
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/E
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/F
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/G
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/H
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I$e
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/I$f
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/J
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/K
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/K$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/L
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/M
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/PersistentValuesManager
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/PersistentValuesManager$SkyblockProfileKey
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/PersistentValuesManager$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/PersistentValuesManager$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/b$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/b$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/b$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/d$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/e
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/e$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/f
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/FishingData
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/FishingData$Event
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/FishingData$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/c$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/c$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/c$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing/c$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/g
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/g$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/g$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/g$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/h
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/i
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/j
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/k
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/l
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/m
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/m$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/DwarvenMinesData
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/DwarvenMinesData$State
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/e
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/f
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/g
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/h
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/i
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/j
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining/k
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/n
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$c$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$c$a$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/o$e
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/p
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/q
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/r
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/s
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/s$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/t
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/u
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/u$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/u$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/v
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/w
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/x
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/y
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/z
+  net/badlion/clientcommon/mods/misc/skyblockaddons/manager/z$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/A
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/B
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/C
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/D
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/E
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/F
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/FairySoulWaypoints
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/FairySoulWaypoints$FairySoul
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/G
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/H
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/I
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/J
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/K
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/L
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/M
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/M$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/M$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/N
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/O
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/O$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/O$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/O$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/P
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/P$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/P$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/P$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/P$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/Q
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/R
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/S
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/T
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/U
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/V
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/V$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/V$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/W
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/X
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/Y
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/Z
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aA
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aB
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aC
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aD
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aE
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aF
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aG
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aH
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aH$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aI
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aJ
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aa
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aa$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ab
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ac
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ad
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ae
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/af
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ag
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ag$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ag$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ah
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ai
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ai$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ai$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aj
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ak
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/al
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/am
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/an
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ao
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ap
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aq
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aq$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aq$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aq$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aq$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ar
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/as
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/at
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/au
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/av
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/aw
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ax
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ax$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ay
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/ay$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/az
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/DwarvenMinesScoreboard
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/DwarvenMinesScoreboard$DrillDisplayMode
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/DwarvenMinesScoreboard$ProgressDisplayType
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/DwarvenMinesScoreboard$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/e
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/f
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/f$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/g
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/h
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/i
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/j
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/k
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/l
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/l$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/m
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/n
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/n$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/n$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/o
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/p
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/p$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/q
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/r
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/s
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven/t
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/e
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/f
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/g
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/g$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/h
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/h$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/i
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/i$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/j
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/k
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/l
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/l$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/l$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/m
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/n
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/o
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/p
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/q
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/r
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/s
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/t
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/u
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/v
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/v$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/w
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/x
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/x$a
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/x$b
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/x$c
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/x$d
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/y
+  net/badlion/clientcommon/mods/misc/skyblockaddons/mods/z
+  net/badlion/clientcommon/mods/render/A
+  net/badlion/clientcommon/mods/render/B
+  net/badlion/clientcommon/mods/render/BedwarsTweaks
+  net/badlion/clientcommon/mods/render/C
+  net/badlion/clientcommon/mods/render/D
+  net/badlion/clientcommon/mods/render/D$a
+  net/badlion/clientcommon/mods/render/E
+  net/badlion/clientcommon/mods/render/F
+  net/badlion/clientcommon/mods/render/G
+  net/badlion/clientcommon/mods/render/H
+  net/badlion/clientcommon/mods/render/I
+  net/badlion/clientcommon/mods/render/I$a
+  net/badlion/clientcommon/mods/render/I$b
+  net/badlion/clientcommon/mods/render/I$c
+  net/badlion/clientcommon/mods/render/I$d
+  net/badlion/clientcommon/mods/render/I$e
+  net/badlion/clientcommon/mods/render/I$f
+  net/badlion/clientcommon/mods/render/J
+  net/badlion/clientcommon/mods/render/K
+  net/badlion/clientcommon/mods/render/K$a
+  net/badlion/clientcommon/mods/render/L
+  net/badlion/clientcommon/mods/render/M
+  net/badlion/clientcommon/mods/render/N
+  net/badlion/clientcommon/mods/render/O
+  net/badlion/clientcommon/mods/render/P
+  net/badlion/clientcommon/mods/render/Q
+  net/badlion/clientcommon/mods/render/R
+  net/badlion/clientcommon/mods/render/S
+  net/badlion/clientcommon/mods/render/T
+  net/badlion/clientcommon/mods/render/U
+  net/badlion/clientcommon/mods/render/V
+  net/badlion/clientcommon/mods/render/W
+  net/badlion/clientcommon/mods/render/X
+  net/badlion/clientcommon/mods/render/Y
+  net/badlion/clientcommon/mods/render/Z
+  net/badlion/clientcommon/mods/render/a
+  net/badlion/clientcommon/mods/render/aA
+  net/badlion/clientcommon/mods/render/aB
+  net/badlion/clientcommon/mods/render/aB$a
+  net/badlion/clientcommon/mods/render/aC
+  net/badlion/clientcommon/mods/render/aD
+  net/badlion/clientcommon/mods/render/aE
+  net/badlion/clientcommon/mods/render/aF
+  net/badlion/clientcommon/mods/render/aG
+  net/badlion/clientcommon/mods/render/aH
+  net/badlion/clientcommon/mods/render/aI
+  net/badlion/clientcommon/mods/render/aJ
+  net/badlion/clientcommon/mods/render/aK
+  net/badlion/clientcommon/mods/render/aL
+  net/badlion/clientcommon/mods/render/aM
+  net/badlion/clientcommon/mods/render/aN
+  net/badlion/clientcommon/mods/render/aO
+  net/badlion/clientcommon/mods/render/aO$a
+  net/badlion/clientcommon/mods/render/aP
+  net/badlion/clientcommon/mods/render/aQ
+  net/badlion/clientcommon/mods/render/aR
+  net/badlion/clientcommon/mods/render/aS
+  net/badlion/clientcommon/mods/render/aT
+  net/badlion/clientcommon/mods/render/aU
+  net/badlion/clientcommon/mods/render/aV
+  net/badlion/clientcommon/mods/render/aW
+  net/badlion/clientcommon/mods/render/aX
+  net/badlion/clientcommon/mods/render/aY
+  net/badlion/clientcommon/mods/render/aZ
+  net/badlion/clientcommon/mods/render/aa
+  net/badlion/clientcommon/mods/render/ab
+  net/badlion/clientcommon/mods/render/ac
+  net/badlion/clientcommon/mods/render/ad
+  net/badlion/clientcommon/mods/render/ae
+  net/badlion/clientcommon/mods/render/af
+  net/badlion/clientcommon/mods/render/ag
+  net/badlion/clientcommon/mods/render/ah
+  net/badlion/clientcommon/mods/render/ai
+  net/badlion/clientcommon/mods/render/aj
+  net/badlion/clientcommon/mods/render/ak
+  net/badlion/clientcommon/mods/render/al
+  net/badlion/clientcommon/mods/render/am
+  net/badlion/clientcommon/mods/render/an
+  net/badlion/clientcommon/mods/render/ao
+  net/badlion/clientcommon/mods/render/ap
+  net/badlion/clientcommon/mods/render/aq
+  net/badlion/clientcommon/mods/render/aq$a
+  net/badlion/clientcommon/mods/render/aq$b
+  net/badlion/clientcommon/mods/render/ar
+  net/badlion/clientcommon/mods/render/as
+  net/badlion/clientcommon/mods/render/at
+  net/badlion/clientcommon/mods/render/au
+  net/badlion/clientcommon/mods/render/av
+  net/badlion/clientcommon/mods/render/aw
+  net/badlion/clientcommon/mods/render/ax
+  net/badlion/clientcommon/mods/render/ay
+  net/badlion/clientcommon/mods/render/az
+  net/badlion/clientcommon/mods/render/b
+  net/badlion/clientcommon/mods/render/bA
+  net/badlion/clientcommon/mods/render/bB
+  net/badlion/clientcommon/mods/render/bC
+  net/badlion/clientcommon/mods/render/bC$a
+  net/badlion/clientcommon/mods/render/bD
+  net/badlion/clientcommon/mods/render/bE
+  net/badlion/clientcommon/mods/render/bF
+  net/badlion/clientcommon/mods/render/bG
+  net/badlion/clientcommon/mods/render/bH
+  net/badlion/clientcommon/mods/render/bI
+  net/badlion/clientcommon/mods/render/bJ
+  net/badlion/clientcommon/mods/render/bK
+  net/badlion/clientcommon/mods/render/bL
+  net/badlion/clientcommon/mods/render/bM
+  net/badlion/clientcommon/mods/render/bN
+  net/badlion/clientcommon/mods/render/bO
+  net/badlion/clientcommon/mods/render/bP
+  net/badlion/clientcommon/mods/render/bQ
+  net/badlion/clientcommon/mods/render/bR
+  net/badlion/clientcommon/mods/render/bS
+  net/badlion/clientcommon/mods/render/bT
+  net/badlion/clientcommon/mods/render/bU
+  net/badlion/clientcommon/mods/render/bV
+  net/badlion/clientcommon/mods/render/bW
+  net/badlion/clientcommon/mods/render/bX
+  net/badlion/clientcommon/mods/render/bY
+  net/badlion/clientcommon/mods/render/bY$a
+  net/badlion/clientcommon/mods/render/bY$b
+  net/badlion/clientcommon/mods/render/bZ
+  net/badlion/clientcommon/mods/render/ba
+  net/badlion/clientcommon/mods/render/bb
+  net/badlion/clientcommon/mods/render/bc
+  net/badlion/clientcommon/mods/render/bd
+  net/badlion/clientcommon/mods/render/be
+  net/badlion/clientcommon/mods/render/be$a
+  net/badlion/clientcommon/mods/render/bf
+  net/badlion/clientcommon/mods/render/bg
+  net/badlion/clientcommon/mods/render/bh
+  net/badlion/clientcommon/mods/render/bh$a
+  net/badlion/clientcommon/mods/render/bi
+  net/badlion/clientcommon/mods/render/bj
+  net/badlion/clientcommon/mods/render/bk
+  net/badlion/clientcommon/mods/render/bl
+  net/badlion/clientcommon/mods/render/bm
+  net/badlion/clientcommon/mods/render/bn
+  net/badlion/clientcommon/mods/render/bo
+  net/badlion/clientcommon/mods/render/bp
+  net/badlion/clientcommon/mods/render/bq
+  net/badlion/clientcommon/mods/render/br
+  net/badlion/clientcommon/mods/render/bs
+  net/badlion/clientcommon/mods/render/bs$a
+  net/badlion/clientcommon/mods/render/bt
+  net/badlion/clientcommon/mods/render/bu
+  net/badlion/clientcommon/mods/render/bv
+  net/badlion/clientcommon/mods/render/bw
+  net/badlion/clientcommon/mods/render/bx
+  net/badlion/clientcommon/mods/render/by
+  net/badlion/clientcommon/mods/render/bz
+  net/badlion/clientcommon/mods/render/c
+  net/badlion/clientcommon/mods/render/cA
+  net/badlion/clientcommon/mods/render/cB
+  net/badlion/clientcommon/mods/render/cC
+  net/badlion/clientcommon/mods/render/cD
+  net/badlion/clientcommon/mods/render/cE
+  net/badlion/clientcommon/mods/render/cF
+  net/badlion/clientcommon/mods/render/cG
+  net/badlion/clientcommon/mods/render/cH
+  net/badlion/clientcommon/mods/render/cI
+  net/badlion/clientcommon/mods/render/cJ
+  net/badlion/clientcommon/mods/render/cJ$a
+  net/badlion/clientcommon/mods/render/cK
+  net/badlion/clientcommon/mods/render/cL
+  net/badlion/clientcommon/mods/render/cM
+  net/badlion/clientcommon/mods/render/cM$a
+  net/badlion/clientcommon/mods/render/cN
+  net/badlion/clientcommon/mods/render/cO
+  net/badlion/clientcommon/mods/render/cP
+  net/badlion/clientcommon/mods/render/cQ
+  net/badlion/clientcommon/mods/render/cR
+  net/badlion/clientcommon/mods/render/cS
+  net/badlion/clientcommon/mods/render/cT
+  net/badlion/clientcommon/mods/render/cU
+  net/badlion/clientcommon/mods/render/cV
+  net/badlion/clientcommon/mods/render/cW
+  net/badlion/clientcommon/mods/render/cX
+  net/badlion/clientcommon/mods/render/cY
+  net/badlion/clientcommon/mods/render/cZ
+  net/badlion/clientcommon/mods/render/ca
+  net/badlion/clientcommon/mods/render/cb
+  net/badlion/clientcommon/mods/render/cc
+  net/badlion/clientcommon/mods/render/cd
+  net/badlion/clientcommon/mods/render/ce
+  net/badlion/clientcommon/mods/render/cf
+  net/badlion/clientcommon/mods/render/cg
+  net/badlion/clientcommon/mods/render/ch
+  net/badlion/clientcommon/mods/render/ci
+  net/badlion/clientcommon/mods/render/ci$a
+  net/badlion/clientcommon/mods/render/cj
+  net/badlion/clientcommon/mods/render/ck
+  net/badlion/clientcommon/mods/render/cl
+  net/badlion/clientcommon/mods/render/cm
+  net/badlion/clientcommon/mods/render/cn
+  net/badlion/clientcommon/mods/render/co
+  net/badlion/clientcommon/mods/render/cp
+  net/badlion/clientcommon/mods/render/cq
+  net/badlion/clientcommon/mods/render/cr
+  net/badlion/clientcommon/mods/render/cr$a
+  net/badlion/clientcommon/mods/render/crosshair/Preset
+  net/badlion/clientcommon/mods/render/crosshair/PresetSnapshot
+  net/badlion/clientcommon/mods/render/crosshair/a
+  net/badlion/clientcommon/mods/render/crosshair/b
+  net/badlion/clientcommon/mods/render/cs
+  net/badlion/clientcommon/mods/render/ct
+  net/badlion/clientcommon/mods/render/cu
+  net/badlion/clientcommon/mods/render/cv
+  net/badlion/clientcommon/mods/render/cw
+  net/badlion/clientcommon/mods/render/cx
+  net/badlion/clientcommon/mods/render/cy
+  net/badlion/clientcommon/mods/render/cz
+  net/badlion/clientcommon/mods/render/cz$a
+  net/badlion/clientcommon/mods/render/cz$b
+  net/badlion/clientcommon/mods/render/cz$c
+  net/badlion/clientcommon/mods/render/d
+  net/badlion/clientcommon/mods/render/da
+  net/badlion/clientcommon/mods/render/db
+  net/badlion/clientcommon/mods/render/dc
+  net/badlion/clientcommon/mods/render/dd
+  net/badlion/clientcommon/mods/render/de
+  net/badlion/clientcommon/mods/render/df
+  net/badlion/clientcommon/mods/render/dg
+  net/badlion/clientcommon/mods/render/dh
+  net/badlion/clientcommon/mods/render/dh$a
+  net/badlion/clientcommon/mods/render/di
+  net/badlion/clientcommon/mods/render/dj
+  net/badlion/clientcommon/mods/render/dj$a
+  net/badlion/clientcommon/mods/render/dj$b
+  net/badlion/clientcommon/mods/render/dj$c
+  net/badlion/clientcommon/mods/render/dk
+  net/badlion/clientcommon/mods/render/dl
+  net/badlion/clientcommon/mods/render/dm
+  net/badlion/clientcommon/mods/render/dm$a
+  net/badlion/clientcommon/mods/render/dn
+  net/badlion/clientcommon/mods/render/do
+  net/badlion/clientcommon/mods/render/dp
+  net/badlion/clientcommon/mods/render/dq
+  net/badlion/clientcommon/mods/render/e
+  net/badlion/clientcommon/mods/render/f
+  net/badlion/clientcommon/mods/render/f$a
+  net/badlion/clientcommon/mods/render/g
+  net/badlion/clientcommon/mods/render/g$a
+  net/badlion/clientcommon/mods/render/g$b
+  net/badlion/clientcommon/mods/render/g$c
+  net/badlion/clientcommon/mods/render/g$d
+  net/badlion/clientcommon/mods/render/h
+  net/badlion/clientcommon/mods/render/i
+  net/badlion/clientcommon/mods/render/j
+  net/badlion/clientcommon/mods/render/k
+  net/badlion/clientcommon/mods/render/keystrokes/animations/KeystrokesAnimationConfig
+  net/badlion/clientcommon/mods/render/keystrokes/animations/a
+  net/badlion/clientcommon/mods/render/keystrokes/animations/b
+  net/badlion/clientcommon/mods/render/keystrokes/animations/c
+  net/badlion/clientcommon/mods/render/keystrokes/animations/d
+  net/badlion/clientcommon/mods/render/keystrokes/animations/e
+  net/badlion/clientcommon/mods/render/keystrokes/animations/f
+  net/badlion/clientcommon/mods/render/l
+  net/badlion/clientcommon/mods/render/m
+  net/badlion/clientcommon/mods/render/mousestrokes/MouseStrokes
+  net/badlion/clientcommon/mods/render/mousestrokes/MouseStrokes$DotType
+  net/badlion/clientcommon/mods/render/mousestrokes/MouseStrokes$Type
+  net/badlion/clientcommon/mods/render/mousestrokes/a
+  net/badlion/clientcommon/mods/render/mousestrokes/b
+  net/badlion/clientcommon/mods/render/mousestrokes/c
+  net/badlion/clientcommon/mods/render/mousestrokes/d
+  net/badlion/clientcommon/mods/render/mousestrokes/e
+  net/badlion/clientcommon/mods/render/mousestrokes/f
+  net/badlion/clientcommon/mods/render/n
+  net/badlion/clientcommon/mods/render/o
+  net/badlion/clientcommon/mods/render/p
+  net/badlion/clientcommon/mods/render/q
+  net/badlion/clientcommon/mods/render/r
+  net/badlion/clientcommon/mods/render/s
+  net/badlion/clientcommon/mods/render/t
+  net/badlion/clientcommon/mods/render/u
+  net/badlion/clientcommon/mods/render/v
+  net/badlion/clientcommon/mods/render/w
+  net/badlion/clientcommon/mods/render/w$a
+  net/badlion/clientcommon/mods/render/w$b
+  net/badlion/clientcommon/mods/render/x
+  net/badlion/clientcommon/mods/render/y
+  net/badlion/clientcommon/mods/render/y$a
+  net/badlion/clientcommon/mods/render/y$b
+  net/badlion/clientcommon/mods/render/z
+===== BIN classes=168 =====
+    6 net/badlion/a
+    3 net/optifine/player
+    2 net/optifine/http
+    1 Config
+    1 avh
+    1 avh$1
+    1 avh$2
+    1 avh$a
+    1 avi
+    1 avj
+    1 avn
+    1 avo
+    1 avv
+    1 avv$1
+    1 awi
+    1 axr
+    1 axs
+    1 b
+    1 b$1
+    1 b$2
+    1 b$3
+    1 b$4
+    1 b$5
+    1 b$6
+    1 b$7
+    1 b$8
+    1 b$9
+    1 bbr
+    1 bbs
+    1 bcr
+    1 bct
+    1 bdb
+    1 bdb$1
+    1 bdb$2
+    1 bdb$3
+    1 bdb$4
+    1 bec
+    1 bec$1
+    1 bec$2
+    1 bec$3
+    1 bec$4
+    1 bet
+    1 bfd
+    1 bfd$1
+    1 bfd$2
+    1 bfd$a
+    1 bfh
+    1 bfk
+    1 bfk$1
+    1 bfk$2
+    1 bfk$3
+    1 bfk$4
+    1 bfl
+    1 bfl$1
+    1 bfl$a
+    1 bfl$b
+    1 bfl$c
+    1 bfl$d
+    1 bfl$e
+    1 bfl$f
+    1 bfl$g
+    1 bfl$h
+    1 bfl$i
+    1 bfl$j
+    1 bfl$k
+    1 bfl$l
+    1 bfl$m
+    1 bfl$n
+    1 bfl$o
+    1 bfl$p
+    1 bfl$q
+    1 bfl$r
+    1 bfn
+    1 bfn$1
+    1 bfr
+    1 bfr$1
+    1 bfr$2
+    1 bfr$a
+    1 bfs
+    1 bft
+    1 bfx
+    1 bfy
+    1 bga
+    1 bge
+    1 bgf
+    1 bgf$1
+    1 bgf$a
+    1 bgf$b
+    1 bgf$c
+    1 bgf$d
+    1 bgg
+    1 bgo
+    1 bgo$1
+    1 bhc
+    1 bhj
+    1 bhl
+    1 bho
+    1 bho$1
+    1 bho$2
+    1 bho$3
+    1 bht
+    1 biu
+    1 biv
+    1 biw
+    1 bjg
+    1 bjh
+    1 bjh$1
+    1 bjh$2
+    1 bjh$3
+    1 bjh$4
+    1 bjh$5
+    1 bjh$6
+    1 bjh$7
+    1 bjh$8
+    1 bjh$9
+    1 bjl
+    1 bjl$1
+    1 bkn
+    1 bkn$1
+    1 bkp
+    1 bly
+    1 bma
+    1 bme
+    1 bmf
+    1 bmf$a
+    1 bmf$b
+    1 bmh
+    1 bmh$1
+    1 bmh$2
+    1 bmh$3
+    1 bmi
+    1 bmi$1
+    1 bmj
+    1 bmj$1
+    1 bml
+    1 bms
+    1 bmt
+    1 bmx
+    1 bna
+    1 bnm
+    1 bnm$1
+    1 bnm$2
+    1 bnm$3
+    1 bnm$a
+    1 bot
+    1 bot$1
+    1 bot$2
+    1 ne
+    1 ne$1
+    1 net/optifine/ConnectedTextures
+    1 net/optifine/ConnectedTextures$1
+    1 net/optifine/CustomItems
+    1 net/optifine/CustomItems$1
+    1 net/optifine/RandomEntities
+    1 net/optifine/gui
+    1 net/optifine/render
+    1 nt
+    1 nt$a
+    1 pz
+    1 pz$a

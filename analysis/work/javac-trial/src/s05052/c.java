@@ -1,0 +1,15 @@
+package net.badlion.clientcommon.cef;
+
+import me.friwi.jcefmaven.EnumProgress;
+import me.friwi.jcefmaven.impl.progress.ConsoleProgressHandler;
+import net.badlion.a.aBP;
+
+class c extends ConsoleProgressHandler {
+   c(net.badlion.clientcommon.cef.b var1) {
+      this.nd = var1;
+   }
+
+   @aBP
+   public void handleProgress(EnumProgress var1, float var2) {
+   }
+}

@@ -1,0 +1,20 @@
+package net.badlion.a;
+
+public class Ef<T extends Ef<?>> extends zu<T> {
+   private final EN<?> adu = new EN(LC.b("Search..."), null, null, new Eg(this));
+   private final Ec<?> adv = new Ec(false);
+
+   public Ef() {
+      this.adv.bT("escape-menu-search-field-container");
+      this.y(this.adv);
+      this.adu.Eg().q(new Eh(this));
+      this.adu.bT("escape-menu-search-field-input");
+      this.adu.Ek();
+      this.adu.c(new yX(zc.LEFT, 50L));
+      this.y(this.adu);
+   }
+
+   public Ec<?> DI() {
+      return this.adv;
+   }
+}

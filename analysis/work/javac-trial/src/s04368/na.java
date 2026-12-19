@@ -1,0 +1,17 @@
+package net.badlion.a;
+
+class na implements At.a {
+   na(mW var1, Ys var2) {
+      this.Gj = var1;
+      this.FL = var2;
+   }
+
+   @Override
+   public void onClick() {
+      if (this.FL.isShouldUseSettingsCategorySquares() && !this.FL.getCurrentCategoryShown().isEmpty()) {
+      }
+
+      qS var1 = new qS(this.FL);
+      db.getInstance().fI().a(var1, true);
+   }
+}

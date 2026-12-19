@@ -1,0 +1,370 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.base.Predicate
+ *  com.google.common.collect.Iterators
+ *  com.google.common.collect.Maps
+ *  df
+ *  ns
+ *  nw
+ */
+import com.google.common.base.Predicate;
+import com.google.common.collect.Iterators;
+import com.google.common.collect.Maps;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Random;
+
+public enum cq implements nw
+{
+    a(0, 1, -1, "down", cq$b.b, cq$a.b, new df(0, -1, 0)),
+    b(1, 0, -1, "up", cq$b.a, cq$a.b, new df(0, 1, 0)),
+    c(2, 3, 2, "north", cq$b.b, cq$a.c, new df(0, 0, -1)),
+    d(3, 2, 0, "south", cq$b.a, cq$a.c, new df(0, 0, 1)),
+    e(4, 5, 1, "west", cq$b.b, cq$a.a, new df(-1, 0, 0)),
+    f(5, 4, 3, "east", cq$b.a, cq$a.a, new df(1, 0, 0));
+
+    private final int g;
+    private final int h;
+    private final int i;
+    private final String j;
+    private final a k;
+    private final b l;
+    private final df m;
+    public static final cq[] n;
+    private static final cq[] o;
+    private static final Map<String, cq> p;
+
+    private cq(int n3, int n4, int n5, String string2, b b2, a a2, df df2) {
+        this.g = n3;
+        this.i = n5;
+        this.h = n4;
+        this.j = string2;
+        this.k = a2;
+        this.l = b2;
+        this.m = df2;
+    }
+
+    public int a() {
+        return this.g;
+    }
+
+    public int b() {
+        return this.i;
+    }
+
+    public b c() {
+        return this.l;
+    }
+
+    public cq d() {
+        return cq.a(this.h);
+    }
+
+    public cq a(a a2) {
+        switch (a2) {
+            case a: {
+                if (this != e && this != f) {
+                    return this.n();
+                }
+                return this;
+            }
+            case b: {
+                if (this != b && this != a) {
+                    return this.e();
+                }
+                return this;
+            }
+            case c: {
+                if (this != c && this != d) {
+                    return this.p();
+                }
+                return this;
+            }
+        }
+        throw new IllegalStateException("Unable to get CW facing for axis " + (Object)((Object)a2));
+    }
+
+    public cq e() {
+        switch (this) {
+            case c: {
+                return f;
+            }
+            case f: {
+                return d;
+            }
+            case d: {
+                return e;
+            }
+            case e: {
+                return c;
+            }
+        }
+        throw new IllegalStateException("Unable to get Y-rotated facing of " + (Object)((Object)this));
+    }
+
+    private cq n() {
+        switch (this) {
+            case c: {
+                return a;
+            }
+            default: {
+                throw new IllegalStateException("Unable to get X-rotated facing of " + (Object)((Object)this));
+            }
+            case d: {
+                return b;
+            }
+            case b: {
+                return c;
+            }
+            case a: 
+        }
+        return d;
+    }
+
+    private cq p() {
+        switch (this) {
+            case f: {
+                return a;
+            }
+            default: {
+                throw new IllegalStateException("Unable to get Z-rotated facing of " + (Object)((Object)this));
+            }
+            case e: {
+                return b;
+            }
+            case b: {
+                return f;
+            }
+            case a: 
+        }
+        return e;
+    }
+
+    public cq f() {
+        switch (this) {
+            case c: {
+                return e;
+            }
+            case f: {
+                return c;
+            }
+            case d: {
+                return f;
+            }
+            case e: {
+                return d;
+            }
+        }
+        throw new IllegalStateException("Unable to get CCW facing of " + (Object)((Object)this));
+    }
+
+    public int g() {
+        return this.k == cq$a.a ? this.l.a() : 0;
+    }
+
+    public int h() {
+        return this.k == cq$a.b ? this.l.a() : 0;
+    }
+
+    public int i() {
+        return this.k == cq$a.c ? this.l.a() : 0;
+    }
+
+    public String j() {
+        return this.j;
+    }
+
+    public a k() {
+        return this.k;
+    }
+
+    public static cq a(String string) {
+        return string == null ? null : p.get(string.toLowerCase());
+    }
+
+    public static cq a(int n2) {
+        return n[ns.a((int)(n2 % n.length))];
+    }
+
+    public static cq b(int n2) {
+        return o[ns.a((int)(n2 % o.length))];
+    }
+
+    public static cq a(double d2) {
+        return cq.b(ns.c((double)(d2 / 90.0 + 0.5)) & 3);
+    }
+
+    public static cq a(Random random) {
+        return cq.values()[random.nextInt(cq.values().length)];
+    }
+
+    public static cq a(float f2, float f3, float f4) {
+        cq cq2 = c;
+        float f5 = Float.MIN_VALUE;
+        for (cq cq3 : cq.values()) {
+            float f6 = f2 * (float)cq3.m.n() + f3 * (float)cq3.m.o() + f4 * (float)cq3.m.p();
+            if (!(f6 > f5)) continue;
+            f5 = f6;
+            cq2 = cq3;
+        }
+        return cq2;
+    }
+
+    public String toString() {
+        return this.j;
+    }
+
+    public String l() {
+        return this.j;
+    }
+
+    public static cq a(b b2, a a2) {
+        for (cq cq2 : cq.values()) {
+            if (cq2.c() != b2 || cq2.k() != a2) continue;
+            return cq2;
+        }
+        throw new IllegalArgumentException("No such direction: " + (Object)((Object)b2) + " " + (Object)((Object)a2));
+    }
+
+    public df m() {
+        return this.m;
+    }
+
+    static {
+        n = new cq[6];
+        o = new cq[4];
+        p = Maps.newHashMap();
+        cq[] cqArray = cq.values();
+        int n2 = cqArray.length;
+        for (int i2 = 0; i2 < n2; ++i2) {
+            cq cq2;
+            cq.n[cq2.g] = cq2 = cqArray[i2];
+            if (cq2.k().c()) {
+                cq.o[cq2.i] = cq2;
+            }
+            p.put(cq2.j().toLowerCase(), cq2);
+        }
+    }
+
+    public static enum c implements Predicate<cq>,
+    Iterable<cq>
+    {
+        a,
+        b;
+
+
+        public cq[] a() {
+            switch (this) {
+                case a: {
+                    return new cq[]{c, f, d, e};
+                }
+                case b: {
+                    return new cq[]{b, a};
+                }
+            }
+            throw new Error("Someone's been tampering with the universe!");
+        }
+
+        public cq a(Random random) {
+            cq[] cqArray = this.a();
+            return cqArray[random.nextInt(cqArray.length)];
+        }
+
+        public boolean a(cq cq2) {
+            return cq2 != null && cq2.k().d() == this;
+        }
+
+        @Override
+        public Iterator<cq> iterator() {
+            return Iterators.forArray((Object[])this.a());
+        }
+
+        public /* synthetic */ boolean apply(Object object) {
+            return this.a((cq)((Object)object));
+        }
+    }
+
+    public static enum b {
+        a(1, "Towards positive"),
+        b(-1, "Towards negative");
+
+        private final int c;
+        private final String d;
+
+        private b(int n3, String string2) {
+            this.c = n3;
+            this.d = string2;
+        }
+
+        public int a() {
+            return this.c;
+        }
+
+        public String toString() {
+            return this.d;
+        }
+    }
+
+    public static enum a implements Predicate<cq>,
+    nw
+    {
+        a("x", cq$c.a),
+        b("y", cq$c.b),
+        c("z", cq$c.a);
+
+        private static final Map<String, a> d;
+        private final String e;
+        private final c f;
+
+        private a(String string2, c c2) {
+            this.e = string2;
+            this.f = c2;
+        }
+
+        public static a a(String string) {
+            return string == null ? null : d.get(string.toLowerCase());
+        }
+
+        public String a() {
+            return this.e;
+        }
+
+        public boolean b() {
+            return this.f == cq$c.b;
+        }
+
+        public boolean c() {
+            return this.f == cq$c.a;
+        }
+
+        public String toString() {
+            return this.e;
+        }
+
+        public boolean a(cq cq2) {
+            return cq2 != null && cq2.k() == this;
+        }
+
+        public c d() {
+            return this.f;
+        }
+
+        public String l() {
+            return this.e;
+        }
+
+        public /* synthetic */ boolean apply(Object object) {
+            return this.a((cq)((Object)object));
+        }
+
+        static {
+            d = Maps.newHashMap();
+            for (a a2 : cq$a.values()) {
+                d.put(a2.a().toLowerCase(), a2);
+            }
+        }
+    }
+}
+
