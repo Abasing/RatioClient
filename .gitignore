@@ -12,3 +12,8 @@ analysis/work/stage3/s03437/aux.java
 
 # Exceeds GitHub's 100 MB per-file limit.
 WingClient.zip
+
+# Build outputs (not source).
+reconstructed/java-client/target/
+analysis/work/*/target/
+*.class

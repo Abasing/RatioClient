@@ -1,0 +1,68 @@
+package net.badlion.a;
+import mc.*;
+
+
+import java.util.Collection;
+
+public class nu extends ns {
+   private final Yq GR;
+   private final net.badlion.clientcommon.util.bo GS;
+   private final boolean GT;
+   private final boolean GY;
+
+   public nu(Yq var1, net.badlion.clientcommon.util.bo var2) {
+      this(var1, var2, false);
+   }
+
+   public nu(Yq var1, net.badlion.clientcommon.util.bo var2, boolean var3) {
+      this(var1, var2, var3, var3);
+   }
+
+   public nu(Yq var1, net.badlion.clientcommon.util.bo var2, boolean var3, boolean var4) {
+      this.GR = var1;
+      this.GS = var2;
+      this.GT = var3;
+      this.GY = var4;
+   }
+
+   @Override
+   public String getDisplayName() {
+      return this.GR.getDisplayName();
+   }
+
+   @Override
+   public Collection<Yv> sx() {
+      return this.GR.getModFilters();
+   }
+
+   @Override
+   public String getDescription() {
+      return this.GR.getDescription();
+   }
+
+   @Override
+   public boolean isFavorite() {
+      return this.GR.isFavorite();
+   }
+
+   @Override
+   public boolean isEnabled() {
+      return this.GR.isEnabled();
+   }
+
+   public Fu e(nc var1) {
+      return new Fu(var1, this.GR, this.GS, "lite");
+   }
+
+   public Fm d(mR var1) {
+      return new Fm(this.GR);
+   }
+
+   public Yq sy() {
+      return this.GR;
+   }
+
+   public net.badlion.clientcommon.util.bo getCategory() {
+      return this.GS;
+   }
+}

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>net.badlion</groupId>
+    <artifactId>wing-client-java</artifactId>
+    <version>4.5.12</version>
+    <packaging>jar</packaging>
+
+    <name>Wing Client - Reconstructed Java Client (Badlion 4.5.12)</name>
+    <description>
+        Reconstructed source tree for the Badlion Client 4.5.12 runtime Java client,
+        recovered from the encrypted BLClient.dat / BLClient.bin archives and decompiled
+        with Vineflower 1.11.1 (CFR 0.152 fallback). See BUILD.md for the build strategy
+        and the bytecode-fallback policy for classes that do not decompile to compilable
+        Java 8 source.
+    </description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <wing.java-client.dir>${project.basedir}</wing.java-client.dir>
+        <!-- Local Badlion 4.5.12 installation (recovered runtime artifacts, outside Git). -->
+        <wing.minecraft.libs>C:/Users/Zamin/AppData/Roaming/.minecraft/libraries</wing.minecraft.libs>
+        <wing.analysis.root>${project.basedir}/../../analysis</wing.analysis.root>
+    </properties>
+
+    <build>
+        <sourceDirectory>src/main/java</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <encoding>UTF-8</encoding>
+                    <failOnError>false</failOnError>
+                    <compilerArgs>
+                        <arg>-nowarn</arg>
+                        <arg>-proc:none</arg>
+                        <arg>-implicit:none</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <addClasspath>false</addClasspath>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <!-- Minecraft 1.8.9 runtime classes (byte-identical to vanilla client jar,
+             relocated from the default package into package mc). -->
+        <dependency>
+            <groupId>net.badlion.wing</groupId>
+            <artifactId>minecraft-1.8.9-relocated</artifactId>
+            <version>4.5.12</version>
+            <scope>system</scope>
+            <systemPath>${wing.analysis.root}/work/mc-relocated/mc-1.8.9-relocated.jar</systemPath>
+        </dependency>
+        <!-- OptiFine 1.8.9 HD U M5 (loaded at runtime via OPTIFINE_JAR_PATH). -->
+        <dependency>
+            <groupId>optifine</groupId><artifactId>OptiFine</artifactId><version>1.8.9_HD_U_M5</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/optifine/OptiFine/1.8.9_HD_U_M5/OptiFine-1.8.9_HD_U_M5.jar</systemPath>
+        </dependency>
+        <!-- Core third-party dependencies from the BLClient 4.5.12 installation. -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.2.4</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/com/google/code/gson/gson/2.2.4/gson-2.2.4.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>17.0</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/com/google/guava/guava/17.0/guava-17.0.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>2.17.1</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>2.17.1</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>io.netty</groupId><artifactId>netty-all</artifactId><version>4.0.23.Final</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl.lwjgl</groupId><artifactId>lwjgl</artifactId><version>2.9.4-nightly-20150209</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.joml</groupId><artifactId>joml-jdk8</artifactId><version>1.9.25</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/org/joml/joml-jdk8/1.9.25/joml-jdk8-1.9.25.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId><artifactId>caffeine</artifactId><version>2.8.8</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/com/github/ben-manes/caffeine/caffeine/2.8.8/caffeine-2.8.8.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.ow2.asm</groupId><artifactId>asm-all</artifactId><version>5.0.3</version><scope>system</scope>
+            <systemPath>${wing.minecraft.libs}/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar</systemPath>
+        </dependency>
+    </dependencies>
+</project>

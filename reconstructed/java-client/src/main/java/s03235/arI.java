@@ -1,0 +1,40 @@
+package net.badlion.a;
+import mc.*;
+
+
+public class arI extends aoX {
+   public arI() {
+      super("SvenSlayerTracker", aoU.SVEN, db.jd.n("skyblockaddons", "slayers/sven.png"));
+      this.defaultBox.setPosition(l.MIDDLE_RIGHT, 0.4125F, 0.8278F);
+      this.bC(210, 9);
+   }
+
+   @Override
+   public String apv() {
+      return "Sven Slayer Tracker";
+   }
+
+   @Override
+   public boolean isEnabled() {
+      return super.isEnabled() && (!this.hideWhenOOB.isTrue() || asw.getCurrentLocation() == asw.RUINS || ais.bhF.aGJ() == aoU.SVEN);
+   }
+
+   @Override
+   public void a(YO var1, float var2, boolean var3) {
+      String var4 = LC.b("Show Only When in the Castle/Doing Sven Quest");
+      var1.a(YJ.GENERAL)
+         .b(
+            var4,
+            new zt()
+               .bT("mod-list-options-option-sub-option-anchor")
+               .h(var2 - 20.0F, 30.0F, var2 - 20.0F, 300.0F)
+               .d(
+                  new zu[]{
+                     (zu)((Ah)new Ah(var4).bT("mod-list-options-option-sub-option-label")).aa(var2 - 100.0F),
+                     new Aw(this.hideWhenOOB).bT("mod-list-options-option-sub-option-toggle")
+                  }
+               )
+         );
+      super.a(var1, var2, var3);
+   }
+}
