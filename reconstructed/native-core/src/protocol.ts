@@ -106,7 +106,7 @@ export type ReplySender = (message: NativeReply) => void;
 // removed. Entries with typed:false are EXPLICIT REJECTIONS - the consumer
 // reads no fields (or forwards the payload verbatim), so no type is asserted.
 
-export type CallbackPayloadKind = 'positional' | 'json-string';
+export type CallbackPayloadKind = 'positional' | 'json-string' | 'object';
 
 export interface CallbackSchemaEntry {
   /** Function name on the launchApp wire. */
@@ -266,7 +266,10 @@ export interface CustomJarVersionPayload {
 }
 
 export interface AvailableVersionsPayload {
-  versions?: { version?: string }[];
+  // Renderer destructure at main.a563641a.js @1995741 region:
+  // `const{buildType:o,latest:a,displayName:i}=t` — only `version` is
+  // string-typed with confidence; the other three stay loosely typed.
+  versions?: { version?: string; buildType?: unknown; latest?: unknown; displayName?: unknown }[];
 }
 
 // getOperatingSystemInfo promise resolution; consumed by the
@@ -476,13 +479,13 @@ export const CALL_PAYLOAD_SCHEMAS: readonly CallbackSchemaEntry[] = [
   // ---- renderer-reached names (launch-app-invoke-method path) ----
   {
     functionName: 'getAuthStatus',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'positional',
     fields: ['statusCode'],
     values: ['0', '-11'],
     typed: true,
     evidence:
-      'main.a563641a.js @1945619 (switch: case 0 / case -11 no-op; default opens mc-auth-modal)',
+      'main.a563641a.js @1945619 (invokeLaunchAppMethod("getAuthStatus", cb) — single callback argument; switch: case 0 / case -11 no-op; default opens mc-auth-modal)',
   },
   {
     functionName: 'validateSession',
@@ -552,13 +555,13 @@ export const CALL_PAYLOAD_SCHEMAS: readonly CallbackSchemaEntry[] = [
   },
   {
     functionName: 'closeClient',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'positional',
     fields: ['code'],
     values: ['0', '-1', '-2', '-3'],
     typed: true,
     evidence:
-      'main.a563641a.js @11215 (0/-1/-2 return; -3 "Minecraft failed to force quit."; default unknown; the PROMISE value is also compared === 0)',
+      'main.a563641a.js @11215 (invokeLaunchAppMethod("closeClient", cb) — single callback argument; 0/-1/-2 return; -3 "Minecraft failed to force quit."; default unknown; the PROMISE value is also compared === 0)',
   },
   {
     functionName: 'customJarVersion',
@@ -571,31 +574,33 @@ export const CALL_PAYLOAD_SCHEMAS: readonly CallbackSchemaEntry[] = [
   },
   {
     functionName: 'getAvailableVersions',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'json-string',
     fields: ['versions'],
     values: [],
     typed: true,
-    evidence: 'main.a563641a.js @1994630 (JSON.parse(e).versions; each entry read as e.version)',
+    evidence:
+      'main.a563641a.js @1994630 (JSON.parse(e).versions) + @1995741 region (per-entry destructure const{buildType,latest,displayName}; each version read as e.version)',
   },
   {
     functionName: 'isAnticheatInstalled',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'positional',
     fields: ['code'],
     values: ['0'],
     typed: true,
-    evidence: 'main.a563641a.js @1732837 (0 === e and no bac-uninstall-initiated flag -> bac-uninstallation-modal)',
+    evidence:
+      'main.a563641a.js @1732837 (invokeLaunchAppMethod("isAnticheatInstalled", cb) — single callback argument; 0 === e and no bac-uninstall-initiated flag -> bac-uninstallation-modal)',
   },
   {
     functionName: 'uninstallAnticheat',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'positional',
     fields: ['code'],
     values: ['0', '1', '2', '-2'],
     typed: true,
     evidence:
-      'main.a563641a.js @1734107 (2 in-use; -2/1 pending machine restart; 0 done; default "Could not uninstall.")',
+      'main.a563641a.js @1734107 (single callback argument; 2 in-use; -2/1 pending machine restart; 0 done; default "Could not uninstall.")',
   },
   {
     functionName: 'hasOptifineInstalled',
@@ -646,31 +651,51 @@ export const CALL_PAYLOAD_SCHEMAS: readonly CallbackSchemaEntry[] = [
   },
   {
     functionName: 'checkForJavaVersion',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'json-string',
     fields: ['type', 'percent', 'extra_data.java'],
     values: [...CHECK_FOR_JAVA_VERSION_PROGRESS_STATES, 'backup', 'alpha', 'alpha21'],
     typed: true,
     evidence:
-      'main.ce9e20dd.js @1947359 (two callbacks) + updatedMessage handler @1959104 region (JSON.parse; a.type if-chain; a.extra_data.java)',
+      'main.ce9e20dd.js @1947359 (invokeLaunchAppMethod("checkForJavaVersion", progressCb, doneCb) — two callbacks) + updatedMessage handler @1959104 region (JSON.parse; a.type if-chain; a.extra_data.java)',
   },
   {
     functionName: 'checkForJavaVersion',
-    callbackIndex: 2,
+    callbackIndex: 1,
     kind: 'positional',
     fields: ['code'],
     values: ['0', '-1'],
     typed: true,
-    evidence: 'main.ce9e20dd.js @1947359 (0 === e -> resolve false, -1 === e -> reject, else resolve true)',
+    evidence: 'main.ce9e20dd.js @1947359 (second callback argument: 0 === e -> resolve false, -1 === e -> reject, else resolve true)',
   },
   {
     functionName: 'restartMachine',
-    callbackIndex: 1,
+    callbackIndex: 0,
     kind: 'positional',
     fields: [],
     values: [],
     typed: false,
-    evidence: 'main.a563641a.js @1999098 (renderer passes literal noop `(()=>{})`)',
+    evidence: 'main.a563641a.js @1999098 (invokeLaunchAppMethod("restartMachine", cb) — renderer passes a literal noop `(()=>{})`)',
+  },
+  {
+    functionName: 'checkForJarUpdates',
+    callbackIndex: 7,
+    kind: 'positional',
+    fields: ['code'],
+    values: ['0', '-9', '-13', '-23', '-25', '-26', '-27', '-29', '-31', '-32', '-33', '-34', '-36'],
+    typed: true,
+    evidence:
+      'main.a563641a.js done-callback switch @27238 region (renders the "Update done."/updateDone phase BEFORE switching on the code; code meanings in jar-update.ts header, -27 dispatches the Minecraft-update countdown starter s.Qg — module 69448, NOT an assets error)',
+  },
+  {
+    functionName: 'checkForBackgroundJarUpdates',
+    callbackIndex: 4,
+    kind: 'object',
+    fields: [],
+    values: ['0', '-36'],
+    typed: true,
+    evidence:
+      'main.a563641a.js @20225 (done callback receives ONE OBJECT keyed by mcVersion; Object.keys/Object.values switch: 0 = done updating, -36 = silent skip, default = error line)',
   },
 
   // ---- jar-update machines (fully typed in jar-update.ts; cross-referenced) ----

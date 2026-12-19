@@ -6,7 +6,9 @@
 //   const versions = Object.keys(recently_used_versions)
 //     .filter((v) => Date.now() - v.lastTimeLaunched <= 2592e6 && v !== 'snapshots')
 //     .map((v) => ({ mcVersion: v, insiderBuild: betaJar, testBuild: testJar, optifine }));
-//   // plus lettered installed versions and snapshots entries, same shape
+//   // plus lettered installed versions (only pushed when a 'snapshots' key
+//   // exists in recently_used_versions; the 'snapshots' key itself is always
+//   // filtered out), same shape
 //   await invokeLaunchAppMethod(
 //     'checkForBackgroundJarUpdates', uuid || '', versions, 4, onData, onDone);
 //
@@ -20,12 +22,12 @@
 //   3: data callback: receives JSON strings parsed by the renderer as
 //      { type, extra_data?, mcVersion?, percent?, bytesPerSec?, name? } -
 //      the same per-state field sets as checkForJarUpdates - the background
-//      switch handles the same state names EXCEPT it additionally handles
-//      non-34205 'fetchingUpdateInformation' (hardcoded untranslated string,
-//      sole occurrence in the bundle, main.a563641a.js @20008) and has no
-//      'cancellingBackgroundPatching' case (primary-only) - plus a TOP-LEVEL
-//      mcVersion on every event (the renderer destructures {mcVersion}=t and
-//      dispatches it). updateFound is the first event per version.
+//      switch handles the same case labels plus 'fetchingUpdateInformation'
+//      (hardcoded untranslated string, sole occurrence in the bundle,
+//      main.a563641a.js @20008) and without 'cancellingBackgroundPatching'
+//      (primary-only, offset 27001), plus a TOP-LEVEL mcVersion on every
+//      event (the renderer destructures {mcVersion}=t and dispatches it).
+//      updateFound is the first event per version.
 //   4: done callback: receives an OBJECT keyed by mcVersion with per-version
 //      completion codes. Renderer switch: 0 -> 'Badlion Assets are done
 //      updating for version <v>'; -36 -> silent skip; default -> error line

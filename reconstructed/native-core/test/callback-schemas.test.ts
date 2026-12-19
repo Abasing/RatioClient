@@ -39,13 +39,29 @@ test('every catalog entry targets a recovered launchApp name, with unique (funct
     assert.ok(!seen.has(key), `duplicate catalog entry: ${key}`);
     seen.add(key);
   }
-  assert.equal(CALL_PAYLOAD_SCHEMAS.length, 33);
+  assert.equal(CALL_PAYLOAD_SCHEMAS.length, 35);
+});
+
+test('the jar-update done callbacks pin the completion-code protocols', () => {
+  const primaryDone = schema('checkForJarUpdates', 7);
+  assert.deepEqual(primaryDone.fields, ['code']);
+  assert.deepEqual(primaryDone.values, [
+    '0', '-9', '-13', '-23', '-25', '-26', '-27', '-29', '-31', '-32', '-33', '-34', '-36',
+  ]);
+  assert.match(primaryDone.evidence, /@27238/);
+  const backgroundDone = schema('checkForBackgroundJarUpdates', 4);
+  assert.equal(backgroundDone.kind, 'object');
+  assert.deepEqual(backgroundDone.values, ['0', '-36']);
+  assert.match(backgroundDone.evidence, /@20225/);
 });
 
 test('typed entries carry fields, opaque entries are explicit rejections, all entries quote evidence offsets', () => {
   for (const entry of CALL_PAYLOAD_SCHEMAS) {
     if (entry.typed) {
-      assert.ok(entry.fields.length > 0, `typed entry without fields: ${entry.functionName}#${entry.callbackIndex}`);
+      assert.ok(
+        entry.fields.length > 0 || entry.values.length > 0,
+        `typed entry without fields or values: ${entry.functionName}#${entry.callbackIndex}`,
+      );
     } else {
       assert.deepEqual(
         entry.fields,
@@ -98,7 +114,7 @@ test('setStreamsCallback data callback pins {streamsMessageId} routing', () => {
 // ---- Renderer positional schemas ---------------------------------------------
 
 test('getAuthStatus callback pins a single integer statusCode with the 0/-11 handling', () => {
-  const entry = schema('getAuthStatus', 1);
+  const entry = schema('getAuthStatus', 0);
   assert.deepEqual(entry.fields, ['statusCode']);
   assert.deepEqual(entry.values, ['0', '-11']);
   assert.match(entry.evidence, /@1945619/);
@@ -154,14 +170,14 @@ test('setJavaDir callback pins the recovered code set including the suppressed -
 });
 
 test('closeClient callback pins 0/-1/-2/-3 and the promise === 0 gate', () => {
-  const entry = schema('closeClient', 1);
+  const entry = schema('closeClient', 0);
   assert.deepEqual(entry.fields, ['code']);
   assert.deepEqual(entry.values, ['0', '-1', '-2', '-3']);
   assert.match(entry.evidence, /@11215/);
 });
 
 test('uninstallAnticheat callback pins 0/1/2/-2 with the in-use and restart-pending meanings', () => {
-  const entry = schema('uninstallAnticheat', 1);
+  const entry = schema('uninstallAnticheat', 0);
   assert.deepEqual(entry.fields, ['code']);
   assert.deepEqual(entry.values, ['0', '1', '2', '-2']);
   assert.match(entry.evidence, /@1734107/);
@@ -169,7 +185,7 @@ test('uninstallAnticheat callback pins 0/1/2/-2 with the in-use and restart-pend
 
 test('positional single-code schemas pin {0} as the success value', () => {
   for (const [functionName, callbackIndex, evidence] of [
-    ['isAnticheatInstalled', 1, '@1732837'],
+    ['isAnticheatInstalled', 0, '@1732837'],
     ['hasOptifineInstalled', 4, '@1652230'],
     ['installOptifine', 5, '@1652732'],
   ] as const) {
@@ -181,7 +197,7 @@ test('positional single-code schemas pin {0} as the success value', () => {
 });
 
 test('checkForJavaVersion done callback pins 0/-1/else resolve semantics', () => {
-  const entry = schema('checkForJavaVersion', 2);
+  const entry = schema('checkForJavaVersion', 1);
   assert.deepEqual(entry.fields, ['code']);
   assert.deepEqual(entry.values, ['0', '-1']);
   assert.match(entry.evidence, /@1947359/);
@@ -220,15 +236,18 @@ test('customJarVersion callback pins {err}', () => {
   assert.match(entry.evidence, /@1824527/);
 });
 
-test('getAvailableVersions callback pins {versions:[{version}]}', () => {
-  const entry = schema('getAvailableVersions', 1);
+test('getAvailableVersions callback pins {versions:[{version, buildType, latest, displayName}]}', () => {
+  const entry = schema('getAvailableVersions', 0);
   assert.deepEqual(entry.fields, ['versions']);
-  const example = JSON.parse('{"versions":[{"version":"1.8.9"},{"version":"1.21.4"}]}') as {
-    versions?: { version?: string }[];
-  };
+  // Decoded example: keys exactly as destructured by the renderer
+  // (@1995741 region: const{buildType,latest,displayName}=t plus e.version).
+  const example = JSON.parse(
+    '{"versions":[{"version":"1.8.9","buildType":"release","latest":true,"displayName":"1.8.9"}]}',
+  ) as { versions?: Record<string, unknown>[] };
   assert.deepEqual(Object.keys(example), ['versions']);
-  assert.deepEqual(example.versions?.map((item) => item.version), ['1.8.9', '1.21.4']);
+  assert.deepEqual(Object.keys(example.versions?.[0] ?? {}), ['version', 'buildType', 'latest', 'displayName']);
   assert.match(entry.evidence, /@1994630/);
+  assert.match(entry.evidence, /@1995741/);
 });
 
 test('installOptifine progress callback pins the exact 10-state switch with percent/bytesPerSec fields', () => {
@@ -333,7 +352,7 @@ test('launchClient done callback pins the full 31-member statusCode enum of modu
 });
 
 test('checkForJavaVersion progress callback pins type/percent/extra_data.java with the 5 states and 3 java names', () => {
-  const entry = schema('checkForJavaVersion', 1);
+  const entry = schema('checkForJavaVersion', 0);
   assert.deepEqual(entry.fields, ['type', 'percent', 'extra_data.java']);
   assert.deepEqual(CHECK_FOR_JAVA_VERSION_PROGRESS_STATES, [
     'checkingJavaFiles',
@@ -363,7 +382,7 @@ test('the 9 opaque callback payloads are recorded as explicit rejections with ev
     ['microsoftOAuth', 1, 'background.js:1966-1972'],
     ['newMicrosoftOAuth', 1, 'background.js:1994-2002'],
     ['cancelMicrosoftOAuth', 0, 'background.js:2105'],
-    ['restartMachine', 1, '@1999098'],
+    ['restartMachine', 0, '@1999098'],
   ];
   assert.equal(expectedRejections.length, 9);
   for (const [functionName, callbackIndex, evidence] of expectedRejections) {
