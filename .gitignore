@@ -17,3 +17,6 @@ WingClient.zip
 reconstructed/java-client/target/
 analysis/work/*/target/
 *.class
+
+# GitHub push credential for AI agents (never commit).
+Github-token-For-Push-for-ai-agents.txt

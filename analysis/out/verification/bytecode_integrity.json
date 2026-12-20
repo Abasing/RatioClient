@@ -1,0 +1,13 @@
+{
+  "original_count": 7247,
+  "reconstructed_count": 7247,
+  "identical_bytes": 7247,
+  "different_bytes": 0,
+  "missing_in_reconstructed": 0,
+  "extra_in_reconstructed": 0,
+  "recompiled_count": 0,
+  "structural_match_sample": 0,
+  "structural_diff_sample": 0,
+  "structural_fail": 0,
+  "hash_map_count": 7247
+}

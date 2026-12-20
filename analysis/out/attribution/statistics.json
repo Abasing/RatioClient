@@ -1,0 +1,29 @@
+{
+  "total_files": 6281,
+  "total_physical_loc": 550760,
+  "total_nonblank_loc": 473441,
+  "total_code_loc": 472274,
+  "classification_files": {
+    "Minecraft vanilla": 448,
+    "Other mod ecosystems": 60,
+    "Badlion-owned": 5773
+  },
+  "classification_code_loc": {
+    "Minecraft vanilla": 65325,
+    "Other mod ecosystems": 5636,
+    "Badlion-owned": 401313
+  },
+  "primary_attribution_code_loc": {
+    "Minecraft vanilla": 65325,
+    "Other mod ecosystems": 5636,
+    "Badlion-owned": 401313
+  },
+  "duplicate_groups": 0,
+  "duplicate_raw_files": 0,
+  "duplicate_unique_files": 0,
+  "unique_files_deduped": 6281,
+  "synthetic_files": 188,
+  "confidence_distribution": {
+    "HIGH": 6281
+  }
+}

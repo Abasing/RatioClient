@@ -1,0 +1,95 @@
+{
+  "orig_dat_count": 7227,
+  "orig_bin_count": 168,
+  "orig_union_count": 7247,
+  "orig_overlap_count": 148,
+  "reconstructed_count": 7247,
+  "missing_count": 0,
+  "missing": [],
+  "extra_count": 0,
+  "extra": [],
+  "orig_case_collision_groups": 1659,
+  "recon_case_collision_groups": 1659,
+  "top_packages": [
+    [
+      "net/badlion/a",
+      5677
+    ],
+    [
+      "",
+      543
+    ],
+    [
+      "net/badlion/clientcommon/mods/render",
+      265
+    ],
+    [
+      "net/badlion/clientcommon/util",
+      228
+    ],
+    [
+      "net/badlion/clientcommon/mods/misc/skyblockaddons/mods",
+      123
+    ],
+    [
+      "net/badlion/clientcommon/mods/misc/skyblockaddons/manager",
+      74
+    ],
+    [
+      "net/badlion/clientcommon/cef",
+      31
+    ],
+    [
+      "net/badlion/clientcommon/mods/misc/skyblockaddons/mods/dwarven",
+      29
+    ],
+    [
+      "com/mlomb/freetypejni",
+      19
+    ],
+    [
+      "net/badlion/clientcommon/hooks",
+      18
+    ],
+    [
+      "net/badlion/clientcommon/mods/misc/skyblockaddons/manager/mining",
+      13
+    ],
+    [
+      "net/badlion/clientcommon/manager/buffer",
+      12
+    ],
+    [
+      "net/badlion/clientcommon/type/cosmetics/request",
+      12
+    ],
+    [
+      "net/badlion/clientcommon/emotes/emotes/emoticons",
+      12
+    ],
+    [
+      "net/badlion/clientcommon/type/transformer",
+      11
+    ],
+    [
+      "net/badlion/clientcommon/type/cosmetics/response",
+      10
+    ],
+    [
+      "net/badlion/clientcommon/mods/misc/skyblockaddons/manager/fishing",
+      10
+    ],
+    [
+      "net/badlion/clientcommon/mods/render/mousestrokes",
+      9
+    ],
+    [
+      "net/badlion/clientcommon/type/cosmetics/load",
+      8
+    ],
+    [
+      "net/badlion/clientcommon/emotes/emotes/christmas",
+      7
+    ]
+  ]
+}

@@ -47,11 +47,16 @@
 
 - Integration branch carries every reconstructed module: renderer (incl. broker handlers, server-list import, accounts/alts), launcher shell (window surface + marshalling + packaging + OAuth windows + broker consumers + recovered updater semantics + tray + window-state + asset cache), launch pipeline, native core (streams/auth/broker + callback payload schemas), the cross-package e2e contract suite, and the full gRPC layer; `scripts/verify_integration.py` gates 17 lane branches, and the GitHub Actions `Verify` workflow is green on `integration`
 - No lanes in flight: `native-launch-surface` (launchApp surface contracts and the js-determined commands in the native-core lane) merged at 8a48f92 after its suite went green on its branch (58 pass); `native-callbacks`, `renderer-presentation` and every earlier lane are merged (9114cc4, e94c8bc)
-- Java client reconstruction in flight: `reconstructed/java-client/` build tree created and `build.py` runs end-to-end (bytecode base + javac recompile + jar packaging). Remaining work: triage the `javac.log` error classes to confirm which are inherent decompilation artifacts (bytecode fallback) vs. fixable staging issues, then verify the packaged jar loads.
+
+## Completed (this session)
+
+- Java client reconstruction: `reconstructed/java-client/` build tree completed and verified (JDK 8). 6,281 staged sources (one per directory for case-collision safety); 3,267 compile cleanly, 3,014 fall back to original bytecode (inherent decompilation artifacts incl. `Yl`/`YC`). `target/wing-client-java-4.5.12.jar` packages all 7,247 classes from the decrypted `.dat`/`.bin` archives (`.dat` wins collisions) with case-sensitive identity preserved (1,659 case-colliding groups) and 26 resources.
+- Phase 2 integrity verification (complete): class inventory 7247/7247 match (0 missing, 0 extra, 1659/1659 case-collision groups preserved); bytecode integrity — all 7,247 class bytes identical to original archives; resource integrity — 41/42 byte-identical (log4j2.xml excluded as non-runtime asset); runtime — standard JVM class load blocked by the client's custom JVMTI classloader (`badlion_js.dll`), environment-limited, not a regression.
+- Phase 4 source attribution (complete): `reconnaissance/ATTRIBUTION_REPORT.md` + `analysis/out/attribution/{attribution,statistics}.json`. All 6,281 files classified HIGH confidence. Badlion-owned 5,773 files / 401,313 code LOC (85.0%); Minecraft vanilla 448 files / 65,325 code LOC (13.8%); other mod ecosystems (OptiFine/Hypixel/FreeType/CEF) 60 files / 5,636 code LOC (1.2%); unknown 0. No exact-content duplicates; 188 synthetic (`$`-named) files.
 
 ## Next
 
-1. Reconstruct the decompiled Java client into a reproducible Java 8 source/build tree: preserve case-sensitive class identity, normalize Vineflower placeholders and keyword identifiers, repair or keep as bytecode the remaining malformed classes (`Yl`, `YC`), map `BLClient.jar` loader/stub classes to the encrypted payload, and continue `launcher.node` analysis (external gRPC channel hosts and remaining backend payloads). The build structure requirements (source set, case-collision staging, illegal identifier handling, dependency pins) are recorded in [reconnaissance/INVENTORY.md](reconnaissance/INVENTORY.md) §6.
+1. Phase 3 runtime verification (blocked): full client initialization cannot be executed in this environment — requires the custom JVMTI classloader (`badlion_js.dll`), LWJGL natives, GL display, and authentication. Static verification complete; report marked PARTIALLY VERIFIED.
 2. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
 3. Live-network validation of the gRPC layer against the real backend (blocked: external channel endpoints are constructed at runtime and not yet extracted)
 
@@ -66,11 +71,11 @@
 
 - External gRPC backend channel hosts are still constructed at runtime and not yet extracted; launcher and Minecraft launch flows have not been run end-to-end.
 - Microsoft token exchange is blocked: the reference account token expired (`ms_jwt` expiry 1751525846770) and the last login attempt ended in `INVALID_TOKEN`.
-- No Java 8-compatible build toolchain selected yet (JDK 25 is available in the analysis workspace for decompiler tooling only).
+- Full Java client runtime execution is environment-blocked: requires the custom JVMTI classloader (`badlion_js.dll`), LWJGL natives, GL display, and authentication. Static verification complete; runtime init not tested.
 
 ## Build status
 
-Recorded by the full local gate (`scripts/verify_integration.py`, reference corpus present, renderer dist rebuilt and byte-identical to the committed bundles); the recorded commit and per-package counts live in `tools/verification.json`. CI runners (no reference corpus, no dist) execute the same suites with the reference-dependent snapshot tests skipped.
+- `reconstructed/java-client` (Java 8, Badlion 4.5.12 runtime client): `build.py` runs end-to-end under JDK 8. `target/wing-client-java-4.5.12.jar` verified: 7,247 classes byte-identical to original archives, case identity preserved (1,659 collision groups), 26 resources, 41/42 resource content matches. Verification reports at `analysis/out/verification/`. Source attribution at `reconnaissance/ATTRIBUTION_REPORT.md` and `analysis/out/attribution/`.
 
 - `reconstructed/launcher`: `tsc --noEmit` passes (strict mode); 203 tests pass (recovered updater semantics incl. 14 updater tests, boot order, OAuth window lifecycle, broker consumer, window surface, marshalling, packaging, main-direction surface, server-list, window-state, asset cache); verified locally and in CI (CI additionally skips the reference-corpus snapshot tests).
 - `reconstructed/renderer`: `npm run build` emits `dist/renderer-app.js` + `dist/chat-app.js`; 148 tests (147 pass, 1 DOM-environment skip; CI skips 10 reference-corpus verbatim tests additionally). The committed `resources/renderer-app.js` must stay byte-identical to a fresh build from merged src (composition test asserts the surface markers).

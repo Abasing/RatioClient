@@ -1,0 +1,186 @@
+{
+  "total_sources": 6281,
+  "clean_sources": 3267,
+  "sample_size": 30,
+  "structural_match": 27,
+  "structural_mismatch": 4,
+  "failed": 3,
+  "note": "javap comparison ignores Compiled-from source attribute",
+  "details": [
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00003\\Bitmap.java",
+      "class": "com/mlomb/freetypejni/Bitmap",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00004\\CharMap.java",
+      "class": "com/mlomb/freetypejni/CharMap",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00005\\Face.java",
+      "class": "com/mlomb/freetypejni/Face",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00006\\FreeType.java",
+      "class": "com/mlomb/freetypejni/FreeType",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00007\\FreeTypeConstants.java",
+      "class": "com/mlomb/freetypejni/FreeTypeConstants$FT_Kerning_Mode",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00007\\FreeTypeConstants.java",
+      "class": "com/mlomb/freetypejni/FreeTypeConstants$FT_Render_Mode",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00007\\FreeTypeConstants.java",
+      "class": "com/mlomb/freetypejni/FreeTypeConstants$FT_Size_Request_Type",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00007\\FreeTypeConstants.java",
+      "class": "com/mlomb/freetypejni/FreeTypeConstants",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00008\\GlyphMetrics.java",
+      "class": "com/mlomb/freetypejni/GlyphMetrics",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00009\\GlyphSlot.java",
+      "class": "com/mlomb/freetypejni/GlyphSlot$Advance",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00009\\GlyphSlot.java",
+      "class": "com/mlomb/freetypejni/GlyphSlot",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00010\\Kerning.java",
+      "class": "com/mlomb/freetypejni/Kerning",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00011\\Library.java",
+      "status": "compile_failed"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00012\\LibraryVersion.java",
+      "class": "com/mlomb/freetypejni/LibraryVersion",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00013\\Size.java",
+      "class": "com/mlomb/freetypejni/Size",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00014\\SizeMetrics.java",
+      "class": "com/mlomb/freetypejni/SizeMetrics",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00015\\SizeRequest.java",
+      "class": "com/mlomb/freetypejni/SizeRequest",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00016\\Utils.java",
+      "status": "compile_failed"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00017\\A.java",
+      "status": "compile_failed"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00019\\AB.java",
+      "class": "net/badlion/a/AB",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00023\\AF.java",
+      "class": "net/badlion/a/AF",
+      "status": "structural_mismatch",
+      "orig": "class net.badlion.a.AF implements com.google.common.base.Function<K, java.lang.String> {",
+      "recon": "class net.badlion.a.AF implements com.google.common.base.Function<net.badlion.a.K, java.lang.String> {"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00026\\AI.java",
+      "class": "net/badlion/a/AI",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00027\\AJ.java",
+      "class": "net/badlion/a/AJ",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00029\\AL.java",
+      "class": "net/badlion/a/AL",
+      "status": "structural_mismatch",
+      "orig": "class net.badlion.a.AL implements com.google.common.base.Function<T, java.lang.String> {",
+      "recon": "class net.badlion.a.AL implements com.google.common.base.Function<net.badlion.a.T, java.lang.String> {"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00030\\AM.java",
+      "class": "net/badlion/a/AM",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00032\\AO.java",
+      "class": "net/badlion/a/AO",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00033\\AP.java",
+      "class": "net/badlion/a/AP",
+      "status": "structural_mismatch",
+      "orig": "public class net.badlion.a.AP extends net.badlion.a.Ay<net.badlion.a.AP> {",
+      "recon": "public class net.badlion.a.AP extends net.badlion.a.Ay<net.badlion.a.AP> {"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00036\\AS.java",
+      "class": "net/badlion/a/AS",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00037\\AT.java",
+      "class": "net/badlion/a/AT",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00038\\AU.java",
+      "class": "net/badlion/a/AU",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00039\\AV.java",
+      "class": "net/badlion/a/AV",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00040\\AW.java",
+      "class": "net/badlion/a/AW",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00041\\AX.java",
+      "class": "net/badlion/a/AX",
+      "status": "structural_match"
+    },
+    {
+      "source": "reconstructed/java-client/src/main/java\\s00042\\AY.java",
+      "class": "net/badlion/a/AY",
+      "status": "structural_mismatch",
+      "orig": "public class net.badlion.a.AY extends net.badlion.a.zu<net.badlion.a.AY> {",
+      "recon": "public class net.badlion.a.AY extends net.badlion.a.zu<net.badlion.a.AY> {"
+    }
+  ]
+}
