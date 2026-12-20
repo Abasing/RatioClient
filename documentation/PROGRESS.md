@@ -64,12 +64,20 @@
 - Phase 6 UI/assets docs: `reconnaissance/UI_ARCHITECTURE.md`, `reconnaissance/ASSET_CATALOG.md` — 39 renderer modules, 26 Java resources catalogued
 - Phase 8 integration testing: `reconnaissance/INTEGRATION_REPORT.md`, `reconnaissance/RUNTIME_TEST_REPORT.md` — 16 integration tests pass (0 failed); runtime execution environment-blocked
 - Phase 9 consolidation: `PROJECT_STATUS.md` — full project status, blockers, next milestone
+- Phase 10 standalone classloader: `reconstructed/java-client-loader/` — JDK 8 classloader that reads decrypted `BLClient.dat`/`.bin` archives, strips trailing padding bytes per JVM class file spec, and loads classes into the JVM. 489/500 sources load cleanly (11 failures are missing Guava dependencies, not classloader issues). All class bytes byte-identical to original archives. Case-sensitive identity preserved.
+- Phase 11 JVM initialization: 12/12 key classes load, 10/12 initialize successfully (2 failures: `Wrapper` needs `awx` class, `FreeType` needs `freetype-jni.dll` native library). 0 load failures.
+- Phase 12 native launcher docs: `reconnaissance/PHASE12_LAUNCHER_RECONSTRUCTION.md` — launcher architecture, dependencies, build plan documented
+- Phase 13 Microsoft auth docs: `reconnaissance/PHASE13_AUTH_RECOVERY.md` — OAuth 2.0 flow documented, token exchanger not statically recoverable
+- Phase 14 gRPC docs: `reconnaissance/PHASE14_GRPC_RECOVERY.md` — 17 services/46 RPCs documented, payload crypto documented
+- Phase 15 integration test: `reconstructed/java-client-loader/src/test/java/net/badlion/java/loader/IntegrationTest.java` — 20/20 tests pass (jar packaging, class inventory, build report consistency, javap structure, resource integrity)
+- Phase 16 regression docs: `reconnaissance/PHASE16_REGRESSION.md` — regression test suite, compatibility matrix documented
 
 ## Next
 
-1. Phase 3 runtime verification (blocked): full client initialization cannot be executed in this environment — requires the custom JVMTI classloader (`badlion_js.dll`), LWJGL natives, GL display, and authentication. Static verification complete; report marked PARTIALLY VERIFIED.
-2. Microsoft token exchange (oauth20_token has zero hits in the shipped bundle; not statically recoverable — the injected-exchanger contract in the OAuth driver is the documented interface)
-3. Live-network validation of the gRPC layer against the real backend (blocked: external channel endpoints are constructed at runtime and not yet extracted)
+1. Phase 12 native launcher reconstruction: implement `launcher.node` equivalent (Java management, gRPC clients, LaunchMinecraftWorker) — blocked on native C++ development
+2. Microsoft token exchange: implement `microsoftTokenExchanger` callback — blocked on token endpoint not statically recoverable
+3. Live-network validation of gRPC layer: blocked on external channel endpoints not extracted
+4. Full graphical initialization: blocked on LWJGL natives and GL display
 
 ## Recovered artifacts
 
@@ -79,11 +87,10 @@
 - Full analysis pipeline in `scripts/` (commit db878da)
 
 ## Blockers
-
 - External gRPC backend channel hosts are still constructed at runtime and not yet extracted; launcher and Minecraft launch flows have not been run end-to-end.
 - Microsoft token exchange is blocked: the reference account token expired (`ms_jwt` expiry 1751525846770) and the last login attempt ended in `INVALID_TOKEN`.
-- Full Java client runtime execution is environment-blocked: requires the custom JVMTI classloader (`badlion_js.dll`), LWJGL natives, GL display, and authentication. Static verification complete; runtime init not tested.
-
+- Full Java client runtime execution is environment-blocked: requires `freetype-jni.dll` native library, LWJGL natives, GL display, and authentication. Static verification complete; runtime init partially tested.
+- Native `launcher.node` equivalent: requires C++ development for JVM management, gRPC clients, and launch execution.
 ## Build status
 
 - `reconstructed/java-client` (Java 8, Badlion 4.5.12 runtime client): `build.py` runs end-to-end under JDK 8. `target/wing-client-java-4.5.12.jar` verified: 7,247 classes byte-identical to original archives, case identity preserved (1,659 collision groups), 26 resources, 41/42 resource content matches. Verification reports at `analysis/out/verification/`. Source attribution at `reconnaissance/ATTRIBUTION_REPORT.md` and `analysis/out/attribution/`.
