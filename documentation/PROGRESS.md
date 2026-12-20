@@ -54,6 +54,17 @@
 - Phase 2 integrity verification (complete): class inventory 7247/7247 match (0 missing, 0 extra, 1659/1659 case-collision groups preserved); bytecode integrity — all 7,247 class bytes identical to original archives; resource integrity — 41/42 byte-identical (log4j2.xml excluded as non-runtime asset); runtime — standard JVM class load blocked by the client's custom JVMTI classloader (`badlion_js.dll`), environment-limited, not a regression.
 - Phase 4 source attribution (complete): `reconnaissance/ATTRIBUTION_REPORT.md` + `analysis/out/attribution/{attribution,statistics}.json`. All 6,281 files classified HIGH confidence. Badlion-owned 5,773 files / 401,313 code LOC (85.0%); Minecraft vanilla 448 files / 65,325 code LOC (13.8%); other mod ecosystems (OptiFine/Hypixel/FreeType/CEF) 60 files / 5,636 code LOC (1.2%); unknown 0. No exact-content duplicates; 188 synthetic (`$`-named) files.
 
+## Completed (this session — Phases 1-6 documentation)
+
+- Phase 1 product inventory: `reconnaissance/PRODUCT_INVENTORY.md` + `analysis/out/product_inventory.json` — 7 workstreams, 19 components, 5 missing/blocked components documented
+- Phase 2 functional reconstruction docs: `reconnaissance/JAVA_CLIENT_ARCHITECTURE.md`, `reconnaissance/FEATURE_INVENTORY.md`, `reconnaissance/SOURCE_RECOVERY_STATUS.md` — 53 features catalogued across 10 categories; 3,014 failing sources classified by error category (7,829 missing_var, 1,224 override_mismatch, 1,032 type_erasure, etc.)
+- Phase 3 launcher docs: `reconnaissance/LAUNCHER_ARCHITECTURE.md`, `reconnaissance/LAUNCHER_FEATURE_MATRIX.md` — boot sequence, IPC surface, feature matrix (48 features rated)
+- Phase 4 native runtime docs: `reconnaissance/NATIVE_RUNTIME_ARCHITECTURE.md`, `reconnaissance/JVMTI_RECONSTRUCTION.md` — JVMTI classloader failure analyzed, custom classloader recommendation documented
+- Phase 5 backend docs: `reconnaissance/BACKEND_ARCHITECTURE.md`, `reconnaissance/GRPC_PROTOCOLS.md`, `reconnaissance/SERVICE_INVENTORY.md` — 17 gRPC services / 46 RPCs recovered, payload crypto documented
+- Phase 6 UI/assets docs: `reconnaissance/UI_ARCHITECTURE.md`, `reconnaissance/ASSET_CATALOG.md` — 39 renderer modules, 26 Java resources catalogued
+- Phase 8 integration testing: `reconnaissance/INTEGRATION_REPORT.md`, `reconnaissance/RUNTIME_TEST_REPORT.md` — 16 integration tests pass (0 failed); runtime execution environment-blocked
+- Phase 9 consolidation: `PROJECT_STATUS.md` — full project status, blockers, next milestone
+
 ## Next
 
 1. Phase 3 runtime verification (blocked): full client initialization cannot be executed in this environment — requires the custom JVMTI classloader (`badlion_js.dll`), LWJGL natives, GL display, and authentication. Static verification complete; report marked PARTIALLY VERIFIED.
@@ -83,4 +94,4 @@
 - `reconstructed/native-core`: 47 tests pass (streams bridge, OAuth driver, broker event surface, protocol host, jar-update machines, recovered callback payload schemas).
 - `reconstructed/e2e`: 13 tests pass (cross-package catalog-direction contracts against the built dists and renderer ESM sources).
 - Repository tooling: 88 python tests pass (`tools/test`: 52 over the progress generator and suite runner; `scripts/test`: 36 over the lane gate and the proto-recovery wire parser); executed on every push by the Verify workflow's `tooling` job; verified locally
-- `reconstructed/java-client` (Java 8, Badlion 4.5.12 runtime client): `build.py` runs end-to-end under JDK 8. 6,281 staged sources (one per directory for case-collision safety); 3,267 compile cleanly, 3,014 fall back to original bytecode (inherent decompilation artifacts incl. `Yl`/`YC`). `target/wing-client-java-4.5.12.jar` packages all 7,247 classes from the decrypted `.dat`/`.bin` archives (`.dat` wins collisions) with case-sensitive identity preserved (1,659 case-colliding groups) and 26 resources. Jar verified loadable with `javap` (incl. `Yl`, `YC`). `target/build-report.json` + `target/javac.log` record per-file results.
+- `reconstructed/java-client` (Java 8, Badlion 4.5.12 runtime client): `build.py` runs end-to-end under JDK 8. `target/wing-client-java-4.5.12.jar` packages all 7,247 classes from the decrypted `.dat`/`.bin` archives (`.dat` wins collisions) with case-sensitive identity preserved (1,659 case-colliding groups) and 26 resources. Jar verified loadable with `javap` (incl. `Yl`, `YC`). `target/build-report.json` + `target/javac.log` record per-file results. Integration tests (`test/test_build_integrity.py`): 16 passed, 0 failed (jar packaging, class inventory, build report consistency, javap structure, resource integrity).

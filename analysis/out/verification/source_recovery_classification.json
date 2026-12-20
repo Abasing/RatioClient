@@ -1,0 +1,1431 @@
+{
+  "total_failing_files": 3010,
+  "total_errors": 13422,
+  "categories": {
+    "missing_class": 17,
+    "private_access": 270,
+    "override_mismatch": 1224,
+    "missing_var": 7829,
+    "other:type dd does not take parameters": 2,
+    "type_erasure": 1032,
+    "static_context": 1009,
+    "other:cannot inherit from final awQ": 3,
+    "other:enum types are not extensible": 4,
+    "other:type ff does not take parameters": 2,
+    "missing_method": 670,
+    "other:package me.friwi.jcefmaven does not exis": 3,
+    "other:package me.friwi.jcefmaven.impl.progress": 1,
+    "other:cannot inherit from final Types": 1,
+    "synthetic_field": 285,
+    "other:'void' type not allowed here": 9,
+    "other:cannot access m": 1,
+    "other:no suitable method found for a(FutureTas": 1,
+    "other:cannot access od": 1,
+    "primitive_deref": 275,
+    "type_mismatch": 139,
+    "other:cannot access os": 1,
+    "other:cannot access ll": 1,
+    "other:cannot access or": 1,
+    "other:incomparable types: a and ImmutableSet<c": 4,
+    "other:incomparable types: a and ImmutableSet<a": 5,
+    "other:for-each not applicable to expression ty": 15,
+    "constructor_mismatch": 196,
+    "other:no suitable method found for a(String,in": 2,
+    "other:no suitable method found for a(String,bf": 1,
+    "other:no suitable method found for a(Class<CAP": 2,
+    "other:no suitable method found for a(Throwable": 11,
+    "other:incomparable types: a and cq": 19,
+    "other:incomparable types: b and cq": 2,
+    "other:cannot access adp": 1,
+    "other:cannot access lx": 1,
+    "other:cannot access oj": 1,
+    "other:cannot access le": 1,
+    "ambiguous_ref": 137,
+    "other:cannot access awr": 1,
+    "other:no suitable method found for a(c,cj,afh,": 1,
+    "other:no suitable method found for a(amm<a>,Im": 7,
+    "other:no suitable method found for a(amm<a>,Ma": 1,
+    "other:illegal forward reference": 3,
+    "other:self-reference in initializer": 4,
+    "other:incomparable types: c and cq": 2,
+    "other:no suitable method found for a(net.badli": 10,
+    "other:no suitable method found for add(pk)": 1,
+    "other:a(T#1) in bjl cannot override a(T#2) in ": 1,
+    "other:no suitable method found for add(U)": 1,
+    "other:b(T#1) in bjl cannot override b(T#2) in ": 1,
+    "other:methods b(T#1) from bjl<bet> and b(T#2) ": 1,
+    "other:no suitable method found for a(pr,double": 3,
+    "other:no suitable method found for a(pr)": 1,
+    "other:name clash: a(bet) in bln overrides a me": 1,
+    "other:no suitable method found for a(pk,String": 1,
+    "other:no suitable method found for a(pk,double": 1,
+    "other:name clash: b(bet) in bln overrides a me": 1,
+    "other:c(bet) in bln cannot override c(T) in bj": 1,
+    "other:no suitable method found for a(pr,float,": 1,
+    "other:no suitable method found for a(pk,bia,do": 1,
+    "other:name clash: a(pr) in bln and a(T) in bjl": 1,
+    "other:name clash: b(pk) in bln and b(T) in biv": 1,
+    "other:name clash: a(pk,bia,double,double,doubl": 1,
+    "other:cannot access l": 1,
+    "other:no suitable method found for a(String)": 1,
+    "other:type argument H is not within bounds of ": 2,
+    "other:incomparable types: a and adm": 1,
+    "other:incomparable types: boolean and <null>": 1,
+    "other:cannot infer type arguments for a<>": 2,
+    "other:invalid method reference": 12,
+    "other:no suitable method found for compareTo(E": 1,
+    "other:no suitable method found for getTextWith": 1,
+    "other:no suitable method found for put(Object,": 1,
+    "other:no suitable method found for e(Object)": 2,
+    "other:no suitable method found for a(UP,List<O": 1,
+    "other:no suitable method found for merge(Strin": 1,
+    "other:cannot infer type arguments for Ze<>": 1,
+    "other:no suitable constructor found for Ze(Str": 2,
+    "other:cannot infer type arguments for Dg<>": 1,
+    "other:recursive constructor invocation": 4,
+    "other:no suitable constructor found for AE(Str": 2,
+    "other:no suitable constructor found for AK(Str": 1,
+    "syntax_artifact": 33,
+    "other:cannot infer type arguments for DE<>": 2,
+    "other:no suitable method found for a(Cs,Object": 1,
+    "other:array required, but Object found": 2,
+    "other:no suitable method found for a(Object[])": 3,
+    "other:cannot infer type arguments for DC<>": 1,
+    "other:cannot infer type arguments for DD<>": 1,
+    "other:cannot access a": 1,
+    "other:no suitable constructor found for b(gN,i": 4,
+    "other:no suitable method found for a(aB<V#1>)": 1,
+    "other:cannot access axu": 1,
+    "other:no suitable method found for a(NB,int)": 1,
+    "other:no suitable method found for a(NB)": 1,
+    "other:no suitable method found for a(NB,boolea": 1,
+    "other:no suitable method found for a(NB,int,bo": 3,
+    "other:cannot infer type arguments for Qh<>": 1,
+    "other:no suitable method found for a(Qa,int,in": 1,
+    "other:cannot infer type arguments for Qd<>": 1,
+    "other:no suitable method found for b(Qa,int,in": 1,
+    "other:no suitable method found for a(Qa,a,V#1[": 1,
+    "other:no suitable method found for b(Qa,a,V#1[": 2,
+    "other:incomparable types: net.badlion.a.zw and": 3,
+    "other:no suitable constructor found for aQl(ne": 2,
+    "other:incomparable types: mc.zx and net.badlio": 5,
+    "other:no suitable method found for A(this::bj)": 1,
+    "other:i() in aQ cannot override i() in bet": 1,
+    "other:e() in aQK cannot implement e() in atp": 1,
+    "other:d() in aQK cannot implement d() in atp": 1,
+    "other:k() in aQM cannot override k() in adm": 1,
+    "other:cannot access eu": 1,
+    "other:k() in ce cannot override k() in adm": 1,
+    "other:a(int) in ce cannot override a(int) in b": 1,
+    "other:no suitable constructor found for a(Stri": 1,
+    "other:a(anC) in anC cannot implement a(Point) ": 1,
+    "other:no suitable method found for a(atV)": 1,
+    "other:incomparable types: Object and int": 1,
+    "other:no suitable method found for z(var6::acc": 1,
+    "other:no suitable method found for z(var7::set": 1,
+    "other:p(cj) in bI cannot implement p(cj) in ad": 1,
+    "other:type argument T#1 is not within bounds o": 1,
+    "other:no suitable method found for a(mc.cq.a)": 1,
+    "other:no suitable method found for a(cq,cq)": 3,
+    "other:no suitable method found for a(cC)": 1,
+    "other:a(cj) in cf cannot implement a(cj) in am": 1,
+    "other:d(int,int) in cf cannot implement d(int,": 1,
+    "other:no suitable method found for p(net.badli": 1,
+    "other:no suitable method found for s(net.badli": 1,
+    "other:get() in _if cannot implement get() in c": 1,
+    "other:no suitable method found for a(zN<CAP#1>": 1,
+    "other:no suitable constructor found for EN(thi": 1,
+    "other:no suitable method found for z(var1::set": 1,
+    "other:no suitable method found for B(this::bq)": 1,
+    "other:no suitable method found for B(this.BX::": 1,
+    "other:no suitable method found for a(Object)": 1,
+    "other:no suitable method found for a(boolean,b": 1,
+    "other:name clash: write(JsonWriter,Object) in ": 1,
+    "other:no suitable method found for a(bV,int)": 1,
+    "other:no suitable method found for a(bV,float,": 2,
+    "other:no suitable method found for a(bV,String": 2,
+    "other:no suitable method found for a(bV,int,in": 1,
+    "other:cannot assign a value to final variable ": 2,
+    "other:bad operand type a for unary operator '+": 2,
+    "other:no suitable method found for a(amm<a>,cq": 1,
+    "other:no suitable method found for a(amm<a>,(v": 1,
+    "other:a(um) in big cannot override a(T) in bjl": 1,
+    "other:b(um) in big cannot override b(T) in bjl": 1,
+    "other:methods b(T#1) from bjo<vo> and b(T#2) f": 1,
+    "other:a(vo) in bis cannot override a(T) in bjl": 1,
+    "other:b(uo) in bjg cannot override b(T) in biv": 1,
+    "other:methods b(T#1) from bjo<wa> and b(T#2) f": 1,
+    "other:a(wa,float) in bjx cannot override a(T,f": 1,
+    "other:a(wa) in bjx cannot override a(T) in bjl": 1,
+    "other:methods b(T#1) from bjo<we> and b(T#2) f": 1,
+    "other:a(we) in bkm cannot override a(T) in bjl": 1,
+    "other:b(we) in bkm cannot override b(T) in bjo": 1,
+    "other:cannot infer type arguments for b<>": 1,
+    "other:cannot access js": 1,
+    "other:cannot access adm": 1,
+    "other:cannot access lt": 1,
+    "other:cannot access pk": 1,
+    "other:no suitable method found for a(int)": 1,
+    "other:cannot access bmu": 1,
+    "other:cannot access ave": 1,
+    "other:no suitable method found for a(GuiMessag": 1,
+    "other:no suitable method found for a(no argume": 4,
+    "other:cannot access bfm": 1,
+    "other:cannot access ady": 1,
+    "other:cannot access adq": 1,
+    "other:cannot access cj": 1,
+    "other:cannot access adf": 1,
+    "other:cannot access alz": 1,
+    "other:cannot access bnk": 1,
+    "other:no suitable method found for collectFile": 1,
+    "other:cannot access dn": 1,
+    "other:cannot access akw": 1,
+    "other:cannot access awe": 1,
+    "other:no suitable method found for add(GuiOpti": 1,
+    "other:cannot access bbj": 1,
+    "other:no suitable method found for a(PlayerIte": 1
+  },
+  "priority_failing_count": 23,
+  "priority_failing": [
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06266\\Config.java",
+      "error_count": 103,
+      "primary_category": "missing_var",
+      "categories": {
+        "missing_var": 87,
+        "other:cannot access ave": 1,
+        "syntax_artifact": 1,
+        "type_erasure": 8,
+        "missing_method": 5,
+        "other:no suitable method found for a(GuiMessag": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06273\\ConnectedTextures.java",
+      "error_count": 72,
+      "primary_category": "type_erasure",
+      "categories": {
+        "type_erasure": 51,
+        "missing_method": 14,
+        "other:cannot access ady": 1,
+        "other:cannot access adq": 1,
+        "other:cannot access cj": 1,
+        "other:cannot access adf": 1,
+        "other:cannot access alz": 1,
+        "type_mismatch": 1,
+        "other:cannot access bnk": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06277\\GuiOtherSettingsOF.java",
+      "error_count": 35,
+      "primary_category": "static_context",
+      "categories": {
+        "static_context": 14,
+        "primitive_deref": 14,
+        "type_erasure": 4,
+        "other:cannot access awe": 1,
+        "other:no suitable method found for add(GuiOpti": 1,
+        "missing_method": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05995\\bdb$1.java",
+      "error_count": 6,
+      "primary_category": "synthetic_field",
+      "categories": {
+        "override_mismatch": 1,
+        "synthetic_field": 3,
+        "static_context": 2
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05996\\bdb$2.java",
+      "error_count": 6,
+      "primary_category": "synthetic_field",
+      "categories": {
+        "override_mismatch": 1,
+        "synthetic_field": 3,
+        "static_context": 2
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06272\\ConnectedTextures$1.java",
+      "error_count": 6,
+      "primary_category": "missing_var",
+      "categories": {
+        "missing_var": 6
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05120\\Launch.java",
+      "error_count": 5,
+      "primary_category": "type_erasure",
+      "categories": {
+        "type_erasure": 5
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05997\\bdb$3.java",
+      "error_count": 4,
+      "primary_category": "synthetic_field",
+      "categories": {
+        "override_mismatch": 1,
+        "synthetic_field": 2,
+        "static_context": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05998\\bdb$4.java",
+      "error_count": 4,
+      "primary_category": "synthetic_field",
+      "categories": {
+        "override_mismatch": 1,
+        "synthetic_field": 2,
+        "static_context": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06219\\Main$1.java",
+      "error_count": 4,
+      "primary_category": "missing_var",
+      "categories": {
+        "missing_var": 4
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06281\\PlayerConfigurations.java",
+      "error_count": 3,
+      "primary_category": "missing_method",
+      "categories": {
+        "other:cannot access bbj": 1,
+        "missing_method": 2
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00204\\Db.java",
+      "error_count": 2,
+      "primary_category": "type_erasure",
+      "categories": {
+        "type_erasure": 1,
+        "ambiguous_ref": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00178\\DB.java",
+      "error_count": 2,
+      "primary_category": "missing_var",
+      "categories": {
+        "missing_var": 2
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05028\\Wrapper.java",
+      "error_count": 2,
+      "primary_category": "missing_var",
+      "categories": {
+        "missing_var": 2
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05794\\HypixelModAPI.java",
+      "error_count": 2,
+      "primary_category": "type_erasure",
+      "categories": {
+        "type_erasure": 2
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02486\\adB.java",
+      "error_count": 1,
+      "primary_category": "missing_var",
+      "categories": {
+        "missing_var": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02512\\adb.java",
+      "error_count": 1,
+      "primary_category": "override_mismatch",
+      "categories": {
+        "override_mismatch": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05074\\PresentEmote.java",
+      "error_count": 1,
+      "primary_category": "ambiguous_ref",
+      "categories": {
+        "ambiguous_ref": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05084\\RockPaperScissorsEmote.java",
+      "error_count": 1,
+      "primary_category": "ambiguous_ref",
+      "categories": {
+        "ambiguous_ref": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05093\\Fireworks2021Emote.java",
+      "error_count": 1,
+      "primary_category": "ambiguous_ref",
+      "categories": {
+        "ambiguous_ref": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05094\\FireworksEmote.java",
+      "error_count": 1,
+      "primary_category": "ambiguous_ref",
+      "categories": {
+        "ambiguous_ref": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05097\\PumpkinEmote.java",
+      "error_count": 1,
+      "primary_category": "ambiguous_ref",
+      "categories": {
+        "ambiguous_ref": 1
+      }
+    },
+    {
+      "file": "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05808\\ClientboundPartyInfoPacket.java",
+      "error_count": 1,
+      "primary_category": "type_erasure",
+      "categories": {
+        "type_erasure": 1
+      }
+    }
+  ],
+  "file_details": {
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05894\\avh.java": {
+      "error_count": 184,
+      "categories": {
+        "static_context": 92,
+        "primitive_deref": 92
+      },
+      "primary": "static_context",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05209\\L.java": {
+      "error_count": 163,
+      "categories": {
+        "missing_var": 163
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06096\\bjh.java": {
+      "error_count": 161,
+      "categories": {
+        "primitive_deref": 9,
+        "other:no suitable method found for a(Throwable": 1,
+        "private_access": 39,
+        "missing_method": 39,
+        "missing_var": 57,
+        "static_context": 16
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00456\\IO.java": {
+      "error_count": 141,
+      "categories": {
+        "missing_var": 141
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06266\\Config.java": {
+      "error_count": 103,
+      "categories": {
+        "missing_var": 87,
+        "other:cannot access ave": 1,
+        "syntax_artifact": 1,
+        "type_erasure": 8,
+        "missing_method": 5,
+        "other:no suitable method found for a(GuiMessag": 1
+      },
+      "primary": "missing_var",
+      "priority": true
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04399\\oG.java": {
+      "error_count": 84,
+      "categories": {
+        "type_mismatch": 28,
+        "missing_var": 23,
+        "type_erasure": 22,
+        "ambiguous_ref": 2,
+        "missing_method": 9
+      },
+      "primary": "type_mismatch",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06273\\ConnectedTextures.java": {
+      "error_count": 72,
+      "categories": {
+        "type_erasure": 51,
+        "missing_method": 14,
+        "other:cannot access ady": 1,
+        "other:cannot access adq": 1,
+        "other:cannot access cj": 1,
+        "other:cannot access adf": 1,
+        "other:cannot access alz": 1,
+        "type_mismatch": 1,
+        "other:cannot access bnk": 1
+      },
+      "primary": "type_erasure",
+      "priority": true
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05893\\avh$2.java": {
+      "error_count": 54,
+      "categories": {
+        "missing_var": 18,
+        "static_context": 18,
+        "primitive_deref": 18
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02208\\aPS.java": {
+      "error_count": 51,
+      "categories": {
+        "type_erasure": 51
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05192\\v.java": {
+      "error_count": 47,
+      "categories": {
+        "missing_var": 47
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06262\\zw.java": {
+      "error_count": 45,
+      "categories": {
+        "missing_var": 45
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00233\\ED.java": {
+      "error_count": 41,
+      "categories": {
+        "missing_var": 32,
+        "private_access": 9
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03785\\cc.java": {
+      "error_count": 40,
+      "categories": {
+        "missing_var": 16,
+        "private_access": 13,
+        "other:incomparable types: a and ImmutableSet<a": 1,
+        "other:no suitable method found for a(cq,cq)": 1,
+        "type_erasure": 9
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05935\\ayb.java": {
+      "error_count": 38,
+      "categories": {
+        "static_context": 19,
+        "primitive_deref": 19
+      },
+      "primary": "static_context",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05890\\ave.java": {
+      "error_count": 36,
+      "categories": {
+        "static_context": 11,
+        "other:'void' type not allowed here": 2,
+        "missing_var": 3,
+        "other:cannot access m": 1,
+        "missing_method": 6,
+        "type_erasure": 4,
+        "other:no suitable method found for a(FutureTas": 1,
+        "other:cannot access od": 1,
+        "primitive_deref": 3,
+        "type_mismatch": 1,
+        "other:cannot access os": 1,
+        "other:cannot access ll": 1,
+        "other:cannot access or": 1
+      },
+      "primary": "static_context",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06270\\aRy.java": {
+      "error_count": 36,
+      "categories": {
+        "missing_var": 30,
+        "type_erasure": 1,
+        "other:no suitable method found for a(no argume": 4,
+        "syntax_artifact": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00710\\ND.java": {
+      "error_count": 35,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_method": 16,
+        "constructor_mismatch": 13,
+        "other:no suitable method found for a(NB)": 1,
+        "other:no suitable method found for a(NB,boolea": 1,
+        "other:no suitable method found for a(NB,int,bo": 3
+      },
+      "primary": "missing_method",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06277\\GuiOtherSettingsOF.java": {
+      "error_count": 35,
+      "categories": {
+        "static_context": 14,
+        "primitive_deref": 14,
+        "type_erasure": 4,
+        "other:cannot access awe": 1,
+        "other:no suitable method found for add(GuiOpti": 1,
+        "missing_method": 1
+      },
+      "primary": "static_context",
+      "priority": true
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05840\\afh.java": {
+      "error_count": 31,
+      "categories": {
+        "type_erasure": 1,
+        "private_access": 10,
+        "other:no suitable method found for a(amm<a>,Im": 3,
+        "missing_method": 2,
+        "missing_var": 14,
+        "other:no suitable method found for a(amm<a>,Ma": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00481\\In.java": {
+      "error_count": 31,
+      "categories": {
+        "primitive_deref": 24,
+        "static_context": 7
+      },
+      "primary": "primitive_deref",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01350\\ZJ.java": {
+      "error_count": 31,
+      "categories": {
+        "missing_var": 16,
+        "static_context": 15
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05916\\awz$1.java": {
+      "error_count": 31,
+      "categories": {
+        "synthetic_field": 19,
+        "missing_var": 7,
+        "syntax_artifact": 3,
+        "missing_method": 2
+      },
+      "primary": "synthetic_field",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01295\\YG.java": {
+      "error_count": 30,
+      "categories": {
+        "missing_var": 23,
+        "static_context": 3,
+        "missing_method": 4
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05992\\bcy.java": {
+      "error_count": 29,
+      "categories": {
+        "override_mismatch": 1,
+        "ambiguous_ref": 3,
+        "other:cannot access awr": 1,
+        "constructor_mismatch": 2,
+        "missing_method": 10,
+        "static_context": 7,
+        "missing_var": 2,
+        "type_erasure": 2,
+        "primitive_deref": 1
+      },
+      "primary": "missing_method",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02947\\alm.java": {
+      "error_count": 29,
+      "categories": {
+        "missing_var": 29
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05377\\aq.java": {
+      "error_count": 28,
+      "categories": {
+        "type_erasure": 6,
+        "missing_var": 11,
+        "missing_method": 6,
+        "other:no suitable method found for a(Cs,Object": 1,
+        "other:no suitable constructor found for Ze(Str": 1,
+        "other:invalid method reference": 1,
+        "other:array required, but Object found": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06006\\bdg$1.java": {
+      "error_count": 28,
+      "categories": {
+        "synthetic_field": 2,
+        "missing_var": 24,
+        "missing_method": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01525\\aCY.java": {
+      "error_count": 26,
+      "categories": {
+        "missing_var": 26
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05378\\ar.java": {
+      "error_count": 26,
+      "categories": {
+        "missing_var": 26
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05846\\aip.java": {
+      "error_count": 26,
+      "categories": {
+        "type_erasure": 13,
+        "other:no suitable method found for a(amm<a>,cq": 1,
+        "other:incomparable types: a and cq": 11,
+        "other:no suitable method found for a(amm<a>,(v": 1
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01062\\Tl.java": {
+      "error_count": 25,
+      "categories": {
+        "private_access": 1,
+        "missing_var": 24
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04402\\oJ.java": {
+      "error_count": 25,
+      "categories": {
+        "missing_var": 21,
+        "private_access": 4
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04408\\oP.java": {
+      "error_count": 25,
+      "categories": {
+        "missing_var": 20,
+        "static_context": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06056\\bgo.java": {
+      "error_count": 24,
+      "categories": {
+        "type_erasure": 24
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04875\\xF.java": {
+      "error_count": 24,
+      "categories": {
+        "missing_var": 21,
+        "static_context": 3
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05830\\adm.java": {
+      "error_count": 23,
+      "categories": {
+        "missing_method": 8,
+        "static_context": 2,
+        "primitive_deref": 1,
+        "other:incomparable types: a and ImmutableSet<c": 2,
+        "other:incomparable types: a and ImmutableSet<a": 2,
+        "private_access": 4,
+        "type_erasure": 3,
+        "other:for-each not applicable to expression ty": 1
+      },
+      "primary": "missing_method",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00153\\Cd.java": {
+      "error_count": 23,
+      "categories": {
+        "missing_var": 16,
+        "static_context": 7
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00154\\Ce.java": {
+      "error_count": 23,
+      "categories": {
+        "missing_var": 16,
+        "static_context": 7
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00220\\Dr.java": {
+      "error_count": 23,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 14,
+        "static_context": 8
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00564\\KQ.java": {
+      "error_count": 23,
+      "categories": {
+        "missing_var": 18,
+        "missing_method": 3,
+        "syntax_artifact": 1,
+        "static_context": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02667\\agX.java": {
+      "error_count": 23,
+      "categories": {
+        "missing_var": 17,
+        "static_context": 6
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06170\\cq.java": {
+      "error_count": 22,
+      "categories": {
+        "other:illegal forward reference": 3,
+        "other:self-reference in initializer": 4,
+        "type_erasure": 8,
+        "other:incomparable types: a and cq": 3,
+        "override_mismatch": 2,
+        "other:incomparable types: c and cq": 2
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00268\\Em.java": {
+      "error_count": 22,
+      "categories": {
+        "missing_var": 16,
+        "static_context": 6
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02136\\aO.java": {
+      "error_count": 22,
+      "categories": {
+        "type_erasure": 16,
+        "static_context": 1,
+        "other:incomparable types: mc.zx and net.badlio": 5
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02293\\aQy.java": {
+      "error_count": 22,
+      "categories": {
+        "missing_var": 22
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03545\\axA.java": {
+      "error_count": 22,
+      "categories": {
+        "missing_var": 14,
+        "missing_method": 3,
+        "static_context": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04280\\lu.java": {
+      "error_count": 22,
+      "categories": {
+        "missing_var": 12,
+        "static_context": 10
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05989\\bcy$3$1.java": {
+      "error_count": 22,
+      "categories": {
+        "synthetic_field": 15,
+        "static_context": 5,
+        "missing_var": 2
+      },
+      "primary": "synthetic_field",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01684\\aFY.java": {
+      "error_count": 21,
+      "categories": {
+        "missing_var": 16,
+        "missing_method": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02537\\ae.java": {
+      "error_count": 21,
+      "categories": {
+        "missing_var": 14,
+        "type_erasure": 2,
+        "missing_method": 4,
+        "syntax_artifact": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04128\\jA.java": {
+      "error_count": 21,
+      "categories": {
+        "missing_var": 21
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05401\\bN.java": {
+      "error_count": 21,
+      "categories": {
+        "missing_var": 20,
+        "syntax_artifact": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05442\\cB.java": {
+      "error_count": 21,
+      "categories": {
+        "missing_var": 21
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05539\\o.java": {
+      "error_count": 21,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 4,
+        "private_access": 16
+      },
+      "primary": "private_access",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05862\\amy.java": {
+      "error_count": 20,
+      "categories": {
+        "type_erasure": 2,
+        "other:for-each not applicable to expression ty": 4,
+        "primitive_deref": 7,
+        "static_context": 5,
+        "other:no suitable method found for add(pk)": 1,
+        "other:incomparable types: b and cq": 1
+      },
+      "primary": "primitive_deref",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00820\\PH.java": {
+      "error_count": 20,
+      "categories": {
+        "missing_var": 20
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04729\\uS.java": {
+      "error_count": 20,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 16,
+        "static_context": 3
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06263\\zx.java": {
+      "error_count": 19,
+      "categories": {
+        "missing_var": 16,
+        "missing_method": 2,
+        "type_erasure": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00097\\Ba.java": {
+      "error_count": 19,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 11,
+        "static_context": 7
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00361\\GZ.java": {
+      "error_count": 19,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 10,
+        "static_context": 7,
+        "missing_method": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03781\\cY.java": {
+      "error_count": 19,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 18
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06283\\VboRegion.java": {
+      "error_count": 19,
+      "categories": {
+        "missing_method": 6,
+        "missing_var": 12,
+        "private_access": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02673\\agd.java": {
+      "error_count": 18,
+      "categories": {
+        "missing_var": 16,
+        "syntax_artifact": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02749\\ai.java": {
+      "error_count": 18,
+      "categories": {
+        "missing_var": 13,
+        "missing_method": 3,
+        "syntax_artifact": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02802\\aj.java": {
+      "error_count": 18,
+      "categories": {
+        "missing_var": 14,
+        "missing_method": 2,
+        "syntax_artifact": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03241\\arO.java": {
+      "error_count": 18,
+      "categories": {
+        "missing_var": 14,
+        "private_access": 4
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06228\\pk.java": {
+      "error_count": 17,
+      "categories": {
+        "type_erasure": 2,
+        "primitive_deref": 6,
+        "other:'void' type not allowed here": 3,
+        "other:incomparable types: a and cq": 2,
+        "other:incomparable types: b and cq": 1,
+        "other:cannot access adp": 1,
+        "other:cannot access lx": 1,
+        "other:cannot access oj": 1
+      },
+      "primary": "primitive_deref",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01524\\aCX.java": {
+      "error_count": 17,
+      "categories": {
+        "type_erasure": 11,
+        "ambiguous_ref": 2,
+        "missing_method": 3,
+        "other:invalid method reference": 1
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00772\\OM.java": {
+      "error_count": 17,
+      "categories": {
+        "missing_var": 15,
+        "syntax_artifact": 1,
+        "missing_method": 1
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01246\\XJ.java": {
+      "error_count": 17,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 16
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01949\\aKY.java": {
+      "error_count": 17,
+      "categories": {
+        "type_mismatch": 1,
+        "other:invalid method reference": 1,
+        "type_erasure": 9,
+        "missing_method": 4,
+        "missing_var": 2
+      },
+      "primary": "type_erasure",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01887\\aJP.java": {
+      "error_count": 17,
+      "categories": {
+        "missing_var": 17
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03365\\atg.java": {
+      "error_count": 17,
+      "categories": {
+        "constructor_mismatch": 13,
+        "type_erasure": 3,
+        "other:incomparable types: Object and int": 1
+      },
+      "primary": "constructor_mismatch",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04348\\nI.java": {
+      "error_count": 17,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 14,
+        "static_context": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04401\\oI.java": {
+      "error_count": 17,
+      "categories": {
+        "missing_var": 13,
+        "static_context": 4
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04495\\px.java": {
+      "error_count": 17,
+      "categories": {
+        "missing_var": 11,
+        "static_context": 6
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06237\\wn.java": {
+      "error_count": 16,
+      "categories": {
+        "type_erasure": 1,
+        "missing_method": 2,
+        "static_context": 6,
+        "private_access": 5,
+        "missing_var": 1,
+        "other:cannot access le": 1
+      },
+      "primary": "static_context",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06110\\bln.java": {
+      "error_count": 16,
+      "categories": {
+        "other:methods b(T#1) from bjl<bet> and b(T#2) ": 1,
+        "other:no suitable method found for a(pr,double": 3,
+        "other:no suitable method found for a(pr)": 1,
+        "other:name clash: a(bet) in bln overrides a me": 1,
+        "other:no suitable method found for a(pk,String": 1,
+        "other:no suitable method found for a(pk,double": 1,
+        "other:name clash: b(bet) in bln overrides a me": 1,
+        "other:c(bet) in bln cannot override c(T) in bj": 1,
+        "type_erasure": 1,
+        "other:no suitable method found for a(pr,float,": 1,
+        "other:no suitable method found for a(pk,bia,do": 1,
+        "other:name clash: a(pr) in bln and a(T) in bjl": 1,
+        "other:name clash: b(pk) in bln and b(T) in biv": 1,
+        "other:name clash: a(pk,bia,double,double,doubl": 1
+      },
+      "primary": "other:no suitable method found for a(pr,double",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02991\\amd.java": {
+      "error_count": 16,
+      "categories": {
+        "type_mismatch": 1,
+        "missing_method": 13,
+        "type_erasure": 2
+      },
+      "primary": "missing_method",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00121\\By.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 16
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00125\\CB.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 11,
+        "static_context": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00235\\EF.java": {
+      "error_count": 16,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 9,
+        "static_context": 6
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01130\\V.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 16
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02643\\ag.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 13,
+        "syntax_artifact": 1,
+        "missing_method": 2
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03252\\arZ.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 16
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03310\\ase.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 11,
+        "static_context": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s04576\\rY.java": {
+      "error_count": 16,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 4,
+        "private_access": 10,
+        "static_context": 1
+      },
+      "primary": "private_access",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05228\\aD.java": {
+      "error_count": 16,
+      "categories": {
+        "missing_var": 11,
+        "static_context": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05463\\cW.java": {
+      "error_count": 16,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 11,
+        "static_context": 4
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05822\\aab.java": {
+      "error_count": 16,
+      "categories": {
+        "type_erasure": 2,
+        "other:cannot assign a value to final variable ": 2,
+        "other:bad operand type a for unary operator '+": 2,
+        "type_mismatch": 2,
+        "private_access": 4,
+        "other:no suitable method found for a(amm<a>,Im": 4
+      },
+      "primary": "private_access",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06147\\bnp$3.java": {
+      "error_count": 16,
+      "categories": {
+        "synthetic_field": 4,
+        "missing_var": 9,
+        "static_context": 3
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s06041\\bfr.java": {
+      "error_count": 15,
+      "categories": {
+        "private_access": 1,
+        "missing_var": 1,
+        "constructor_mismatch": 7,
+        "static_context": 1,
+        "missing_method": 1,
+        "type_erasure": 1,
+        "other:no suitable method found for a(String,in": 2,
+        "other:no suitable method found for a(String,bf": 1
+      },
+      "primary": "constructor_mismatch",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s05243\\ai.java": {
+      "error_count": 15,
+      "categories": {
+        "type_erasure": 1,
+        "constructor_mismatch": 14
+      },
+      "primary": "constructor_mismatch",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00136\\CM.java": {
+      "error_count": 15,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 8,
+        "static_context": 6
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00222\\Dt.java": {
+      "error_count": 15,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 9,
+        "static_context": 5
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00262\\Eg.java": {
+      "error_count": 15,
+      "categories": {
+        "override_mismatch": 1,
+        "missing_var": 8,
+        "static_context": 6
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s00773\\ON.java": {
+      "error_count": 15,
+      "categories": {
+        "missing_var": 15
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s01433\\aAm.java": {
+      "error_count": 15,
+      "categories": {
+        "missing_var": 6,
+        "missing_method": 9
+      },
+      "primary": "missing_method",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s02028\\aLy.java": {
+      "error_count": 15,
+      "categories": {
+        "missing_var": 15
+      },
+      "primary": "missing_var",
+      "priority": false
+    },
+    "D:\\Projects\\WingClient\\analysis\\work\\stage3\\s03593\\axw.java": {
+      "error_count": 15,
+      "categories": {
+        "missing_var": 15
+      },
+      "primary": "missing_var",
+      "priority": false
+    }
+  }
+}

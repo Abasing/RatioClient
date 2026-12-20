@@ -1,0 +1,484 @@
+{
+  "project": "WingClient - Badlion Client 4.5.12 Reconstruction",
+  "target_version": "4.5.12",
+  "workstreams": [
+    {
+      "workstream": "Java client",
+      "components": [
+        {
+          "name": "BLClient-1.8.9.decrypted.zip",
+          "location": "analysis/out/client/BLClient-1.8.9.decrypted.zip",
+          "type": "encrypted_java_archive",
+          "size_bytes": 10618743,
+          "sha256": "184b4f536661055b297f002a5e7496ddb18e8fbfa5d85a770f002282a555060c",
+          "class_count": 7227,
+          "resource_count": 42,
+          "recovery_status": "recovered_decrypted",
+          "verification_status": "verified_crc",
+          "provenance": "original_runtime_artifact"
+        },
+        {
+          "name": "BLClient-1.8.9-bin.decrypted.zip",
+          "location": "analysis/out/client/BLClient-1.8.9-bin.decrypted.zip",
+          "type": "encrypted_java_archive",
+          "size_bytes": 486913,
+          "sha256": "a6e02d88a8ae45fa2671e37a12db792f83f1bc9ce46c6f668761daa5ba4b6d04",
+          "class_count": 168,
+          "resource_count": 0,
+          "recovery_status": "recovered_decrypted",
+          "verification_status": "verified_crc",
+          "provenance": "original_runtime_artifact"
+        },
+        {
+          "name": "dat-src",
+          "location": "analysis/out/decompiled/client-1.8.9/dat-src",
+          "type": "decompiled_java_source",
+          "file_count": 6265,
+          "recovery_status": "decompiled",
+          "verification_status": "parse_checked",
+          "provenance": "recovered_original",
+          "decompiler": "vineflower_1.11.1"
+        },
+        {
+          "name": "bin-src",
+          "location": "analysis/out/decompiled/client-1.8.9/bin-src",
+          "type": "decompiled_java_source",
+          "file_count": 138,
+          "recovery_status": "decompiled",
+          "verification_status": "parse_checked",
+          "provenance": "recovered_original",
+          "decompiler": "vineflower_1.11.1"
+        },
+        {
+          "name": "mc-src",
+          "location": "analysis/out/decompiled/client-1.8.9/mc-src",
+          "type": "decompiled_java_source",
+          "file_count": 1612,
+          "recovery_status": "decompiled",
+          "verification_status": "parse_checked",
+          "provenance": "recovered_original",
+          "decompiler": "vineflower_1.11.1"
+        },
+        {
+          "name": "staged_java_sources",
+          "location": "reconstructed/java-client/src/main/java",
+          "type": "staged_java_source",
+          "file_count": 6281,
+          "recovery_status": "staged",
+          "verification_status": "javac_trial",
+          "provenance": "reconstructed_from_decompiled"
+        },
+        {
+          "name": "java_client_build",
+          "location": "reconstructed/java-client/",
+          "type": "build_pipeline",
+          "build_files": [
+            "reconstructed/java-client/build.py",
+            "reconstructed/java-client/pom.xml"
+          ],
+          "jdk": "1.8.0_202",
+          "recovery_status": "implemented",
+          "verification_status": "build_run",
+          "provenance": "reconstructed"
+        }
+      ]
+    },
+    {
+      "workstream": "Native runtime",
+      "components": [
+        {
+          "name": "native_core_reconstruction",
+          "location": "reconstructed/native-core/",
+          "type": "native_reconstruction",
+          "source_files": 12,
+          "recovery_status": "partially_reconstructed",
+          "verification_status": "tested",
+          "provenance": "reconstructed"
+        }
+      ]
+    },
+    {
+      "workstream": "Launcher",
+      "components": [
+        {
+          "name": "app_asar_extracted",
+          "location": "analysis/out/asar/",
+          "type": "electron_app_archive_extracted",
+          "files": [
+            "app__app.js",
+            "app__asset-manifest.json",
+            "app__background.js",
+            "app__child-process.js",
+            "app__preload.js",
+            "app__static__js__main.a563641a.js",
+            "app__static__js__main.ce9e20dd.js",
+            "app__updater.js",
+            "package.json"
+          ],
+          "recovery_status": "extracted",
+          "verification_status": "inspected",
+          "provenance": "original_installer_payload"
+        },
+        {
+          "name": "launcher_reconstruction",
+          "location": "reconstructed/launcher/",
+          "type": "launcher_reconstruction",
+          "source_files": 23,
+          "runtime": "electron_30.0.6",
+          "recovery_status": "skeleton_implemented",
+          "verification_status": "type_checked_tests",
+          "provenance": "reconstructed_from_bundle"
+        }
+      ]
+    },
+    {
+      "workstream": "Backend integration",
+      "components": [
+        {
+          "name": "proto_service_definitions",
+          "location": "recovered/proto/",
+          "type": "protobuf_schema",
+          "file_count": 18,
+          "files": [
+            "auth.proto",
+            "clientcommunicatorstream.proto",
+            "clientservice.proto",
+            "cosmetics.proto",
+            "crashreporter.proto",
+            "datapackservice.proto",
+            "gberrytest.proto",
+            "hypixel.proto",
+            "mcauth.proto",
+            "menuservice.proto",
+            "modprofiles.proto",
+            "playertracker.proto",
+            "register.proto",
+            "resourcepacks.proto",
+            "servermapping.proto",
+            "store.proto",
+            "streams.proto",
+            "versionservice.proto"
+          ],
+          "recovered_rpcs": 47,
+          "rpc_list": [
+            [
+              "auth.proto",
+              "VerifyEncryptedJWT"
+            ],
+            [
+              "auth.proto",
+              "GetEncryptedPermissions"
+            ],
+            [
+              "clientcommunicatorstream.proto",
+              "Communicate"
+            ],
+            [
+              "clientcommunicatorstream.proto",
+              "SingleCall"
+            ],
+            [
+              "clientservice.proto",
+              "ClientPlayerStat"
+            ],
+            [
+              "clientservice.proto",
+              "GetPermsForUser"
+            ],
+            [
+              "clientservice.proto",
+              "GetBacServerList"
+            ],
+            [
+              "clientservice.proto",
+              "VerifyEncrypted"
+            ],
+            [
+              "cosmetics.proto",
+              "DisableCosmeticPlain"
+            ],
+            [
+              "cosmetics.proto",
+              "EnableCosmeticPlain"
+            ],
+            [
+              "cosmetics.proto",
+              "AvailableCosmeticsPlain"
+            ],
+            [
+              "cosmetics.proto",
+              "UpdateCosmeticDataPlain"
+            ],
+            [
+              "cosmetics.proto",
+              "HasCosmeticBulk"
+            ],
+            [
+              "cosmetics.proto",
+              "PlayCosmetic"
+            ],
+            [
+              "cosmetics.proto",
+              "GetPendingImageUploads"
+            ],
+            [
+              "cosmetics.proto",
+              "EnableCosmeticBulkPlain"
+            ],
+            [
+              "cosmetics.proto",
+              "DisableCosmeticBulkPlain"
+            ],
+            [
+              "crashreporter.proto",
+              "ClientCrashData"
+            ],
+            [
+              "datapackservice.proto",
+              "SearchDataPacks"
+            ],
+            [
+              "datapackservice.proto",
+              "IncrementPackStat"
+            ],
+            [
+              "gberrytest.proto",
+              "GberryTest"
+            ],
+            [
+              "hypixel.proto",
+              "GetLevelHeadPlain"
+            ],
+            [
+              "hypixel.proto",
+              "GetHypixelData"
+            ],
+            [
+              "mcauth.proto",
+              "Start"
+            ],
+            [
+              "mcauth.proto",
+              "Auth"
+            ],
+            [
+              "menuservice.proto",
+              "FetchMenuOptions"
+            ],
+            [
+              "modprofiles.proto",
+              "CreateOrUpdateModProfile"
+            ],
+            [
+              "modprofiles.proto",
+              "GetModProfiles"
+            ],
+            [
+              "modprofiles.proto",
+              "BrowseModProfiles"
+            ],
+            [
+              "modprofiles.proto",
+              "TrackModProfileDownload"
+            ],
+            [
+              "playertracker.proto",
+              "Track"
+            ],
+            [
+              "register.proto",
+              "Register"
+            ],
+            [
+              "resourcepacks.proto",
+              "ResourcePacks"
+            ],
+            [
+              "servermapping.proto",
+              "GetServerInfo"
+            ],
+            [
+              "store.proto",
+              "GetClient"
+            ],
+            [
+              "store.proto",
+              "GetClient"
+            ],
+            [
+              "streams.proto",
+              "ClientStream"
+            ],
+            [
+              "versionservice.proto",
+              "CheckForUpdate"
+            ],
+            [
+              "versionservice.proto",
+              "CheckForJarAssetsUpdate"
+            ],
+            [
+              "versionservice.proto",
+              "CheckForBundleUpdate"
+            ],
+            [
+              "versionservice.proto",
+              "CheckForBundleUpdateV4"
+            ],
+            [
+              "versionservice.proto",
+              "CheckForBulkBundleUpdateV4"
+            ],
+            [
+              "versionservice.proto",
+              "CheckForLauncherUpdate"
+            ],
+            [
+              "versionservice.proto",
+              "FileHashUpdate"
+            ],
+            [
+              "versionservice.proto",
+              "GetMinecraftClientVersions"
+            ],
+            [
+              "versionservice.proto",
+              "GetUpdates"
+            ],
+            [
+              "versionservice.proto",
+              "Analytics"
+            ]
+          ],
+          "recovery_status": "recovered_from_binaries",
+          "verification_status": "schema_inspected",
+          "provenance": "original_binary_embedded"
+        },
+        {
+          "name": "grpc_reconstruction",
+          "location": "reconstructed/grpc/",
+          "type": "grpc_reconstruction",
+          "recovery_status": "reconstructed",
+          "verification_status": "tested_61_tests",
+          "provenance": "reconstructed"
+        }
+      ]
+    },
+    {
+      "workstream": "UI and assets",
+      "components": [
+        {
+          "name": "recovered_renderer_modules",
+          "location": "recovered/renderer/modules/",
+          "type": "recovered_renderer_source",
+          "module_count": 39,
+          "recovery_status": "recovered_from_bundle",
+          "verification_status": "inspected",
+          "provenance": "original_renderer_bundle"
+        },
+        {
+          "name": "renderer_reconstruction",
+          "location": "reconstructed/renderer/",
+          "type": "renderer_reconstruction",
+          "recovery_status": "reconstructed",
+          "verification_status": "tested",
+          "provenance": "reconstructed"
+        },
+        {
+          "name": "java_client_assets",
+          "location": "analysis/out/decompiled/client-1.8.9/dat-src/assets + assets.minencraft",
+          "type": "client_assets",
+          "recovery_status": "extracted_from_archive",
+          "verification_status": "byte_verified",
+          "provenance": "original_runtime_artifact"
+        }
+      ]
+    },
+    {
+      "workstream": "Build and distribution",
+      "components": [
+        {
+          "name": "installer_reference",
+          "location": "GitHub Release asset: Badlion.Client.Setup.4.5.12.exe",
+          "type": "installer",
+          "recovery_status": "reference_asset_only",
+          "verification_status": "sha256_recorded",
+          "provenance": "original_installer",
+          "note": "Not committed to Git (155 MB, GitHub 100 MB/file limit)"
+        },
+        {
+          "name": "ci_verify_workflow",
+          "location": ".github/workflows/verify.yml",
+          "type": "ci_pipeline",
+          "recovery_status": "implemented",
+          "verification_status": "green_on_integration",
+          "provenance": "reconstructed"
+        }
+      ]
+    },
+    {
+      "workstream": "Compatibility and testing",
+      "components": [
+        {
+          "name": "tools/test",
+          "location": "tools/test",
+          "type": "test_suite",
+          "test_file_count": 2,
+          "recovery_status": "implemented",
+          "verification_status": "run_in_ci",
+          "provenance": "reconstructed"
+        },
+        {
+          "name": "scripts/test",
+          "location": "scripts/test",
+          "type": "test_suite",
+          "test_file_count": 2,
+          "recovery_status": "implemented",
+          "verification_status": "run_in_ci",
+          "provenance": "reconstructed"
+        }
+      ]
+    }
+  ],
+  "missing_components": [
+    {
+      "name": "custom_jvmti_classloader_badlion_js_dll_runtime",
+      "description": "badlion_js.dll JVMTI agent required to load transformed class bytes; standard JVM loading fails with ClassFormatError on original classes.",
+      "blocker_for": [
+        "java_client_runtime",
+        "end_to_end_launch"
+      ]
+    },
+    {
+      "name": "native_lwjgl_dependencies",
+      "description": "LWJGL native libraries required for rendering initialization.",
+      "blocker_for": [
+        "java_client_runtime",
+        "graphical_initialization"
+      ]
+    },
+    {
+      "name": "microsoft_token_exchange",
+      "description": "OAuth2 token exchange endpoint not statically recoverable from the bundle; injected-exchanger contract is the documented interface.",
+      "blocker_for": [
+        "authentication",
+        "account_features"
+      ]
+    },
+    {
+      "name": "external_grpc_hosts",
+      "description": "External gRPC channel endpoints constructed at runtime; not yet extracted.",
+      "blocker_for": [
+        "backend_integration",
+        "live_network_validation"
+      ]
+    },
+    {
+      "name": "expired_reference_token",
+      "description": "Reference account ms_jwt expired; last login attempt ended INVALID_TOKEN.",
+      "blocker_for": [
+        "authentication_testing"
+      ]
+    }
+  ]
+}
